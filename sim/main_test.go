@@ -174,6 +174,8 @@ func testCharacter() Character {
 		SpawnX: FromInt(20),
 		SpawnY: FromInt(20),
 		Box:    Box{X: 0, Y: 0, W: FromInt(20), H: FromInt(14)},
+
+		Durability: 1,
 	}
 
 	// A launcher: rises on its own velocity, gravity brings it back.

@@ -42,7 +42,7 @@
         { "frame": 8, "hurt": [[-12, 0, 30, 48]] },
         { "frame": 11, "hurt": [[-12, 0, 24, 48]] }
       ],
-      "projectile": { "speed": 4.0, "life": 120, "spawn": [22, 14], "box": [0, 0, 28, 30] }
+      "projectile": { "speed": 4.0, "life": 120, "spawn": [22, 14], "box": [0, 0, 28, 30], "durability": 5 }
     },
     {
       "_comment": "EX fireball.",
@@ -63,7 +63,7 @@
         { "frame": 11, "hurt": [[-12, 0, 30, 48]] },
         { "frame": 14, "hurt": [[-12, 0, 24, 48]] }
       ],
-      "projectile": { "speed": 4.5, "life": 120, "spawn": [22, 20], "box": [0, 0, 24, 16] }
+      "projectile": { "speed": 4.5, "life": 120, "spawn": [22, 20], "box": [0, 0, 24, 16], "durability": 2 }
     },
     {
       "_comment": "EX uppercut.",
@@ -107,7 +107,7 @@
         { "frame": 13, "hurt": [[-12, 0, 30, 48]] },
         { "frame": 16, "hurt": [[-12, 0, 24, 48]] }
       ],
-      "projectile": { "speed": 2.5, "life": 120, "spawn": [22, 20], "box": [0, 0, 20, 14] }
+      "projectile": { "speed": 2.5, "life": 120, "spawn": [22, 20], "box": [0, 0, 20, 14], "durability": 1 }
     },
     {
       "id": "236MP",
@@ -125,7 +125,7 @@
         { "frame": 13, "hurt": [[-12, 0, 30, 48]] },
         { "frame": 16, "hurt": [[-12, 0, 24, 48]] }
       ],
-      "projectile": { "speed": 3.5, "life": 100, "spawn": [22, 20], "box": [0, 0, 20, 14] }
+      "projectile": { "speed": 3.5, "life": 100, "spawn": [22, 20], "box": [0, 0, 20, 14], "durability": 1 }
     },
     {
       "id": "236HP",
@@ -143,7 +143,7 @@
         { "frame": 13, "hurt": [[-12, 0, 30, 48]] },
         { "frame": 16, "hurt": [[-12, 0, 24, 48]] }
       ],
-      "projectile": { "speed": 4.5, "life": 90, "spawn": [22, 20], "box": [0, 0, 20, 14] }
+      "projectile": { "speed": 4.5, "life": 90, "spawn": [22, 20], "box": [0, 0, 20, 14], "durability": 1 }
     },
     {
       "_comment": "Uppercut, DP+P.",
@@ -567,7 +567,7 @@
         { "frame": 13, "hurt": [[-12, 0, 30, 48]] },
         { "frame": 16, "hurt": [[-12, 0, 24, 48]] }
       ],
-      "projectile": { "speed": 2.5, "life": 120, "spawn": [22, 20], "box": [0, 0, 20, 14] }
+      "projectile": { "speed": 2.5, "life": 120, "spawn": [22, 20], "box": [0, 0, 20, 14], "durability": 1 }
     }
   ]
 }

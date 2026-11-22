@@ -2,6 +2,7 @@ import {play, type Clip} from '../audio'
 import {
   EVENT_ATTACK,
   EVENT_BLOCK,
+  EVENT_CLASH,
   EVENT_FIGHT,
   EVENT_FIREBALL,
   EVENT_HIT,
@@ -26,6 +27,8 @@ const EVENTS: readonly (readonly [number, Clip])[] = [
   [EVENT_LAND, 'land'],
   [EVENT_KO, 'ko'],
   [EVENT_FIGHT, 'fight'],
+  // ponytail: the block clip until a clash has a sound of its own.
+  [EVENT_CLASH, 'block'],
 ]
 
 /** Plays the sound of every flag in bits; call it from the event drain only. */

@@ -34,6 +34,9 @@ const (
 
 	// EventFight is a round starting; match-wide, so it rides on player 0 only.
 	EventFight int32 = 1 << 10
+
+	// EventClash is a projectile meeting an enemy one, on its owner.
+	EventClash int32 = 1 << 11
 )
 
 // clearEvents wipes both players' flags.

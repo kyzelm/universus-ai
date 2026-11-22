@@ -82,6 +82,7 @@ export const EVENT_JUMP = 1 << 7
 export const EVENT_LAND = 1 << 8
 export const EVENT_KO = 1 << 9
 export const EVENT_FIGHT = 1 << 10
+export const EVENT_CLASH = 1 << 11
 
 /** How many frames of events the sim keeps, mirroring sim/rollback.go. */
 export const EVENT_RING = 64

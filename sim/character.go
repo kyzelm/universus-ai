@@ -106,13 +106,18 @@ func (k *Keyframe) HitNumber() int32 { return max(k.HitNum, 1) }
 
 // ProjectileSpec is the projectile a move fires, if it fires one.
 type ProjectileSpec struct {
-	// Speed is forward units per frame.
-	Speed Fix
-	Life  int32
+	// Speed is forward units per frame, SpeedY upward units per frame at spawn.
+	Speed, SpeedY Fix
+	// Gravity is added to the vertical speed every frame, negative like a fighter's; 0 flies straight.
+	Gravity Fix
+	Life    int32
 
 	// Spawn is where it appears, relative to the owner's origin and mirrored by their facing.
 	SpawnX, SpawnY Fix
 	Box            Box
+
+	// Durability is how many enemy projectiles it can meet before it is gone.
+	Durability int32
 }
 
 // Exists reports whether the move fires a projectile at all.

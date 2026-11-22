@@ -214,3 +214,137 @@ func TestHitstopOnTheSpawnFrameCannotRespawn(t *testing.T) {
 		t.Errorf("health moved again: %d then %d", after, s.Players[1].Health)
 	}
 }
+
+// bothFire has both players throw the fireball on the same frames, player 1 mirrored.
+func bothFire(t *testing.T) GameState {
+	t.Helper()
+	s := New()
+	for _, d := range []uint8{2, 3} {
+		s.Advance([2]uint16{pad[d], mirror(pad[d])})
+	}
+	s.Advance([2]uint16{pad[6] | InLP, mirror(pad[6]) | InLP})
+	for live(&s) < 2 {
+		if s.Frame > 60 {
+			t.Fatal("the two fireballs never both flew")
+		}
+		s.Advance([2]uint16{0, 0})
+	}
+	return s
+}
+
+func slotOf(s *GameState, owner int32) int {
+	for i := range s.Projectiles {
+		if s.Projectiles[i].Active != 0 && s.Projectiles[i].Owner == owner {
+			return i
+		}
+	}
+	return -1
+}
+
+func TestAProjectileSpawnsWithItsDurability(t *testing.T) {
+	s := fireball(t)
+	if got, want := s.Projectiles[0].Hits, char().Moves[2].Proj.Durability; got != want {
+		t.Errorf("spawned with %d hits, want the spec's %d", got, want)
+	}
+}
+
+// Two of the same strength meet, both go, and neither player is touched.
+func TestEqualFireballsCancel(t *testing.T) {
+	s := bothFire(t)
+	full := [2]int32{s.Players[0].Health, s.Players[1].Health}
+
+	clashed := false
+	for range 120 {
+		s.Advance([2]uint16{0, 0})
+		clashed = clashed || s.Players[0].Events&EventClash != 0 && s.Players[1].Events&EventClash != 0
+	}
+	if !clashed {
+		t.Error("no clash event on both owners")
+	}
+	if live(&s) != 0 {
+		t.Errorf("%d fireballs survived meeting their equal", live(&s))
+	}
+	if s.Players[0].Health != full[0] || s.Players[1].Health != full[1] {
+		t.Errorf("health went %v -> [%d %d]; a cancelled fireball hit somebody", full, s.Players[0].Health, s.Players[1].Health)
+	}
+}
+
+// A stronger one spends a hit on the weaker, keeps flying, and lands.
+func TestAStrongerFireballGoesThrough(t *testing.T) {
+	s := bothFire(t)
+	strong, weak := slotOf(&s, 0), slotOf(&s, 1)
+	s.Projectiles[strong].Hits = 2
+	full := s.Players[1].Health
+
+	for s.Projectiles[weak].Active != 0 {
+		if s.Frame > 200 {
+			t.Fatal("the weaker fireball never met the stronger")
+		}
+		s.Advance([2]uint16{0, 0})
+	}
+	if s.Projectiles[strong].Active == 0 || s.Projectiles[strong].Hits != 1 {
+		t.Fatalf("the stronger fireball is active=%d with %d hits, want flying on 1",
+			s.Projectiles[strong].Active, s.Projectiles[strong].Hits)
+	}
+
+	for range 120 {
+		s.Advance([2]uint16{0, 0})
+		if s.Players[1].Health < full {
+			return
+		}
+	}
+	t.Error("the surviving fireball never hit player 1")
+}
+
+// withProj swaps the fixture fireball's flight for one test.
+func withProj(t *testing.T, edit func(p *ProjectileSpec)) {
+	t.Helper()
+	c := char()
+	saved := c.Moves[2].Proj
+	t.Cleanup(func() { c.Moves[2].Proj = saved })
+	edit(&c.Moves[2].Proj)
+}
+
+// A lobbed shot rises, falls under its own gravity, and is gone when it reaches the floor.
+func TestALobbedProjectileArcsIntoTheFloor(t *testing.T) {
+	withProj(t, func(p *ProjectileSpec) {
+		p.Speed, p.SpeedY, p.Gravity = FromInt(1), FromInt(3), -One/4
+		p.Life = 200
+	})
+	s := fireball(t)
+	spawnY := s.Projectiles[0].Y
+
+	peak := spawnY
+	for s.Projectiles[0].Active != 0 {
+		if s.Projectiles[0].Life < 100 {
+			t.Fatal("the lob was still flying after 100 frames; gravity is not pulling it down")
+		}
+		peak = max(peak, s.Projectiles[0].Y)
+		s.Advance([2]uint16{0, 0})
+	}
+	if peak <= spawnY {
+		t.Errorf("peaked at %d, no higher than the spawn %d", peak, spawnY)
+	}
+	if s.Projectiles[0].Life <= 1 {
+		t.Error("the lob ran out of life rather than landing")
+	}
+	if s.Projectiles[0].Y >= GroundY {
+		t.Errorf("ended at y %d, above the floor", s.Projectiles[0].Y)
+	}
+}
+
+// A shot straight up still mirrors its box by its owner's facing.
+func TestAVerticalShotMirrorsByItsOwner(t *testing.T) {
+	withProj(t, func(p *ProjectileSpec) {
+		p.Speed, p.SpeedY = 0, FromInt(2)
+		p.Box = Box{X: FromInt(4), Y: 0, W: FromInt(10), H: FromInt(10)}
+	})
+	s := bothFire(t)
+	sp := &char().Moves[2].Proj
+	for owner, facing := range [2]int32{1, -1} {
+		pr := &s.Projectiles[slotOf(&s, int32(owner))]
+		if got, want := s.ProjectileBox(slotOf(&s, int32(owner))), sp.Box.World(pr.X, pr.Y, facing); got != want {
+			t.Errorf("player %d's box is %+v, want %+v", owner, got, want)
+		}
+	}
+}
