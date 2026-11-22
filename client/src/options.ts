@@ -69,3 +69,10 @@ export function rebind(o: Options, seat: number, action: Action, code: string): 
   keys[seat][action] = code
   return {...o, keys}
 }
+
+const ARROWS: Record<string, string> = {ArrowUp: '↑', ArrowDown: '↓', ArrowLeft: '←', ArrowRight: '→'}
+
+/** "KeyW" to "W", "Numpad7" to "Num7", "ArrowUp" to an arrow. */
+export function keyName(code: string): string {
+  return ARROWS[code] ?? (code.replace(/^(Key|Digit)/, '').replace(/^Numpad/, 'Num') || '---')
+}

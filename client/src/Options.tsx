@@ -1,6 +1,7 @@
-import {useState} from 'react'
-import {refreshVolume} from './audio'
-import {ACTIONS, DEFAULTS, options, rebind, setOptions, type Action} from './options'
+import {useEffect, useRef, useState} from 'react'
+import {play, refreshVolume} from './audio'
+import {gridNav} from './arcade'
+import {ACTIONS, DEFAULTS, keyName, options, rebind, setOptions, type Action} from './options'
 
 const LABELS: Record<Action, string> = {
   up: 'up', down: 'down', left: 'left', right: 'right',
@@ -8,16 +9,16 @@ const LABELS: Record<Action, string> = {
   lk: 'light kick', mk: 'medium kick', hk: 'heavy kick', throw: 'throw',
 }
 
-/** "KeyW" to "W", "Numpad7" to "Num 7", "ArrowUp" to "Up". */
-function keyName(code: string): string {
-  return code.replace(/^(Key|Digit|Arrow)/, '').replace(/^Numpad/, 'Num ') || '(none)'
-}
-
-/** Volume and both seats' keys. */
-export default function Options() {
+/** Volume and both seats' keys, as a page of the arcade screen. */
+export default function Options({onBack}: {onBack?: () => void}) {
   const [o, setO] = useState(options)
   // The binding waiting for a key press.
   const [waiting, setWaiting] = useState<[number, Action] | null>(null)
+  const root = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    if (onBack) root.current?.querySelector('button')?.focus()
+  }, [onBack])
 
   const save = (next: typeof o) => {
     setOptions(next)
@@ -26,8 +27,9 @@ export default function Options() {
   }
 
   const listen = (seat: number, action: Action) => {
+    play('confirm')
     setWaiting([seat, action])
-    // Capture phase, so the key being bound does not also reach the game or close the panel.
+    // Capture phase, so the key being bound does not also reach the game, the menu or the panel.
     window.addEventListener(
       'keydown',
       (e) => {
@@ -40,43 +42,66 @@ export default function Options() {
     )
   }
 
+  const nudge = (el: HTMLElement, d: number) => {
+    const k = el.dataset.level as 'volume' | 'music'
+    save({...o, [k]: Math.min(1, Math.max(0, Math.round(o[k] * 10 + d) / 10))})
+    play('select')
+  }
+
   return (
-    <details className="controls">
-      <summary>options</summary>
-      <dl>
-        {(['volume', 'music'] as const).map((k) => (
-          <div key={k} style={{display: 'contents'}}>
-            <dt>{k === 'volume' ? 'effects' : 'music'}</dt>
-            <dd>
-              <input
-                type="range" min="0" max="1" step="0.05" value={o[k]}
-                onChange={(e) => save({...o, [k]: Number(e.target.value)})}
-              />
-            </dd>
-          </div>
-        ))}
+    <div className="pane options" ref={root} onKeyDown={(e) => gridNav(e, onBack, nudge)}>
+      <h1 className="heading">options</h1>
 
-        {ACTIONS.map((a) => (
-          <div key={a} style={{display: 'contents'}}>
-            <dt>{LABELS[a]}</dt>
-            <dd>
-              {[0, 1].map((seat) => (
-                <button key={seat} type="button" onClick={() => listen(seat, a)}>
-                  P{seat + 1}{' '}
-                  <b>{waiting?.[0] === seat && waiting[1] === a ? 'press a key…' : keyName(o.keys[seat][a])}</b>
-                </button>
+      <div className="table">
+        {(['volume', 'music'] as const).map((k, r) => (
+          <div key={k} className="tr">
+            <span>{k === 'volume' ? 'effects' : 'music'}</span>
+            <button
+              type="button"
+              className="level wide"
+              role="slider"
+              aria-valuenow={o[k]}
+              data-r={r}
+              data-level={k}
+              onClick={(e) => nudge(e.currentTarget, o[k] >= 1 ? -10 : 1)}
+            >
+              {Array.from({length: 10}, (_, i) => (
+                <i key={i} className={i < Math.round(o[k] * 10) ? 'on' : ''} />
               ))}
-            </dd>
+            </button>
           </div>
         ))}
 
-        <dt />
-        <dd>
-          <button type="button" onClick={() => save(DEFAULTS)}>
+        <div className="tr head">
+          <span />
+          <span>1P</span>
+          <span>2P</span>
+        </div>
+
+        {ACTIONS.map((a, i) => (
+          <div key={a} className="tr">
+            <span>{LABELS[a]}</span>
+            {[0, 1].map((seat) => (
+              <button key={seat} type="button" data-r={i + 2} data-c={seat} onClick={() => listen(seat, a)}>
+                {waiting?.[0] === seat && waiting[1] === a ? 'press' : keyName(o.keys[seat][a])}
+              </button>
+            ))}
+          </div>
+        ))}
+
+        <div className="tr">
+          <button type="button" className="wide" data-r={ACTIONS.length + 2} onClick={() => save(DEFAULTS)}>
             reset to defaults
           </button>
-        </dd>
-      </dl>
-    </details>
+          {onBack && (
+            <button type="button" data-r={ACTIONS.length + 2} data-c={1} onClick={onBack}>
+              back
+            </button>
+          )}
+        </div>
+      </div>
+
+      <p className="blurb">{waiting ? 'press a key · esc cancels' : '←→ volume · enter rebinds'}</p>
+    </div>
   )
 }

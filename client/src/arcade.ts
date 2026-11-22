@@ -1,0 +1,55 @@
+import {useEffect, useState} from 'react'
+import {play} from './audio'
+
+/** The menu's resolution: 16:9 like the match canvas, so both letterbox the same. */
+const SCREEN_W = 384
+const SCREEN_H = 216
+
+/** As large as fits the window, aspect kept; fractional, so pixels are uneven by one device pixel at most. */
+function fitScale() {
+  return Math.min(innerWidth / SCREEN_W, innerHeight / SCREEN_H)
+}
+
+export function useScreenScale() {
+  const [scale, setScale] = useState(fitScale)
+  useEffect(() => {
+    const onResize = () => setScale(fitScale())
+    window.addEventListener('resize', onResize)
+    return () => window.removeEventListener('resize', onResize)
+  }, [])
+  return scale
+}
+
+const DIRS: Record<string, [number, number]> = {
+  ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1],
+}
+
+/** Arrows walk a grid of [data-r][data-c] cells; Esc calls onBack. */
+export function gridNav(e: React.KeyboardEvent<HTMLElement>, onBack?: () => void, nudge?: (el: HTMLElement, d: number) => void) {
+  if (e.key === 'Escape' && onBack) {
+    // Esc backs out of a page and stops here, so it does not also close the pause menu around it.
+    e.preventDefault()
+    e.stopPropagation()
+    return onBack()
+  }
+  const dir = DIRS[e.key]
+  const at = document.activeElement as HTMLElement | null
+  if (!dir || !at?.dataset.r) return
+  e.preventDefault()
+  if (dir[1] && at.dataset.level) return nudge?.(at, dir[1])
+  const cells = [...e.currentTarget.querySelectorAll<HTMLElement>('[data-r]')]
+  const r = Number(at.dataset.r)
+  const c = Number(at.dataset.c ?? 0)
+  const rows = Math.max(...cells.map((x) => Number(x.dataset.r))) + 1
+  let target: HTMLElement | undefined
+  if (dir[0]) {
+    const row = cells.filter((x) => Number(x.dataset.r) === (r + dir[0] + rows) % rows)
+    target = row.find((x) => Number(x.dataset.c ?? 0) === c) ?? row[0]
+  } else {
+    target = cells.find((x) => Number(x.dataset.r) === r && Number(x.dataset.c ?? 0) === c + dir[1])
+  }
+  if (target) {
+    target.focus()
+    play('select')
+  }
+}

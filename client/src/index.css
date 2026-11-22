@@ -94,7 +94,8 @@ button.on {
  * (keys, menu, log, netplay) is an overlay Esc toggles.
  */
 /* #root's padding would otherwise give the match a page scrollbar. */
-body:has(.stage) {
+body:has(.stage),
+body:has(.cabinet) {
   overflow: hidden;
 }
 
@@ -111,115 +112,34 @@ body:has(.stage) {
   box-shadow: none;
 }
 
+/* "Esc menu", in the corner of a match. */
 .hint {
   position: fixed;
   right: 8px;
   bottom: 6px;
-  padding: 2px 8px;
-  border-radius: 3px;
-  background: rgb(0 0 0 / 0.6);
-  color: var(--text);
-  font-size: 0.75rem;
+  color: #8a94a6;
+  font: 12px / 1 'Press Start 2P', monospace;
+  text-transform: uppercase;
   pointer-events: none;
 }
 
+.hint b {
+  color: #ffe14a;
+  font-weight: normal;
+}
+
+/* Over a match: the arcade screen, centred, the game dimmed around it. */
 .overlay {
   position: fixed;
   inset: 0;
-  overflow: auto;
   display: grid;
-  place-items: start center;
-  padding: 48px 16px;
-  background: rgb(0 0 0 / 0.55);
-  backdrop-filter: blur(3px);
-  animation: fade 0.2s;
+  place-items: center;
+  background: rgb(0 0 0 / 0.4);
 }
 
 /* display: grid above would otherwise beat the hidden attribute. */
 .overlay[hidden] {
   display: none;
-}
-
-/* A solid card: over a moving game a translucent page reads as part of it. */
-.overlay main {
-  width: min(800px, 100%);
-  padding: 16px;
-  background: var(--panel);
-  border: 1px solid var(--dim);
-  border-radius: 6px;
-  box-shadow: 0 12px 40px rgb(0 0 0 / 0.6);
-  animation: pop 0.25s cubic-bezier(0.2, 1.3, 0.4, 1);
-}
-
-.bar {
-  display: flex;
-  gap: 8px;
-  align-items: baseline;
-  justify-content: space-between;
-}
-
-.controls {
-  border: 1px solid var(--line);
-  border-radius: 3px;
-}
-
-.controls summary {
-  padding: 5px 10px;
-  cursor: pointer;
-  color: var(--dim);
-  font-size: 0.8rem;
-}
-
-.controls dl {
-  display: grid;
-  grid-template-columns: max-content 1fr;
-  gap: 4px 12px;
-  margin: 0;
-  padding: 0 10px 10px;
-  font-size: 0.8rem;
-}
-
-.controls dt {
-  color: var(--dim);
-  text-align: right;
-}
-
-.controls dd {
-  margin: 0;
-}
-
-.net {
-  display: grid;
-  gap: 8px;
-  justify-items: center;
-  border: 1px solid var(--line);
-  border-radius: 3px;
-  padding: 10px;
-}
-
-.net .row {
-  display: flex;
-  gap: 4px;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-}
-
-.net .row input[placeholder] {
-  width: 10rem;
-  padding: 6px 8px;
-}
-
-.net .row input {
-  width: 3.5rem;
-  margin: 0 4px;
-  padding: 3px 6px;
-}
-
-.conditions {
-  display: grid;
-  gap: 6px;
-  justify-items: center;
 }
 
 /* The M-A page (?sweep). */
@@ -251,279 +171,576 @@ body:has(.stage) {
 }
 
 /*
- * The menu. Two screens and no chrome: a title with four modes, then two
- * columns of fighters. Every animation here is transform and opacity only.
+ * The title screen: a 384x216 arcade screen, 16:9 like the match, zoomed to the window.
+ * Lengths below are screen pixels; motion is steps(), never eased.
  */
-/* The stage picture, dimmed and drifting, behind everything that is not a match. */
-body:not(:has(.stage))::before {
-  content: '';
-  position: fixed;
-  inset: -40px;
-  z-index: -1;
-  background: url(/stage.png) center / cover;
-  filter: blur(6px) brightness(0.45);
-  animation: drift 40s ease-in-out infinite alternate;
+@font-face {
+  font-family: 'Press Start 2P';
+  src: url(/fonts/PressStart2P.ttf) format('truetype');
+  font-display: block;
 }
 
-@keyframes drift {
-  to {
-    transform: translateX(-3%) scale(1.06);
-  }
-}
-
-@keyframes drop {
-  from {
-    opacity: 0;
-    transform: translateY(-60px) scale(1.6) rotate(-8deg);
-  }
-}
-
-@keyframes slide {
-  from {
-    opacity: 0;
-    transform: translateX(-60px);
-  }
-}
-
-@keyframes slideBack {
-  from {
-    opacity: 0;
-    transform: translateX(60px);
-  }
-}
-
-@keyframes slam {
-  from {
-    opacity: 0;
-    transform: scale(4) rotate(-12deg);
-  }
-}
-
-@keyframes fade {
-  from {
-    opacity: 0;
-  }
-}
-
-@keyframes pop {
-  from {
-    opacity: 0;
-    transform: scale(0.9);
-  }
-}
-
-@keyframes pulse {
-  to {
-    transform: scale(1.08);
-  }
-}
-
-.menu {
+.arcade {
+  position: relative;
+  justify-self: center;
+  overflow: hidden;
   display: grid;
-  gap: 20px;
+  grid-template-rows: 48px 16px 1fr 24px 16px;
   justify-items: center;
-  align-content: center;
-  min-height: 62vh;
-  padding: 24px 0;
-}
-
-.menu h1 {
-  margin: 0;
-  font: italic 900 2.4rem / 1 var(--display);
-  letter-spacing: 0.06em;
+  width: 384px;
+  height: 216px;
+  padding: 16px 8px 8px;
+  box-sizing: border-box;
+  background: #000 url(/stage.png) center / auto 100%;
+  image-rendering: pixelated;
+  font: 8px / 1 'Press Start 2P', monospace;
   text-transform: uppercase;
-  color: var(--accent);
+  color: #fff;
+  user-select: none;
 }
 
-.menu .logo {
+/* A flat dark wash rather than a blur, then one scanline per screen row. */
+.arcade::before,
+.arcade::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.arcade::before {
+  background: rgb(0 0 20 / 0.6);
+}
+
+.arcade::after {
+  z-index: 2;
+  background: repeating-linear-gradient(transparent 0 0.5px, rgb(0 0 0 / 0.3) 0.5px 1px);
+}
+
+.arcade > * {
+  position: relative;
+  margin: 0;
+}
+
+.arcade .logo {
+  align-self: center;
   display: flex;
-  font-size: clamp(3rem, 12vw, 7.5rem);
-  filter: drop-shadow(0 6px 0 #062a33) drop-shadow(0 0 28px rgb(74 200 224 / 0.35));
+  font: inherit;
+  font-size: 32px;
+  filter: drop-shadow(1px 0 0 #000) drop-shadow(-1px 0 0 #000) drop-shadow(0 1px 0 #000)
+    drop-shadow(0 -1px 0 #000) drop-shadow(2px 2px 0 #6a0f12);
 }
 
-/* Each letter lands on its own beat. */
-.menu .logo span {
-  background: linear-gradient(180deg, #fff 25%, var(--accent) 60%, #1b6f86);
+/* Banded with hard stops, like a palette ramp; each letter drops in four frames. */
+.arcade .logo span {
+  background: linear-gradient(#fff 0 30%, #ffe14a 30% 55%, #ff9a2a 55% 78%, #e2382a 78%);
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
-  animation: drop 0.5s cubic-bezier(0.2, 1.4, 0.4, 1) backwards;
-  animation-delay: calc(var(--i) * 55ms);
+  animation: arcadeDrop 0.2s steps(4) backwards;
+  animation-delay: calc(var(--i) * 70ms);
 }
 
-.menu .tagline {
-  margin: -8px 0 12px;
-  color: var(--dim);
-  font-size: 0.8rem;
-  letter-spacing: 0.4em;
-  text-transform: uppercase;
-  animation: fade 0.6s 0.6s backwards;
+.arcade .tagline {
+  color: #8fd3ff;
+  animation: appear 1ms 0.8s backwards;
 }
 
-.menu .heading {
-  animation: slide 0.35s cubic-bezier(0.2, 0.9, 0.3, 1) backwards;
+.arcade .start {
+  align-self: center;
+  color: #ffe14a;
+  animation:
+    appear 1ms 0.9s backwards,
+    blink 1s 0.9s step-end infinite;
 }
 
-.menu h2 {
-  margin: 0;
-  font-size: 0.85rem;
-  font-weight: 800;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  color: var(--accent);
-}
-
-.menu .modes {
+.arcade .modes {
   display: grid;
-  gap: 10px;
-  width: min(460px, 100%);
+  align-content: center;
+  gap: 3px;
 }
 
-/* A mode is a name and the one sentence that says what it is for. */
-.menu .modes button {
+.arcade .modes button,
+.arcade .pane button {
   position: relative;
-  display: grid;
-  gap: 2px;
-  padding: 12px 22px 12px 30px;
+  padding: 0 0 0 12px;
   border: 0;
-  border-radius: 0;
-  background: linear-gradient(90deg, #262d38, #181b21);
-  clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+  background: none;
+  color: #fff;
+  font: inherit;
   text-align: left;
-  transition:
-    transform 0.15s,
-    background 0.15s;
-  animation: slide 0.4s cubic-bezier(0.2, 0.9, 0.3, 1) backwards;
-  animation-delay: calc(0.45s + var(--i) * 70ms);
+  text-transform: inherit;
+  cursor: pointer;
+  outline: none;
+  animation: appear 1ms calc(var(--i) * 60ms) backwards;
 }
 
-.menu .modes button::before {
+.arcade .modes button:focus,
+.arcade .pane button:focus {
+  color: #ffe14a;
+}
+
+/* The cursor: a pixel triangle that nudges every eight frames. */
+.arcade .modes button:focus::before,
+.arcade .pane button:focus::before {
   content: '';
   position: absolute;
-  inset: 0 auto 0 0;
+  left: 0;
+  top: 0;
   width: 6px;
-  background: var(--accent);
-  transition: width 0.15s;
+  height: 8px;
+  background: #ffe14a;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  animation: nudge 0.27s steps(1) infinite alternate;
 }
 
-.menu .modes button:hover,
-.menu .modes button:focus-visible {
-  transform: translateX(12px);
-  background: linear-gradient(90deg, #1f3840, var(--panel));
+.arcade .blurb {
+  align-self: center;
+  color: #8a94a6;
+  text-align: center;
+  line-height: 1.25;
 }
 
-.menu .modes button:hover::before,
-.menu .modes button:focus-visible::before {
-  width: 16px;
+.arcade .credit {
+  align-self: end;
+  color: #8a94a6;
 }
 
-.menu .modes b {
-  font: italic 800 1.25rem var(--display);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+/* Two frames of white on press start. */
+.arcade .flash {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: #fff;
+  opacity: 0;
+  animation: flash 0.1s steps(1) backwards;
 }
 
-.menu .modes button span {
-  color: var(--dim);
-  font-size: 0.75rem;
+/* Character select: everything placed by hand on the 384x216 screen. */
+.arcade.select {
+  display: block;
 }
 
-.menu .select {
-  position: relative;
-  display: flex;
-  gap: 140px;
-  align-items: end;
+.arcade.select > *,
+.arcade.result > *,
+.arcade.bare > * {
+  position: absolute;
 }
 
-.menu .column {
-  display: grid;
-  gap: 8px;
-  justify-items: center;
-  animation: slide 0.45s cubic-bezier(0.2, 0.9, 0.3, 1) backwards;
+.arcade .heading {
+  top: 12px;
+  inset-inline: 0;
+  font: inherit;
+  font-size: 16px;
+  text-align: center;
+  color: #ffe14a;
+  filter: drop-shadow(2px 2px 0 #6a0f12);
 }
 
-.menu .seat1 {
-  animation-name: slideBack;
+/* A seat's box is the point its fighter's feet stand on. */
+.arcade .seat {
+  top: 168px;
+  left: 72px;
 }
 
-.menu .seat1 h2 {
-  color: var(--hot);
+.arcade .seat1 {
+  left: 312px;
 }
 
-/* The idle loop, lit in its seat's colour. */
-.portrait {
-  filter: drop-shadow(0 0 14px rgb(74 200 224 / 0.45));
-  animation: pop 0.3s cubic-bezier(0.2, 1.3, 0.4, 1) backwards;
+.arcade .seat > * {
+  position: absolute;
+  left: 0;
+  translate: -50%;
+  white-space: nowrap;
 }
 
-.seat1 .portrait {
-  filter: drop-shadow(0 0 14px rgb(255 90 74 / 0.45));
+.arcade .portrait {
+  translate: none;
 }
 
-.portrait div {
-  image-rendering: pixelated;
-}
-
-.portrait .flip {
+.arcade .portrait .flip {
   transform: scaleX(-1);
 }
 
-.menu .picks {
+.arcade .seat b {
+  top: 10px;
+  font-weight: normal;
+}
+
+.arcade .seat span {
+  top: 22px;
+  color: #4ac8e0;
+}
+
+.arcade .seat1 span {
+  color: #ff5a4a;
+}
+
+.arcade .seat.locked b {
+  color: #ffe14a;
+}
+
+.arcade .seat.waiting {
+  opacity: 0.35;
+}
+
+/* Two frames lit white when a seat locks in. */
+.arcade .seat.locked .portrait div {
+  animation: lockFlash 0.1s steps(1);
+}
+
+.arcade .grid {
+  top: 96px;
+  left: 50%;
+  translate: -50%;
   display: flex;
   gap: 6px;
 }
 
-.menu .picks button {
-  padding: 6px 18px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  transition: transform 0.12s;
-}
-
-.menu .picks button:hover {
-  transform: translateY(-2px);
-}
-
-.menu .seat1 button.on {
-  border-color: var(--hot);
-  color: var(--hot);
-}
-
-.menu .vs {
-  position: absolute;
-  left: 50%;
-  top: 45%;
-  translate: -50% -50%;
-  font: italic 900 4rem var(--display);
-  color: var(--gold);
-  text-shadow: 0 0 24px rgb(224 192 74 / 0.6);
-  animation:
-    slam 0.5s 0.3s backwards,
-    pulse 1.4s 0.9s ease-in-out infinite alternate;
-}
-
-.menu .row {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-  animation: fade 0.4s 0.4s backwards;
-}
-
-.menu .fight {
-  padding: 10px 52px;
+.arcade .grid button {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  padding: 2px;
   border: 0;
-  background: var(--hot);
-  color: #fff;
-  font: italic 900 1.5rem var(--display);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
-  transition: transform 0.12s;
+  border-radius: 0;
+  background: #10141c;
+  box-shadow: inset 0 0 0 1px #3a4250;
+  cursor: pointer;
 }
 
-.menu .fight:hover {
-  transform: scale(1.08);
+.arcade .icon {
+  width: 24px;
+  height: 24px;
+}
+
+/* 1P outside the cell, 2P inside, so both show when they share one; a cursor blinks until it locks. */
+.arcade .cur {
+  position: absolute;
+  inset: -3px;
+  border: 2px solid #4ac8e0;
+  color: #4ac8e0;
+  font-style: normal;
+}
+
+.arcade .cur1 {
+  inset: 1px;
+  border-color: #ff5a4a;
+  color: #ff5a4a;
+}
+
+.arcade .cur:not(.locked) {
+  animation: blink 0.4s step-end infinite;
+}
+
+.arcade .cur::before {
+  content: attr(data-tag);
+  position: absolute;
+  top: -12px;
+  left: -2px;
+}
+
+.arcade .cur1::before {
+  top: auto;
+  bottom: -16px;
+  left: auto;
+  right: -6px;
+}
+
+.arcade .vs {
+  top: 50px;
+  inset-inline: 0;
+  font-size: 32px;
+  text-align: center;
+  color: #ffe14a;
+  filter: drop-shadow(1px 0 0 #000) drop-shadow(-1px 0 0 #000) drop-shadow(0 1px 0 #000)
+    drop-shadow(0 -1px 0 #000) drop-shadow(2px 2px 0 #6a0f12);
+  animation: vsSlam 0.2s steps(4) backwards;
+}
+
+.arcade .back {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #8a94a6;
+  font: inherit;
+  text-transform: inherit;
+  outline: none;
+}
+
+.arcade .back:hover,
+.arcade .back:focus-visible {
+  color: #ffe14a;
+}
+
+.arcade.select .blurb {
+  right: 8px;
+  bottom: 8px;
+}
+
+@keyframes lockFlash {
+  from {
+    filter: brightness(4);
+  }
+}
+
+@keyframes vsSlam {
+  from {
+    transform: scale(3);
+  }
+}
+
+/* The menu fills the window; the screen sits in the middle of it, black around. */
+.cabinet {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #000;
+}
+
+/* Controls and options: a heading, a table, a line of help. */
+.arcade.page {
+  display: block;
+}
+
+/* The attribute alone loses to display: flex below. */
+.arcade .pane[hidden] {
+  display: none;
+}
+
+.arcade .pane {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px 8px;
+}
+
+.arcade .pane .heading {
+  margin: 0 0 2px;
+}
+
+.arcade .table {
+  display: grid;
+  grid-template-columns: repeat(3, max-content);
+  gap: 3px 16px;
+  align-items: center;
+}
+
+.arcade .tr {
+  display: contents;
+}
+
+.arcade .tr > span:first-child {
+  color: #8fd3ff;
+}
+
+.arcade .tr.head span {
+  color: #8a94a6;
+}
+
+/* Options' key cells are buttons with room for the cursor; the headings line up with their text. */
+.arcade .options .tr.head span {
+  padding-left: 12px;
+}
+
+.arcade .wide {
+  grid-column: span 2;
+  justify-self: start;
+}
+
+.arcade .diag {
+  display: inline-block;
+  font-style: normal;
+  transform: rotate(45deg);
+}
+
+.arcade .pane .blurb {
+  margin-top: auto;
+}
+
+.arcade .options .table {
+  gap: 2px 16px;
+}
+
+/* Ten blocks, lit up to the level. */
+.arcade .level i {
+  display: inline-block;
+  width: 5px;
+  height: 7px;
+  margin-right: 1px;
+  background: #3a4250;
+}
+
+.arcade .level i.on {
+  background: #8fd3ff;
+}
+
+.arcade .level:focus i.on {
+  background: #ffe14a;
+}
+
+/* Over a match: the screen without its stage, the game showing through a dark wash, in a frame. */
+.arcade.modal {
+  background: none;
+  box-shadow:
+    0 0 0 2px #3a4250,
+    0 0 0 4px #000;
+}
+
+.arcade.modal::before {
+  background: rgb(2 4 14 / 0.84);
+}
+
+/* The online lobby: forms, so real inputs, dressed for the screen. */
+.arcade .net {
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  width: 100%;
+}
+
+.arcade .net .row,
+.arcade .signin {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  align-items: center;
+}
+
+.arcade .signin {
+  flex-direction: column;
+}
+
+.arcade .keys {
+  margin: 0;
+  color: #8a94a6;
+  text-align: center;
+  line-height: 1.4;
+}
+
+.arcade .keys b {
+  color: #fff;
+  font-weight: normal;
+}
+
+.arcade input {
+  width: 120px;
+  padding: 3px 4px;
+  border: 1px solid #3a4250;
+  border-radius: 0;
+  background: #0a0e18;
+  color: #fff;
+  font: inherit;
+  text-transform: none;
+  outline: none;
+}
+
+.arcade input:focus {
+  border-color: #ffe14a;
+}
+
+.arcade input::placeholder {
+  color: #4a5262;
+  text-transform: uppercase;
+}
+
+.arcade input[type='checkbox'] {
+  appearance: none;
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  vertical-align: -1px;
+}
+
+.arcade input[type='checkbox']:checked {
+  background: #ffe14a;
+}
+
+.arcade input[type='number'] {
+  width: 40px;
+}
+
+.arcade label {
+  cursor: pointer;
+}
+
+.arcade .pane button:disabled {
+  color: #4a5262;
+  cursor: default;
+}
+
+.arcade .pane button.on {
+  color: #ffe14a;
+}
+
+.arcade .spinner {
+  width: 12px;
+  height: 12px;
+  border: 2px solid #3a4250;
+  border-top-color: #ffe14a;
+  animation: spin 0.8s steps(4) infinite;
+}
+
+.arcade .searching {
+  margin: 0;
+  color: #ffe14a;
+  animation: blink 1s step-end infinite;
+}
+
+/* After the fight: banner, both fighters where the select screen stood them, a menu between. */
+.arcade .banner {
+  top: 20px;
+  inset-inline: 0;
+  font: inherit;
+  font-size: 24px;
+  text-align: center;
+  background: linear-gradient(#fff 0 30%, #ffe14a 30% 55%, #ff9a2a 55% 78%, #e2382a 78%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  filter: drop-shadow(1px 0 0 #000) drop-shadow(-1px 0 0 #000) drop-shadow(0 1px 0 #000)
+    drop-shadow(0 -1px 0 #000) drop-shadow(2px 2px 0 #6a0f12);
+  animation: vsSlam 0.2s 0.2s steps(4) backwards;
+}
+
+.arcade.lost .banner {
+  background-image: linear-gradient(#fff 0 30%, #b8c0cc 30% 55%, #7a8494 55% 78%, #3a4250 78%);
+}
+
+.arcade .lp {
+  top: 52px;
+  inset-inline: 0;
+  text-align: center;
+  color: #8fd3ff;
+  animation: appear 1ms 0.6s backwards;
+}
+
+.arcade.result .modes {
+  top: 96px;
+  left: 50%;
+  translate: -50%;
+  animation: appear 1ms 0.8s backwards;
+}
+
+.arcade .seat.winner b,
+.arcade .seat.winner span {
+  color: #ffe14a;
+}
+
+.arcade .seat.winner span {
+  animation: blink 0.5s 0.4s step-end 6;
+}
+
+.arcade .seat.loser .portrait div {
+  filter: grayscale(1) brightness(0.55);
 }
 
 /* Opponent found: a band across the screen, over the match and never in its way. */
@@ -532,94 +749,79 @@ body:not(:has(.stage))::before {
   inset: 0;
   z-index: 5;
   display: grid;
-  place-content: center;
-  justify-items: center;
-  gap: 8px;
+  place-items: center;
   pointer-events: none;
-  animation: splashOut 0.3s 1.5s forwards;
+  animation: splashOut 1ms 1.5s forwards;
 }
 
-.splash::before {
-  content: '';
-  position: absolute;
-  inset: 34% 0;
-  background: linear-gradient(90deg, transparent, rgb(0 0 0 / 0.88) 20% 80%, transparent);
-  border-block: 3px solid var(--accent);
-  animation: band 0.35s cubic-bezier(0.2, 0.9, 0.3, 1) backwards;
+.arcade.bare {
+  background: none;
+}
+
+.arcade.bare::before,
+.arcade.bare::after {
+  display: none;
+}
+
+.arcade .band {
+  top: 72px;
+  inset-inline: 0;
+  height: 64px;
+  background: rgb(0 0 0 / 0.85);
+  border-block: 2px solid #8fd3ff;
+  animation: bandOpen 0.15s steps(3) backwards;
 }
 
 .splash b {
-  position: relative;
-  color: #fff;
-  font: italic 900 clamp(2rem, 8vw, 5rem) / 1 var(--display);
-  letter-spacing: 0.04em;
-  text-shadow: 0 0 24px var(--accent);
-  animation: slam 0.4s 0.1s backwards;
+  top: 88px;
+  inset-inline: 0;
+  text-align: center;
+  font-size: 16px;
+  font-weight: normal;
+  color: #ffe14a;
+  filter: drop-shadow(2px 2px 0 #6a0f12);
+  animation: vsSlam 0.2s 0.1s steps(4) backwards;
 }
 
 .splash span {
-  position: relative;
-  font-size: 1.4rem;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  animation: slide 0.4s 0.35s backwards;
-}
-
-.splash i {
-  color: var(--gold);
-}
-
-@keyframes band {
-  from {
-    transform: scaleY(0);
-  }
-}
-
-@keyframes splashOut {
-  to {
-    opacity: 0;
-    transform: scale(1.1);
-  }
-}
-
-/* The online lobby: the same card as the Esc panel, mid-screen and with a title. */
-.overlay.lobby {
-  place-items: center;
-}
-
-.overlay.lobby main {
-  width: min(520px, 100%);
-}
-
-.overlay.lobby h2 {
-  margin: 0;
+  top: 114px;
+  inset-inline: 0;
   text-align: center;
-  font: italic 900 2.2rem / 1 var(--display);
-  letter-spacing: 0.08em;
-  color: var(--accent);
+  animation: appear 1ms 0.4s backwards;
 }
 
-.net button.big {
-  padding: 8px 28px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  border-color: var(--accent);
-  transition: transform 0.12s;
+.splash span i {
+  color: #ff5a4a;
+  font-style: normal;
 }
 
-.net button.big:hover:not(:disabled) {
-  transform: scale(1.06);
+/* Match history: one row per match, columns lined up, scrolling under the heading. */
+.arcade .history {
+  display: grid;
+  gap: 3px;
+  max-height: 136px;
+  overflow-y: auto;
+  scrollbar-width: none;
 }
 
-.spinner {
-  width: 42px;
-  height: 42px;
-  border: 4px solid var(--line);
-  border-top-color: var(--accent);
-  border-radius: 50%;
-  animation: spin 0.8s linear infinite;
+.arcade .history button {
+  display: grid;
+  grid-template-columns: 32px 96px 96px 40px 32px;
+  gap: 8px;
+}
+
+.arcade .history span {
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.arcade .history .win {
+  color: #ffe14a;
+}
+
+.arcade .history .lose,
+.arcade .history .void {
+  color: #8a94a6;
 }
 
 @keyframes spin {
@@ -628,73 +830,47 @@ body:not(:has(.stage))::before {
   }
 }
 
-.searching {
-  margin: 0;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  animation: pulse 0.9s ease-in-out infinite alternate;
+@keyframes bandOpen {
+  from {
+    transform: scaleY(0);
+  }
 }
 
-/* Sign-in, in the net panel where the thing that needs an account is. */
-.signin {
-  display: grid;
-  gap: 6px;
-  justify-items: center;
-  width: 100%;
+@keyframes splashOut {
+  to {
+    visibility: hidden;
+  }
 }
 
-.signin input[type='email'],
-.signin input[type='password'],
-.signin input:not([type]) {
-  width: 11rem;
-  padding: 3px 6px;
+@keyframes arcadeDrop {
+  from {
+    transform: translateY(-64px);
+  }
 }
 
-.signin label {
-  cursor: pointer;
+/* Opacity, not visibility: a hidden button refuses focus. */
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
 }
 
-/* The result screen sits mid-screen, over the match's last frame. */
-.overlay.result {
-  place-items: center;
-  text-align: center;
+@keyframes blink {
+  50% {
+    visibility: hidden;
+  }
 }
 
-.overlay.result main {
-  width: min(420px, 100%);
-  gap: 14px;
-  padding: 28px 16px;
+@keyframes nudge {
+  to {
+    transform: translateX(-2px);
+  }
 }
 
-.overlay.result h2 {
-  margin: 0;
-  font: italic 900 3rem / 1 var(--display);
-  letter-spacing: 0.05em;
-  color: var(--gold);
-  text-shadow: 0 0 24px rgb(224 192 74 / 0.5);
-  animation: slam 0.45s 0.1s backwards;
-}
-
-.overlay.result.lost h2 {
-  color: var(--hot);
-  text-shadow: 0 0 24px rgb(255 90 74 / 0.5);
-}
-
-.overlay.result .keys {
-  font-size: 1.1rem;
-  color: var(--text);
-  animation: fade 0.4s 0.5s backwards;
-}
-
-.overlay.result .bar {
-  justify-content: center;
-}
-
-.overlay.result .bar button {
-  padding: 6px 22px;
-  font-weight: 700;
-  text-transform: uppercase;
+@keyframes flash {
+  from {
+    opacity: 0.8;
+  }
 }
 
 /* Motion is decoration here, so anyone who asked for less gets none. */

@@ -81,3 +81,44 @@ export async function signIn(
   }
   return body.user
 }
+
+/** One online match as the server lists it for a player who played it. */
+export interface PlayedMatch {
+  id: number
+  mode: string
+  startedAt: string
+  /** The asking player's seat. */
+  seat: 1 | 2
+  opponent: string
+  chars: [number, number]
+  /** The winning seat, or null while the other report is awaited. */
+  winner: number | null
+  verified: string
+  disconnected: boolean
+  lpChange: number | null
+}
+
+async function authed(path: string): Promise<Response> {
+  let res: Response
+  try {
+    res = await fetch(path, {headers: {Authorization: `Bearer ${token()}`}})
+  } catch {
+    throw new Error('could not reach the server')
+  }
+  if (!res.ok) {
+    const body = (await res.json().catch(() => ({}))) as {error?: string}
+    throw new Error(body.error ?? `the server said ${res.status}`)
+  }
+  return res
+}
+
+/** The signed-in player's last matches, newest first. */
+export async function matchHistory(): Promise<PlayedMatch[]> {
+  const body = (await (await authed('/api/profile')).json()) as {matches?: PlayedMatch[]}
+  return body.matches ?? []
+}
+
+/** A match's input log: the same bytes a saved log file holds. */
+export async function replayLog(id: number): Promise<ArrayBuffer> {
+  return (await authed(`/api/replay/${id}`)).arrayBuffer()
+}

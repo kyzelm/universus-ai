@@ -4,9 +4,10 @@ import {createBot} from './game/bot'
 import {DUMMY_MODES} from './game/dummy'
 import {loadSim, roster as loadRoster} from './sim/wasm'
 import {startGame, type Game, type MatchResult} from './game/game'
-import Menu from './Menu'
+import {gridNav, useScreenScale} from './arcade'
+import Menu, {Controls, Portrait} from './Menu'
 import {flags} from './flags'
-import {setupFromURL, type RunSetup} from './setup'
+import {setupFromURL, type Mode, type RunSetup} from './setup'
 import NetPanel from './net/NetPanel'
 import Options from './Options'
 import type {Standing} from './net/report'
@@ -28,40 +29,6 @@ function saveLog(game: Game) {
   URL.revokeObjectURL(url)
 }
 
-/** The key list, folded away in a <details>. */
-function Controls() {
-  return (
-    <details className="controls">
-      <summary>controls</summary>
-      <dl>
-        <dt>fireball</dt>
-        <dd>↓ ↘ → + punch, three strengths</dd>
-
-        <dt>uppercut</dt>
-        <dd>
-          → ↓ ↘ + punch, three strengths — or <b>→ ↓ →</b>, the same move without the
-          diagonal
-        </dd>
-
-        <dt>super</dt>
-        <dd>↓↘→ ×2 + any punch (Kai) or any kick (Torv), once the meter has a bar</dd>
-
-        <dt>EX special</dt>
-        <dd>
-          the special's motion + any two punches — 0.4 of a super bar for a stronger
-          version
-        </dd>
-
-        <dt>throw</dt>
-        <dd>
-the throw key, pad <b>L1</b>, or <b>LP+LK</b> on the same frame — beats
-          blocking, misses anyone airborne, escaped by pressing throw back within five frames
-        </dd>
-      </dl>
-    </details>
-  )
-}
-
 /** How long the opponent-found splash stays up; index.css animates inside it. */
 const SPLASH_MS = 1800
 
@@ -75,6 +42,120 @@ function standingText(s: Standing): string {
   if (s.status === 'mismatch') return 'the two reports disagreed: match voided'
   if (s.status === 'waiting') return 'waiting for the other player to report'
   return s.status
+}
+
+interface Item {
+  label: string
+  go(): void
+  disabled?: boolean
+}
+
+/** A column of choices on an arcade screen: arrows walk it, Enter picks. */
+function Choices({items, focus}: {items: Item[]; focus: boolean}) {
+  const el = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (focus) el.current?.querySelector('button')?.focus()
+  }, [focus])
+
+  return (
+    <div className="modes" ref={el} onKeyDown={(e) => gridNav(e)}>
+      {items.map((it, i) => (
+        <button
+          key={it.label}
+          type="button"
+          data-r={i}
+          disabled={it.disabled}
+          onMouseEnter={(e) => e.currentTarget.focus()}
+          onClick={() => {
+            play('select')
+            it.go()
+          }}
+        >
+          {it.label}
+        </button>
+      ))}
+    </div>
+  )
+}
+
+interface PauseProps {
+  open: boolean
+  lobby: boolean
+  scale: number
+  info: string
+  game: Game | null
+  onResume(): void
+  onQuit?: () => void
+  /** NetPanel: mounted for the whole run whether this is open or not. */
+  children?: React.ReactNode
+}
+
+/** The Esc menu, and the online lobby before a match. The match keeps running underneath. */
+function Pause({open, lobby, scale, info, game, onResume, onQuit, children}: PauseProps) {
+  const [page, setPage] = useState<'controls' | 'options' | null>(null)
+  useEffect(() => {
+    if (!open) setPage(null)
+  }, [open])
+  const back = () => {
+    play('back')
+    setPage(null)
+  }
+
+  const items: Item[] = [
+    ...(lobby ? [] : [{label: 'resume', go: onResume}]),
+    {label: 'controls', go: () => setPage('controls')},
+    {label: 'options', go: () => setPage('options')},
+    {label: 'save input log', go: () => game && saveLog(game), disabled: !game},
+    ...(onQuit ? [{label: 'quit to title', go: onQuit}] : []),
+  ]
+
+  return (
+    <div className="overlay" hidden={!open}>
+      <div className="arcade page modal" style={{zoom: scale}}>
+        <div className="pane" hidden={page !== null}>
+          <h1 className="heading">{lobby ? 'online' : 'menu'}</h1>
+          {children}
+          <Choices items={items} focus={open && page === null} />
+          <p className="blurb">{info || 'esc closes'}</p>
+        </div>
+        {page === 'controls' && <Controls onBack={back} />}
+        {page === 'options' && <Options onBack={back} />}
+      </div>
+    </div>
+  )
+}
+
+interface ResultProps {
+  result: MatchResult
+  chars: [number, number]
+  roster: {index: number; name: string}[]
+  scale: number
+  items: Item[]
+}
+
+/** After the fight: the winner standing, the loser greyed out, and where to go next. */
+function Result({result, chars, roster, scale, items}: ResultProps) {
+  const lost = result.won === false
+  return (
+    <div className="overlay">
+      <div className={`arcade page modal result ${lost ? 'lost' : ''}`} style={{zoom: scale}}>
+        <h1 className="banner">{resultTitle(result)}</h1>
+        {[0, 1].map((seat) => {
+          const name = roster[chars[seat]]?.name ?? '?'
+          const won = seat === result.winner
+          return (
+            <div key={seat} className={`seat seat${seat} ${won ? 'winner' : 'loser'}`}>
+              <Portrait name={name.toLowerCase()} flip={seat === 1} />
+              <b>{name}</b>
+              <span>{won ? 'winner' : `${seat + 1}P`}</span>
+            </div>
+          )
+        })}
+        {result.standing && <p className="lp">{standingText(result.standing)}</p>}
+        <Choices items={items} focus />
+      </div>
+    </div>
+  )
 }
 
 export default function App() {
@@ -103,6 +184,11 @@ export default function App() {
 
   // The pair an online match was made with, while its splash is on screen.
   const [found, setFound] = useState<[number, number] | null>(null)
+  // The pair the room decided, which is who fought online; offline it is the setup's.
+  const [pair, setPair] = useState<[number, number] | null>(null)
+  // The mode whose character select the menu reopens on, after "character select" on the result screen.
+  const [reselect, setReselect] = useState<Mode | null>(null)
+  const scale = useScreenScale()
   // An online run shows the lobby until it has an opponent.
   const [connected, setConnected] = useState(false)
   const lobby = setup?.mode === 'online' && !connected
@@ -110,6 +196,7 @@ export default function App() {
     // The lobby closes for everyone; a measured run skips the animation it is not measuring.
     setConnected(true)
     setPanel(false)
+    setPair(chars)
     if (flags.bot) return
     play('found')
     setFound(chars)
@@ -128,13 +215,16 @@ export default function App() {
 
   // The panel under the game: Esc shows and hides it over the canvas.
   const [panel, setPanel] = useState(false)
+  // Only in a run: in the menu Esc means back, and a toggle there would open the panel at the next match.
+  // Not over the result screen either, whose menu has the focus.
   useEffect(() => {
+    if (setup === null || result) return
     const onKey = (e: KeyboardEvent) => {
       if (e.code === 'Escape') setPanel((p) => !p)
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [])
+  }, [setup, result])
 
   useEffect(() => {
     if (setup === null) return
@@ -188,19 +278,16 @@ export default function App() {
       setGame(null)
       setResult(null)
       setConnected(false)
+      setPair(null)
     }
   }, [setup])
 
   if (setup === null) {
-    return (
+    return roster.length > 0 ? (
+      <Menu roster={roster} onStart={setSetup} initial={reselect ?? undefined} />
+    ) : (
       <main>
-        {roster.length > 0 ? (
-          <Menu roster={roster} onStart={setSetup} />
-        ) : (
-          <p className="keys">loading the sim…</p>
-        )}
-        <Controls />
-        <Options />
+        <p className="keys">loading the sim…</p>
       </main>
     )
   }
@@ -211,71 +298,84 @@ export default function App() {
       <div className="stage" ref={host} />
 
       {/* Hidden, not unmounted: NetPanel holds the live connection, and unmounting it would drop the match. */}
-      <div className={`overlay ${lobby ? 'lobby' : ''}`} hidden={!panel && !lobby}>
-        <main>
-          {lobby && <h2>ONLINE</h2>}
-          <div className="bar">
-            <span className="keys">
-              {ai && 'P2 is the AI'}
-              {setup.replay && 'replay of a saved input log'}
-              {game?.training && ' · training: R resets · 0-5 dummy'}
-            </span>
-            {/* Back to the title. */}
-            {!flags.run && (
-              <button
-                type="button"
-                onClick={() => {
-                  setPanel(false)
-                  setSetup(null)
-                }}
-              >
-                menu
-              </button>
-            )}
-            {/* Every mode saves now, including the lab and an AI match. */}
-            <button type="button" onClick={() => game && saveLog(game)} disabled={!game}>
-              save input log
-            </button>
-          </div>
-
-          {setup.mode === 'online' && <NetPanel game={game} onFound={onFound} />}
-          <Controls />
-          <Options />
-        </main>
-      </div>
+      <Pause
+        open={panel || lobby}
+        lobby={lobby}
+        scale={scale}
+        game={game}
+        info={[
+          ai && 'P2 is the AI',
+          setup.replay && 'replay of a saved input log',
+          game?.training && 'R resets · 0-5 dummy',
+        ]
+          .filter(Boolean)
+          .join(' · ')}
+        onResume={() => setPanel(false)}
+        // A run named by the URL has no menu behind it.
+        onQuit={
+          flags.run
+            ? undefined
+            : () => {
+                setPanel(false)
+                setReselect(null)
+                setSetup(null)
+              }
+        }
+      >
+        {setup.mode === 'online' && <NetPanel game={game} onFound={onFound} />}
+      </Pause>
       {found && (
         <div className="splash">
-          <b>OPPONENT FOUND</b>
-          <span>
-            {roster[found[0]]?.name} <i>vs</i> {roster[found[1]]?.name}
-          </span>
+          <div className="arcade bare" style={{zoom: scale}}>
+            <i className="band" />
+            <b>opponent found</b>
+            <span>
+              {roster[found[0]]?.name} <i>vs</i> {roster[found[1]]?.name}
+            </span>
+          </div>
         </div>
       )}
       {result && (
-        <div className={`overlay result ${result.won === false ? 'lost' : 'won'}`}>
-          <main>
-            <h2>{resultTitle(result)}</h2>
-            {result.standing && <p className="keys">{standingText(result.standing)}</p>}
-            <div className="bar">
-              {/* ponytail: no online rematch, both ends requeue from the menu. */}
-              {result.won === undefined && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    game?.restart()
-                    setResult(null)
-                  }}
-                >
-                  rematch
-                </button>
-              )}
-              {/* A run named by the URL has no menu behind it, so it goes to the title page. */}
-              <button type="button" onClick={() => (flags.run ? location.assign(location.pathname) : setSetup(null))}>
-                menu
-              </button>
-            </div>
-          </main>
-        </div>
+        <Result
+          result={result}
+          chars={pair ?? setup.chars}
+          roster={roster}
+          scale={scale}
+          items={[
+            // ponytail: no online rematch, both ends requeue from the menu.
+            ...(result.won === undefined
+              ? [
+                  {
+                    label: 'rematch',
+                    go: () => {
+                      game?.restart()
+                      setResult(null)
+                    },
+                  },
+                ]
+              : []),
+            ...(flags.run
+              ? []
+              : [
+                  {
+                    label: 'character select',
+                    go: () => {
+                      setReselect(setup.mode)
+                      setSetup(null)
+                    },
+                  },
+                ]),
+            {
+              label: 'title',
+              // A run named by the URL has no menu behind it, so it goes to the title page.
+              go: () => {
+                if (flags.run) return location.assign(location.pathname)
+                setReselect(null)
+                setSetup(null)
+              },
+            },
+          ]}
+        />
       )}
       <span className="hint">
         <b>Esc</b> {panel ? 'close' : 'menu'}
