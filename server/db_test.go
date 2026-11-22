@@ -525,3 +525,66 @@ func macroMatch(t *testing.T) (log, sums []byte, frames int) {
 	}
 	return replaylog.Encode(setup, version, inputs), packed, len(inputs)
 }
+
+// History lists what was reported, from the asking player's seat; a replay is for the two players only.
+func TestHistoryAndReplaysBelongToThePlayers(t *testing.T) {
+	ctx, p := testPool(t)
+	users, matches, a, b := twoPlayers(t, ctx, p)
+	stranger, err := users.createUser(ctx, "c@example.com", "x", "player-c")
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	id, err := matches.create(ctx, "casual", a.ID, b.ID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	// A pairing nobody reported on has nothing to replay.
+	if h, err := matches.history(ctx, a.ID); err != nil || len(h) != 0 {
+		t.Fatalf("before any upload the history is %+v, %v", h, err)
+	}
+
+	if _, err := matches.record(ctx, id, a.ID, upload(1)); err != nil {
+		t.Fatal(err)
+	}
+	h, err := matches.history(ctx, b.ID)
+	if err != nil || len(h) != 1 {
+		t.Fatalf("b's history is %+v, %v", h, err)
+	}
+	if e := h[0]; e.ID != id || e.Seat != 2 || e.Opponent != "player-a" || e.Chars != [2]int{0, 1} || e.Winner != nil {
+		t.Errorf("b sees %+v, want seat 2 against player-a, the reported characters, no winner yet", e)
+	}
+
+	// Only a's upload exists, so that is what b gets; a stranger gets nothing.
+	if got, err := matches.replay(ctx, id, b.ID); err != nil || string(got) != string(upload(1).inputLog) {
+		t.Errorf("b's replay is %q, %v", got, err)
+	}
+	if _, err := matches.replay(ctx, id, stranger.ID); err != errNoMatch {
+		t.Errorf("a stranger asking for the replay gave %v", err)
+	}
+
+	// Once b has sent their own, b gets their own.
+	mine := upload(1)
+	mine.inputLog = []byte("UNIV b's own log")
+	if _, err := matches.record(ctx, id, b.ID, mine); err != nil {
+		t.Fatal(err)
+	}
+	row, err := matches.byID(ctx, id)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := matches.settle(ctx, row, mine); err != nil {
+		t.Fatal(err)
+	}
+	if got, _ := matches.replay(ctx, id, b.ID); string(got) != string(mine.inputLog) {
+		t.Errorf("after uploading, b's replay is %q", got)
+	}
+
+	h, err = matches.history(ctx, a.ID)
+	if err != nil || len(h) != 1 {
+		t.Fatalf("a's history is %+v, %v", h, err)
+	}
+	if e := h[0]; e.Seat != 1 || e.Opponent != "player-b" || e.Winner == nil || *e.Winner != 1 || e.LPChange != nil {
+		t.Errorf("a sees %+v, want seat 1 against player-b, won by seat 1, no LP for casual", e)
+	}
+}

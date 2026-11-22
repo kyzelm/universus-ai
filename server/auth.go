@@ -72,6 +72,7 @@ func (a *auth) routes(mux *http.ServeMux) {
 	if a.matches != nil {
 		mux.HandleFunc("POST /api/match/{id}/result", a.requireUser(a.submitResult))
 		mux.HandleFunc("GET /api/match/{id}/result", a.requireUser(a.matchResult))
+		mux.HandleFunc("GET /api/replay/{id}", a.requireUser(a.serveReplay))
 	}
 }
 
@@ -185,10 +186,20 @@ func b2i(b bool) byte {
 
 // profile is the account and its ladder standing.
 func (a *auth) profile(w http.ResponseWriter, r *http.Request, u User) {
-	writeJSON(w, http.StatusOK, map[string]any{
+	out := map[string]any{
 		"user":   u,
 		"rating": a.users.rating(r.Context(), u.ID),
-	})
+	}
+	if a.matches != nil {
+		history, err := a.matches.history(r.Context(), u.ID)
+		if err != nil {
+			log.Printf("reading history for %d: %v", u.ID, err)
+			httpError(w, http.StatusInternalServerError, "could not read the match history")
+			return
+		}
+		out["matches"] = history
+	}
+	writeJSON(w, http.StatusOK, out)
 }
 
 // issue signs a token for u and writes the session.

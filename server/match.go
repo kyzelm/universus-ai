@@ -10,6 +10,7 @@ import (
 	"log"
 	"net/http"
 	"strconv"
+	"time"
 
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
@@ -284,6 +285,93 @@ func (a *auth) matchResult(w http.ResponseWriter, r *http.Request, u User) {
 		return
 	}
 	writeJSON(w, http.StatusOK, map[string]any{"status": status, "lpChange": change})
+}
+
+// historyEntry is one match as the player who played it sees it.
+type historyEntry struct {
+	ID        int64     `json:"id"`
+	Mode      string    `json:"mode"`
+	StartedAt time.Time `json:"startedAt"`
+	// 1 or 2, the asking player's seat.
+	Seat     int    `json:"seat"`
+	Opponent string `json:"opponent"`
+	Chars    [2]int `json:"chars"`
+	// The winning seat, or null while the other report is awaited.
+	Winner       *int   `json:"winner"`
+	Verified     string `json:"verified"`
+	Disconnected bool   `json:"disconnected"`
+	LPChange     *int   `json:"lpChange"`
+}
+
+// history is a player's last matches that anybody reported on, newest first; every one has a replay.
+func (m matchStore) history(ctx context.Context, user int64) ([]historyEntry, error) {
+	// The characters fall back to a submission's own claim while the match waits for the second.
+	// ponytail: the last 20 and no paging, and p2_id is unindexed; both are fine at single-digit users.
+	rows, err := m.pool.Query(ctx,
+		`SELECT m.id, m.mode, m.started_at, m.winner, m.verified, m.disconnected,
+		        COALESCE(m.p1_character, (s.result->'chars'->>0)::int),
+		        COALESCE(m.p2_character, (s.result->'chars'->>1)::int),
+		        u1.display_name, u2.display_name, m.p1_id = $1,
+		        CASE WHEN m.p1_id = $1 THEN m.p1_lp_change ELSE m.p2_lp_change END
+		 FROM matches m
+		 JOIN users u1 ON u1.id = m.p1_id
+		 JOIN users u2 ON u2.id = m.p2_id
+		 JOIN LATERAL (SELECT result FROM match_submissions WHERE match_id = m.id
+		               ORDER BY (user_id = $1) DESC LIMIT 1) s ON true
+		 WHERE $1 IN (m.p1_id, m.p2_id)
+		 ORDER BY m.started_at DESC, m.id DESC
+		 LIMIT 20`, user)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+
+	out := []historyEntry{}
+	for rows.Next() {
+		var e historyEntry
+		var n1, n2 string
+		var first bool
+		if err := rows.Scan(&e.ID, &e.Mode, &e.StartedAt, &e.Winner, &e.Verified, &e.Disconnected,
+			&e.Chars[0], &e.Chars[1], &n1, &n2, &first, &e.LPChange); err != nil {
+			return nil, err
+		}
+		e.Seat, e.Opponent = 1, n2
+		if !first {
+			e.Seat, e.Opponent = 2, n1
+		}
+		out = append(out, e)
+	}
+	return out, rows.Err()
+}
+
+// replay is a match's input log, for the two who played it: their own upload when they sent one.
+func (m matchStore) replay(ctx context.Context, id, user int64) ([]byte, error) {
+	var b []byte
+	err := m.pool.QueryRow(ctx,
+		`SELECT s.input_log FROM match_submissions s JOIN matches m ON m.id = s.match_id
+		 WHERE s.match_id = $1 AND $2 IN (m.p1_id, m.p2_id)
+		 ORDER BY (s.user_id = $2) DESC LIMIT 1`, id, user).Scan(&b)
+	if errors.Is(err, pgx.ErrNoRows) {
+		return nil, errNoMatch
+	}
+	return b, err
+}
+
+// serveReplay writes the stored log as is: the bytes tools/replay and the client both read.
+func (a *auth) serveReplay(w http.ResponseWriter, r *http.Request, u User) {
+	id, _ := strconv.ParseInt(r.PathValue("id"), 10, 64)
+	b, err := a.matches.replay(r.Context(), id, u.ID)
+	if errors.Is(err, errNoMatch) {
+		httpError(w, http.StatusNotFound, "no such replay")
+		return
+	}
+	if err != nil {
+		log.Printf("reading replay %d: %v", id, err)
+		httpError(w, http.StatusInternalServerError, "could not read the replay")
+		return
+	}
+	w.Header().Set("Content-Type", "application/octet-stream")
+	_, _ = w.Write(b)
 }
 
 // void is what a disagreement costs.
