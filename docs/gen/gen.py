@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Generates docs/universus-dokumentacja.pdf. Needs reportlab. Usage: python docs/gen/gen.py . docs/universus-dokumentacja.pdf"""
 import json
+import re
 import sys
 from pathlib import Path
 from reportlab.lib.pagesizes import A4
@@ -450,7 +451,7 @@ T([['Bit', 'Flaga', 'Na kim', 'Bit', 'Flaga', 'Na kim'],
    ['1', 'EventBlock', 'blokujący', '7', 'EventJump', 'skaczący'],
    ['2', 'EventThrown', 'rzucany', '8', 'EventLand', 'lądujący'],
    ['3', 'EventKnockdown', 'powalony', '9', 'EventKO', 'pokonany'],
-   ['4', 'EventSuper', 'używający supera', '10', '(wolny)', ''],
+   ['4', 'EventSuper', 'używający supera', '10', 'EventFight', 'gracz 0 (start rundy)'],
    ['5', 'EventAttack', 'atakujący', '11', 'EventClash', 'właściciel pocisku'],
    ], [10, 30, 45, 10, 30, 45])
 P('Session trzyma pierścień 64 klatek zdarzeń (EventsAt), spakowanych po 16 bitów na gracza. Klient odpala efekt dopiero wtedy, '
@@ -704,15 +705,16 @@ N('<b>D90</b>: wejście klatki jest ustalane raz, w ticku, który tę klatkę sy
 H2('8.2 Statystyki (NetplayStats)')
 T([['Licznik', 'Znaczenie', 'Do czego w pracy'],
    ['frames', 'Zasymulowane klatki bez powtórek', 'mianownik częstości'],
-   ['depths[1..8]', 'Histogram głębokości rollbacku', 'rozkład i p99 głębokości (M-B)'],
+   ['rollbacks, depths[1..8]', 'Liczba rollbacków i histogram ich głębokości', 'częstość, rozkład i p99 głębokości (M-B)'],
    ['predicted, mispredicted', 'Klatki na przewidywaniu i ile z nich było błędnych', 'misprediction rate'],
    ['stalls', 'Ticki wstrzymane, bo druga strona była za daleko', 'granica grywalności (M-B)'],
-   ['skips', 'Klatki celowo pominięte przez synchronizację czasu', 'koszt synchronizacji'],
-   ['late', 'Poprawki, które przyszły za późno', 'powinno być 0'],
-   ['dataMismatch', 'Różne dane postaci', 'handshake'],
-   ['checksumsAgree / Differ', 'Zgodne i niezgodne checksumy', 'dowód braku desync'],
-   ['replayCost[depth]', 'Czas powtórki rozbity na głębokość, która ją spowodowała', 'obserwowana wersja M-A'],
-   ], [38, 72, 60], mono_cols=(0,))
+   ['skipped', 'Klatki celowo pominięte przez synchronizację czasu', 'koszt synchronizacji'],
+   ['dropped, malformed', 'Poprawki spóźnione poza okno i pakiety nie do odczytania', 'powinno być 0'],
+   ['dataMismatch', 'Różne dane postaci u obu stron', 'handshake'],
+   ['verified, desyncs, desyncFrame', 'Klatki ze zgodnym checksumem, niezgodne i pierwsza niezgodna', 'dowód braku desync'],
+   ['rtt', 'Próbki RTT z pakietów ping', 'oś X wykresów M-B'],
+   ['replayByDepth[d]', 'Czas powtórki rozbity na głębokość, która ją spowodowała', 'obserwowana wersja M-A'],
+   ], [44, 70, 56], mono_cols=(0,))
 H2('8.3 Połączenie')
 G(D.connection(), 'Rys. 10. Nawiązanie połączenia: sygnalizacja przez serwer, potem P2P albo relay.')
 P('Serwer w trybie pokoju tylko kopiuje bajty między dwoma gniazdami i nie parsuje ruchu (D88). Z bazą danych pokój po kodzie '
@@ -814,6 +816,17 @@ B('<b>Test poprawności rollbacku:</b> 100 klatek, zapis checksumu, potem te sam
   'trafieniami, każdy drugi etap wychodzi po chybieniu.',
   '<b>Serwer z bazą</b>: migracje, rejestracja, kolejka, wynik ranked, niezgodność, weryfikacja, mecz jednostronny, podmieniony checksum, '
   'makro (check 3). Uruchamiają się z TEST_DATABASE_URL (w CI ustawiony).')
+def count(pattern, glob):
+    return sum(len(re.findall(pattern, f.read_text(), re.M)) for f in REPO.glob(glob))
+GO_T, GO_B = r'^func Test\w+\(t ', r'^func Benchmark'
+T([['Obszar', 'Testy', 'Gdzie'],
+   ['Symulacja', f"{count(GO_T, 'sim/*_test.go')} + {count(GO_B, 'sim/*_test.go')} benchmarki", 'sim/*_test.go'],
+   ['Log wejść', str(count(GO_T, 'sim/replaylog/*_test.go')), 'sim/replaylog/'],
+   ['Prawdziwy roster', str(count(GO_T, 'data/*_test.go')), 'data/data_test.go'],
+   ['Serwer', f"{count(GO_T, 'server/*_test.go')} (część wymaga Postgresa)", 'server/*_test.go'],
+   ['Narzędzia', str(count(GO_T, 'tools/**/*_test.go')), 'tools/replay/'],
+   ['Klient', f"{count(r'^\s*(?:test|it)\(', 'client/src/**/*.test.ts')} (vitest)", 'client/src/**/*.test.ts'],
+   ], [40, 60, 70])
 
 # ==================================================================================================
 H1('12. Pomiary')
