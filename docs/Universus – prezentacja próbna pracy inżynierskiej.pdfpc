@@ -1,0 +1,104 @@
+{
+ "pdfpcFormat": 2,
+ "pdfFile": "Universus – prezentacja próbna pracy inżynierskiej.pdf",
+ "disableMarkdown": true,
+ "duration": 11,
+ "pages": [
+  {
+   "idx": 0,
+   "label": "1",
+   "overlay": 0,
+   "note": "[0:15]\nDzień dobry. Nazywam się Damian Osiński. Przedstawię system gry przeglądarkowej z gatunku fighting game, z wieloma trybami pracy. Gra nosi nazwę Universus."
+  },
+  {
+   "idx": 1,
+   "label": "2",
+   "overlay": 0,
+   "note": "[0:40]\nZacznę od gatunku. Fighting game, po polsku bijatyka, to gra, w której zwykle dwóch graczy walczy na małej arenie, a celem jest wyczerpanie paska życia przeciwnika.\nWalka składa się z krótkich rund. Ataki specjalne wykonuje się sekwencją kierunków i przycisków, a ciosy łączy się w combo. O trafieniu decydują pojedyncze klatki, czyli około siedemnastu milisekund.\nGatunek ma kilka odmian: klasyczne i powietrzne gry 2D, gry 3D, drużynowe oraz platformowe. Universus należy do pierwszej grupy: to klasyczna gra 2D, z walką głównie na ziemi."
+  },
+  {
+   "idx": 2,
+   "label": "3",
+   "overlay": 0,
+   "note": "[0:35]\nCelem jest gra działająca w całości w przeglądarce, w stałych sześćdziesięciu klatkach na sekundę. Skoro liczy się każda klatka, najtrudniejsze jest granie przez internet bez odczuwalnego opóźnienia.\nTemat mówi o wielu trybach pracy. Jest ich pięć: trening, gra lokalna, gra z komputerem oraz dwa tryby sieciowe. Pierwsze trzy nie wymagają serwera ani konta. Tryb rankingowy różni się od towarzyskiego tym, że serwer sprawdza wynik każdego meczu."
+  },
+  {
+   "idx": 3,
+   "label": "4",
+   "overlay": 0,
+   "note": "[0:50]\nNajważniejszy wybór to pierwszy wiersz. Symulacja, czyli wszystkie reguły gry, jest napisana w Go i kompilowana do WebAssembly. Alternatywą był TypeScript, ale wszystkie zwykłe liczby są w nim zmiennoprzecinkowe, a symulacja wymaga dokładnej arytmetyki całkowitej. Go daje też drugą korzyść: ten sam kod kompiluję natywnie na serwer.\nObraz rysuje PixiJS, a React odpowiada wyłącznie za menu.\nGracze łączą się bezpośrednio przez WebRTC, a WebSocket jest połączeniem zapasowym. Serwer również jest w Go, z bazą PostgreSQL. Liczba zależności jest świadomie ograniczona, bo skala projektu nie wymaga niczego więcej."
+  },
+  {
+   "idx": 4,
+   "label": "5",
+   "overlay": 0,
+   "note": "[1:00]\nSystem składa się z trzech części.\nPierwsza to symulacja w WebAssembly. Przechowuje cały stan gry i co klatkę liczy następny.\nDruga to widok. Co klatkę odczytuje z pamięci WebAssembly przygotowany obraz stanu w postaci binarnej, bez JSON-a i bez kopiowania, a potem go rysuje. Nigdy niczego nie zapisuje z powrotem.\nTrzecia to warstwa sieciowa, która wymienia z przeciwnikiem wejścia, czyli informację, jakie przyciski są wciśnięte.\nPodczas meczu przeglądarki rozmawiają bezpośrednio. Serwer pomaga im się odnaleźć, a po meczu rankingowym sprawdza wynik, uruchamiając tę samą symulację skompilowaną natywnie.\nParametry postaci, takie jak obrażenia i czas trwania ciosów, są oddzielone od kodu. Ich skrót jest porównywany przed meczem, więc gracze z różnymi danymi nie rozpoczną gry.\nNajważniejsza zasada jest na dole: tylko symulacja zmienia stan gry. Dzięki niej możliwe jest wszystko, o czym opowiem dalej."
+  },
+  {
+   "idx": 5,
+   "label": "6",
+   "overlay": 0,
+   "note": "[0:40]\nGracze przesyłają sobie tylko wejścia. Idą one kanałem WebRTC skonfigurowanym podobnie do UDP: bez kolejności i bez retransmisji. Gdyby zgubiony pakiet był wysyłany ponownie, następne musiałyby na niego czekać.\nZamiast tego każdy pakiet zawiera wejścia z ostatnich ośmiu klatek. Gdy jeden zginie, kolejny już niesie brakujące dane. Cały pakiet ma 22 bajty, więc ta nadmiarowość prawie nic nie kosztuje.\nNie w każdej sieci da się połączyć bezpośrednio, na przykład w sieci uczelnianej. Dlatego po pięciu sekundach gra przełącza się na serwer pośredniczący."
+  },
+  {
+   "idx": 6,
+   "label": "7",
+   "overlay": 0,
+   "note": "[0:55]\nSame wejścia wystarczą tylko dzięki determinizmowi: te same dane wejściowe muszą dać dokładnie ten sam wynik, co do bajta, na każdym komputerze i w każdej przeglądarce.\nDlatego w symulacji nie ma liczb zmiennoprzecinkowych. Pozycje i prędkości to liczby stałoprzecinkowe: szesnaście bitów części całkowitej i szesnaście ułamkowej. Mnożenie to jedna operacja na liczbach 64-bitowych, jak widać w kodzie.\nSymulacja nie zna zegara systemowego, nie używa wątków, a losowość jest częścią stanu gry.\nCały stan meczu zajmuje 688 bajtów i jest jedną płaską strukturą, bez wskaźników. Mogę ją więc zapisać i przywrócić bardzo szybko. To za chwilę będzie kluczowe."
+  },
+  {
+   "idx": 7,
+   "label": "8",
+   "overlay": 0,
+   "note": "[0:45]\nDzięki determinizmowi nie trzeba przesyłać stanu gry. Wystarczą wejścia, czyli dwa bajty na klatkę. Każda przeglądarka sama liczy cały mecz.\nProblem w tym, że wejście przeciwnika zawsze dociera spóźnione. Klasyczne rozwiązanie to czekanie, ale wtedy każdy ruch gracza jest opóźniony, a chwilowe pogorszenie sieci zatrzymuje grę.\nDrugie rozwiązanie to rollback. Gra nie czeka, tylko zgaduje, co zrobi przeciwnik, a jeśli się pomyli, cofa się i poprawia. Projekt wykorzystuje rollback zaimplementowany od zera, według modelu znanego z biblioteki GGPO."
+  },
+  {
+   "idx": 8,
+   "label": "9",
+   "overlay": 0,
+   "note": "[1:20]\nTo najważniejszy slajd. Kolumny to kolejne klatki, a w polach jest wejście przeciwnika.\nKrok pierwszy. Znam wejście przeciwnika do klatki 101: idzie do przodu. Dla klatek 102, 103 i 104 zgaduję, że robi to samo. To proste przewidywanie działa dobrze, bo gracze częściej trzymają przycisk, niż go zmieniają.\nKrok drugi. Dociera pakiet. W klatce 102 przewidywanie było trafne. W klatce 103 przeciwnik zadał cios, więc było błędne.\nKrok trzeci. Przywracam zapisany stan z początku klatki 103 i liczę klatki 103 i 104 jeszcze raz, już z ciosem.\nKrok czwarty. Gra biegnie dalej. Wszystko dzieje się w ramach jednej klatki obrazu, czyli w niecałe 17 milisekund. Gracz widzi najwyżej drobną korektę postaci przeciwnika.\nW kodzie samo cofnięcie to jedno przypisanie struktury z bufora dwunastu ostatnich stanów.\nPułapką są dźwięki i efekty. Bez zabezpieczenia jeden dźwięk odegrałby się kilka razy podczas powtarzania, dlatego efekty odtwarzam dopiero dla klatek potwierdzonych."
+  },
+  {
+   "idx": 9,
+   "label": "10",
+   "overlay": 0,
+   "note": "[0:35]\nDobrze działający rollback jest niewidoczny, dlatego gra ma jego wizualizację. To prawdziwy zrzut z meczu między dwiema przeglądarkami, przy sztucznie pogorszonej sieci: sto milisekund opóźnienia i pięć procent strat.\nNa pasku na dole czerwone odcinki to klatki, które trzeba było poprawić. Około 13 procent klatek wywołało cofnięcie, zwykle o nie więcej niż trzy klatki. Gra ani razu się nie zatrzymała, a obie strony miały identyczny stan."
+  },
+  {
+   "idx": 10,
+   "label": "11",
+   "overlay": 0,
+   "note": "[0:40]\nCzy to wystarczająco szybkie? Najgorszy przypadek, czyli cofnięcie o osiem klatek, zajmuje około 0,6 milisekundy z niecałych 17 dostępnych. Zapas jest więc duży.\nTabela pokazuje mecze w różnych warunkach sieciowych. Czas klatki pozostaje taki sam we wszystkich. Rośnie za to głębokość cofnięć: przy dwustu milisekundach sięga siedmiu klatek z ośmiu dozwolonych. To praktyczna granica przyjętych parametrów.\nOpóźnienie i straty były symulowane programowo na jednym komputerze, dzięki czemu warunki są powtarzalne."
+  },
+  {
+   "idx": 11,
+   "label": "12",
+   "overlay": 0,
+   "note": "[0:40]\nZostała jeszcze sama walka. Gracz widzi postać, ale gra widzi prostokąty. To zrzut z trybu treningowego, w którym można je wyświetlić.\nCzerwony hitbox to obszar ataku, zielony hurtbox to miejsce, w które można trafić, a niebieski pushbox nie pozwala postaciom przez siebie przejść. Gdy hitbox nałoży się na hurtbox przeciwnika, następuje trafienie.\nNa dole widać to kopnięcie w czasie: siedem klatek przygotowania, trzy aktywne i czternaście powrotu. Trafić można tylko w tych trzech klatkach, dlatego w tym gatunku liczy się każda klatka."
+  },
+  {
+   "idx": 12,
+   "label": "13",
+   "overlay": 0,
+   "note": "[0:30]\nSkoro obie przeglądarki liczą grę same, muszą liczyć ją w tej samej kolejności. Każda klatka to dziewięć kroków, zawsze w tym samym porządku: od wejść, przez ruch i pociski, po trafienia, a na końcu suma kontrolna.\nNajważniejszy jest krok szósty. Trafienia sprawdzam najpierw dla gracza pierwszego, potem dla drugiego, więc wymiana ciosów w tej samej klatce kończy się wszędzie tak samo."
+  },
+  {
+   "idx": 13,
+   "label": "14",
+   "overlay": 0,
+   "note": "[0:35]\nDeterminizm daje jeszcze jedną korzyść. W połączeniu bezpośrednim nikt nie pilnuje meczu, więc nie mogę zapobiec oszustwu. Mogę je jednak wykryć.\nPo meczu rankingowym obaj gracze wysyłają zapis wejść. Serwer sprawdza, czy zapisy są zgodne, odtwarza mecz tą samą symulacją i porównuje wynik. Trzecie sprawdzenie szuka wejść nieosiągalnych dla człowieka, ale tylko oznacza konto, bo to metoda statystyczna.\nTen sam zapis wykorzystuję do odtwarzania powtórek."
+  },
+  {
+   "idx": 14,
+   "label": "15",
+   "overlay": 0,
+   "note": "[0:40]\nProjekt można rozwijać w kilku kierunkach. Najprostszy to nowe postacie, bo ich parametry są w plikach danych.\nCiekawszy jest uczący się przeciwnik. Obecne AI działa na regułach, celowo bez uczenia maszynowego. Symulacja działa dużo szybciej niż czas rzeczywisty i bez grafiki, więc nadaje się do treningu modelu. To dobry temat na pracę magisterską.\nTryb widza również wynika z determinizmu: wystarczy przesyłać widzowi wejścia graczy, a jego przeglądarka sama odtworzy mecz.\nPozostałe pomysły to sterowanie dotykowe, turnieje oraz edytor postaci, który zastąpi ręczną edycję plików danych."
+  },
+  {
+   "idx": 15,
+   "label": "16",
+   "overlay": 0,
+   "note": "[0:05]\nDziękuję za uwagę."
+  }
+ ]
+}

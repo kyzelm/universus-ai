@@ -1,0 +1,10 @@
+Narracja do universus-demo-60s.mp4 (ok. 1:00), ze slajdu „Gra w działaniu”.
+
+0:00 Teraz krótki film z gry. Zaczynam od ekranu tytułowego.
+0:03 W menu głównym są tryby gry: lokalny, przeciwko AI, trening i online, a niżej powtórki, historia meczów, sterowanie i opcje. Opis wybranej pozycji widać na dole.
+0:11 Ekran sterowania pokazuje sekwencje ciosów i klawisze obu graczy.
+0:15 W opcjach można zmienić głośność i przypisania klawiszy.
+0:19 Przed walką z AI wybieram obie postacie.
+0:28 W trybie treningowym widać obszary kolizji: combo, cios specjalny i super.
+0:39 To powtórka meczu dwóch przeciwników AI, zakończona nokautem.
+0:52 Na końcu gra sieciowa przy stu milisekundach opóźnienia i pięciu procentach strat. Pasek na dole pokazuje działający rollback.
