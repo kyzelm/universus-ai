@@ -151,7 +151,7 @@ P('Przeglądarkowa bijatyka 2D z deterministyczną symulacją i rollback netcode
 story.append(Spacer(1, 30 * mm))
 P('Co robi każda część kodu, dlaczego istnieje, jak wygląda w bajtach, jak ją zmierzyć, przepisać i uruchomić.', small)
 story.append(Spacer(1, 4 * mm))
-P('Stan repozytorium: 26 listopada 2026 (Decision Log do D131)', small)
+P('Stan repozytorium: 6 grudnia 2026 (Decision Log do D131)', small)
 
 story.append(PageBreak())
 P('Spis treści', ParagraphStyle('toch', parent=h1))
@@ -866,7 +866,7 @@ G(D.side_by_side(a, b), 'Rys. 15. Dane M0 z sieci sztucznej. Głębokość rośn
 H2('12.2 Plan pomiarów do pracy')
 T([['Pomiar', 'Teza', 'Jak', 'Wynik'],
    ['M-A: czas klatki vs głębokość rollbacku', 'Architektura mieści się w budżecie czasu rzeczywistego', '?sweep w zbudowanym kliencie, karta na pierwszym planie; wymuszone głębokości 0–8 na wejściach z ziarnem (D101)', 'Tabela p25/p50/p75/p99/max na głębokość, wykres pudełkowy z linią 16,6 ms, CSV z przeglądarką i liczbą prób'],
-   ['M-B: częstość i głębokość rollbacku vs RTT', 'Netcode zachowuje się zgodnie z projektem', 'NetPanel: 0/50/100/150/200 ms × 0/2/5% utraty, dwa okna widoczne', 'Macierz, wykres głębokości od RTT; RTT, przy którym zaczynają się stalle = zakres grywalności'],
+   ['M-B: częstość i głębokość rollbacku vs RTT', 'Netcode zachowuje się zgodnie z projektem', 'Flagi ?rtt, ?loss, ?jitter albo NetPanel: 0/50/100/150/200 ms × 0/2/5% utraty, dwa okna widoczne', 'Macierz, wykres głębokości od RTT; RTT, przy którym zaczynają się stalle = zakres grywalności'],
    ['M-C: opóźnienie od wciśnięcia do obrazu', 'Gra online jest tak responsywna jak offline (teza główna)', 'Kamera 240 fps (4,17 ms na klatkę), ≥30 prób na warunek: offline, P2P niskie RTT, P2P ~100 ms, relay', 'Mediana i rozrzut; oczekiwana różnica offline vs online ≈ 2 klatki (33 ms)'],
    ['Sesja na dwóch komputerach', 'P2P przez prawdziwą sieć', 'Serwer z jednego portu przez tunel, ?room=KOD&amp;bot na obu', 'RTT p50/p99 z HUD; zamyka ostatnie kryterium M0'],
    ], [32, 36, 56, 46])
@@ -881,39 +881,373 @@ B('<b>Karta w tle to nie pomiar.</b> Chrome dławi requestAnimationFrame w niewi
 
 # ==================================================================================================
 H1('13. Przewodnik przepisywania')
-P('Bronione repozytorium (~/Dev/universus) powstaje przez ręczne przepisanie tego kodu etapami. Około <b>11 100 linii do przepisania</b> '
-  '(sim i dane ~3 300, serwer ~2 500, klient i narzędzia ~5 300) plus ~2 500 linii testów bramkowych. Reszta jest kopiowana albo zostaje.')
-H2('13.1 Sztuczka, która czyni przepisywanie sprawdzalnym')
-P('Przepisane repozytorium kopiuje data/ bajt w bajt, więc Version() się zgadza, a wierna symulacja daje <b>ten sam checksum w każdej '
-  'klatce</b> co referencja. Od etapu 4 każda literówka w sim jest o jedno polecenie od wykrycia:')
+P('Bronione repozytorium (~/Dev/universus) powstaje przez ręczne przepisanie tego kodu w dziewięciu etapach. Do przepisania jest około '
+  '<b>11 900 linii</b> (sim i dane ~3 500, serwer ~2 400, klient i narzędzia ~6 000) i do tego ~2 600 linii testów bramkowych. '
+  'Resztę się kopiuje albo zostaje w referencji. Ten rozdział zbiera wszystko, czego przepisywanie wymaga: przygotowanie, rutynę, '
+  'kontrakty, których nie wolno zmienić, każdy etap z pułapkami i poleceniami weryfikacji, pomiary, kalendarz, drabinę cięć, dziennik '
+  'postępu, rozwiązywanie problemów i listę kontrolną przed oddaniem. Dodatek C to mapa plików z deklaracjami w kolejności, a dodatek D '
+  'to katalog testów bramkowych. Oba są generowane z kodu przy każdym budowaniu tego dokumentu.')
+N('<b>Zmiana z 6 XII 2026:</b> harness i pomiary są teraz etapem 7, przed AI, menu i backendem. Do M-A, M-B, M-C i sesji na dwóch '
+  'komputerach wystarczą etapy 1–6, a pomiary odłożone na sam koniec to główne ryzyko projektu (R3). Kolejność: etapy 1–6, '
+  'potem <b>pomiary</b>, potem AI i menu, na końcu backend.')
+
+H2('13.1 Etap 0: przygotowanie repozytorium (pół dnia)')
+B('Narzędzia: Go 1.26, Node 24 z pnpm 11, Python 3 z Pillow (tools/sprites.py), Docker (Postgres potrzebny dopiero w etapie 9) i Chrome. '
+  'Headless Chrome renderuje płótno Pixi na czarno, więc widok sprawdza się w zwykłej przeglądarce.',
+  'Repozytorium ~/Dev/universus to jeden moduł Go o nazwie universus, z takim samym układem katalogów jak w referencji: sim/, data/, '
+  'server/, client/, tools/, testdata/, art/. Plików CLAUDE.md i docs/ z referencji się nie kopiuje.',
+  'Wszystko, czego się nie przepisuje, kopiuje się jednym poleceniem, a potem robi pierwszy commit. Katalog data/ musi być '
+  '<b>identyczny bajt w bajt</b>: Version() liczy hash z surowych bajtów, więc jeden zmieniony bajt psuje i diff z referencją, '
+  'i handshake online.',
+  'Jeśli repozytorium ma być na GitHubie, CI (13.12) rusza od etapu 1. Bez GitHuba te same kroki uruchamia się ręcznie przed każdym commitem.')
+C('R=~/Dev/universus-ai; P=~/Dev/universus\nmkdir -p $P/data $P/tools $P/client\ncp -r $R/data/characters $R/data/balance.json $P/data/\ncp -r $R/testdata $R/art $P/\ncp -r $R/client/public $P/client/\ncp $R/tools/sprites.py $R/tools/sounds.py $R/tools/dev.sh $P/tools/\ncp $R/Dockerfile $R/.dockerignore $R/compose.yaml $R/.gitignore $P/\ncd $P && git init && git add -A\ngit commit -m "copied data, corpus, assets and deployment files"\n# data/ identyczne z referencją (brak wyjścia = OK):\ndiff -r $R/data/characters data/characters && cmp $R/data/balance.json data/balance.json')
+B('Najpierw przeczytać cały plik referencji, potem przepisać go ze zrozumienia, bez wklejania. Komentarze pisać własne, bo '
+  'komentarze w referencji napisało AI.',
+  'Można przepisać wersję prostszą od referencji, o ile bramka etapu i diff z referencją nadal przechodzą. Zachowania zmieniać nie wolno, '
+  'a kontraktów z 13.4 nie wolno ruszać w ogóle. Nazwy nieeksportowanych funkcji i zmiennych lokalnych są dowolne.',
+  'Po każdym pliku uruchomić go build ./... &amp;&amp; go vet ./..., a w client/ pnpm exec tsc -b. Pliki są podane w kolejności '
+  'zależności (dodatek C pokazuje importy), więc każdy kompiluje się z tymi, które są nad nim.',
+  'Test bramkowy przepisuje się razem z pomocnikami, które wywołuje, a nie cały plik testów. Dodatek D podaje, gdzie każdy test leży i ile ma linii.',
+  'Od etapu 4 diff z referencją (13.3) uruchamia się po każdej zmianie w sim.',
+  'Każde zaskoczenie i każdy znaleziony błąd zapisuje się z datą w Implementation Log. Z tego dziennika powstaje rozdział 5 pracy (13.14).',
+  'Co najmniej jeden commit na etap, z opisami pisanymi samodzielnie. Po etapie wpis w dzienniku postępu (13.10).',
+  'Gdy nie wiadomo, dlaczego linia referencji jest taka, a nie inna: rozdziały 4–9 tej dokumentacji, potem Decision Log w vaulcie (D-numer '
+  'często stoi w komentarzu albo w opisie commita referencji: git log -S "fragment" w universus-ai).')
+
+H2('13.3 Diff z referencją')
+P('Przepisane repozytorium ma data/ skopiowane bajt w bajt, więc Version() się zgadza, a wierna symulacja daje <b>ten sam checksum '
+  'w każdej klatce</b> co referencja. Od etapu 4 każda literówka w sim wychodzi po jednym poleceniu:')
 C('diff <(cd ~/Dev/universus-ai && go run ./tools/replay run testdata/botmatch.inputs) \\\n'
-  '     <(cd ~/Dev/universus    && go run ./tools/replay run testdata/botmatch.inputs)')
-P('Pierwsza różna linia to klatka, w której przepisanie się pomyliło; replay dump &lt;log&gt; &lt;klatka&gt; w obu repozytoriach wskazuje pole. '
-  'To mocniejsze niż bramka determinizmu, która porównuje kod tylko z nim samym. Uruchamiać na botmatch.inputs i m0-10k.inputs.')
-H2('13.2 Etapy')
-stages = [('1', 'fixed-point, stan, checksum', 770, 'go.mod, fix.go, rand.go, checksum.go, state.go 1–195 (<b>obie struktury w całości</b>)', 'fix_test.go, TestFNV1aMatchesKnownVectors, TestSaveLoadReplayReproducesChecksum, TestGameStateIsFlatAndFixedSize, TestGameStateHasNoImplicitPadding'),
+  '     <(cd ~/Dev/universus    && go run ./tools/replay run testdata/botmatch.inputs)\n'
+  '# ta sama para dla testdata/m0-10k.inputs\n\n'
+  '# pierwsza różna klatka N -> które pole:\n'
+  'diff <(cd ~/Dev/universus-ai && go run ./tools/replay dump testdata/botmatch.inputs N) \\\n'
+  '     <(cd ~/Dev/universus    && go run ./tools/replay dump testdata/botmatch.inputs N)')
+P('Pierwsza różniąca się linia to klatka, w której przepisany kod się pomylił. Zrzut (dump) wypisuje każde pole stanu w kolejności '
+  'deklaracji, więc diff zrzutów wskazuje pole. Wtedy czyta się każdą funkcję, która to pole zapisuje, i porównuje z referencją. '
+  'Warto też zrzucić klatkę N−1: jeśli jest zgodna, błąd jest w kodzie, który wykonał się w klatce N. Diff uruchamia się na '
+  'botmatch.inputs (przebieg rund, nokauty, koniec meczu) i na m0-10k.inputs (10 000 klatek losowych wejść). To mocniejsza kontrola '
+  'niż bramka determinizmu, która porównuje kod tylko z nim samym.')
+B('<b>Jeśli błąd jest w referencji</b>, najpierw poprawia się go w universus-ai (z testem i wpisem w Implementation Log), a potem przenosi poprawkę.',
+  'Zmiana czegokolwiek w data/ zmienia Version() i wymaga ponownego nagrania korpusu w obu repozytoriach (replay gen 10000 '
+  'testdata/m0-10k.inputs, replay bot testdata/botmatch.inputs). Dlatego data/ w porcie się nie edytuje.',
+  'Przed etapem 8 brakuje gałęzi AI w Advance. Nie przeszkadza to, bo botmatch.inputs przechowuje zwykłe wejścia, a nie flagę AI.')
+
+H2('13.4 Kontrakty, których nie wolno zmienić')
+P('Wszystko poniżej jest czytane przez więcej niż jedną stronę: drugi język, drugi proces, plik na dysku albo checksum. Zmiana któregoś '
+  'kontraktu nie wywołuje błędu kompilacji. Wychodzi dopiero jako niezgodny checksum, śmieci w widoku albo odrzucony handshake.')
+T([['Kontrakt', 'Gdzie jest zdefiniowany', 'Kto go czyta', 'Co się psuje po zmianie'],
+   ['Kolejność, typy i liczba pól GameState, PlayerState, Projectile (same pola 4-bajtowe, 688 B)', 'sim/state.go, sim/projectile.go', 'Checksum, Dump, diff z referencją', 'każdy checksum, choć gra działa tak samo'],
+   ['data/*.json bajt w bajt; klucze JSON = nazwy pól struktur (D128); nieznany klucz odrzucany', 'data/', 'data.go, Version(), tools/sprites.py', 'handshake online, diff z referencją, tabela tagów'],
+   ['Bitfield wejścia uint16: bit 0 góra, 1 dół, 2 lewo, 3 prawo, 4 LP, 5 MP, 6 HP, 8 LK, 9 MK, 10 HK (7 i 11 wolne)', 'sim/input.go, game/input.ts', 'sim, sieć, log, serwer', 'wszystko naraz'],
+   ['RenderSnapshot: 496 B, little-endian (rozdział 5.1)', 'sim/snapshot.go', 'client/src/sim/wasm.ts', 'widok czyta śmieci; TestSnapshotLayout i wasm.test.ts'],
+   ['Log wejść: nagłówek 16 B + pary uint16 (rozdział 5.2)', 'sim/replaylog/log.go', 'tools/replay, game/log.ts, server/verify.go', 'korpus się nie wczytuje, weryfikacja odrzuca mecze'],
+   ['Pakiet: [uint8 typ][uint32 startFrame][uint8 count][uint16 × count], typy 1 wejścia, 2 checksum, 3 ping, 4 kontrola', 'net/packet.ts', 'netplay.ts po obu stronach', 'gra online'],
+   ['Eksporty WASM na globalThis.sim: advance, reset, aiPress, rewind, eventsAt, numCharacters, stageHalfWidth, cameraHalfWidth, characterName, dataVersion, dump, frame, checksum, snapshotPtr, snapshotLen, noop, quit', 'sim/wasm/main.go', 'sim/wasm.ts, tools/wasm-*.mjs, bench.mjs', 'klient i bramka determinizmu'],
+   ['Kadencja checksumów: co 30 klatek, mniej niż 32 klatki historii wejść', 'net/netplay.ts', 'server/verify.go, test kadencji', 'weryfikacja i wykrywanie desynców'],
+   ['Tag sprite\'a = id ruchu albo nazwa stanu (D113); tabela indeks ruchu → tag w arkuszu', 'tools/sprites.py (kopiowany)', 'game/sprites.ts', 'zła animacja, bez błędu'],
+   ['HTTP: POST /api/auth/register, POST /api/auth/login, GET /api/profile, POST i GET /api/match/{id}/result, GET /api/replay/{id}; WebSocket /ws i /ws/queue', 'server/auth.go, server/main.go', 'net/*.ts, vite.config.ts (proxy)', 'konta, kolejka, wyniki'],
+   ['Serwer: flagi -addr (:8080) i -static; zmienne DATABASE_URL, UNIVERSUS_JWT_SECRET, TEST_DATABASE_URL', 'server/main.go, testy', 'Dockerfile, compose.yaml, CI', 'uruchomienie i CI'],
+   ['localStorage: universus.options, universus.session', 'options.ts, net/account.ts', 'przeglądarka gracza', 'utrata ustawień i sesji (niegroźne)'],
+   ['Parametry URL (rozdział 14.7)', 'client/src/flags.ts', 'pomiary, sesja zdalna, ten dokument', 'polecenia z 13.7 przestają działać'],
+   ], [52, 34, 38, 46], font=7.2)
+
+H2('13.5 Etapy w skrócie')
+stages = [('1', 'fixed-point, stan, checksum', 340, 'go.mod, fix.go, rand.go, checksum.go, projectile.go 1–24 (struktura Projectile), stała InputHistory, state.go 1–195 z namiastką Advance. <b>Trzy struktury w całości od razu</b>: układ to checksum', 'cały fix_test.go, TestFNV1aMatchesKnownVectors, TestSaveLoadReplayReproducesChecksum, TestGameStateIsFlatAndFixedSize, TestGameStateHasNoImplicitPadding; CI: vet, zakaz floatów, go test'),
           ('2', 'wejście', 210, 'input.go', 'TestMotionsAreRecognised, TestDPBeatsQCF, TestSuperMotionBeatsDP, TestInputHistoryRollsBack'),
-          ('3', 'postać, ruchy, trafienia, rundy', 1920, 'character, resource, damage, events, fighter, knockback, throw, projectile, round, state.go 196–628, data.go (najpierw skopiuj JSON)', 'main_test.go, testy skalowania, TestBoxOverlapEdges, TestTradeDoesNotDependOnPlayerOrder, TestEmbeddedRosterLoads, TestUnknownKeyIsRefused'),
-          ('4', 'rollback i replay', 400, 'rollback.go, dump.go, replaylog/log.go, tools/replay, ci.yml (start)', 'rollback_test.go, TestReplayingAFrameDoesNotRepeatItsEvents; <b>diff z referencją pusty</b>'),
-          ('5', 'WASM, snapshot, widok', 2400, 'snapshot.go, wasm/main.go, bramka, bench, szkielet klienta, wasm.ts, clock, input, events, audio, sound, sprites, draw, hud, game.ts', 'TestSnapshotLayout, testy SOCD, events.test.ts, <b>determinism.sh zgodny</b>, gra 2 graczy w przeglądarce'),
-          ('6', 'netplay', 1490, 'packet, impair, stats, bot, log, netplay, peer, room, server/main.go', 'packet/impair.test.ts, <b>botmatch.test.ts</b>, netplay.test.ts, TestPairAndForward, test dwóch przeglądarek'),
-          ('7', 'backend', 2440, 'migrate + migracje, users, auth, rating, queue, match, verify, unilateral, account, report, SignIn, NetPanel, plausibility (ostatnie)', 'po jednym teście na przepływ (migracje, logowanie, kolejka, ranking, niezgodność, weryfikacja, jednostronny, checksum)'),
-          ('8', 'AI, trening, menu, opcje', 1090, 'ai.go, lab, dummy, options, Options.tsx, Menu.tsx, App.tsx', 'TestAnAIMatchIsReproducible, TestAIDecisionsRollBack, options.test.ts; replay bot daje identyczny plik'),
-          ('9', 'harness, potem pomiary', 290, 'sweep.ts, Sweep.tsx', 'sweep.test.ts, potem <b>M-A, M-B, M-C i sesja na dwóch komputerach</b>')]
+          ('3', 'postać, ruchy, trafienia, rundy', 2410, 'character, resource, damage, events, fighter, knockback, throw, projectile.go 25–181 (zderzenia, lot 2D), round, state.go 196–628 bez gałęzi AI, data.go', 'main_test.go, testy skalowania, TestBoxOverlapEdges, TestBoxMirrorsWithFacing, TestTradeDoesNotDependOnPlayerOrder, TestEqualFireballsCancel, TestALobbedProjectileArcsIntoTheFloor, TestEmbeddedRosterLoads, TestCoupledJumpConstantsAreChecked, TestUnknownKeyIsRefused'),
+          ('4', 'rollback i replay', 510, 'rollback.go, dump.go, replaylog/log.go, tools/replay (bez bot), ci.yml', 'rollback_test.go, TestReplayingAFrameDoesNotRepeatItsEvents, TestTheByteLayoutIsTheDocumentedOne; <b>diff z referencją pusty</b> dla obu logów'),
+          ('5', 'WASM, snapshot, widok', 2300, 'snapshot.go, wasm/main.go, bramka determinizmu, bench, szkielet klienta, main/flags/setup, wasm.ts, clock, input, events, audio, sound, sprites, draw, hud, game.ts (część lokalna), <b>tymczasowy App.tsx</b> (~25 linii: setupFromURL → startGame)', 'TestSnapshotLayout, testy SOCD, events.test.ts, <b>determinism.sh zgodny</b>, dwóch graczy na jednej klawiaturze w przeglądarce (?p1=0&amp;p2=1)'),
+          ('6', 'netplay i serwer pokoi', 1600, 'packet, impair, stats, bot, log, netplay, account.ts (tylko token), peer, room, server/main.go, game.ts (część netplay)', 'packet/impair.test.ts, <b>botmatch.test.ts</b>, wybrane netplay.test.ts, TestPairAndForward; test w dwóch widocznych oknach, ?ice=off na jednym'),
+          ('7', 'harness, potem pomiary', 285, 'sweep.ts, Sweep.tsx', 'sweep.test.ts, potem <b>M-A, M-B, M-C i sesja na dwóch komputerach</b> (13.7)'),
+          ('8', 'AI, trening, menu, opcje', 1650, 'ai.go z gałęzią w Advance i replay bot, lab, dummy, options, Options.tsx, arcade.ts, Menu.tsx, App.tsx (bez NetPanel)', 'TestAnAIMatchIsReproducible, TestAIDecisionsRollBack, options.test.ts, pięć trybów startuje z menu; <b>replay bot daje plik identyczny z botmatch.inputs</b> (cmp)'),
+          ('9', 'backend', 2550, 'migrate + migracje, users, auth, rating, queue, match (z historią, D129), verify, unilateral, reszta account, report, SignIn, NetPanel, plausibility (ostatnie)', 'po jednym teście na przepływ: migracje, logowanie, kolejka, ranking, niezgodność, weryfikacja, odrzucenie, jednostronny, checksum, historia; z check 3 TestAMacroIsCaught')]
 T([['Etap', 'Zakres', 'Linie', 'Pliki', 'Gotowe, gdy przechodzi']] + [[s, z, f'~{n}', p, g] for s, z, n, p, g in stages],
-  [10, 26, 12, 58, 64], font=7.4)
+  [10, 24, 12, 60, 64], font=7.2)
 G(D.bar_chart('Linie do przepisania na etap', [f'etap {s}' for s, *_ in stages], [[n for _, _, n, _, _ in stages]], ['linie'], 0, 2600, 500, height=150, fmt='%d'),
-  'Rys. 16. Etapy 3, 5 i 7 to ponad 60% pracy.')
-H2('13.3 Kalendarz i reguły')
-T([['Tydzień', 'Daty', 'Etapy'],
-   ['1', '18–24 XI', '1, 2, 3'], ['2', '25 XI – 1 XII', '4, 5'], ['3', '2–8 XII', '6, test dwóch przeglądarek'],
-   ['4', '9–15 XII', '7: <b>jeśli nie zacznie się do 9 XII, odpada check 3 i kolejka casual</b>'], ['5', '16–22 XII', '8, 9'],
-   ['—', '23 XII – 1 I', 'M-A, M-B, M-C, sesja na dwóch komputerach. To nie jest zapas.']], [18, 34, 118])
-B('Pliki w etapie przepisuje się w podanej kolejności; każdy kompiluje się z poprzednimi. Test przepisuje się z pomocnikami, nie cały plik.',
-  'Kopiowane, nie przepisywane: data/*.json, testdata/*.inputs, client/public/, art/, tools/sprites.py, tools/sounds.py, Dockerfile, '
-  'compose.yaml, tools/dev.sh. index.css (708 linii) to Twoja decyzja wobec warunku „minimalnego AI”.',
-  'Zostaje w referencji: ~5 500 linii testów, które powielają to, co pokrywa diff z referencją. Jeśli diff znajdzie błąd, który '
-  'przeszedł przez testy bramkowe, przenosi się test referencji dla tego zachowania.')
+  'Rys. 16. Etapy 3, 5 i 9 to ponad 60% pracy. Pomiary wymagają etapów 1–7, czyli ~7 650 linii.')
+
+H2('13.6 Każdy etap szczegółowo')
+P('Dla każdego etapu: cel, szacowany czas przy ~80 przepisanych i zrozumianych liniach na godzinę (z testami), pułapki i polecenia, '
+  'które etap zamykają. Pułapki pochodzą z Implementation Log: to błędy, które referencja już raz popełniła, więc przepisanie najłatwiej '
+  'je odtworzy. Deklaracje plików w kolejności są w dodatku C.')
+
+H3('Etap 1: fixed-point, stan, checksum (~8 h)')
+P('<b>Cel:</b> typ Fix, generator losowy, checksum i pełny kształt stanu, zanim cokolwiek go wypełni.')
+B('<b>Same pola 4-bajtowe</b> w GameState, PlayerState i Projectile: int32, uint32, Fix i tablice z nich. Bez uint64, bool, int, '
+  'uint8. Pole innej szerokości wprowadza padding, a padding to niezainicjowane bajty w checksumie: oba komputery zgodne co do każdego '
+  'pola, a checksum inny. Referencja ma 688 B (rozdział 4.2), a unsafe.Sizeof(sim.GameState{}) w porcie musi dać to samo.',
+  '<b>Kolejność pól jest formatem.</b> Checksum liczy się z surowej pamięci, więc zamiana dwóch pól zmienia każdy checksum, choć gra '
+  'działa identycznie, i diff z referencją przestaje cokolwiek mówić. Przepisywać pola dokładnie w kolejności referencji, razem z '
+  'polami, które wypełnią dopiero późniejsze etapy (AI, AIPlan, Freeze, zdarzenia, VY i Hits pocisku).',
+  'Mul i Div przez int64. ToInt to przesunięcie arytmetyczne, więc zaokrągla w dół także liczby ujemne (−0,5 → −1). UnmarshalJSON '
+  'parsuje liczbę dziesiętną arytmetyką całkowitą, bez ParseFloat (D68).',
+  'RNG to xorshift32 ze stanem w GameState.RNG. math/rand odpada: ma globalny stan, wskaźnik i algorytm niezamrożony między wersjami Go.',
+  'Checksum to FNV-1a po unsafe.Slice z adresu stanu. Save i load to zwykłe przypisanie struktury (saved := s), bez kodu.',
+  'Pakiet sim nie importuje nic oprócz unsafe. Nawet encoding/binary odpada, bo pociąga math i łamie zakaz floatów.',
+  'Namiastka Advance tylko zwiększa Frame. Prawdziwa przychodzi w etapie 3, a struktury już się nie zmienią.')
+C('go vet ./... && ! grep -rnE \'\\b(float32|float64)\\b|"math"\' ./sim/\nT=\'TestFromIntToInt|TestToIntFloorsNegatives|TestMul|TestDiv|TestAbs|TestFixDecodes\'\nT+=\'|TestFNV1aMatchesKnownVectors|TestSaveLoadReplayReproducesChecksum\'\nT+=\'|TestGameStateIsFlatAndFixedSize|TestGameStateHasNoImplicitPadding\'\ngo test ./sim -run "$T"')
+P('<b>Do pracy:</b> dlaczego 16.16 w int32 (rozdział 5.4), dlaczego brak paddingu jest testowany refleksją, a nie stałą rozmiaru.')
+
+H3('Etap 2: wejście (~4,5 h)')
+P('<b>Cel:</b> pierścień historii wejść w stanie, krawędzie wciśnięć, bufor i rozpoznawanie motionów.')
+B('InputHistory = 32 klatki w pierścieniu w stanie. Od tej liczby zależy kadencja checksumów (30 &lt; 32) w etapie 6.',
+  '<b>Tabela motionów jest w kolejności priorytetu i skanuje się wstecz</b>: 236236 przed 623 przed 236. Super idzie przed DP, bo '
+  '↓↘→↓↘→ czytane wstecz zawiera DP. DP idzie przed QCF, bo inaczej każdy DP to fireball.',
+  'Motion ocenia się w klatce wciśnięcia, nie w klatce, w której ruch wychodzi. Podwójny motion spełnia też pojedynczy w nim zawarty, '
+  'więc 236236 z pustym paskiem daje fireball, a nie nic.',
+  'Krawędź wciśnięcia to <b>dowolny nowo wciśnięty przycisk zbioru</b>, a nie „zbiór przeszedł z puszczonego w wciśnięty”. Inaczej '
+  'trzymana pięść blokuje supera.',
+  'Dash: oba stuknięcia to czysty kierunek poziomy, przerwa to neutral, wszystko inne kończy sekwencję. Każde poluzowanie tej zasady '
+  'czytało intencję, której gracz nie miał.',
+  'Drugi przycisk pary może przyjść do pairFrames później (D94). Wtedy zabiera ruch jednoprzyciskowy, ale tylko taki, który jest jeszcze '
+  'w startupie, niczego nie trafił i dzieli z parą przycisk.',
+  'SOCD do tego etapu nie należy: rozwiązuje je klient przed spakowaniem bitfieldu (etap 5).')
+C('T=\'TestMotionsAreRecognised|TestDPBeatsQCF|TestSuperMotionBeatsDP|TestInputHistoryRollsBack\'\ngo test ./sim -run "$T"')
+P('<b>Cel:</b> cała gra w symulacji: maszyna stanów, wybór ruchu, ruch i grawitacja, pushboxy, pociski, wykrywanie i rozstrzyganie '
+  'trafień, obrażenia, meter, rundy, kamera, loader danych. Etap długi, więc dzielić go na commity po pliku.')
+B('Najpierw data.go, bo testy potrzebują rosteru. Binarka testów ma własny punkt wejścia, więc main_test.go ładuje roster w TestMain. '
+  'Bez tego testy grają postaciami zerowymi i przechodzą z najgorszego możliwego powodu.',
+  '<b>Advance to dziewięć kroków w ustalonej kolejności</b>, każdy jedną funkcją (rozdział 4.1). Nie przestawiać.',
+  '<b>clearEvents na samej górze Advance</b>, nad wczesnymi powrotami hitstopu i fazy rundy. Niżej flaga przeżywa cały hitstop i efekt '
+  'odpala się sześć razy.',
+  'Wykrywanie trafień: najpierw hitboxy P1 przeciw hurtboxom P2, potem odwrotnie. Numer trafienia (hitNum) zapisuje się przy '
+  'wykrywaniu, zanim którakolwiek strona zostanie rozstrzygnięta (D120). Wykrywanie tylko czyta obu graczy, dopiero rozstrzyganie pisze.',
+  'Kierunek (facing) zmienia się tylko w naziemnych stanach, z których można działać. Przy równym X zostaje bieżący. Liczy się go po '
+  'ustaleniu pozycji, a przed wykrywaniem trafień. Nieaktualny facing oznacza gracza, który nie może blokować.',
+  'Pociski: pula 4 w stanie. Trafienie pociskiem nie oznacza ruchu właściciela jako trafionego. Zderzenia rozstrzyga się na końcu '
+  'kroku 5, ze wszystkich par naraz (D130). Prędkość pionowa i grawitacja są z danych, lustrzane według facing właściciela przy '
+  'spawnie, a pocisk znika na podłodze (D131).',
+  'Hitstun w powietrzu kończy się dopiero przy lądowaniu, które staje się knockdownem i zeruje licznik juggle.',
+  'Odrzut w rogu: to, co clamp sceny zabiera obrońcy, odpycha atakującego, ale tylko gdy obrońca jest w stunie. Odrzut maleje co '
+  'klatkę na ziemi.',
+  'Kamera z martwą strefą. cameraMargin musi być większy niż połowa szerokości pushboxa, inaczej kamera nigdy nie ruszy; loader to sprawdza.',
+  'Meter sprawdza się przy wyborze ruchu, nie po jego wyjściu. Ruch, który wydał meter, nie jest zastępowany przez późniejszy przycisk '
+  'w oknie pary. Kolejność wyboru: super → EX → special → normal; special wygrywa z normalem na tym samym przycisku i ignoruje postawę.',
+  'Jedno wciśnięcie, jedna akcja: klatka, w której wciśnięcie zostało zużyte, jest w stanie. Skok to flaga trzymania, nie krawędź: '
+  'trzymana góra skacze raz.',
+  'startRound kopiuje świeżego gracza, ale przenosi to, co dotyczy meczu (super meter, pole AI). Zgubienie pola AI oznacza, że od rundy 2 '
+  'przeciwnik stoi.',
+  'CharacterAt zwraca postać zerową dla złego indeksu. Indeks waliduje się przez NumCharacters.',
+  'Obrażenia: base → ×starterScale/100 → ×comboScale[n]/100 → max(minDamage) → ×counterHit/100. Wszystkie dzielenia po mnożeniach. '
+  'Chip i obrażenia przez pancerz mogą zabić (D122).',
+  'Super freeze liczy się w GameState.Freeze (D126); zamrożony mecz nie przyjmuje wejść ani trafień.',
+  'Gałąź AI na górze Advance czeka do etapu 8. Pole AI jest już w stanie.')
+C('T=\'TestScalingFollowsTheTable|TestMinimumDamageHoldsUnderTheScaling\'\nT+=\'|TestCounterBonusIsAppliedAfterTheFloor|TestBoxOverlapEdges|TestBoxMirrorsWithFacing\'\nT+=\'|TestTradeDoesNotDependOnPlayerOrder|TestEqualFireballsCancel\'\nT+=\'|TestALobbedProjectileArcsIntoTheFloor\'\ngo test ./sim -run "$T"\ngo test ./data -run \\\n  \'TestEmbeddedRosterLoads|TestCoupledJumpConstantsAreChecked|TestUnknownKeyIsRefused\'')
+P('Diffu z referencją jeszcze nie ma (brak narzędzia replay), więc w tym etapie najlepszą kontrolą są testy i uważne czytanie. '
+  'Pierwsze uruchomienie diffu w etapie 4 zwykle znajduje kilka błędów z etapu 3. To normalne i na to jest zaplanowany czas etapu 4.')
+
+H3('Etap 4: rollback i narzędzie replay (~9,5 h)')
+P('<b>Cel:</b> pierścień snapshotów, Rewind i Adjust, zrzut stanu, format logu, narzędzie replay i pierwsza wersja CI.')
+B('Pierścień 12 snapshotów alokowany raz. Test poprawności rollbacku: 100 klatek, potem te same wejścia z wymuszonym rollbackiem '
+  'o głębokości 1–8 w 20 klatkach z ziarnem. Checksum końcowy musi być identyczny. Pada od razu, jeśli jakikolwiek stan żyje poza GameState.',
+  'Dump używa reflect i jako jedyny w sim. Pole dodane do struktury pojawia się w zrzucie bez żadnej edycji.',
+  'Nagłówek logu ma 16 B (tryb, flaga AI, dwie postacie, wersja danych), potem pary uint16. Układ z rozdziału 5.2, sprawdzany testem dosłownie.',
+  'main w tools/replay ładuje roster przed dotknięciem sim, a test narzędzia ma własny TestMain.',
+  'Od teraz diff z referencją po każdej zmianie w sim. <b>Pusty diff dla obu logów oznacza symulację zgodną z referencją klatka w klatkę</b>, '
+  'czyli mocniejszy dowód niż jakikolwiek pojedynczy test.')
+C('T=\'TestRollbackReplayMatchesStraightRun|TestAdjust\'\nT+=\'|TestReplayingAFrameDoesNotRepeatItsEvents\'\ngo test ./sim -run "$T" -bench .\ngo test ./sim/replaylog -run TestTheByteLayoutIsTheDocumentedOne\n# + diff z referencją (13.3) dla botmatch.inputs i m0-10k.inputs')
+P('<b>Cel:</b> ta sama symulacja w przeglądarce, bramka determinizmu, benchmark i grywalny mecz lokalny dwóch graczy.')
+B('<b>main w WASM nie może się zakończyć.</b> Publikuje jeden obiekt sim na globalThis i czeka na kanale. quit() pozwala uruchomieniu '
+  'w Node wyjść z kodem 0. Natywnie select{} to deadlock, a w WASM nie: dwa cele, dwa cykle życia.',
+  'Bufor snapshotu to tablica na poziomie pakietu (stały adres). JS czyta go przez jeden DataView, odtwarzany, gdy zmienia się '
+  'wasmMemory.buffer.byteLength, bo wzrost pamięci Go odłącza każdy ArrayBuffer.',
+  'Zapisy little-endian w snapshot.go są ręczne, bez encoding/binary.',
+  'Offsety w wasm.ts muszą zgadzać się z snapshot.go. wasm.test.ts czyta prawdziwy main.wasm, więc pnpm wasm musi się wykonać przed vitest, także w CI.',
+  'Druga instancja WASM nadpisuje globalThis.sim, więc trzeba ją przechwycić zaraz po starcie (bramka, bench, botmatch.test.ts).',
+  'Zegar: delta w granicach 1,5 ms od całkowitej liczby kroków jest do niej przyciągana. Bez tego 60 Hz na 60 Hz daje 0 albo 2 kroki '
+  'w ~13% klatek i wygląda jak lag.',
+  'Wejście: klawisz wciśnięty od ostatniego pollingu liczy się w tej klatce jako trzymany (krótkie stuknięcie). Utrata fokusu zwalnia '
+  'klawisze. SOCD (lewo+prawo = neutral, góra wygrywa z dołem) przed spakowaniem, także między klawiaturą a padem.',
+  'Zdarzenia: widok opróżnia zapis zdarzeń tylko dla klatek potwierdzonych. Każdy slot pierścienia trzyma własny numer klatki. '
+  'Nie diffować snapshotów: przewidywana teraźniejszość nie może niczego odpalić.',
+  'wasm_exec.js i main.wasm to wynik budowania: w .gitignore, kopiowane z GOROOT przy każdym pnpm wasm.',
+  'Vite przekierowuje /api i /ws na :8080. Watcher musi przebudować WASM także po zmianie data/*.json, bo dane są wbudowane w binarkę.',
+  'Tymczasowy App.tsx (~25 linii) uruchamia mecz z parametrów URL. W etapie 8 zastępuje go prawdziwa powłoka.',
+  'Headless Chrome renderuje płótno na czarno. Widok sprawdza się w prawdziwej przeglądarce.')
+C("go test ./sim -run TestSnapshotLayout\n"
+  "tools/determinism.sh                 # cały korpus natywnie vs WASM\n"
+  "node tools/bench.mjs\n"
+  "cd client && pnpm install && pnpm wasm && pnpm lint\n"
+  "pnpm exec vitest run src/game/input.test.ts -t 'SOCD'\n"
+  "pnpm exec vitest run src/game/events.test.ts -t 'a predicted frame fires only once'\n"
+  "pnpm dev   # http://localhost:5173/?p1=0&p2=1")
+
+H3('Etap 6: netplay i serwer pokoi (~26 h)')
+P('<b>Cel:</b> rollback przez sieć: pakiety, predykcja, korekty, synchronizacja czasu, wymiana checksumów, WebRTC z fallbackiem na relay.')
+B('<b>Lokalne wejście zapisuje się i wysyła dopiero za strażnikami</b> twardego stallu i pominięcia klatki. Wejście klatki jest ustalane '
+  'raz (D90), a tick bez symulacji wysyła ponownie to samo okno. Złamanie tej zasady dało w referencji 73 niezgodne checksumy na 108 '
+  'porównań w minutę, a mecz wyglądał dobrze.',
+  'Każdy pakiet niesie ostatnie ~8 klatek. Odbiorca zachowuje pierwszą widzianą kopię klatki. Kanał danych: ordered: false, maxRetransmits: 0.',
+  'Opóźnienie wejścia 2 klatki, okno rollbacku 8, predykcja powtarza ostatnie wejście. Poza oknem: stall, nigdy rollback głębszy niż 8.',
+  'Synchronizacja czasu: strona więcej niż 2 klatki z przodu pomija jedną, najwyżej co szóstą klatkę, i nikt nie przyspiesza. Przewagę '
+  'koryguje się o połowę RTT; przed pierwszym pingiem przewaga wynosi 0.',
+  'Checksum co 30 klatek, czyli mniej niż 32 klatki historii wejść: rozbieżność ograniczona do pierścienia sama znika po 32 klatkach. '
+  'Jest test, który pada, gdy ktoś wydłuży odstęp.',
+  'ICE: zakończyć zbieranie kandydatów po 1 s ciszy, nie czekać na complete (oszczędza ~2,5 s). Po 5 s bez P2P przejść na relay przez '
+  'WebSocket. Schemat ws albo wss z location.protocol, adres z location.host.',
+  'Zniekształcony pakiet jest liczony i odrzucany, nigdy nie rzuca wyjątku. Peer z inną wersją danych dostaje odmowę gry.',
+  'botmatch.test.ts gra dwiema prawdziwymi instancjami WASM. Sim resetuje się przed utworzeniem drivera, inaczej harness sam robi desync. '
+  'Test sprawdza, że to naprawdę dwie osobne symulacje. Budżet czasu skaluje się z BOT_SEEDS.',
+  'account.ts na razie tylko token(), bo room.ts go importuje. Bez serwera z bazą zwraca pusty token, a pokój działa.',
+  'Test dwóch przeglądarek: dwa osobne, <b>widoczne</b> okna. Ukryta karta dostaje ~3 ticki timera zamiast 137.')
+C("go test ./server -run TestPairAndForward\ncd client\npnpm exec vitest run src/net/packet.test.ts src/net/impair.test.ts src/net/botmatch.test.ts\npnpm exec vitest run src/net/netplay.test.ts \\\n  -t 'rolls back once|stalls rather than|checksum exchange'\nBOT_SEEDS=50 pnpm exec vitest run src/net/botmatch.test.ts   # soak, raz przed pomiarami\npnpm relay & pnpm dev    # dwa okna: ?room=TEST, drugie z ?ice=off")
+P('<b>Cel:</b> M-A w przeglądarce, potem wszystkie pomiary na przepisanym kodzie (13.7).')
+B('Pętla sweepu oddaje sterowanie przez MessageChannel, nie przez setTimeout(0), bo ukryta karta przycina timeout do sekundy.',
+  'Strona sama ostrzega i zapisuje w CSV, że karta była ukryta. Taki wynik się odrzuca, a nie poprawia.',
+  'Boty muszą naciskać przyciski: nieruchomy drążek nigdy nie daje błędnej predykcji, więc pomiar bez wejść mierzy koszt, którego gra nie płaci.',
+  'Przed pomiarami: pnpm build (nie dev), zamknąć inne karty, zasilanie z sieci, zapisać przeglądarkę, system i sprzęt.')
+C("cd client && pnpm exec vitest run src/game/sweep.test.ts && pnpm build\n"
+  "cd .. && go run ./server -static client/dist     # http://localhost:8080/?sweep")
+
+H3('Etap 8: AI, trening, menu, opcje (~23 h)')
+P('<b>Cel:</b> pięć trybów z menu, jedno AI, tryb treningowy z manekinem, opcje z klawiszami.')
+B('Gałąź AI na górze Advance zastępuje wejście siedzenia sterowanego przez AI, zanim zostanie zapisane do historii. Dzięki temu '
+  'wciśnięcia AI są buforowane i rozpoznawane jak ludzkie.',
+  'Odwrót (reversal) manekina zapętla skrót → ↓ →, bez przekątnej: pętla prawdziwego DP zawiera motion supera.',
+  'Opcje i klawisze w localStorage (universus.options), rozwiązywane przed spakowaniem bitfieldu. Nic, co czyta sim, nie zależy od '
+  'ustawienia lokalnego (D127).',
+  'replay bot musi dać plik identyczny bajt w bajt z testdata/botmatch.inputs referencji. To sprawdza AI tak, jak diff sprawdza symulację.',
+  'Menu: ekran 384×216 skalowany przez arcade.ts, nawigacja strzałkami po siatce. Esc przełącza panel tylko w trakcie meczu. '
+  'Wybór postaci czyta przypisania klawiszy każdego siedzenia.')
+C("go test ./sim -run 'TestAnAIMatchIsReproducible|TestAIDecisionsRollBack'\ngo run ./tools/replay bot /tmp/bot.inputs\ncmp /tmp/bot.inputs ~/Dev/universus-ai/testdata/botmatch.inputs   # brak wyjścia = OK\ncd client && pnpm exec vitest run src/options.test.ts")
+P('<b>Cel:</b> konta, kolejka, wyniki z porównaniem obu raportów, ranking, weryfikacja przez ponowną symulację, historia, anty-cheat.')
+B('Runner migracji sam tworzy schema_migrations. Migracje to numerowane pliki .sql, stosowane przy starcie, każda dokładnie raz.',
+  'Mecz z kolejki powstaje przed wyborem postaci, więc kolumny postaci są nullable (migracja 002): 0 to Kai, a nie „brak”.',
+  'Wynik liczy się, gdy oba raporty się zgadzają. Niezgodność unieważnia mecz i flaguje obu. Pojedynczy raport czeka 30 s karencji, '
+  'inaczej gracz, który uciekł, ściga się ze swoją ofiarą o to, czyj pakiet dojdzie pierwszy.',
+  'Weryfikacja ranked: ponowna symulacja logu po stronie serwera (sim natywnie), porównanie checksumów co 30 klatek, odrzucenie z numerem klatki.',
+  'Wynik LP klient odczytuje przez GET /api/match/{id}/result, bo pierwszy z dwóch uploadów dostaje odpowiedź, zanim wynik istnieje.',
+  'Bez DATABASE_URL serwer działa jako sam relay. Testy z bazą czytają TEST_DATABASE_URL i bez niej się pomijają.',
+  'Check 3: wariancja czasu wciśnięć i wykrywanie makr. Sprawdzania 1-klatkowych linków celowo nie ma (D112), bo bufor sprawia, że trafia je każdy.')
+C('docker compose up -d\nexport TEST_DATABASE_URL=postgres://postgres:dev@localhost:5432/universus\nT=\'TestMigrationsApplyAndAreNotAppliedTwice|TestRegisterThenLogIn\'\nT+=\'|TestTwoInAQueueArePairedAtOnce|TestARankedResultMovesBothRatings\'\nT+=\'|TestADisagreementVoidsTheMatchAndFlagsBoth|TestAnHonestMatchSurvivesVerification\'\nT+=\'|TestAMatchThatFailsResimulationIsReversed|TestALoneSubmissionWaitsBeforeItCounts\'\nT+=\'|TestATamperedChecksumIsCaughtAtTheFrameItHappened\'\nT+=\'|TestHistoryAndReplaysBelongToThePlayers|TestAMacroIsCaught\'\ngo test ./server -run "$T"')
+T([['Pomiar', 'Przygotowanie', 'Koszt'],
+   ['M-A', 'pnpm build, ?sweep, karta na pierwszym planie; zapisać CSV', 'minuty'],
+   ['M-B', 'dwa widoczne okna, ?room=KOD&amp;bot&amp;rtt=…&amp;loss=…&amp;jitter=… na komórkę: 0/50/100/150/200 ms × 0/2/5%', 'jeden wieczór'],
+   ['Sesja na dwóch komputerach', 'go run ./server -static client/dist i cloudflared tunnel --url http://localhost:8080; najpierw P2P, potem ?ice=off '
+    '<b>tego samego wieczoru</b>; log do testdata/', 'jeden wieczór, potrzebny partner'],
+   ['M-C', 'kamera 240 fps, 30 prób na warunek: offline, P2P niskie RTT, P2P ~100 ms, relay', '~2 godziny'],
+   ], [36, 104, 30])
+B('Etapy 8 i 9 nie ruszają sim ani netcode, poza jedną gałęzią AI w Advance. Na sam koniec <b>powtarza się M-A</b> (kilka minut), '
+  'żeby pokazać, że wyniki się nie zmieniły.',
+  'Raportuje się rozkłady i percentyle (p50, p99, max), nigdy same średnie. Każdy wykres podaje metodę w podpisie. Wartości odstające się '
+  'opisuje, a nie po cichu odrzuca.',
+  'Liczby trafiają do następcy notatki M0 Results w vaulcie, a pliki CSV i logi do repozytorium.',
+  'Ranked na dwóch komputerach wymaga etapu 9. Jeśli sesja zdalna jest przed nim, ranked sprawdza się na końcu w dwóch oknach na jednej maszynie.')
+
+H2('13.8 Kalendarz: terminy liczone wstecz od 1 I 2027')
+T([['Do kiedy', 'Co', 'Dlaczego ten termin'],
+   ['nd 13 XII', 'etapy 1–4, diff z referencją pusty', 'wszystko dalej stoi na sprawdzonej symulacji'],
+   ['sb 19 XII', 'etapy 5–7', 'pomiary zaczynają się najpóźniej teraz'],
+   ['wt 22 XII', 'M-A, M-B, sesja na dwóch komputerach, M-C', '~3 wieczory i termin partnera: <b>umówić go od razu</b>'],
+   ['nd 27 XII', 'etap 8', ''],
+   ['pt 1 I', 'etap 9, powtórzone M-A, CI na zielono', 'termin oddania kodu'],
+   ], [26, 70, 74])
+P('Terminy to daty graniczne, a nie daty rozpoczęcia: bez względu na to, gdzie jest przepisywanie, liczy się najbliższy wiersz. '
+  'Szacunki z 13.6 sumują się do ~126 h dla etapów 1–7 i ~63 h dla etapów 8–9. To więcej niż 30 h tygodniowo do 1 stycznia, więc '
+  'różnicę pokrywa drabina cięć, a nie skracanie pomiarów czy testów. Tempo 80 linii/h to założenie: po pierwszym etapie zastąpić je '
+  'zmierzonym (13.10).')
+
+H2('13.9 Drabina cięć')
+P('Gdy któryś termin z 13.8 przepadnie, tnie się od góry:')
+B('1. <b>Skopiować index.css</b> zamiast go przepisywać (884 linie stylów bez logiki).',
+  '2. plausibility.go i jego test, czyli check 3 anty-cheatu (~455 linii).',
+  '3. Historia meczów i powtórki (D129): strona historii w Menu.tsx, dwa endpointy w match.go i ich test (~250 linii). '
+  'Powtórki i tak pokrywa zapisany plik logu.',
+  '4. Kolejka casual, zostaje tylko ranked.',
+  '5. Mniejsze menu: ekran tytułowy, lista trybów i wybór postaci, bez portretów i bez strony sterowania.',
+  '6. W ostateczności cały backend (etap 9). Praca opisuje go wtedy na podstawie referencji i mówi to wprost.')
+N('Pomiary, bramka determinizmu, test poprawności rollbacku i etap 7 <b>nigdy</b> nie trafiają na drabinę cięć.')
+
+H2('13.10 Dziennik postępu')
+P('Po każdym etapie jeden wiersz. Tempo z prawdziwych godzin zastępuje założone 80 linii/h, a pozostały czas liczy się tak: '
+  '<b>pozostałe linie ÷ zmierzone tempo</b>. Jeśli wychodzi data późniejsza niż termin z 13.8, schodzi się o szczebel drabiny cięć '
+  '<b>od razu</b>, a nie przy następnym terminie. Ten sam dziennik to dane do rozdziału 5 (ile kosztował każdy podsystem).')
+T([['Etap', 'Start', 'Koniec', 'Godziny', 'Linie', 'Linie/h', 'Bramka', 'Uwagi']] + [[str(i), '', '', '', '', '', '', ''] for i in range(1, 10)],
+  [12, 18, 18, 18, 18, 18, 22, 46])
+
+H2('13.11 Rozwiązywanie problemów')
+T([['Objaw', 'Najczęstsza przyczyna', 'Gdzie szukać'],
+   ['Diff z referencją różni się już w klatce 0', 'inna kolejność lub typ pola, inny Setup, data/ nie bajt w bajt', 'state.go, Setup; cmp plików data/'],
+   ['Różnica od pierwszego trafienia', 'kolejność obrażeń, kolejność wykrywania P1/P2, hitNum czytany przy rozstrzyganiu', 'damage.go, krok 6 i 7 w state.go'],
+   ['Różnica przy zmianie rundy', 'startRound nie przenosi pola meczu, timer, fazy', 'round.go'],
+   ['Różnica tylko w Inputs', 'indeks Frame%InputHistory, nagłówek logu czytany jako wejście', 'input.go, replaylog'],
+   ['Natywnie zgodne z referencją, WASM nie', 'iteracja po mapie, int zamiast int32, padding, import math', 'grep, TestGameStateHasNoImplicitPadding'],
+   ['Online co jakiś czas niezgodny checksum, mecz wygląda dobrze', 'wejście zapisane lub wysłane przed strażnikami stall/skip', 'netplay.ts, kolejność w tick'],
+   ['Dźwięk lub efekt odpala się kilka razy', 'zdarzenia z niepotwierdzonych klatek, clearEvents pod wczesnym powrotem', 'events.ts, początek Advance'],
+   ['Widok pokazuje śmieci albo „detached ArrayBuffer”', 'offsety niezgodne z snapshot.go, DataView nieodtworzony po wzroście pamięci', 'wasm.ts, TestSnapshotLayout'],
+   ['Eksporty WASM rzucają po starcie; Node: „all goroutines are asleep”', 'main w WASM się zakończył albo użyto select{}', 'sim/wasm/main.go'],
+   ['Dwie instancje WASM grają tym samym stanem', 'nieprzechwycony globalThis.sim', 'harness, wasm-load.mjs'],
+   ['vitest: brak main.wasm', 'pnpm wasm nie uruchomiony przed testami', 'CI, kolejność kroków'],
+   ['Zmiana w JSON nie działa w przeglądarce', 'WASM nie przebudowany', 'pnpm wasm, watcher Vite'],
+   ['Czarne płótno', 'headless Chrome', 'sprawdzić w zwykłej przeglądarce'],
+   ['Gracz nie może blokować po przeskoczeniu', 'facing nieaktualizowany', 'fighter.go, krok po pozycjach'],
+   ['Każdy DP to fireball albo każdy super to DP', 'kolejność tabeli motionów', 'input.go'],
+   ['Super nie wychodzi z trzymaną pięścią albo EX zastępuje super', 'krawędź wciśnięcia, zastępowanie ruchu po wydaniu metera', 'input.go, fighter.go'],
+   ['Od rundy 2 AI stoi', 'startRound gubi pole AI', 'round.go'],
+   ['Testy przechodzą, ale nic nie sprawdzają', 'roster nie załadowany w TestMain', 'main_test.go, tools/replay/main_test.go'],
+   ['Pomiar zbyt wolny, dziwne stalle', 'karta w tle, dwie karty w jednym oknie', 'dwa widoczne okna, ostrzeżenie w CSV'],
+   ['Połączenie zestawia się 3 s i dłużej', 'czekanie na iceGatheringState = complete', 'peer.ts'],
+   ['Strona przez https nie łączy się z ws://', 'schemat wpisany na sztywno', 'room.ts: location.protocol, serwer z -static'],
+   ], [56, 66, 48], font=7.2)
+
+H2('13.12 Zależności, wersje i CI')
+GO_REQ = re.search(r'require \((.*?)\)', (REPO / 'go.mod').read_text(), re.S).group(1)
+GO_DIRECT = re.findall(r'^\t(\S+) (v\S+)$', GO_REQ, re.M)
+PKG = json.loads((REPO / 'client/package.json').read_text())
+P(f"Go: {re.search(r'^go (\S+)', (REPO / 'go.mod').read_text(), re.M).group(1)}, cztery zależności bezpośrednie (D93), "
+  "reszta pośrednia i dopisuje ją go mod tidy. Klient: pnpm, wersje z package.json; pnpm install tworzy lockfile.")
+T([['Zależność', 'Wersja', 'Do czego']] +
+  [[n, v, {'github.com/coder/websocket': 'relay i kolejka przez WebSocket', 'github.com/golang-jwt/jwt/v5': 'tokeny sesji',
+           'github.com/jackc/pgx/v5': 'Postgres', 'golang.org/x/crypto': 'bcrypt haseł'}.get(n, '')] for n, v in GO_DIRECT] +
+  [[n, v, 'runtime klienta'] for n, v in PKG['dependencies'].items()] +
+  [[n, v, 'budowanie i testy'] for n, v in PKG['devDependencies'].items()],
+  [70, 30, 70], mono_cols=(0, 1))
+P('Skrypty klienta (package.json):')
+C('\n'.join(f'pnpm {k:<14} {v}' for k, v in PKG['scripts'].items()))
+P('CI (.github/workflows/ci.yml) rośnie razem z etapami. Kolejność kroków jest ważna: pnpm wasm przed vitest.')
+T([['Krok CI', 'Od etapu', 'Co pilnuje'],
+   ['go vet ./...', '1', 'błędy statyczne'],
+   ['zakaz floatów: grep float32|float64|"math" w ./sim/', '1', 'determinizm symulacji'],
+   ['go test ./... (z Postgresem jako usługą od etapu 9)', '1', 'testy bramkowe, rollback'],
+   ['tools/determinism.sh', '5', 'natywnie vs WASM na całym korpusie'],
+   ['node tools/bench.mjs', '5', 'regresja wydajności'],
+   ['tools/sprites.py i git diff arkuszy JSON', '5', 'tabela tagów zgodna z rosterem'],
+   ['pnpm install --frozen-lockfile, pnpm lint', '5', 'zależności i lint klienta'],
+   ['pnpm wasm, potem pnpm exec vitest run (BOT_SEEDS=3)', '5', 'testy klienta z prawdziwym WASM, bot-vs-bot od etapu 6'],
+   ['pnpm build', '5', 'bundle klienta'],
+   ], [80, 18, 72])
+
+H2('13.13 Lista kontrolna przed oddaniem kodu')
+B('CI na zielono na ostatnim commicie; go vet i zakaz floatów czyste.',
+  'Diff z referencją pusty dla botmatch.inputs i m0-10k.inputs; tools/determinism.sh zgodny na całym korpusie.',
+  'replay bot w porcie daje plik identyczny z referencją.',
+  'BOT_SEEDS=50 bot-vs-bot przechodzi (soak, raz).',
+  'Pięć trybów startuje z menu; mecz lokalny, AI, trening, online P2P i online przez relay sprawdzone w prawdziwej przeglądarce.',
+  'Jeden mecz ranked w dwóch zalogowanych oknach kończy się zmianą LP na ekranie wyniku (jeśli etap 9 nie został ucięty).',
+  'M-A powtórzone na końcowym kodzie; CSV, logi i liczby w repozytorium i w vaulcie.',
+  'Każda pozycja drabiny cięć, z której skorzystano, zapisana: w pracy trzeba powiedzieć, czego bronione repozytorium nie ma.',
+  'W repozytorium nie ma komentarzy ani tekstów skopiowanych z referencji (grep po charakterystycznych zdaniach), nie ma CLAUDE.md.',
+  'README z instrukcją uruchomienia (rozdział 14 tej dokumentacji jest punktem wyjścia).',
+  'Ta dokumentacja i prezentacja zaktualizowane tam, gdzie port różni się od referencji.')
+
+H2('13.14 Co z przepisywania trafia do pracy')
+T([['Rozdział pracy', 'Co z przepisywania'],
+   ['4. Projekt systemu', 'kontrakty z 13.4 jako granice między modułami; kolejność kroków Advance'],
+   ['5. Implementacja', 'wpisy w Implementation Log z przepisywania: błędy, które diff z referencją znalazł, i ile kosztowały; dziennik postępu (13.10)'],
+   ['6. Testy', 'diff z referencją jako metoda (porównanie z wyrocznią klatka w klatkę), bramka determinizmu, test poprawności rollbacku, soak bot-vs-bot'],
+   ['7. Wyniki i pomiary', 'M-A, M-B, M-C i sesja na dwóch komputerach z etapu 7, powtórzone M-A z końca'],
+   ['8. Podsumowanie', 'czego bronione repozytorium nie ma (drabina cięć) i dlaczego'],
+   ], [40, 130])
+
+H2('13.15 Co się kopiuje, a co zostaje')
+B('Kopiowane, nie przepisywane: data/*.json (muszą być identyczne bajt w bajt), testdata/*.inputs, client/public/ (sprite\'y, '
+  'dźwięki, fonty, stage.png), art/, tools/sprites.py, tools/sounds.py, Dockerfile, .dockerignore, compose.yaml, tools/dev.sh. '
+  'index.css to Twoja decyzja wobec warunku „minimalnego AI”: to pierwszy szczebel drabiny cięć.',
+  'Zostaje w referencji: ~5 500 linii testów, które sprawdzają to, co już pokrywa diff z referencją. Jeśli diff znajdzie błąd, '
+  'który przeszedł przez testy bramkowe, przenosi się test referencji dla tego zachowania.',
+  'docs/ (ta dokumentacja i prezentacja) opisuje referencję. Tam, gdzie przepisany kod się od niej różni, trzeba ją zaktualizować '
+  'przed obroną. CLAUDE.md i komentarze referencji też zostają.')
 
 # ==================================================================================================
 H1('14. Instalacja i uruchomienie')
@@ -1025,7 +1359,7 @@ B('M0–M3 gotowe w kodzie: symulacja, rollback, netcode, trening, AI, harness b
   'Zmierzone progi M0: krok p99 0,023 ms, rollback 8 klatek p99 0,540 ms, 10 001 identycznych checksumów, stałe 60 fps przy rollbacku.',
   'Otwarty punkt: RTT przez prawdziwą sieć między dwoma komputerami. Kod jest gotowy, potrzebny jest partner i tunel.',
   'Grafika: część inżynierska gotowa; w grze są placeholdery.',
-  'Pozostało: ręczne przepisanie, pomiary M-A, M-B, M-C i sesja na dwóch komputerach (na przepisanym kodzie), rysunki i tekst pracy. '
+  'Pozostało: ręczne przepisanie, pomiary M-A, M-B, M-C i sesja na dwóch komputerach (na przepisanym kodzie, zaraz po etapie 6, rozdział 13), rysunki i tekst pracy. '
   '<b>Kod do początku stycznia 2027, tekst do końca stycznia 2027.</b>')
 P('Źródłem prawdy o tym, co i dlaczego budować, jest vault Obsidian (/home/kyzelm/Obsidian/Universus/): Decision Log (D1–D131), '
   'dziennik implementacji (z niego powstaje rozdział 5 pracy), plan refaktoryzacji, Port Guide, tablica zadań, metodologia pomiarów '
@@ -1111,5 +1445,165 @@ DEC = [('D6', 'Symulacja w Go, kompilowana do WASM dla przeglądarki.'), ('D15',
        ('D130', 'Zderzenia pocisków z wytrzymałością.'), ('D131', 'Pociski w dwóch wymiarach z grawitacją.')]
 T([['Nr', 'Decyzja']] + [list(x) for x in DEC], [14, 156])
 P('Pełne uzasadnienia: vault, 00 Meta/Decision Log.md.')
+
+# ==================================================================================================
+# Port appendices: generated from the tree, so they cannot drift from the code they describe.
+PORT = [
+    ('1', [('go.mod', None, None, ''), ('sim/fix.go', None, None, ''), ('sim/rand.go', None, None, ''), ('sim/checksum.go', None, None, ''),
+           ('sim/projectile.go', 1, 24, 'tylko struktura'), ('sim/input.go', 1, 10, 'tylko InputHistory'), ('sim/state.go', 1, 195, 'Advance jako namiastka')]),
+    ('2', [('sim/input.go', None, None, '')]),
+    ('3', [('sim/character.go', None, None, ''), ('sim/resource.go', None, None, ''), ('sim/damage.go', None, None, ''),
+           ('sim/events.go', None, None, ''), ('sim/fighter.go', None, None, ''), ('sim/knockback.go', None, None, ''),
+           ('sim/throw.go', None, None, ''), ('sim/projectile.go', 25, None, ''), ('sim/round.go', None, None, ''),
+           ('sim/state.go', 196, None, 'bez gałęzi AI'), ('data/data.go', None, None, '')]),
+    ('4', [('sim/rollback.go', None, None, ''), ('sim/dump.go', None, None, ''), ('sim/replaylog/log.go', None, None, ''),
+           ('tools/replay/main.go', None, None, 'bez bot'), ('.github/workflows/ci.yml', None, None, 'rośnie z etapami')]),
+    ('5', [('sim/snapshot.go', None, None, ''), ('sim/wasm/main.go', None, None, ''), ('tools/wasm-load.mjs', None, None, ''),
+           ('tools/wasm-replay.mjs', None, None, ''), ('tools/determinism.sh', None, None, ''), ('tools/bench.mjs', None, None, ''),
+           ('client/package.json', None, None, ''), ('client/tsconfig.json', None, None, ''), ('client/tsconfig.app.json', None, None, ''),
+           ('client/tsconfig.node.json', None, None, ''), ('client/index.html', None, None, ''), ('client/vite.config.ts', None, None, ''),
+           ('client/.oxlintrc.json', None, None, ''), ('client/tests/setup.ts', None, None, ''),
+           ('client/src/flags.ts', None, None, ''), ('client/src/setup.ts', None, None, ''), ('client/src/main.tsx', None, None, ''),
+           ('client/src/sim/wasm.ts', None, None, ''), ('client/src/game/clock.ts', None, None, ''), ('client/src/game/input.ts', None, None, ''),
+           ('client/src/game/events.ts', None, None, ''), ('client/src/audio.ts', None, None, ''), ('client/src/game/sound.ts', None, None, ''),
+           ('client/src/game/sprites.ts', None, None, ''), ('client/src/game/draw.ts', None, None, ''), ('client/src/game/hud.ts', None, None, ''),
+           ('client/src/game/game.ts', None, None, 'w częściach: 5, 6, 8, 9')]),
+    ('6', [('client/src/net/packet.ts', None, None, ''), ('client/src/net/impair.ts', None, None, ''), ('client/src/game/stats.ts', None, None, ''),
+           ('client/src/game/bot.ts', None, None, ''), ('client/src/game/log.ts', None, None, ''), ('client/src/net/netplay.ts', None, None, ''),
+           ('client/src/net/peer.ts', None, None, ''), ('client/src/net/room.ts', None, None, ''), ('server/main.go', None, None, '')]),
+    ('7', [('client/src/game/sweep.ts', None, None, ''), ('client/src/game/Sweep.tsx', None, None, '')]),
+    ('8', [('sim/ai.go', None, None, ''), ('client/src/game/dummy.ts', None, None, ''), ('client/src/game/lab.ts', None, None, ''),
+           ('client/src/options.ts', None, None, ''), ('client/src/Options.tsx', None, None, ''), ('client/src/arcade.ts', None, None, ''),
+           ('client/src/Menu.tsx', None, None, ''), ('client/src/App.tsx', None, None, 'bez NetPanel')]),
+    ('9', [('server/migrate.go', None, None, ''), *[(str(p.relative_to(REPO)), None, None, '') for p in sorted((REPO / 'server/migrations').glob('*.sql'))],
+           ('server/users.go', None, None, ''), ('server/auth.go', None, None, ''), ('server/rating.go', None, None, ''),
+           ('server/queue.go', None, None, ''), ('server/match.go', None, None, ''), ('server/verify.go', None, None, ''),
+           ('server/unilateral.go', None, None, ''), ('client/src/net/account.ts', None, None, 'token() już w etapie 6'),
+           ('client/src/net/report.ts', None, None, ''), ('client/src/net/SignIn.tsx', None, None, ''),
+           ('client/src/net/NetPanel.tsx', None, None, ''), ('server/plausibility.go', None, None, 'ostatni')]),
+]
+GO_DECL = re.compile(r'^(?:func (?:\([^)]*\) )?(\w+)|type (\w+)|const (\w+)|var (\w+))', re.M)
+TS_DECL = re.compile(r'^(?:export )?(?:default )?(?:async )?(?:function\*? (\w+)|(?:const|let) (\w+)\s*[:=]|(?:interface|type|class|enum) (\w+))', re.M)
+
+
+def port_file(path, lo, hi):
+    lines = (REPO / path).read_text().splitlines()
+    part = '\n'.join(lines[(lo or 1) - 1:hi])
+    if path.endswith('.go'):
+        decls = [d for d in (next(g for g in m if g) for m in GO_DECL.findall(part)) if d != '_']
+        deps = sorted(set(re.findall(r'"universus/([\w/]+)"', part)))
+    elif re.search(r'\.(ts|tsx|mjs)$', path):
+        decls = [next(g for g in m if g) for m in TS_DECL.findall(part)]
+        deps = sorted({Path(d).name for d in re.findall(r"""from ['"](\.{1,2}/[^'"]+)['"]""", part)})
+    else:
+        decls, deps = [], []
+    return len(part.splitlines()), decls, deps
+
+
+H1('Dodatek C. Mapa plików do przepisania')
+P('Generowana z drzewa referencji przy każdym budowaniu dokumentu. Dla każdego etapu pliki są w kolejności przepisywania, z liczbą linii '
+  '(z komentarzami), importami z własnego projektu i deklaracjami najwyższego poziomu w kolejności z pliku. Deklaracje to mapa do '
+  'odhaczania: plik jest przepisany, gdy każda nazwa z listy istnieje w porcie. Zakresy linii (np. state.go 1–195) dzielą plik między etapy.')
+port_total = 0
+for stage, files in PORT:
+    rows, total = [], 0
+    for path, lo, hi, note in files:
+        n, decls, deps = port_file(path, lo, hi)
+        total += n
+        rng = f' {lo or 1}–{hi or ""}' if lo or hi else ''
+        name = path + rng + (f'<br/><i>{note}</i>' if note else '')
+        rows.append([name, str(n), ', '.join(deps) or '—', ', '.join(decls) or '—'])
+    port_total += total
+    H2(f'C.{stage} Etap {stage}: {dict((s, z) for s, z, *_ in stages)[stage]} ({total} linii w plikach)')
+    T([['Plik', 'Linie', 'Importuje', 'Deklaracje w kolejności']] + rows, [42, 11, 30, 87], mono_cols=(3,), font=7)
+P(f'Razem we wszystkich plikach: <b>{port_total} linii</b>. Suma z 13.5 jest szacunkiem: tam game.ts, account.ts i App.tsx są '
+  'podzielone między etapy i doliczony jest tymczasowy App.tsx z etapu 5, a tu każdy plik liczy się raz, w całości.')
+
+GATE_GO = [
+    ('1', ['TestFromIntToInt', 'TestToIntFloorsNegatives', 'TestMul', 'TestMulCommutes', 'TestDiv', 'TestDivThenToIntFloors', 'TestMulDivRoundTrip',
+           'TestAbs', 'TestMulHoldsFullInt32Range', 'TestFixDecodesDocumentedConstants'], 'arytmetyka 16.16: konwersje, zaokrąglanie w dół ujemnych, Mul i Div przez int64, pełny zakres int32, stałe z JSON'),
+    ('1', ['TestFNV1aMatchesKnownVectors'], 'FNV-1a daje znane wartości wektorów testowych'),
+    ('1', ['TestSaveLoadReplayReproducesChecksum'], 'kopia stanu i powtórka od niej dają ten sam checksum'),
+    ('1', ['TestGameStateIsFlatAndFixedSize'], 'w stanie nie ma wskaźników, slice\'ów ani map, rozmiar jest stały'),
+    ('1', ['TestGameStateHasNoImplicitPadding'], 'refleksją: brak niejawnego paddingu i floatów ukrytych za aliasem typu'),
+    ('2', ['TestMotionsAreRecognised'], 'każdy motion z tabeli jest rozpoznawany'),
+    ('2', ['TestDPBeatsQCF'], 'DP ma pierwszeństwo przed QCF'),
+    ('2', ['TestSuperMotionBeatsDP'], '236236 jest skanowane przed DP'),
+    ('2', ['TestInputHistoryRollsBack'], 'historia wejść jest w stanie i cofa się razem z nim'),
+    ('3', ['TestScalingFollowsTheTable', 'TestMinimumDamageHoldsUnderTheScaling', 'TestCounterBonusIsAppliedAfterTheFloor'], 'kolejność obrażeń: skalowanie, minimum, counter po minimum'),
+    ('3', ['TestBoxOverlapEdges'], 'przypadki brzegowe nakładania się prostokątów'),
+    ('3', ['TestBoxMirrorsWithFacing'], 'box odbija się zgodnie z kierunkiem postaci'),
+    ('3', ['TestTradeDoesNotDependOnPlayerOrder'], 'wymiana ciosów daje ten sam wynik niezależnie od kolejności graczy'),
+    ('3', ['TestEqualFireballsCancel'], 'pociski o równej wytrzymałości się znoszą (D130)'),
+    ('3', ['TestALobbedProjectileArcsIntoTheFloor'], 'pocisk z grawitacją leci łukiem i znika na podłodze (D131)'),
+    ('3', ['TestEmbeddedRosterLoads'], 'wbudowany roster się ładuje'),
+    ('3', ['TestCoupledJumpConstantsAreChecked'], 'loader sprawdza powiązane stałe skoku (D69)'),
+    ('3', ['TestUnknownKeyIsRefused'], 'nieznany klucz w JSON jest odrzucany'),
+    ('4', ['TestRollbackReplayMatchesStraightRun'], 'test poprawności rollbacku: głębokości 1–8 dają ten sam checksum co bieg prosty'),
+    ('4', ['TestAdjustReplaysTheCorrectedInput', 'TestAdjustRejectsOutsideTheWindow'], 'korekta wejścia w oknie jest odtwarzana, poza oknem odrzucana'),
+    ('4', ['BenchmarkAdvance', 'BenchmarkAdvanceWithRollback8'], 'koszt kroku i klatki z rollbackiem 8 (natywnie)'),
+    ('4', ['TestReplayingAFrameDoesNotRepeatItsEvents'], 'powtórzenie klatki w rollbacku nie odpala zdarzeń drugi raz'),
+    ('4', ['TestTheByteLayoutIsTheDocumentedOne'], 'nagłówek logu ma dokładnie udokumentowany układ bajtów'),
+    ('5', ['TestSnapshotLayout'], 'offsety RenderSnapshot zgodne z dokumentacją'),
+    ('6', ['TestPairAndForward'], 'serwer łączy dwóch w pokoju i przekazuje bajty'),
+    ('8', ['TestAnAIMatchIsReproducible'], 'mecz z AI jest powtarzalny'),
+    ('8', ['TestAIDecisionsRollBack'], 'decyzje AI są w stanie i cofają się z nim'),
+    ('9', ['TestMigrationsApplyAndAreNotAppliedTwice'], 'migracje stosują się raz'),
+    ('9', ['TestRegisterThenLogIn'], 'rejestracja i logowanie'),
+    ('9', ['TestTwoInAQueueArePairedAtOnce'], 'dwóch w kolejce dostaje mecz od razu'),
+    ('9', ['TestARankedResultMovesBothRatings'], 'wynik ranked zmienia LP obu graczy'),
+    ('9', ['TestADisagreementVoidsTheMatchAndFlagsBoth'], 'niezgodne raporty unieważniają mecz i flagują obu'),
+    ('9', ['TestAnHonestMatchSurvivesVerification'], 'uczciwy mecz przechodzi ponowną symulację'),
+    ('9', ['TestAMatchThatFailsResimulationIsReversed'], 'mecz, który nie przechodzi symulacji, zostaje cofnięty'),
+    ('9', ['TestALoneSubmissionWaitsBeforeItCounts'], 'pojedynczy raport czeka na karencję'),
+    ('9', ['TestATamperedChecksumIsCaughtAtTheFrameItHappened'], 'podmieniony checksum wykryty w klatce, w której go zmieniono'),
+    ('9', ['TestHistoryAndReplaysBelongToThePlayers'], 'historia i powtórki widoczne tylko dla graczy meczu (D129)'),
+    ('9', ['TestAMacroIsCaught'], 'check 3: makro wykryte (tylko z plausibility.go)'),
+]
+GATE_TS = [
+    ('5', 'client/src/game/input.test.ts', ['SOCD'], 'SOCD: lewo+prawo = neutral, góra wygrywa, wszystkie kombinacje, także między urządzeniami'),
+    ('5', 'client/src/game/events.test.ts', ['a predicted frame fires only once'], 'przewidziana klatka odpala efekt dopiero po potwierdzeniu, raz'),
+    ('6', 'client/src/net/packet.test.ts', None, 'kodowanie i dekodowanie pakietów'),
+    ('6', 'client/src/net/impair.test.ts', None, 'opóźnienie, jitter i utrata z ziarnem'),
+    ('6', 'client/src/net/botmatch.test.ts', None, 'dwa boty, dwa prawdziwe WASM, zła sieć, brak desyncu'),
+    ('6', 'client/src/net/netplay.test.ts', ['a wrong prediction rolls back once', 'stalls rather than outrunning', 'two ends running the same inputs',
+                                              'one bad frame on one end', 'a checksum for an unsettled frame', 'checkpoints go out only'],
+     'rollback po błędnej predykcji, stall zamiast wyjścia poza okno, wymiana checksumów'),
+    ('7', 'client/src/game/sweep.test.ts', None, 'harness M-A'),
+    ('8', 'client/src/options.test.ts', None, 'opcje i klawisze'),
+]
+
+
+def go_test_lines(name):
+    for f in list(REPO.glob('sim/**/*_test.go')) + list(REPO.glob('data/*_test.go')) + list(REPO.glob('server/*_test.go')):
+        lines = f.read_text().splitlines()
+        for i, l in enumerate(lines):
+            if l.startswith(f'func {name}('):
+                j = next(k for k in range(i, len(lines)) if lines[k] == '}')
+                return str(f.relative_to(REPO)), j - i + 1
+    return '<b>BRAK</b>', 0
+
+
+H1('Dodatek D. Katalog testów bramkowych')
+P('Generowany z kodu: plik i liczba linii każdego testu odczytane z referencji, opis po polsku. Test przepisuje się razem z pomocnikami, '
+  'które wywołuje (zwykle na górze tego samego pliku), a nie cały plik testów. „BRAK” oznacza, że test zmienił nazwę w referencji i '
+  'ten dokument trzeba poprawić.')
+rows, gate_go_total = [], 0
+for stage, names, desc in GATE_GO:
+    found = [go_test_lines(n) for n in names]
+    n = sum(c for _, c in found)
+    gate_go_total += n
+    rows.append([stage, '<br/>'.join(names), found[0][0], str(n), desc])
+T([['Etap', 'Test', 'Plik', 'Linie', 'Co dowodzi']] + rows, [11, 57, 38, 10, 54], mono_cols=(1, 2), font=6.8)
+P(f'Testy Go razem: <b>{gate_go_total} linii</b>, bez pomocników i bez main_test.go (fikstura etapu 3, '
+  f'{len((REPO / "sim/main_test.go").read_text().splitlines())} linii, przepisywana w całości).')
+H2('D.1 Testy klienta (vitest)')
+rows = []
+for stage, path, titles, desc in GATE_TS:
+    src = (REPO / path).read_text()
+    alln = re.findall(r'''^\s*(?:test|it)\(['"`](.+?)['"`],''', src, re.M)
+    picked = alln if titles is None else [t for t in alln if any(t.startswith(x) or x in t for x in titles)]
+    rows.append([stage, path.replace('client/', ''), f'{len(picked)} z {len(alln)}', desc])
+T([['Etap', 'Plik', 'Testy', 'Co dowodzi']] + rows, [10, 52, 18, 90], mono_cols=(1,), font=7.4)
 
 Doc(sys.argv[2]).multiBuild(story)
