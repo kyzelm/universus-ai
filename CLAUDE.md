@@ -154,7 +154,7 @@ results chapter and they are painful to retrofit.
 AI, bot-vs-bot harness, and the whole backend spine: auth, Postgres with embedded migrations, ranked
 and casual queues, match results, the ladder, disconnect handling, verification by re-simulation,
 all three anti-cheat checks, match history with replays, menus, character select, options and a
-result screen. Decision Log runs to **D135**.
+result screen. Decision Log runs to **D136**.
 
 What the refactor changed, so old notes and old habits do not bring it back:
 
@@ -217,7 +217,7 @@ Art pipeline, unchanged by the refactor:
   tag, so a half-drawn sheet still loads. Frame durations become sim frames. Canvas size comes from
   the export and the feet from a slice named `origin` (D117). Every character in `data/characters/`
   gets a sheet (D118). Stages are `art/stages/<name>.png`, 1280×450, floor line at y=380; a drawn
-  one replaces the placeholder of its name, a new name joins the options list (D135). Rerun the
+  one replaces the placeholder of its name, a new name joins the stage select (D136). Rerun the
   generator after every export.
 
 Placeholder art throughout; art never blocks engineering. The box overlay is off outside training

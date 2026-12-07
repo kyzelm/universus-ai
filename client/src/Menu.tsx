@@ -7,6 +7,7 @@ import {account, matchHistory, replayLog, type PlayedMatch} from './net/account'
 import {keyName, options, type Action} from './options'
 import Options from './Options'
 import {MODES, type Mode, type RunSetup} from './setup'
+import {STAGES} from './stages'
 
 const MODE_LABELS: Record<Mode, string> = {
   local: 'local versus',
@@ -117,14 +118,19 @@ interface SelectProps {
 
 /**
  * Two seats, one grid. Local versus picks side by side; AI and training pick seat 1, then seat 2; online
- * picks only this player's fighter, and the opponent's is shown once a match is found.
+ * picks only this player's fighter, and the opponent's is shown once a match is found. Offline a stage
+ * is picked once both seats lock; online the game draws one at random (D136).
  */
 function Select({mode, roster, scale, onStart, onBack}: SelectProps) {
   const [cursors, setCursors] = useState<[number, number]>([0, Math.min(1, roster.length - 1)])
   const [locked, setLocked] = useState<[boolean, boolean]>([false, false])
   const solo = mode !== 'local'
   const online = mode === 'online'
-  const done = locked[0] && (online || locked[1])
+  const [stageAt, setStageAt] = useState(0)
+  const [stageLocked, setStageLocked] = useState(false)
+  const seated = locked[0] && (online || locked[1])
+  const picking = seated && !online && !stageLocked
+  const done = seated && (online || stageLocked)
   const seat2 = mode === 'training' ? 'dummy' : mode === 'ai' ? 'cpu' : online ? 'opponent' : '2P'
 
   useEffect(() => {
@@ -132,10 +138,11 @@ function Select({mode, roster, scale, onStart, onBack}: SelectProps) {
     const mine = roster[cursors[0]].index
     // Online the second seat is a placeholder until the room seats the opponent's own pick.
     const chars: [number, number] = [mine, online ? mine : roster[cursors[1]].index]
-    const t = setTimeout(() => onStart({mode, chars}), VS_MS)
+    const stage = online ? undefined : STAGES[stageAt]
+    const t = setTimeout(() => onStart({mode, chars, stage}), VS_MS)
     return () => clearTimeout(t)
     // Nothing else changes once both seats lock, so these never restart the timer.
-  }, [done, mode, online, roster, cursors, onStart])
+  }, [done, mode, online, roster, cursors, stageAt, onStart])
 
   function act(seat: number, a: SelectAction) {
     if (done) return
@@ -146,6 +153,14 @@ function Select({mode, roster, scale, onStart, onBack}: SelectProps) {
       if (undo >= 0) return setLocked((l) => (undo === 0 ? [false, l[1]] : [l[0], false]))
       if (!locked[0] && !locked[1]) onBack()
       return
+    }
+    if (picking) {
+      if (a === 'ok') {
+        play('confirm')
+        return setStageLocked(true)
+      }
+      play('select')
+      return setStageAt((i) => (i + (a === 'right' ? 1 : -1) + STAGES.length) % STAGES.length)
     }
     if (locked[seat]) return
     if (a === 'ok') {
@@ -213,31 +228,38 @@ function Select({mode, roster, scale, onStart, onBack}: SelectProps) {
         </div>
       ))}
 
-      <div className="grid">
-        {roster.map((c, i) => (
-          <button key={c.index} type="button" aria-label={c.name} onClick={() => pick(i)}>
-            <Icon name={c.name.toLowerCase()} />
-            {[0, 1].map(
-              (seat) =>
-                shown[seat] &&
-                cursors[seat] === i && (
-                  <i
-                    key={seat}
-                    className={`cur cur${seat} ${locked[seat] ? 'locked' : ''}`}
-                    data-tag={seat === 0 ? '1P' : '2P'}
-                  />
-                ),
-            )}
-          </button>
-        ))}
-      </div>
+      {seated && !online ? (
+        <button type="button" className={`stagepick ${stageLocked ? 'locked' : ''}`} onClick={() => act(0, 'ok')}>
+          <img src={`/stages/${STAGES[stageAt]}.png`} alt="" />
+          <b>‹ {STAGES[stageAt]} ›</b>
+        </button>
+      ) : (
+        <div className="grid">
+          {roster.map((c, i) => (
+            <button key={c.index} type="button" aria-label={c.name} onClick={() => pick(i)}>
+              <Icon name={c.name.toLowerCase()} />
+              {[0, 1].map(
+                (seat) =>
+                  shown[seat] &&
+                  cursors[seat] === i && (
+                    <i
+                      key={seat}
+                      className={`cur cur${seat} ${locked[seat] ? 'locked' : ''}`}
+                      data-tag={seat === 0 ? '1P' : '2P'}
+                    />
+                  ),
+              )}
+            </button>
+          ))}
+        </div>
+      )}
 
       {done && <p className="vs">VS</p>}
 
       <button type="button" className="back" onClick={() => act(locked[1] ? 1 : 0, 'back')}>
         back
       </button>
-      <p className="blurb">punch select · kick back</p>
+      <p className="blurb">{picking ? '←→ stage · punch select · kick back' : 'punch select · kick back'}</p>
     </div>
   )
 }

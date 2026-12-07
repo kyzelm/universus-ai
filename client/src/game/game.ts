@@ -14,9 +14,9 @@ import {createDummy, type DummyMode} from './dummy'
 import {announcement, averageDepth, costByDepth, costHud, localHud, netHud} from './hud'
 import {createInput} from './input'
 import {loadSheet} from './sprites'
-import {options} from '../options'
 import {advantageText, createLab} from './lab'
 import {createSamples} from './stats'
+import {STAGES} from '../stages'
 
 /** The loop: input, the fixed step, netplay, and what gets reported. */
 
@@ -79,6 +79,8 @@ export interface GameOptions {
   training?: boolean
   ai?: boolean
   chars?: [number, number]
+  /** The backdrop's name, one of STAGES; random when absent. */
+  stage?: string
   showBoxes?: boolean
   /** Draws the HUD text and the rollback strip. */
   debug?: boolean
@@ -118,7 +120,8 @@ export async function startGame(parent: HTMLElement, o: GameOptions = {}): Promi
   sizer.observe(app.canvas)
 
   // The stage is view-only: one picture behind the fighters, never in GameState.
-  const stage: Texture = await Assets.load(`/stages/${options.stage}.png`)
+  const stageName = o.stage ?? STAGES[Math.floor(Math.random() * STAGES.length)]
+  const stage: Texture = await Assets.load(`/stages/${stageName}.png`)
   const scene = createScene(app, sheets, chars, stage, showBoxes, training, debug)
   const lab = training ? createLab() : null
   const dummy = training ? createDummy() : null

@@ -9,6 +9,8 @@ export interface RunSetup {
   /** In mode `ai`, seat 2 is the scripted opponent. */
   mode: Mode
   chars: [number, number]
+  /** The backdrop picked at character select; a run without one gets a random stage. */
+  stage?: string
   /** Input pairs from a saved log, when the run is a replay of one. */
   replay?: number[]
 }

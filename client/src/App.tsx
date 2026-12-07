@@ -251,7 +251,7 @@ export default function App() {
     window.addEventListener('keydown', onKey)
 
     void startGame(host.current!, {
-      bot, training, ai, chars, showBoxes,
+      bot, training, ai, chars, showBoxes, stage: setup.stage,
       // The lab reads its numbers off the HUD; a match shows it only when asked.
       debug: training || flags.debug,
       hold: setup.mode === 'online',

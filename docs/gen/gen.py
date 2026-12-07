@@ -151,7 +151,7 @@ P('Przeglądarkowa bijatyka 2D z deterministyczną symulacją i rollback netcode
 story.append(Spacer(1, 30 * mm))
 P('Co robi każda część kodu, dlaczego istnieje, jak wygląda w bajtach, jak ją zmierzyć, przepisać i uruchomić.', small)
 story.append(Spacer(1, 4 * mm))
-P('Stan repozytorium: 7 grudnia 2026 (Decision Log do D135)', small)
+P('Stan repozytorium: 7 grudnia 2026 (Decision Log do D136)', small)
 
 story.append(PageBreak())
 P('Spis treści', ParagraphStyle('toch', parent=h1))
@@ -658,8 +658,8 @@ P('Klient to aplikacja Vite. src/main.tsx wybiera stronę: zwykle App, a dla ?sw
 T([['Plik', 'Co robi', 'Dlaczego'],
    ['main.tsx', 'Wybiera App albo stronę pomiarową Sweep.', 'Pomiar M-A sam steruje symulacją.'],
    ['App.tsx', 'Uruchamia przebieg gry według ustawień, zapisuje log wejść, nakładki nad meczem: menu Esc, lobby online, ekran wyniku, splash.', 'Spina menu, grę i sieć w jeden przebieg.'],
-   ['Menu.tsx', 'Strony ekranu arcade: tytuł (tryby, replay z pliku, historia, sterowanie, opcje), wybór postaci z przypisaniami obu miejsc (online tylko własne miejsce, przeciwnik jako ?), ekran VS, historia meczów, lista ruchów jednej postaci (w pauzie tylko postaci z meczu).', 'Tryb i para postaci to jedyne decyzje potrzebne do startu.'],
-   ['Options.tsx, options.ts', 'Głośność efektów i muzyki, scena (D135) oraz klawisze obu graczy (11 akcji), w localStorage pod kluczem universus.options, z walidacją pola po polu (D127).', 'Ustawienia rozwiązują się przed bitfieldem.'],
+   ['Menu.tsx', 'Strony ekranu arcade: tytuł (tryby, replay z pliku, historia, sterowanie, opcje), wybór postaci z przypisaniami obu miejsc (online tylko własne miejsce, przeciwnik jako ?), wybór sceny offline (D136), ekran VS, historia meczów, lista ruchów jednej postaci (w pauzie tylko postaci z meczu).', 'Tryb i para postaci to jedyne decyzje potrzebne do startu.'],
+   ['Options.tsx, options.ts', 'Głośność efektów i muzyki oraz klawisze obu graczy (11 akcji), w localStorage pod kluczem universus.options, z walidacją pola po polu (D127).', 'Ustawienia rozwiązują się przed bitfieldem.'],
    ['flags.ts', 'Wszystkie parametry URL, czytane raz.', 'Jedno miejsce zamiast parsowania po całym kodzie.'],
    ['setup.ts', 'Tryby (local, ai, training, online) i ustawienia przebiegu z URL.', 'Każdy przebieg da się opisać linkiem.'],
    ['arcade.ts', 'Rozdzielczość ekranu arcade, skalowanie do okna, nawigacja strzałkami po siatce, kursor menu zostaje na ostatniej pozycji po utracie fokusu, który wraca przy pierwszym klawiszu, ukrywanie bezczynnego kursora myszy.', 'Menu i mecz mają ten sam letterbox.'],
@@ -1561,7 +1561,7 @@ B('Rysuj w Aseprite. Tag animacji = id ruchu albo nazwa stanu symulacji (D113).'
   'client/public/sprites/. Rozmiar płótna wynika z eksportu; placeholder ma 192×160 ze stopami w (64, 152).',
   'Czasy trwania klatek z Aseprite stają się klatkami symulacji, więc suma powinna odpowiadać długości ruchu (Su + Ac + Re z rozdziału 6).',
   'Tło sceny to art/stages/&lt;nazwa&gt;.png, 1280×450, linia podłogi na y=380. Narysowana scena zastępuje placeholder o tej samej nazwie, '
-  'nowa nazwa dochodzi do listy w opcjach (D135).',
+  'nowa nazwa dochodzi do wyboru sceny po wyborze postaci (D136).',
   'Uruchom tools/sprites.py. Narysowane tagi zastępują placeholdery jeden po drugim.')
 H2('15.4 Dodanie dźwięku')
 B('Nazwy dźwięków są w client/public/sounds/README.txt: hit, block, throw, super, fireball, swing, jump, land, knockdown, ko, fight, '
@@ -1668,7 +1668,7 @@ DEC = [('D6', 'Symulacja w Go, kompilowana do WASM dla przeglądarki.'), ('D15',
        ('D128', 'Loader dekoduje JSON prosto do struktur sim.'), ('D129', 'Historia i powtórki z danych weryfikacji, bez nowej tabeli.'),
        ('D130', 'Zderzenia pocisków z wytrzymałością.'), ('D131', 'Pociski w dwóch wymiarach z grawitacją.'),
        ('D132', 'Online każdy wybiera własną postać; host sadza obie.'), ('D133', 'Kod tylko dla testów żyje w testach.'),
-       ('D134', 'Ekran 320 jednostek, widok przybliża.'), ('D135', 'Kilka scen do wyboru w opcjach, tylko w widoku.')]
+       ('D134', 'Ekran 320 jednostek, widok przybliża.'), ('D135', 'Kilka scen jako tła, tylko w widoku.'), ('D136', 'Scena wybierana po wyborze postaci offline, losowa online.')]
 T([['Nr', 'Decyzja']] + [list(x) for x in DEC], [14, 156])
 P('Pełne uzasadnienia: vault, 00 Meta/Decision Log.md.')
 
