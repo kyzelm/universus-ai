@@ -22,7 +22,7 @@ import type {Sheet} from './sprites'
 export const VIEW_W = 800
 export const VIEW_H = 450
 
-/** Pixels per sim unit at full zoom-out: the 400-unit screen fills the view. */
+/** Pixels per sim unit at zoom 1, where the view spans 400 units; a narrower screen zooms in. */
 const SCALE = 2
 const GROUND_PX = 380
 
@@ -30,7 +30,8 @@ const GROUND_PX = 380
  * Zoom is framing, not gameplay: the sim's camera (and the screen-edge walls that cap separation)
  * always use the full screen width.
  */
-const ZOOM_CLOSE_HALF = 160
+/** The closest framing, as a fraction of the screen's half-width. */
+const ZOOM_CLOSE = 0.8
 const ZOOM_START = 240
 const ZOOM_FULL = 80
 /** Fraction of the gap to the target half-width closed per displayed frame. */
@@ -199,9 +200,9 @@ export function createScene(
       const [a, b] = snap.players
       const gap = Math.abs(a.x - b.x)
       const t = Math.min(1, Math.max(0, (ZOOM_START - gap) / (ZOOM_START - ZOOM_FULL)))
-      const target = screenHalf + (ZOOM_CLOSE_HALF - screenHalf) * t * t * (3 - 2 * t)
+      const target = screenHalf * (1 + (ZOOM_CLOSE - 1) * t * t * (3 - 2 * t))
       camHalf += (target - camHalf) * ZOOM_SMOOTH
-      const zoom = screenHalf / camHalf
+      const zoom = VIEW_W / (2 * SCALE * camHalf)
       const centre = frame(snap.camX, Math.min(a.x, b.x), Math.max(a.x, b.x), camHalf, stageHalf)
       world.scale.set(zoom)
       // Pinned at the ground line, so zooming grows the fighters upward.

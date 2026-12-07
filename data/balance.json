@@ -15,7 +15,7 @@
   "throwTechPush": 24,
 
   "stageHalfWidth": 320,
-  "cameraHalfWidth": 200,
+  "cameraHalfWidth": 160,
   "cameraMargin": 60,
 
   "knockdownFrames": 40,
