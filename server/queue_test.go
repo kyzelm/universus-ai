@@ -188,3 +188,10 @@ func waitFor(t *testing.T, done func() bool) {
 }
 
 var _ = httptest.NewServer
+
+// size is how many are waiting in a mode.
+func (m *matchmaker) size(mode string) int {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	return len(m.modes[mode])
+}

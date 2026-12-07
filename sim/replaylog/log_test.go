@@ -66,7 +66,7 @@ func TestTheByteLayoutIsTheDocumentedOne(t *testing.T) {
 			t.Errorf("byte %d is %d, want %d", i, b[i], want)
 		}
 	}
-	if u32(b[12:]) != 0x01020304 {
+	if le.Uint32(b[12:]) != 0x01020304 {
 		t.Errorf("the data version is not at offset 12")
 	}
 	if b[HeaderSize] != 0x01 || b[HeaderSize+1] != 0x02 {

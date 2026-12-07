@@ -5,7 +5,6 @@ package main
 import (
 	"bytes"
 	"context"
-	"encoding/base64"
 	"errors"
 	"log"
 	"net/http"
@@ -33,11 +32,12 @@ type outcome struct {
 	RollbackAvg float64 `json:"rollbackAvg"`
 }
 
-// result is the upload body: the outcome plus the replay log and checksums in base64.
+// result is the upload body: the outcome plus the replay log and checksums, base64 on the wire,
+// which is how encoding/json reads a []byte.
 type result struct {
 	outcome
-	InputLog  string `json:"inputLog"`
-	Checksums string `json:"checksums"`
+	InputLog  []byte `json:"inputLog"`
+	Checksums []byte `json:"checksums"`
 }
 
 // submission is one client's upload as stored.
@@ -78,9 +78,7 @@ func (m matchStore) byID(ctx context.Context, id int64) (matchRow, error) {
 
 var (
 	errNoMatch     = errors.New("no such match")
-	errNotYours    = errors.New("not a player in that match")
 	errAlreadySent = errors.New("already submitted")
-	errSettled     = errors.New("that match is already settled")
 )
 
 // record stores one player's upload and returns the other player's, or nil when theirs has not
@@ -393,7 +391,8 @@ func (a *auth) submitResult(w http.ResponseWriter, r *http.Request, u User) {
 	}
 
 	var in result
-	if !readBigJSON(w, r, &in) {
+	// An upload carries an input log, three orders of magnitude more than a set of credentials.
+	if !decodeBody(w, r, &in, maxUpload) {
 		return
 	}
 	s, err := in.decode()
@@ -464,16 +463,14 @@ func (in result) decode() (submission, error) {
 	if in.EndFrame <= 0 {
 		return submission{}, errors.New("endFrame must be positive")
 	}
-	inputLog, err := base64.StdEncoding.DecodeString(in.InputLog)
-	if err != nil || len(inputLog) == 0 {
-		return submission{}, errors.New("inputLog must be base64 and not empty")
+	if len(in.InputLog) == 0 {
+		return submission{}, errors.New("inputLog must not be empty")
 	}
-	checksums, err := base64.StdEncoding.DecodeString(in.Checksums)
-	if err != nil || len(checksums)%4 != 0 {
-		return submission{}, errors.New("checksums must be base64 uint32s")
+	if len(in.Checksums)%4 != 0 {
+		return submission{}, errors.New("checksums must be whole uint32s")
 	}
 	if in.Transport != "" && in.Transport != "p2p" && in.Transport != "relay" {
 		return submission{}, errors.New("transport must be p2p or relay")
 	}
-	return submission{in.outcome, inputLog, checksums}, nil
+	return submission{in.outcome, in.InputLog, in.Checksums}, nil
 }

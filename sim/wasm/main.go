@@ -12,7 +12,8 @@ import (
 )
 
 var (
-	session = sim.NewSession()
+	// Made in main, once the roster is loaded.
+	session sim.Session
 	snap    [sim.SnapshotSize]byte
 
 	// The scripted opponent played as a device, per seat, for the bot-vs-bot harness.

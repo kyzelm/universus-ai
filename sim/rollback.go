@@ -64,17 +64,3 @@ func (s *Session) Rewind(frame uint32) bool {
 	s.state = s.ring[frame%ringSize] // the rewind is one struct assignment
 	return true
 }
-
-// Adjust is the single-frame case.
-func (s *Session) Adjust(frame uint32, in [2]uint16) bool {
-	now := s.state.Frame
-	if !s.Rewind(frame) {
-		return false
-	}
-	s.inputs[frame%ringSize] = in
-
-	for s.state.Frame < now {
-		s.Advance(s.inputs[s.state.Frame%ringSize])
-	}
-	return true
-}

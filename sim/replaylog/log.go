@@ -2,6 +2,7 @@
 package replaylog
 
 import (
+	"encoding/binary"
 	"fmt"
 
 	"universus/sim"
@@ -24,23 +25,7 @@ type Log struct {
 	Inputs      [][2]uint16
 }
 
-func u16(b []byte) uint16 { return uint16(b[0]) | uint16(b[1])<<8 }
-
-func u32(b []byte) uint32 {
-	return uint32(b[0]) | uint32(b[1])<<8 | uint32(b[2])<<16 | uint32(b[3])<<24
-}
-
-func putU16(b []byte, v uint16) {
-	b[0] = byte(v)
-	b[1] = byte(v >> 8)
-}
-
-func putU32(b []byte, v uint32) {
-	b[0] = byte(v)
-	b[1] = byte(v >> 8)
-	b[2] = byte(v >> 16)
-	b[3] = byte(v >> 24)
-}
+var le = binary.LittleEndian
 
 // Encode packs a log.
 func Encode(setup sim.Setup, dataVersion uint32, inputs [][2]uint16) []byte {
@@ -56,11 +41,11 @@ func Encode(setup sim.Setup, dataVersion uint32, inputs [][2]uint16) []byte {
 	b[7] = byte(setup.Chars[0])
 	b[8] = byte(setup.Chars[1])
 	// b[9:12] stay zero: reserved, and a reader checks the size that covers them.
-	putU32(b[12:], dataVersion)
+	le.PutUint32(b[12:], dataVersion)
 
 	for f, p := range inputs {
-		putU16(b[HeaderSize+f*4:], p[0])
-		putU16(b[HeaderSize+f*4+2:], p[1])
+		le.PutUint16(b[HeaderSize+f*4:], p[0])
+		le.PutUint16(b[HeaderSize+f*4+2:], p[1])
 	}
 	return b
 }
@@ -88,7 +73,7 @@ func Decode(name string, b []byte) (Log, error) {
 			AI:       b[6] != 0,
 			Chars:    [2]int32{int32(b[7]), int32(b[8])},
 		},
-		DataVersion: u32(b[12:]),
+		DataVersion: le.Uint32(b[12:]),
 	}
 	for _, c := range log.Setup.Chars {
 		if c < 0 || c >= sim.NumCharacters() {
@@ -98,7 +83,7 @@ func Decode(name string, b []byte) (Log, error) {
 
 	log.Inputs = make([][2]uint16, len(body)/4)
 	for f := range log.Inputs {
-		log.Inputs[f] = [2]uint16{u16(body[f*4:]), u16(body[f*4+2:])}
+		log.Inputs[f] = [2]uint16{le.Uint16(body[f*4:]), le.Uint16(body[f*4+2:])}
 	}
 	return log, nil
 }

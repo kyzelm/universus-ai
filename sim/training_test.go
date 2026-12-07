@@ -5,7 +5,7 @@ import "testing"
 // Training mode (03 Game Design/Game Modes.md, D41).
 
 func TestTrainingStopsTheClockAndTheRound(t *testing.T) {
-	s := NewTraining()
+	s := NewStateOf(Setup{Training: true})
 	timer := s.Timer
 
 	// Empty a health bar and run well past the point a round would end.
@@ -27,7 +27,7 @@ func TestTrainingStopsTheClockAndTheRound(t *testing.T) {
 
 // Off by default, and the flag is in the state, so the checksum covers it.
 func TestTrainingIsOffByDefaultAndCoveredByTheChecksum(t *testing.T) {
-	normal, lab := New(), NewTraining()
+	normal, lab := New(), NewStateOf(Setup{Training: true})
 	if normal.Training != 0 {
 		t.Error("an ordinary match started in training mode")
 	}

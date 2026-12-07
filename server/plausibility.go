@@ -40,12 +40,8 @@ const (
 	macroDistinct = 3
 )
 
-// The input bits this file reads.
-const (
-	inLeft     = 1 << 2
-	inRight    = 1 << 3
-	attackBits = 0b111_0111_0000 // the six attack buttons, bits 4-6 and 8-10
-)
+// The six attack buttons.
+const attackBits = sim.InLP | sim.InMP | sim.InHP | sim.InLK | sim.InMK | sim.InHK
 
 // plausibility replays the log and reports what looks inhuman.
 func plausibility(parsed replaylog.Log) []anomaly {
@@ -115,11 +111,9 @@ func replayAnomalies(parsed replaylog.Log) []anomaly {
 	var reactions [2][]int
 	var offsets [2][]int
 	// Frame the opponent's current attack started, and whether this seat has already answered it.
-	var pending [2]int
+	pending := [2]int{-1, -1}
+	actionableSince := [2]int{-1, -1}
 	var wasActionable, wasBlocking [2]bool
-	var actionableSince [2]int
-	pending = [2]int{-1, -1}
-	actionableSince = [2]int{-1, -1}
 
 	for f, in := range parsed.Inputs {
 		before := *s.State()
@@ -191,9 +185,9 @@ func replayAnomalies(parsed replaylog.Log) []anomaly {
 // holdingAway is what blocking is.
 func holdingAway(bits uint16, facing int32) bool {
 	if facing > 0 {
-		return bits&inLeft != 0
+		return bits&sim.InLeft != 0
 	}
-	return bits&inRight != 0
+	return bits&sim.InRight != 0
 }
 
 func median(xs []int) float64 {

@@ -96,13 +96,6 @@ func (m *matchmaker) leave(mode string, w *waiting) {
 	m.remove(mode, w)
 }
 
-// size is how many are waiting in a mode.
-func (m *matchmaker) size(mode string) int {
-	m.mu.Lock()
-	defer m.mu.Unlock()
-	return len(m.modes[mode])
-}
-
 func (m *matchmaker) remove(mode string, w *waiting) {
 	q := m.modes[mode]
 	for i, x := range q {
@@ -163,12 +156,8 @@ func (m *matchmaker) bestPair(mode string, now time.Time) (*waiting, *waiting) {
 		return nil, nil
 	}
 
+	// The queue is kept in join order, so the oldest waiter is at the front.
 	oldest := q[0]
-	for _, w := range q {
-		if w.joined.Before(oldest.joined) {
-			oldest = w
-		}
-	}
 
 	var best *waiting
 	for _, w := range q {
@@ -198,7 +187,7 @@ func acceptable(mode string, now time.Time, a, b *waiting) bool {
 	waited := max(now.Sub(a.joined), now.Sub(b.joined))
 	lp, maxPing := bandFor(mode, waited)
 
-	if lp != unlimited && lpGap(a, b) > lp {
+	if lpGap(a, b) > lp {
 		return false
 	}
 	// An unmeasured round trip passes.
@@ -226,7 +215,7 @@ func (s *hub) serveQueue(w http.ResponseWriter, req *http.Request) {
 	me := newClient(conn)
 	me.user = user
 	if user != nil {
-		me.lp = s.auth.users.ratingOf(req.Context(), user.ID)
+		me.lp = s.auth.users.rating(req.Context(), user.ID).LP
 	}
 
 	queued := s.queue.enqueue(mode, me)

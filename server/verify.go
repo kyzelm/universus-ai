@@ -44,26 +44,28 @@ type verifier struct {
 	dataVersion uint32
 }
 
-// run starts the pool and returns when ctx ends.
+// run starts the pool and returns at once; the workers stop when ctx ends.
 func (v verifier) run(ctx context.Context, workers int) {
-	for i := 0; i < workers; i++ {
-		go func() {
-			t := time.NewTicker(verifyPoll)
-			defer t.Stop()
-			for {
-				// Drain rather than one-per-tick.
-				for v.step(ctx) {
-					if ctx.Err() != nil {
-						return
-					}
-				}
-				select {
-				case <-ctx.Done():
-					return
-				case <-t.C:
-				}
+	for range workers {
+		go drain(ctx, verifyPoll, v.step)
+	}
+}
+
+// drain calls step until it finds no work, then waits a tick and does it again, until ctx ends.
+func drain(ctx context.Context, every time.Duration, step func(context.Context) bool) {
+	t := time.NewTicker(every)
+	defer t.Stop()
+	for {
+		for step(ctx) {
+			if ctx.Err() != nil {
+				return
 			}
-		}()
+		}
+		select {
+		case <-ctx.Done():
+			return
+		case <-t.C:
+		}
 	}
 }
 

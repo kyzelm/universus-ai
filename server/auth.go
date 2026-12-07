@@ -5,7 +5,6 @@ package main
 import (
 	"context"
 	"crypto/rand"
-	"crypto/subtle"
 	"encoding/hex"
 	"encoding/json"
 	"errors"
@@ -89,7 +88,7 @@ type session struct {
 
 func (a *auth) register(w http.ResponseWriter, r *http.Request) {
 	var in credentials
-	if !readJSON(w, r, &in) {
+	if !decodeBody(w, r, &in, maxBody) {
 		return
 	}
 
@@ -143,7 +142,7 @@ func mustHash(s string) []byte {
 
 func (a *auth) login(w http.ResponseWriter, r *http.Request) {
 	var in credentials
-	if !readJSON(w, r, &in) {
+	if !decodeBody(w, r, &in, maxBody) {
 		return
 	}
 
@@ -165,23 +164,14 @@ func (a *auth) login(w http.ResponseWriter, r *http.Request) {
 		hash = string(dummyHash)
 	}
 
+	// bcrypt runs whether or not the email is known, which is what keeps the two cases equally slow.
 	bcryptOK := bcrypt.CompareHashAndPassword([]byte(hash), []byte(in.Password)) == nil
-
-	// Both conditions folded into one branch without short-circuiting, so an unknown email takes
-	// the same path as a known one with a wrong password.
-	if subtle.ConstantTimeByteEq(b2i(known), 1)&subtle.ConstantTimeByteEq(b2i(bcryptOK), 1) != 1 {
+	if !known || !bcryptOK {
 		httpError(w, http.StatusUnauthorized, "wrong email or password")
 		return
 	}
 
 	a.issue(w, u)
-}
-
-func b2i(b bool) byte {
-	if b {
-		return 1
-	}
-	return 0
 }
 
 // profile is the account and its ladder standing.
@@ -294,17 +284,7 @@ func checkPassword(p string) error {
 	return nil
 }
 
-// readJSON decodes a bounded, strict body.
-func readJSON(w http.ResponseWriter, r *http.Request, into any) bool {
-	return decodeBody(w, r, into, maxBody)
-}
-
-// readBigJSON is the same for a match upload, which carries an input log and is three orders of
-// magnitude larger than a set of credentials.
-func readBigJSON(w http.ResponseWriter, r *http.Request, into any) bool {
-	return decodeBody(w, r, into, maxUpload)
-}
-
+// decodeBody decodes a strict body of at most limit bytes.
 func decodeBody(w http.ResponseWriter, r *http.Request, into any, limit int64) bool {
 	dec := json.NewDecoder(http.MaxBytesReader(w, r.Body, limit))
 	// Unknown fields are refused: a client sending `passwrod` should be told, not silently

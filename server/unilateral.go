@@ -81,21 +81,3 @@ func (v verifier) sweepUnilateral(ctx context.Context) bool {
 	log.Printf("match %d settled on one report: seat %d won", id, s.Winner)
 	return true
 }
-
-// runUnilateral drains the sweep on a slow tick until ctx ends.
-func (v verifier) runUnilateral(ctx context.Context) {
-	t := time.NewTicker(unilateralPoll)
-	defer t.Stop()
-	for {
-		for v.sweepUnilateral(ctx) {
-			if ctx.Err() != nil {
-				return
-			}
-		}
-		select {
-		case <-ctx.Done():
-			return
-		case <-t.C:
-		}
-	}
-}

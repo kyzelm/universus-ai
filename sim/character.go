@@ -1,8 +1,8 @@
 package sim
 
 import (
+	"encoding/json"
 	"fmt"
-	"strings"
 )
 
 // Character data: frame data, damage, boxes and speeds.
@@ -51,16 +51,11 @@ type Box struct {
 
 // UnmarshalJSON reads [x, y, w, h].
 func (b *Box) UnmarshalJSON(raw []byte) error {
-	parts := strings.Split(strings.Trim(strings.TrimSpace(string(raw)), "[]"), ",")
-	dst := [...]*Fix{&b.X, &b.Y, &b.W, &b.H}
-	if len(parts) != len(dst) {
-		return fmt.Errorf("sim: box %s wants [x, y, w, h]", raw)
+	var v []Fix
+	if err := json.Unmarshal(raw, &v); err != nil || len(v) != 4 {
+		return fmt.Errorf("sim: box %s wants [x, y, w, h]: %v", raw, err)
 	}
-	for i, p := range parts {
-		if err := dst[i].UnmarshalJSON([]byte(strings.TrimSpace(p))); err != nil {
-			return err
-		}
-	}
+	*b = Box{v[0], v[1], v[2], v[3]}
 	if b.Empty() {
 		return fmt.Errorf("sim: box %s has no area", raw)
 	}

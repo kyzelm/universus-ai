@@ -60,12 +60,6 @@ func (f *fakeStore) credentials(_ context.Context, email string) (User, string, 
 	return User{}, "", errNoUser
 }
 
-func (f *fakeStore) ratingOf(_ context.Context, id int64) int {
-	f.mu.Lock()
-	defer f.mu.Unlock()
-	return f.lp[id]
-}
-
 func (f *fakeStore) rating(_ context.Context, id int64) Rating {
 	f.mu.Lock()
 	defer f.mu.Unlock()

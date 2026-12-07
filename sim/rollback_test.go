@@ -112,3 +112,17 @@ func BenchmarkAdvanceWithRollback8(b *testing.B) {
 		s.Adjust(f, in[int(f)%64])
 	}
 }
+
+// Adjust corrects one frame's inputs and replays to now: what a late packet does to netplay.
+func (s *Session) Adjust(frame uint32, in [2]uint16) bool {
+	now := s.state.Frame
+	if !s.Rewind(frame) {
+		return false
+	}
+	s.inputs[frame%ringSize] = in
+
+	for s.state.Frame < now {
+		s.Advance(s.inputs[s.state.Frame%ringSize])
+	}
+	return true
+}

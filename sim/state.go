@@ -138,20 +138,6 @@ type GameState struct {
 // New returns the starting state with both players on character 0.
 func New() GameState { return NewMatch(0, 0) }
 
-// NewTraining is New in training mode.
-func NewTraining() GameState {
-	s := New()
-	s.Training = 1
-	return s
-}
-
-// NewAIMatch is New with seat 2 played by the scripted opponent (03 Game Design/AI Opponent.md).
-func NewAIMatch() GameState {
-	s := New()
-	s.Players[1].AI = 1
-	return s
-}
-
 // Setup is everything about a match that is chosen before frame 0 and cannot be read back out of an
 // input log.
 type Setup struct {

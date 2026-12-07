@@ -2,6 +2,7 @@ package data
 
 import (
 	"encoding/json"
+	"io/fs"
 	"reflect"
 	"strings"
 	"testing"
@@ -149,7 +150,7 @@ func TestVersionCoversTheBalanceFile(t *testing.T) {
 
 	// Hashing the roster without it must give a different answer, or the file is embedded and
 	// unhashed.
-	names, err := filenames()
+	names, err := fs.Glob(files, characterFiles)
 	if err != nil {
 		t.Fatal(err)
 	}

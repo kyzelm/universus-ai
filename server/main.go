@@ -268,7 +268,7 @@ func main() {
 		v.run(ctx, verifyWorkers)
 		// A match only one side ever reported on is settled on that report, but not immediately
 		// (D52).
-		go v.runUnilateral(ctx)
+		go drain(ctx, unilateralPoll, v.sweepUnilateral)
 
 		log.Printf("accounts, matchmaking and verification enabled (data %08x)", version)
 	} else {

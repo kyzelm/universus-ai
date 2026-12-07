@@ -7,7 +7,8 @@ import (
 	"embed"
 	"encoding/json"
 	"fmt"
-	"sort"
+	"hash/fnv"
+	"io/fs"
 	"strings"
 
 	"universus/sim"
@@ -17,6 +18,9 @@ import (
 var files embed.FS
 
 const balanceFile = "balance.json"
+
+// Glob returns these sorted, which is the roster's order.
+const characterFiles = "characters/*.json"
 
 // framesPerSecond lives here, not in the sim: the sim's only clock is the frame number.
 const framesPerSecond = 60
@@ -55,7 +59,7 @@ type keyframe struct {
 
 // Load decodes the embedded roster.
 func Load() ([]sim.Character, error) {
-	names, err := filenames()
+	names, err := fs.Glob(files, characterFiles)
 	if err != nil {
 		return nil, err
 	}
@@ -110,35 +114,20 @@ func Install() error {
 
 // Version is an FNV-1a hash of the embedded file names and bytes, compared at the handshake.
 func Version() (uint32, error) {
-	names, err := filenames()
+	names, err := fs.Glob(files, characterFiles)
 	if err != nil {
 		return 0, err
 	}
-	h := uint32(2166136261)
+	h := fnv.New32a()
 	for _, name := range append(names, balanceFile) {
 		raw, err := files.ReadFile(name)
 		if err != nil {
 			return 0, err
 		}
-		for _, b := range append([]byte(name), raw...) {
-			h = (h ^ uint32(b)) * 16777619
-		}
+		h.Write([]byte(name))
+		h.Write(raw)
 	}
-	return h, nil
-}
-
-// filenames returns the embedded character files in a fixed order.
-func filenames() ([]string, error) {
-	entries, err := files.ReadDir("characters")
-	if err != nil {
-		return nil, err
-	}
-	var names []string
-	for _, e := range entries {
-		names = append(names, "characters/"+e.Name())
-	}
-	sort.Strings(names)
-	return names, nil
+	return h.Sum32(), nil
 }
 
 // decode refuses unknown keys, so a typo fails here instead of loading as zero.

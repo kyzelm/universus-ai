@@ -29,9 +29,7 @@ type store interface {
 	// credentials returns the user and their password hash, or errNoUser.
 	credentials(ctx context.Context, email string) (User, string, error)
 	userByID(ctx context.Context, id int64) (User, error)
-	// ratingOf is the account's ladder points, and 0 for an account with no rating row.
-	ratingOf(ctx context.Context, id int64) int
-	// rating is the profile view of it: points, tier, and the record.
+	// rating is the account's ladder standing, zero for an account with no rating row.
 	rating(ctx context.Context, id int64) Rating
 }
 
@@ -78,15 +76,6 @@ func (s pgStore) credentials(ctx context.Context, email string) (User, string, e
 		return User{}, "", errNoUser
 	}
 	return u, hash, err
-}
-
-func (s pgStore) ratingOf(ctx context.Context, id int64) int {
-	var lp int
-	// No rating row reads as 0, which is what a brand new account has.
-	if err := s.pool.QueryRow(ctx, `SELECT lp FROM ratings WHERE user_id = $1`, id).Scan(&lp); err != nil {
-		return 0
-	}
-	return lp
 }
 
 func (s pgStore) rating(ctx context.Context, id int64) Rating {

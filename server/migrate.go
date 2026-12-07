@@ -7,7 +7,6 @@ import (
 	"fmt"
 	"io/fs"
 	"regexp"
-	"sort"
 	"strconv"
 
 	"github.com/jackc/pgx/v5"
@@ -30,7 +29,8 @@ type migration struct {
 	sql     string
 }
 
-// loadMigrations reads the embedded directory in version order.
+// loadMigrations reads the embedded directory in version order: ReadDir sorts by name, and three
+// zero-padded digits sort the same as their numbers.
 func loadMigrations(dir fs.FS) ([]migration, error) {
 	entries, err := fs.ReadDir(dir, "migrations")
 	if err != nil {
@@ -44,10 +44,7 @@ func loadMigrations(dir fs.FS) ([]migration, error) {
 		if m == nil {
 			return nil, fmt.Errorf("migration %q is not <nnn>_<name>.sql", e.Name())
 		}
-		version, err := strconv.Atoi(m[1])
-		if err != nil {
-			return nil, fmt.Errorf("migration %q: %w", e.Name(), err)
-		}
+		version, _ := strconv.Atoi(m[1]) // three digits, checked by the pattern
 		if first, dup := seen[version]; dup {
 			return nil, fmt.Errorf("migrations %q and %q are both version %d", first, e.Name(), version)
 		}
@@ -59,8 +56,6 @@ func loadMigrations(dir fs.FS) ([]migration, error) {
 		}
 		out = append(out, migration{version: version, name: m[2], sql: string(body)})
 	}
-
-	sort.Slice(out, func(i, j int) bool { return out[i].version < out[j].version })
 	return out, nil
 }
 

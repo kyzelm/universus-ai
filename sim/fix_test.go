@@ -166,3 +166,15 @@ func TestFixDecodesDocumentedConstants(t *testing.T) {
 		}
 	}
 }
+
+func TestBoxWantsExactlyFourNumbers(t *testing.T) {
+	var b Box
+	if err := b.UnmarshalJSON([]byte(` [ -10, 0.5 ,20, 80 ] `)); err != nil || b != (Box{-10 * One, One / 2, 20 * One, 80 * One}) {
+		t.Errorf("got %+v, %v", b, err)
+	}
+	for _, in := range []string{`[1, 2, 3]`, `[1, 2, 3, 4, 5]`, `[1, 2, 3, 0]`, `[1, 2, 3, "4"]`, `{}`} {
+		if err := b.UnmarshalJSON([]byte(in)); err == nil {
+			t.Errorf("%s parsed as a box", in)
+		}
+	}
+}

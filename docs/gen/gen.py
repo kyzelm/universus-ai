@@ -461,7 +461,7 @@ T([['Funkcja Session', 'Działanie'],
    ['NewSessionOf(setup)', 'Tworzy stan meczu i pierścienie: 12 stanów i 64 klatek zdarzeń, alokowane raz.'],
    ['Advance(in)', 'Zapisuje stan przed klatką do pierścienia, wykonuje GameState.Advance, zapisuje zdarzenia.'],
    ['Rewind(frame)', 'Przywraca stan z początku podanej klatki (najwyżej 8 wstecz).'],
-   ['Adjust(frame, in)', 'Przypadek jednej klatki: cofnij i przelicz z poprawionym wejściem.'],
+   ['Adjust(frame, in)', 'Tylko w rollback_test.go: cofnij jedną klatkę i przelicz z poprawionym wejściem, czyli to, co robi spóźniony pakiet.'],
    ['Checksum(), Frame(), State()', 'Odczyt bez zmian.'],
    ], [44, 126], mono_cols=(0,))
 P('Klatka z rollbackiem 8 klatek uruchamia symulację 9 razy i nadal musi zmieścić się w 16,6 ms. Zmierzone p99 to 0,540 ms (rozdział 12).')
@@ -765,7 +765,7 @@ C('GET  /ws?room=KOD                  pokój: para graczy, sygnalizacja i relay\
   'POST /api/auth/register            {email, password, displayName} -> {token, user}\n'
   'POST /api/auth/login               {email, password} -> {token, user}\n'
   'GET  /api/profile                  -> {user, ostatnie 20 meczów online}\n'
-  'POST /api/match/{id}/result        wynik meczu, log wejść i checksumy (base64)\n'
+  'POST /api/match/{id}/result        wynik meczu, log wejść i checksumy (base64, czytane jako []byte)\n'
   'GET  /api/match/{id}/result        stan rozliczenia meczu dla pytającego\n'
   'GET  /api/replay/{id}              log wejść meczu, tylko dla jego dwóch graczy\n'
   'GET  /                             zbudowany klient (gdy podano -static)')
@@ -1372,9 +1372,9 @@ P('Wszystkie funkcje poza testami, z opisem po polsku. Pominięte są tylko jedn
 FUNCS = [
     ('fix.go', [('FromInt, ToInt', 'Konwersja int ↔ Fix; ToInt zaokrągla w dół, także dla ujemnych'), ('Mul, Div', 'Mnożenie i dzielenie przez pośrednie int64; Div obcina w stronę zera'),
                 ('Abs', 'Wartość bezwzględna'), ('UnmarshalJSON, digits', 'Parsowanie liczby dziesiętnej z JSON arytmetyką całkowitą (D68)')]),
-    ('rand.go', [('Rand, RandN', 'Następna wartość xorshift32 i wartość z [0, n); stan w GameState.RNG')]),
+    ('rand.go', [('Rand, RandN, xorshift, scale', 'Następna wartość xorshift32 i wartość z [0, n); stan w GameState.RNG, ten sam krok dla urządzenia AI')]),
     ('checksum.go', [('Checksum, fnv1a', 'FNV-1a nad surowymi bajtami GameState')]),
-    ('state.go', [('New, NewTraining, NewAIMatch, NewMatch, NewStateOf', 'Konstruktory stanu; NewStateOf(Setup) to ogólny przypadek'),
+    ('state.go', [('New, NewMatch, NewStateOf', 'Konstruktory stanu; NewStateOf(Setup) to ogólny przypadek, także dla treningu i AI'),
                   ('Advance', 'Jedna klatka: zdarzenia, AI, historia, hitstop/freeze, fazy, potem 9 kroków'),
                   ('integrate', 'Krok 3: grawitacja, prędkość, lądowanie'), ('detectHits', 'Krok 6: P1 → P2, potem P2 → P1'),
                   ('resolveHits, resolveHit', 'Krok 7: rozstrzygnięcie obu kontaktów'), ('updateTimers', 'Krok 8: zasoby, runda, freeze'),
@@ -1386,10 +1386,10 @@ FUNCS = [
                   ('cleanHit', 'Trafienie: stun, obrażenia, meter, odrzut, w tej kolejności'),
                   ('separate, clampToStage, wallCorrection', 'Krok 4: rozsunięcie pushboxów po połowie i ściany'),
                   ('updateFacing', 'Obrót postaci do siebie'), ('centreCamera, updateCamera, clampCamera', 'Kamera: środek między graczami, ruch tylko gdy trzeba, w granicach sceny')]),
-    ('input.go', [('direction, Direction, DirectionAt', 'Bitfield → kierunek numpad względem strony'), ('at, latest', 'Odczyt historii z pierścienia'),
+    ('input.go', [('direction', 'Bitfield → kierunek numpad względem strony'), ('at, latest', 'Odczyt historii z pierścienia'),
                   ('Motion, MotionAt, matches, scan, satisfies', 'Rozpoznanie motion o najwyższym priorytecie, skan wstecz'),
-                  ('Pressed, PressedAt, pressed, held, count', 'Krawędź wciśnięcia i liczba wciśniętych przycisków zbioru'),
-                  ('pressFrame, pressWithin, Buffered, BufferedAt', 'Najnowsza klatka świeżego wciśnięcia w oknie bufora')]),
+                  ('pressed, held, count', 'Krawędź wciśnięcia i liczba wciśniętych przycisków zbioru'),
+                  ('pressFrame, pressWithin', 'Najnowsza klatka świeżego wciśnięcia w oknie bufora')]),
     ('fighter.go', [('Actionable, stunned, Airborne', 'Predykaty stanu'), ('enter, stay, knockdown, land, hurt, forward', 'Zmiana stanu, powalenie, lądowanie z recovery, obrażenia, kierunek'),
                     ('enterMove', 'Start ataku; zużywa wciśnięcia do tej klatki (Eaten)'), ('resolveInputs', 'Krok 1: wejście → przejście stanu, ruch, follow-up, para spóźniona'),
                     ('resolveMovement, doubleTapped', 'Kierunkowa część kroku 1: dash, skok, kucanie, chód'), ('cancelMask, followOpen', 'Czy i w co można teraz anulować; czy follow-up jest otwarty'),
@@ -1412,10 +1412,10 @@ FUNCS = [
     ('round.go', [('updateRound, aheadOnHealth, endRound', 'KO i koniec czasu, zwycięzca rundy'), ('enterPhase, phaseLength, advancePhase', 'Fazy przejściowe'),
                   ('matchWinner, startRound', 'Koniec meczu; reset postaci na następną rundę')]),
     ('events.go', [('clearEvents, packEvents', 'Czyszczenie flag; obie postacie w jednym słowie')]),
-    ('ai.go', [('aiInput, aiDecide', 'Wejście AI na klatkę; lista reguł w kolejności priorytetu'), ('aiPress, press', 'Plan → przyciski'),
+    ('ai.go', [('aiInput, aiStep, aiDecide', 'Wejście AI na klatkę (plan w stanie albo w urządzeniu); lista reguł w kolejności priorytetu'), ('aiPress, press', 'Plan → przyciski'),
                ('aiSeen, aiIncoming, aiRecovering, aiDistance', 'Percepcja z opóźnieniem reakcji'), ('aiRoll, aiHasMotion, aiHasProjectile', 'Losowanie z RNG stanu, możliwości postaci'),
                ('NewAIDevice, Press, RandN', 'Urządzenie AI z własnym ziarnem dla bota i replay bot')]),
-    ('rollback.go', [('NewSession, NewSessionOf', 'Sesja z pierścieniami'), ('Advance, Rewind, Adjust, EventsAt', 'Klatka z zapisem, cofnięcie, poprawka jednej klatki, zdarzenia'),
+    ('rollback.go', [('NewSession, NewSessionOf', 'Sesja z pierścieniami'), ('Advance, Rewind, EventsAt', 'Klatka z zapisem, cofnięcie, zdarzenia'),
                      ('State, Frame, Checksum', 'Odczyt')]),
     ('snapshot.go', [('WriteSnapshot', 'Pakowanie RenderSnapshot (496 B) do bufora')]),
     ('dump.go', [('Dump', 'Każde pole stanu w kolejności deklaracji, linia po linii')]),

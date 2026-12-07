@@ -75,10 +75,10 @@ func TestDPBeatsQCF(t *testing.T) {
 	feed(&s, 6, 2, 3, 6)
 
 	p := &s.Players[0]
-	if !p.matches(s.latest(), seqOf(t, MotionQCF), 13) {
+	if !p.scan(s.latest(), seqOf(t, MotionQCF), 13, false) {
 		t.Fatal("→↓↘→ does not match QCF; this test has stopped testing priority")
 	}
-	if !p.matches(s.latest(), seqOf(t, MotionDP), 13) {
+	if !p.scan(s.latest(), seqOf(t, MotionDP), 13, false) {
 		t.Fatal("→↓↘→ does not match DP")
 	}
 	if got := s.Motion(0); got != MotionDP {
@@ -201,25 +201,30 @@ func TestInputHistoryRollsBack(t *testing.T) {
 	}
 }
 
+// pressedNow is the press edge on the newest frame: a buffer one frame long.
+func pressedNow(s *GameState, button uint16) bool {
+	return s.Players[0].pressWithin(s.latest(), button, count(button), 1) >= 0
+}
+
 func TestPressedIsAnEdge(t *testing.T) {
 	s := New()
 
 	s.Advance([2]uint16{InLP, 0})
-	if !s.Pressed(0, InLP) {
+	if !pressedNow(&s, InLP) {
 		t.Error("first frame of a press did not register")
 	}
 
 	s.Advance([2]uint16{InLP, 0}) // still held
-	if s.Pressed(0, InLP) {
+	if pressedNow(&s, InLP) {
 		t.Error("a held button re-triggered; every move would fire every frame")
 	}
 
 	s.Advance([2]uint16{0, 0})
 	s.Advance([2]uint16{InLP, 0}) // released and pressed again
-	if !s.Pressed(0, InLP) {
+	if !pressedNow(&s, InLP) {
 		t.Error("a second press after a release did not register")
 	}
-	if s.Pressed(0, InHP) {
+	if pressedNow(&s, InHP) {
 		t.Error("a different button reported pressed")
 	}
 }
@@ -229,12 +234,12 @@ func TestBufferedHoldsThePressBriefly(t *testing.T) {
 	s.Advance([2]uint16{InLP, 0})
 
 	for f := range InputBuffer {
-		if !s.Buffered(0, InLP) {
+		if s.Players[0].pressFrame(s.latest(), InLP, 1) < 0 {
 			t.Fatalf("press went stale after %d frames, buffer is %d", f, InputBuffer)
 		}
 		s.Advance([2]uint16{0, 0})
 	}
-	if s.Buffered(0, InLP) {
+	if s.Players[0].pressFrame(s.latest(), InLP, 1) >= 0 {
 		t.Errorf("press still buffered past %d frames", InputBuffer)
 	}
 }

@@ -43,49 +43,34 @@ func NewAIDevice(seed uint32) *AIDevice {
 	return &AIDevice{rng: seed}
 }
 
-// RandN is the device's own generator.
+// RandN is the device's own generator, advanced even for n == 0.
 func (d *AIDevice) RandN(n uint32) uint32 {
-	x := d.rng
-	x ^= x << 13
-	x ^= x >> 17
-	x ^= x << 5
-	d.rng = x
-	if n == 0 {
-		return 0
-	}
-	return uint32((uint64(x) * uint64(n)) >> 32)
+	d.rng = xorshift(d.rng)
+	return scale(d.rng, n)
 }
 
 // Press is one frame of input for a seat, decided from the state as it stands.
 func (d *AIDevice) Press(s *GameState, seat int) uint16 {
-	every := balance.AIDecisionFrames
-	if every <= 0 || seat < 0 || seat > 1 {
+	if seat < 0 || seat > 1 {
 		return 0
 	}
-	elapsed := int32(s.Frame % uint32(every))
-	if elapsed == 0 {
-		d.plan = aiDecide(s, seat, d)
-	}
-	return aiPress(d.plan, elapsed, s.Players[seat].Facing)
+	return aiStep(s, seat, &d.plan, d)
 }
 
-// aiInput is the bitfield this seat presses this frame.
-func (s *GameState) aiInput(i int) uint16 {
-	p := &s.Players[i]
-	if p.AI == 0 {
-		return 0
-	}
+// aiInput is the bitfield the AI seat presses this frame, with its plan kept in the state.
+func (s *GameState) aiInput(i int) uint16 { return aiStep(s, i, &s.Players[i].AIPlan, s) }
 
-	// Decisions are on a fixed cadence off the frame number rather than a countdown in state.
+// aiStep re-plans on a fixed cadence off the frame number rather than a countdown in state.
+func aiStep(s *GameState, i int, plan *int32, r aiRandom) uint16 {
 	every := balance.AIDecisionFrames
 	if every <= 0 {
 		return 0 // an unloaded balance is a still opponent, not a random one
 	}
 	elapsed := int32(s.Frame % uint32(every))
 	if elapsed == 0 {
-		p.AIPlan = aiDecide(s, i, s)
+		*plan = aiDecide(s, i, r)
 	}
-	return aiPress(p.AIPlan, elapsed, p.Facing)
+	return aiPress(*plan, elapsed, s.Players[i].Facing)
 }
 
 // aiPress turns a plan and its age into buttons.
@@ -257,13 +242,7 @@ func aiRecovering(o *PlayerState) bool {
 }
 
 // aiDistance is the gap between the two fighters, always positive.
-func (s *GameState) aiDistance(i int) Fix {
-	d := s.Players[1-i].X - s.Players[i].X
-	if d < 0 {
-		return -d
-	}
-	return d
-}
+func (s *GameState) aiDistance(i int) Fix { return (s.Players[1-i].X - s.Players[i].X).Abs() }
 
 // aiHasProjectile reports whether this player already has one on screen.
 func (s *GameState) aiHasProjectile(i int) bool {

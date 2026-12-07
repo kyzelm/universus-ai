@@ -14,7 +14,7 @@ func certain(t *testing.T) {
 // The property the whole design rests on.
 func TestAnAIMatchIsReproducible(t *testing.T) {
 	play := func() uint32 {
-		s := NewAIMatch()
+		s := NewStateOf(Setup{AI: true})
 		s.Players[0].AI = 1
 		for f := 0; f < 2000; f++ {
 			s.Advance([2]uint16{0, 0})
@@ -28,7 +28,7 @@ func TestAnAIMatchIsReproducible(t *testing.T) {
 
 // A rollback replays the AI's decisions rather than re-rolling them.
 func TestAIDecisionsRollBack(t *testing.T) {
-	s := NewAIMatch()
+	s := NewStateOf(Setup{AI: true})
 	s.Players[0].AI = 1
 
 	for f := 0; f < 300; f++ {
@@ -51,7 +51,7 @@ func TestAIDecisionsRollBack(t *testing.T) {
 
 // Non-degeneracy, the design note's own bar.
 func TestAIvsAIDoesNotDegenerate(t *testing.T) {
-	s := NewAIMatch()
+	s := NewStateOf(Setup{AI: true})
 	s.Players[0].AI = 1
 
 	hits := false
@@ -91,7 +91,7 @@ func TestAIvsAIDoesNotDegenerate(t *testing.T) {
 func TestAIAntiAirsAJumpIn(t *testing.T) {
 	certain(t)
 
-	s := NewAIMatch()
+	s := NewStateOf(Setup{AI: true})
 	s.Players[0].X = FromInt(-20)
 	s.Players[1].X = FromInt(20)
 	s.Players[0].State = StateAir

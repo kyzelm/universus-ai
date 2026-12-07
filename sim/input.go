@@ -106,16 +106,6 @@ func (s *GameState) latest() uint32 {
 	return s.Frame - 1
 }
 
-// Direction is the player's current facing-relative direction.
-func (s *GameState) Direction(player int) uint8 {
-	return s.DirectionAt(player, s.latest())
-}
-
-func (s *GameState) DirectionAt(player int, now uint32) uint8 {
-	p := &s.Players[player]
-	return direction(p.at(now, 0), p.Facing)
-}
-
 // Motion returns the highest-priority motion the player has just completed, or MotionNone.
 func (s *GameState) Motion(player int) Motion {
 	return s.MotionAt(player, s.latest())
@@ -129,10 +119,6 @@ func (s *GameState) MotionAt(player int, now uint32) Motion {
 		}
 	}
 	return MotionNone
-}
-
-func (p *PlayerState) matches(now uint32, seq []uint8, window uint32) bool {
-	return p.scan(now, seq, window, false)
 }
 
 // scan walks the history backward looking for seq's elements in reverse order.
@@ -155,16 +141,6 @@ func (p *PlayerState) scan(now uint32, seq []uint8, window uint32, tight bool) b
 		}
 	}
 	return false
-}
-
-// Pressed reports the press edge: held this frame, not held the frame before.
-func (s *GameState) Pressed(player int, button uint16) bool {
-	return s.PressedAt(player, button, s.latest())
-}
-
-func (s *GameState) PressedAt(player int, button uint16, now uint32) bool {
-	p := &s.Players[player]
-	return pressed(button, count(button), p.at(now, 0), p.at(now, 1))
 }
 
 // count is how many buttons a mask names.
@@ -194,14 +170,4 @@ func (p *PlayerState) pressWithin(now uint32, mask uint16, need int32, window ui
 		}
 	}
 	return -1
-}
-
-// Buffered reports a press edge within the last InputBuffer frames, which is what makes cancels and
-// links feel responsive instead of punishing.
-func (s *GameState) Buffered(player int, button uint16) bool {
-	return s.BufferedAt(player, button, s.latest())
-}
-
-func (s *GameState) BufferedAt(player int, button uint16, now uint32) bool {
-	return s.Players[player].pressFrame(now, button, count(button)) >= 0
 }
