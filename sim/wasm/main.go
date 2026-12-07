@@ -92,6 +92,16 @@ func main() {
 		return sim.BalanceOf().CameraHalfWidth.ToInt()
 	}))
 
+	// limits() is what the bars are drawn against: each seat's full health, the gauge and the rounds.
+	api.Set("limits", js.FuncOf(func(js.Value, []js.Value) any {
+		p, b := &session.State().Players, sim.BalanceOf()
+		return map[string]any{
+			"health":      []any{sim.CharacterAt(p[0].Char).Health, sim.CharacterAt(p[1].Char).Health},
+			"superMax":    b.SuperMax,
+			"roundsToWin": b.RoundsToWin,
+		}
+	}))
+
 	// characterName(i) is the roster entry's display name, for the character select.
 	api.Set("characterName", js.FuncOf(func(_ js.Value, args []js.Value) any {
 		i := int32(args[0].Int())

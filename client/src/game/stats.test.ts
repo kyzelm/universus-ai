@@ -36,6 +36,22 @@ test('the window rolls, dropping the oldest samples', () => {
   expect(s.percentile(100)).toBe(5)
 })
 
+test('the default window keeps a whole measured cell, not the last ten seconds', () => {
+  // A 600-sample window made a session's p99 the p99 of its last 600 frames.
+  const s = createSamples()
+  s.push(1000)
+  for (let i = 0; i < 20000; i++) s.push(1)
+  expect(s.percentile(100)).toBe(1000)
+})
+
+test('a push after a query is seen by the next query', () => {
+  const s = createSamples(10)
+  s.push(5)
+  expect(s.percentile(100)).toBe(5)
+  s.push(9)
+  expect(s.percentile(100)).toBe(9)
+})
+
 test('empty is NaN, not zero', () => {
   // Zero would read as "the sim is infinitely fast" on the HUD.
   expect(createSamples().percentile(50)).toBeNaN()

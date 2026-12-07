@@ -7,10 +7,10 @@ import {
   EVENT_HIT,
   eventsAt,
   initSim,
+  limits,
   numCharacters,
   readSnapshot,
   reset,
-  SUPER_BARS,
 } from './wasm'
 
 // The Go build and the TypeScript reader agree on a byte layout or they do not.
@@ -36,6 +36,17 @@ test('frame 0 is readable before the first advance', () => {
   ])
   // Health comes from the embedded character file.
   expect(s.players[0].health).toBeGreaterThan(0)
+})
+
+// The bars are drawn against these, so a character with more health than another must say so.
+test('limits follow the characters of the match', () => {
+  for (const chars of [[0, 1], [1, 0]] as [number, number][]) {
+    reset(false, false, chars)
+    const full = readSnapshot().players.map((p) => p.health)
+    expect(limits().health).toEqual(full)
+  }
+  expect(limits().superMax % BAR_UNITS).toBe(0)
+  expect(limits().roundsToWin).toBeGreaterThan(0)
 })
 
 // The meter is read from the same block as health and one field further along.
@@ -68,7 +79,7 @@ test('the super meter crosses the boundary', () => {
   expect(hit.players[0].super).toBeGreaterThan(0)
   expect(hit.players[1].super).toBeGreaterThan(0)
   expect(hit.players[0].super).toBeGreaterThan(hit.players[1].super)
-  expect(hit.players[0].super).toBeLessThanOrEqual(SUPER_BARS * BAR_UNITS)
+  expect(hit.players[0].super).toBeLessThanOrEqual(limits().superMax)
 
   // The combo readout is read from two fields further along the same block, so a wrong offset here
   // would draw the pushbox width as a hit count.

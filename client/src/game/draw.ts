@@ -9,10 +9,11 @@ import {
   EVENT_KNOCKDOWN,
   EVENT_SUPER,
   EVENT_THROWN,
+  limits,
+  type Limits,
   type PlayerSnapshot,
   type Snapshot,
   stageGeometry,
-  SUPER_BARS,
 } from '../sim/wasm'
 import {seconds} from './hud'
 import type {Sheet} from './sprites'
@@ -96,6 +97,8 @@ export function createScene(
   // Balance data, read once from the sim so the view frames what it collides.
   const {stageHalf, camHalf: screenHalf} = stageGeometry()
   let camHalf = screenHalf
+  // The bars' full scale, re-read on reset because a new match can bring new characters.
+  let lim = limits()
   app.stage.addChild(world)
 
   world.addChild(new Graphics().rect(-2000, GROUND_PX, 4000, VIEW_H - GROUND_PX).fill(0x2a2f38))
@@ -184,6 +187,7 @@ export function createScene(
     reset() {
       sparks.length = 0
       flashLife = 0
+      lim = limits()
     },
 
     draw(snap, {net, banner, lab}) {
@@ -231,7 +235,7 @@ export function createScene(
       setText(announce, banner)
 
       for (let i = 0; i < bars.length; i++) {
-        drawBars(bars[i], snap.players[i], i, snap.wins[i])
+        drawBars(bars[i], snap.players[i], i, snap.wins[i], lim)
         // The combo belongs to the player taking it.
         setCombo(combos[1 - i], snap.players[i])
       }
@@ -321,11 +325,6 @@ function drawHitbox(g: Graphics, b: Box): void {
 
 const BAR_W = 340
 
-const MAX_HEALTH = 10000
-
-/** Pips drawn per seat. */
-const ROUNDS_TO_WIN = 2
-
 const EMPTY_COLOR = 0x2a2f38
 
 const WIN_COLOR = 0xe8ecf2
@@ -335,19 +334,19 @@ const HEALTH_COLOR = 0xd8c15a
 const SUPER_COLOR = 0xc86ee0
 
 /** Health, then the super meter. */
-function drawBars(g: Graphics, p: PlayerSnapshot, seat: number, wins: number): void {
+function drawBars(g: Graphics, p: PlayerSnapshot, seat: number, wins: number, lim: Limits): void {
   const x = seat === 0 ? 10 : VIEW_W - 10 - BAR_W
 
   g.clear()
   g.rect(x, 8, BAR_W, 14).fill(EMPTY_COLOR)
   // Drains from the centre outward, so both bars empty toward the middle.
-  const w = BAR_W * clamp01(p.health / MAX_HEALTH)
+  const w = BAR_W * clamp01(p.health / lim.health[seat])
   g.rect(seat === 0 ? x + BAR_W - w : x, 8, w, 14).fill(HEALTH_COLOR)
 
-  drawGauge(g, x, 25, 9, seat, p.super, SUPER_BARS, SUPER_COLOR)
+  drawGauge(g, x, 25, 9, seat, p.super, lim.superMax / BAR_UNITS, SUPER_COLOR)
 
   // Round wins, as pips beside the health bar.
-  for (let i = 0; i < ROUNDS_TO_WIN; i++) {
+  for (let i = 0; i < lim.roundsToWin; i++) {
     const px = seat === 0 ? x + BAR_W + 6 + i * 12 : x - 12 - i * 12
     g.circle(px, 15, 4).fill(i < wins ? WIN_COLOR : EMPTY_COLOR)
   }

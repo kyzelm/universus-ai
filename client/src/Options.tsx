@@ -29,18 +29,22 @@ export default function Options({onBack}: {onBack?: () => void}) {
   const listen = (seat: number, action: Action) => {
     play('confirm')
     setWaiting([seat, action])
-    // Capture phase, so the key being bound does not also reach the game, the menu or the panel.
-    window.addEventListener(
-      'keydown',
-      (e) => {
-        e.preventDefault()
-        e.stopImmediatePropagation()
-        if (e.code !== 'Escape') save(rebind(options, seat, action, e.code))
-        setWaiting(null)
-      },
-      {capture: true, once: true},
-    )
   }
+
+  // One listener per wait, gone with the page: a second click or leaving mid-wait binds nothing stale.
+  useEffect(() => {
+    if (!waiting) return
+    const [seat, action] = waiting
+    // Capture phase, so the key being bound does not also reach the game, the menu or the panel.
+    const onKey = (e: KeyboardEvent) => {
+      e.preventDefault()
+      e.stopImmediatePropagation()
+      if (e.code !== 'Escape') save(rebind(options, seat, action, e.code))
+      setWaiting(null)
+    }
+    window.addEventListener('keydown', onKey, {capture: true})
+    return () => window.removeEventListener('keydown', onKey, {capture: true})
+  }, [waiting])
 
   const nudge = (el: HTMLElement, d: number) => {
     const k = el.dataset.level as 'volume' | 'music'

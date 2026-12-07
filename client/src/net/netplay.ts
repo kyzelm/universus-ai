@@ -64,7 +64,8 @@ function freshStats(): Omit<NetplayStats, 'dataMismatch'> {
     verified: 0,
     desyncs: 0,
     desyncFrame: -1,
-    rtt: createSamples(),
+    // Recent on purpose: the time sync reads its median, and a drifting link must move it.
+    rtt: createSamples(600),
     replayByDepth: Array.from({length: MAX_ROLLBACK + 1}, () => createSamples()),
   }
 }

@@ -16,6 +16,7 @@ declare global {
     characterName(i: number): string
     stageHalfWidth(): number
     cameraHalfWidth(): number
+    limits(): Limits
     snapshotPtr(): number
     snapshotLen(): number
     noop(): void
@@ -63,8 +64,7 @@ export const PHASE_MATCH_END = 4
 /** No winner: a draw round, or a match that is still being played. */
 export const NOBODY = -1
 
-/** The super meter, mirroring superMax in balance.json: a bar is a thousand units. */
-export const SUPER_BARS = 2
+/** A bar of super meter, mirroring BarUnits in sim/resource.go. */
 export const BAR_UNITS = 1000
 
 /** Counter-hit classes, mirroring sim/damage.go. */
@@ -214,6 +214,20 @@ export function roster(): {index: number; name: string}[] {
 /** Half the stage and half the screen, in units — balance data, read once. */
 export function stageGeometry(): {stageHalf: number; camHalf: number} {
   return {stageHalf: sim.stageHalfWidth(), camHalf: sim.cameraHalfWidth()}
+}
+
+/** What the bars are drawn against, from the data rather than a copy of it. */
+export interface Limits {
+  /** Each seat's full health, for the characters the current match is played with. */
+  health: [number, number]
+  /** The whole gauge, in meter units. */
+  superMax: number
+  roundsToWin: number
+}
+
+/** Read after every reset, since the characters, and with them the health, can change. */
+export function limits(): Limits {
+  return sim.limits()
 }
 
 /** How many entries the loaded roster has. */
