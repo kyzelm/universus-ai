@@ -60,6 +60,12 @@ input {
   font-size: 0.8rem;
 }
 
+/* The pointer hides after two idle seconds or a key; arcade.ts sets the class. */
+.idle,
+.idle * {
+  cursor: none !important;
+}
+
 button {
   padding: 3px 10px;
   cursor: pointer;

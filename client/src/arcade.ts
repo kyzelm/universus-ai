@@ -63,3 +63,31 @@ export function gridNav(e: React.KeyboardEvent<HTMLElement>, onBack?: () => void
     play('select')
   }
 }
+
+/** Hides the mouse pointer while it is idle, and gives the menu back its focus at the first key. */
+export function watchPointer() {
+  const root = document.documentElement
+  const hide = () => root.classList.add('idle')
+  let timer = setTimeout(hide, 2000)
+  addEventListener('mousemove', () => {
+    root.classList.remove('idle')
+    clearTimeout(timer)
+    timer = setTimeout(hide, 2000)
+  })
+
+  let last: HTMLElement | null = null
+  addEventListener('focusin', (e) => {
+    if (e.target instanceof HTMLElement && e.target.dataset.r) last = e.target
+  })
+  addEventListener('keydown', (e) => {
+    hide()
+    // Focus falls to <body> when the window loses it or the backdrop is clicked, and gridNav sits on the menu.
+    if (document.activeElement !== document.body || !(e.key in DIRS || e.key === 'Enter')) return
+    const cell = last?.isConnected && last.checkVisibility()
+      ? last
+      : [...document.querySelectorAll<HTMLElement>('[data-r]')].find((x) => x.checkVisibility())
+    if (!cell) return
+    e.preventDefault()
+    cell.focus()
+  })
+}
