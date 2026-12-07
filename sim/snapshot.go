@@ -1,7 +1,5 @@
 package sim
 
-import "encoding/binary"
-
 // The render snapshot: everything the view needs to draw a frame, and nothing else.
 const (
 	boxSize = 4 * 4
@@ -12,7 +10,13 @@ const (
 	SnapshotSize       = projOffset + 4 + MaxProjectiles*boxSize
 )
 
-func putU32(b []byte, v uint32) { binary.LittleEndian.PutUint32(b, v) }
+// ponytail: hand-rolled little-endian stores.
+func putU32(b []byte, v uint32) {
+	b[0] = byte(v)
+	b[1] = byte(v >> 8)
+	b[2] = byte(v >> 16)
+	b[3] = byte(v >> 24)
+}
 
 func putI32(b []byte, v int32) { putU32(b, uint32(v)) }
 
