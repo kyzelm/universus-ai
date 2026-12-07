@@ -154,7 +154,7 @@ results chapter and they are painful to retrofit.
 AI, bot-vs-bot harness, and the whole backend spine: auth, Postgres with embedded migrations, ranked
 and casual queues, match results, the ladder, disconnect handling, verification by re-simulation,
 all three anti-cheat checks, match history with replays, menus, character select, options and a
-result screen. Decision Log runs to **D136**.
+result screen. Decision Log runs to **D137**.
 
 What the refactor changed, so old notes and old habits do not bring it back:
 
@@ -220,7 +220,7 @@ Art pipeline, unchanged by the refactor:
   one replaces the placeholder of its name, a new name joins the stage select (D136). Rerun the
   generator after every export.
 
-Placeholder art throughout; art never blocks engineering. The box overlay is off outside training
+Placeholder art throughout; art never blocks engineering. AI-made art is allowed (D137, PixelLab) and is declared in the thesis; it goes through the same Aseprite pipeline. The view mirrors sprites by facing, so only right-facing art exists. The box overlay is off outside training
 now that fighters are sprites; `?boxes` brings it back anywhere.
 
 ## When working here

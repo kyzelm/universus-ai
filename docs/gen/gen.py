@@ -151,7 +151,7 @@ P('Przeglądarkowa bijatyka 2D z deterministyczną symulacją i rollback netcode
 story.append(Spacer(1, 30 * mm))
 P('Co robi każda część kodu, dlaczego istnieje, jak wygląda w bajtach, jak ją zmierzyć, przepisać i uruchomić.', small)
 story.append(Spacer(1, 4 * mm))
-P('Stan repozytorium: 7 grudnia 2026 (Decision Log do D136)', small)
+P('Stan repozytorium: 7 grudnia 2026 (Decision Log do D137)', small)
 
 story.append(PageBreak())
 P('Spis treści', ParagraphStyle('toch', parent=h1))
@@ -1555,14 +1555,91 @@ H2('15.2 Dodanie postaci')
 B('Utwórz data/characters/NN-nazwa.json (kolejny numer = indeks) z pełnym zestawem normali w obu postawach, rzutem i jednym superem.',
   'Uruchom tools/sprites.py: każda postać dostaje arkusz nazwany jak jej pole name małymi literami (D118).',
   'Testy w data/ sprawdzą kompletność normali, rzut i supera. Potem jak w 15.1: nowe logi korpusu.')
-H2('15.3 Dodanie grafiki')
-B('Rysuj w Aseprite. Tag animacji = id ruchu albo nazwa stanu symulacji (D113).',
-  'Każdy eksport potrzebuje slice\'a origin wskazującego stopy (D117). Eksportuj jako JSON Array do art/&lt;postać&gt;/, nigdy do '
-  'client/public/sprites/. Rozmiar płótna wynika z eksportu; placeholder ma 192×160 ze stopami w (64, 152).',
-  'Czasy trwania klatek z Aseprite stają się klatkami symulacji, więc suma powinna odpowiadać długości ruchu (Su + Ac + Re z rozdziału 6).',
-  'Tło sceny to art/stages/&lt;nazwa&gt;.png, 1280×450, linia podłogi na y=380. Narysowana scena zastępuje placeholder o tej samej nazwie, '
-  'nowa nazwa dochodzi do wyboru sceny po wyborze postaci (D136).',
-  'Uruchom tools/sprites.py. Narysowane tagi zastępują placeholdery jeden po drugim.')
+H2('15.3 Grafika w Aseprite')
+P('Krótko: płótno 192×160, stopy w (64, 152) zaznaczone slice\'em origin, postać patrzy w prawo, jeden tag na animację nazwany '
+  'dokładnie jak niżej, czasy klatek w wielokrotnościach 17 ms, eksport JSON Array bez przycinania, ze slice\'ami, do art/&lt;postać&gt;/, '
+  'potem python3 tools/sprites.py.')
+H3('Nowy projekt')
+B('File → New: szerokość 192, wysokość 160, Color Mode RGBA, tło przezroczyste. Plik .aseprite zapisz w art/&lt;postać&gt;/, gdzie '
+  'nazwa to pole name z JSON postaci małymi literami (art/kai/, art/torv/). Pliki .aseprite to źródła, commituj je obok eksportów.',
+  'Liczba plików jest dowolna (D118): jeden na animację (idle.aseprite, 5HP.aseprite), jeden na grupę (normals, specials) albo jeden '
+  'na wszystko. Każdy plik może mieć własne płótno, np. szerokie dla knockdown. Generator wyrównuje je po stopach. Warunki: każdy '
+  'plik ma własny slice origin, a każdy tag jest tylko w jednym pliku.',
+  'Ołówek z włączonym Pixel-perfect, mała paleta, onion skin na osi czasu przy animowaniu.')
+H3('Stopy: slice origin (D117)')
+B('Narzędzie Slice (Shift+C), przeciągnij dowolny prostokąt, dwuklik otwiera Slice Properties: nazwa origin, bounds x 64, y 152, '
+  'w 1, h 1, zaznacz Pivot i ustaw 0, 0.',
+  'Slice stoi w połowie między stopami, pod biodrami: to pozycja postaci w symulacji, środek hurtboxa i oś odbicia sprite\'a.',
+  'Slice nie rusza się między klatkami. Wypad rysuje się w miejscu, a przesuwa postać gra. Generator odrzuca brak slice\'a i slice, '
+  'który się porusza. Zmiana rozmiaru płótna (Sprite → Canvas Size) przesuwa slice razem z pikselami.')
+H3('Warstwa pomocnicza')
+P('Dodaj warstwę guides w jaskrawym kolorze i ukryj ją przed eksportem (eksportują się tylko widoczne warstwy). Narysuj na niej '
+  'linię ziemi, hurtbox stojący, który ciało powinno wypełniać, górę hurtboxa w kucki i pionową linię zasięgu bieżącego ciosu. '
+  'Jeden piksel grafiki to pół jednostki symulacji (świat rysowany jest w skali 2 px na jednostkę, sprite\'y 1:1). Wartości z data/:')
+def _hurt(c):
+    x, y, w, h = c['standHurt']
+    cx, cy = 64, 152
+    return [c['name'], f'{cx + 2 * x}–{cx + 2 * (x + w)}, {cy - 2 * (y + h)}–{cy - 2 * y} ({2 * w}×{2 * h} px)',
+            str(cy - 2 * (c['crouchHurt'][1] + c['crouchHurt'][3])), '152']
+T([['Postać', 'Hurtbox stojący (x, y na płótnie)', 'Góra w kucki (y)', 'Ziemia (y)']] + [_hurt(c) for c in chars], [30, 70, 35, 35])
+H3('Kierunek i skala')
+B('Rysuj zawsze postać patrzącą w prawo. Widok odbija sprite według facing z symulacji (draw.ts: f.scale.set(p.facing, 1)), więc '
+  'wersji patrzącej w lewo nie ma i nie trzeba jej rysować. Asymetryczne detale (opaska na jednym oku, broń w jednej ręce) odbijają się '
+  'razem z postacią, jak w większości bijatyk 2D.',
+  'Płótno daje 64 px za stopami, 127 px przed nimi i 152 px nad nimi. Gdy cios się nie mieści, powiększ płótno tego pliku. Arkusz '
+  'używa jednej komórki dla największego płótna, a generator odrzuca arkusz większy niż 4096 px.',
+  'Wszystko większe od ciała (błysk supera, smuga, kurz) to osobny efekt, nie klatka arkusza. Pociski rysuje gra; ruch pocisku to '
+  'tylko poza rzutu.')
+H3('Czas klatek')
+P('Czas trwania klatki w Aseprite staje się klatkami gry: ms ÷ 16,7, zaokrąglone. Ustawia się go prawym przyciskiem na numerze klatki '
+  '→ Frame Properties → Duration (kilka zaznaczonych klatek naraz). Podgląd w Aseprite (Enter) odpowiada temu, co pokaże gra.')
+T([['ms'] + [str(round(n * 1000 / 60)) for n in range(1, 9)], ['klatki gry'] + [str(n) for n in range(1, 9)]],
+  [24] + [18] * 8)
+B('W pętli: idle, walk_f, walk_b. Ostatnia klatka powinna przechodzić w pierwszą.',
+  'Raz, potem trzyma ostatnią klatkę: wszystko inne. Stan może trwać dłużej niż rysunek (długi hitstun, lot w skoku), więc ostatnia '
+  'klatka to poza, którą da się trzymać.',
+  'Rysunek dłuższy od stanu zostaje ucięty. Nic się nie psuje.',
+  'Atak ma trzy fazy zgodne z frame data z rozdziału 6: zamach (startup, kończyna jeszcze schowana), wyprost (active, to jest hitbox), '
+  'powrót (recovery). Warianty siły dzielą tag (236P to LP, MP i HP), więc czas ustaw pod najszybszy.')
+H3('Tagi (D113)')
+P('Zaznacz klatki na osi czasu, prawy przycisk → New Tag, nazwa dokładnie jak w tabeli, kierunek Forward. Tag stanu to nazwa stanu, '
+  'tag ataku to id ruchu. Literówka jest zgłaszana przez generator i ignorowana. Każdy nienarysowany tag zostaje szarym '
+  'placeholderem, więc gra działa na każdym etapie rysowania. Lista czytana z obecnych arkuszy:')
+_sheets = [(c['name'], json.loads((REPO / f"client/public/sprites/{c['name'].lower()}.json").read_text())) for c in chars]
+T([['Postać', 'Tagi (liczba klatek placeholdera)']] +
+  [[n, ', '.join(f"{t['name']} ({t['to'] - t['from'] + 1})" for t in s['meta']['frameTags'])] for n, s in _sheets],
+  [20, 150], mono_cols=(1,))
+H3('Eksport')
+P('File → Export → Export Sprite Sheet (Ctrl+E). Aseprite pamięta ustawienia w pliku, więc robi się to raz.')
+T([['Zakładka', 'Ustawienie'],
+   ['Layout', 'Sheet type By Rows (Packed też działa)'],
+   ['Sprite', 'Layers: Visible layers (guides zostaje poza eksportem), Frames: All frames'],
+   ['Borders', 'Trim Sprite i Trim Cells wyłączone. Padding dowolny'],
+   ['Output', 'Output File art/&lt;postać&gt;/&lt;plik&gt;.png, JSON Data art/&lt;postać&gt;/&lt;plik&gt;.json, format Array, '
+              'Meta: Tags i Slices zaznaczone'],
+   ], [24, 146])
+C('python3 tools/sprites.py')
+P('Skrypt wypisuje, ile tagów wziął z rysunków, i ostrzega o nieznanych nazwach. Odmawia z podanym powodem, gdy eksport jest '
+  'przycięty, jest typu Hash, ma tag inny niż Forward, nie ma slice\'a origin albo slice się rusza, ten sam tag jest w dwóch plikach '
+  'albo arkusz przekracza 4096 px.')
+H3('Sprawdzenie i commit')
+B('cd client &amp;&amp; pnpm dev, potem http://localhost:5173/?training&amp;boxes: tryb treningowy z boxami na sprite\'cie.',
+  'Stopy na linii ziemi (inaczej slice origin jest w złym miejscu), ciało w hurtboxie, pięść lub stopa na krawędzi hitboxa w klatkach '
+  'active, płynne pętle idle i walk.',
+  'Commituj art/&lt;postać&gt;/ (pliki .aseprite i eksporty) razem z client/public/sprites/&lt;postać&gt;.*. CI uruchamia generator '
+  'ponownie i pada na nieaktualnym arkuszu.',
+  'Tło sceny to art/stages/&lt;nazwa&gt;.png, 1280×450, linia podłogi na y=380. Narysowana scena zastępuje placeholder o tej samej '
+  'nazwie, nowa nazwa dochodzi do wyboru sceny po wyborze postaci (D136).')
+H3('Grafika z AI (D137)')
+B('Grafikę postaci i scen wolno robić narzędziami AI; w pracy trzeba podać narzędzie i to, co nim powstało. Przed oddaniem sprawdź '
+  'zasady uczelni dotyczące treści generowanych przez AI.',
+  'Narzędzie: PixelLab (rozszerzenie Aseprite i serwer MCP). Generuj w widoku z boku (view: side), postać patrzącą w prawo, w '
+  'docelowej wysokości (wysokość hurtboxa z tabeli wyżej). Gdy rozmiar się nie zgadza, skaluj tylko o całkowitą wielokrotność.',
+  'Najpierw jedna postać bazowa w pozie idle, potem animacje z niej (animacja szkieletowa albo z opisu), żeby postać nie zmieniała '
+  'się między klatkami.',
+  'Wynik wklej do pliku .aseprite jak rysunek: wyczyść piksele, sprowadź do palety postaci, ustaw stopy na slice\'u origin, ustaw czasy '
+  'klatek pod frame data, nadaj tagi i eksportuj jak wyżej. Potok się nie zmienia.',
+  'Zapisuj, które tagi powstały z AI, bo to wchodzi do deklaracji w pracy.')
 H2('15.4 Dodanie dźwięku')
 B('Nazwy dźwięków są w client/public/sounds/README.txt: hit, block, throw, super, fireball, swing, jump, land, knockdown, ko, fight, '
   'win, lose, menu, select, confirm, back, found, match.',
@@ -1668,7 +1745,8 @@ DEC = [('D6', 'Symulacja w Go, kompilowana do WASM dla przeglądarki.'), ('D15',
        ('D128', 'Loader dekoduje JSON prosto do struktur sim.'), ('D129', 'Historia i powtórki z danych weryfikacji, bez nowej tabeli.'),
        ('D130', 'Zderzenia pocisków z wytrzymałością.'), ('D131', 'Pociski w dwóch wymiarach z grawitacją.'),
        ('D132', 'Online każdy wybiera własną postać; host sadza obie.'), ('D133', 'Kod tylko dla testów żyje w testach.'),
-       ('D134', 'Ekran 320 jednostek, widok przybliża.'), ('D135', 'Kilka scen jako tła, tylko w widoku.'), ('D136', 'Scena wybierana po wyborze postaci offline, losowa online.')]
+       ('D134', 'Ekran 320 jednostek, widok przybliża.'), ('D135', 'Kilka scen jako tła, tylko w widoku.'), ('D136', 'Scena wybierana po wyborze postaci offline, losowa online.'),
+       ('D137', 'Grafika może powstać z AI (PixelLab), deklarowane w pracy.')]
 T([['Nr', 'Decyzja']] + [list(x) for x in DEC], [14, 156])
 P('Pełne uzasadnienia: vault, 00 Meta/Decision Log.md.')
 
