@@ -555,6 +555,11 @@ body:has(.cabinet) {
   justify-self: start;
 }
 
+.arcade .champs {
+  display: flex;
+  gap: 16px;
+}
+
 .arcade .diag {
   display: inline-block;
   font-style: normal;

@@ -658,7 +658,7 @@ P('Klient to aplikacja Vite. src/main.tsx wybiera stronę: zwykle App, a dla ?sw
 T([['Plik', 'Co robi', 'Dlaczego'],
    ['main.tsx', 'Wybiera App albo stronę pomiarową Sweep.', 'Pomiar M-A sam steruje symulacją.'],
    ['App.tsx', 'Uruchamia przebieg gry według ustawień, zapisuje log wejść, nakładki nad meczem: menu Esc, lobby online, ekran wyniku, splash.', 'Spina menu, grę i sieć w jeden przebieg.'],
-   ['Menu.tsx', 'Strony ekranu arcade: tytuł (tryby, replay z pliku, historia, sterowanie, opcje), wybór postaci z przypisaniami obu miejsc (online tylko własne miejsce, przeciwnik jako ?), ekran VS, historia meczów, lista ruchów.', 'Tryb i para postaci to jedyne decyzje potrzebne do startu.'],
+   ['Menu.tsx', 'Strony ekranu arcade: tytuł (tryby, replay z pliku, historia, sterowanie, opcje), wybór postaci z przypisaniami obu miejsc (online tylko własne miejsce, przeciwnik jako ?), ekran VS, historia meczów, lista ruchów jednej postaci (w pauzie tylko postaci z meczu).', 'Tryb i para postaci to jedyne decyzje potrzebne do startu.'],
    ['Options.tsx, options.ts', 'Głośność efektów i muzyki oraz klawisze obu graczy (11 akcji), w localStorage pod kluczem universus.options, z walidacją pola po polu (D127).', 'Ustawienia rozwiązują się przed bitfieldem.'],
    ['flags.ts', 'Wszystkie parametry URL, czytane raz.', 'Jedno miejsce zamiast parsowania po całym kodzie.'],
    ['setup.ts', 'Tryby (local, ai, training, online) i ustawienia przebiegu z URL.', 'Każdy przebieg da się opisać linkiem.'],
@@ -1532,12 +1532,14 @@ T([['Akcja', 'Gracz 1', 'Gracz 2'],
    ['LP / MP / HP', 'U / I / O', 'Numpad 7 / 8 / 9'],
    ['LK / MK / HK', 'J / K / L', 'Numpad 4 / 5 / 6'],
    ['Rzut (LP+LK)', 'H', 'Numpad 0'],
-   ['EX', 'motion + dwa ciosy albo dwa kopnięcia', 'jak obok'],
+   ['EX', 'motion + dwa ciosy (PP)', 'jak obok'],
    ['Gamepad', 'standardowe mapowanie: ciosy w górnym rzędzie, kopnięcia w dolnym', ''],
    ['Menu', 'strzałki, Enter/Spacja = wybór, Esc = wstecz', ''],
    ['W meczu', 'Esc otwiera i zamyka menu pauzy', ''],
    ['Trening', 'klawisze 0–5: zachowanie manekina (0 = sterowanie ręczne)', ''],
    ], [34, 76, 60])
+P('Strona CONTROLS pokazuje ruchy jednej postaci, strzałki w lewo i prawo zmieniają postać. W menu pauzy są tylko postaci z '
+  'bieżącego meczu. Pola tekstowe (logowanie w lobby) dostają litery, gra ich nie czyta.')
 P('Notacja ruchów: klawiatura numeryczna przy postaci patrzącej w prawo. 6 = do przodu, 4 = do tyłu, 2 = dół, 236 = QCF, 623 = DP, '
   '214 = QCB, 63214 = HCB, 236236 = podwójne QCF (super).')
 

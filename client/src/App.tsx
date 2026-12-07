@@ -74,6 +74,8 @@ interface PauseProps {
   scale: number
   info: string
   game: Game | null
+  /** The fighters in this run, for the controls page. */
+  names: string[]
   onResume(): void
   onQuit?: () => void
   /** NetPanel: mounted for the whole run whether this is open or not. */
@@ -81,7 +83,7 @@ interface PauseProps {
 }
 
 /** The Esc menu, and the online lobby before a match. The match keeps running underneath. */
-function Pause({open, lobby, scale, info, game, onResume, onQuit, children}: PauseProps) {
+function Pause({open, lobby, scale, info, game, names, onResume, onQuit, children}: PauseProps) {
   const [page, setPage] = useState<'controls' | 'options' | null>(null)
   useEffect(() => {
     if (!open) setPage(null)
@@ -108,7 +110,7 @@ function Pause({open, lobby, scale, info, game, onResume, onQuit, children}: Pau
           <Choices items={items} focus={open && page === null} />
           <p className="blurb">{info || 'esc closes'}</p>
         </div>
-        {page === 'controls' && <Controls onBack={back} />}
+        {page === 'controls' && <Controls names={names} onBack={back} />}
         {page === 'options' && <Options onBack={back} />}
       </div>
     </div>
@@ -294,6 +296,7 @@ export default function App() {
         lobby={lobby}
         scale={scale}
         game={game}
+        names={[...new Set((pair ?? setup.chars).map((c) => roster[c]?.name ?? '?'))]}
         info={[
           ai && 'P2 is the AI',
           setup.replay && 'replay of a saved input log',

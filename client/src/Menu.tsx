@@ -242,11 +242,25 @@ function Select({mode, roster, scale, onStart, onBack}: SelectProps) {
   )
 }
 
-const MOVES: [string, string][] = [
-  ['fireball', '↓↘→ + P'],
-  ['uppercut', '→↓↘ + P  or →↓→'],
-  ['super', '↓↘→↓↘→ + P or K'],
-  ['ex special', 'motion + PP or KK'],
+/** Each fighter's specials by roster name: display text, kept out of the hashed data (D113). */
+const MOVES: Record<string, [string, string][]> = {
+  Kai: [
+    ['fireball', '↓↘→ + P, then → + LP'],
+    ['uppercut', '→↓↘ + P or →↓→'],
+    ['target', 'LP LK MP'],
+    ['super', '↓↘→↓↘→ + P'],
+  ],
+  Torv: [
+    ['grab', '→↘↓↙← + P'],
+    ['advance', '↓↙← + P'],
+    ['target', 'HP HP'],
+    ['super', '↓↘→↓↘→ + K'],
+  ],
+}
+
+/** What every fighter has. */
+const COMMON: [string, string][] = [
+  ['ex', 'special + PP'],
   ['throw', 'LP+LK or throw'],
 ]
 
@@ -257,24 +271,31 @@ const KEY_ROWS: [string, Action[]][] = [
   ['throw', ['throw']],
 ]
 
-/** A motion with its diagonal drawn as a turned arrow: the font has no diagonals. */
+/** Diagonals drawn as turned arrows: the font has none. */
+const DIAGONALS: Record<string, string> = {'↘': '→', '↙': '↓'}
+
 function motion(m: string) {
-  return [...m].map((c, i) => (c === '↘' ? <i key={i} className="diag">→</i> : c))
+  return [...m].map((c, i) => (DIAGONALS[c] ? <i key={i} className="diag">{DIAGONALS[c]}</i> : c))
 }
 
-/** The move list and both seats' keys, as a page of the arcade screen. */
-export function Controls({onBack}: {onBack?: () => void}) {
-  const back = useRef<HTMLButtonElement>(null)
-  const inMenu = onBack !== undefined
-  useEffect(() => {
-    if (inMenu) back.current?.focus()
-  }, [inMenu])
+/** One fighter's moves and both seats' keys; left and right page through `names`. */
+export function Controls({names, onBack}: {names: string[]; onBack(): void}) {
+  const first = useRef<HTMLButtonElement>(null)
+  const [shown, setShown] = useState(0)
+  useEffect(() => first.current?.focus(), [])
 
   return (
     <div className="pane" onKeyDown={(e) => gridNav(e, onBack)}>
       <h1 className="heading">controls</h1>
+      <div className="champs">
+        {names.map((n, i) => (
+          <button key={n} ref={i === 0 ? first : undefined} type="button" data-r={0} data-c={i} onFocus={() => setShown(i)}>
+            {n.toLowerCase()}
+          </button>
+        ))}
+      </div>
       <div className="table">
-        {MOVES.map(([name, m]) => (
+        {[...(MOVES[names[shown]] ?? []), ...COMMON].map(([name, m]) => (
           <div key={name} className="tr">
             <span>{name}</span>
             <span className="wide">{motion(m)}</span>
@@ -294,12 +315,9 @@ export function Controls({onBack}: {onBack?: () => void}) {
           </div>
         ))}
       </div>
-      {onBack && (
-        <button ref={back} type="button" data-r={0} onClick={onBack}>
-          back
-        </button>
-      )}
-      <p className="blurb">super: kai punches, torv kicks</p>
+      <button type="button" data-r={1} onClick={onBack}>
+        back
+      </button>
     </div>
   )
 }
@@ -447,7 +465,7 @@ export default function Menu({roster, onStart, initial}: MenuProps) {
   } else if (page !== null) {
     screen = (
       <div className="arcade page" key={page} style={{zoom: scale}}>
-        {page === 'controls' && <Controls onBack={toTitle} />}
+        {page === 'controls' && <Controls names={roster.map((r) => r.name)} onBack={toTitle} />}
         {page === 'options' && <Options onBack={toTitle} />}
         {page === 'history' && <History roster={roster} onBack={toTitle} onWatch={playLog} />}
       </div>
