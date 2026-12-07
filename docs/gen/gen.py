@@ -650,6 +650,75 @@ groups = [('Rundy', ['roundSeconds', 'roundsToWin', 'maxRounds', 'koFreeze', 'ro
 T([['Grupa', 'Klucze = wartości']] + [[g, ', '.join(f'{x} = {balance[x]}' for x in keys)] for g, keys in groups]
   + [['Tabela', 'comboScale = ' + str(balance['comboScale'])]], [36, 134])
 
+H2('6.6 Plik postaci krok po kroku')
+P('Jednostki: odległości w jednostkach symulacji, prędkości w jednostkach na klatkę, czasy w klatkach (60 na sekundę). Oś x rośnie '
+  'do przodu (postać patrzy w prawo), oś y w górę od stóp. Wartości z ułamkiem (prędkości, grawitacja) to fixed-point 16.16, czytane '
+  'bez floatów (D68). Jedna jednostka to 2 piksele sprite\'a.')
+_cf = [('id', 'Indeks postaci, równy pozycji pliku w rosterze.'), ('name', 'Nazwa; małymi literami daje art/&lt;name&gt;/ i arkusz sprite\'ów.'),
+       ('health', 'Punkty życia.'), ('walkForward', 'Prędkość chodu do przodu [j/klatkę].'), ('walkBack', 'Prędkość chodu do tyłu.'),
+       ('dashDistance', 'Dystans dasha [j].'), ('dashFrames', 'Długość dasha [klatki].'), ('backdashFrames', 'Długość backdasha.'),
+       ('jumpVelocity', 'Prędkość pionowa na starcie skoku.'), ('jumpForwardVX', 'Prędkość pozioma skoku w przód/tył.'),
+       ('gravity', 'Dodawana do prędkości pionowej co klatkę; ujemna.'), ('preJumpFrames', 'Przysiad przed skokiem [klatki].'),
+       ('pushbox', 'Box rozpychania [x, y, szer, wys]: postacie nie wchodzą w siebie.'), ('standHurt', 'Hurtbox stojąc, poza atakiem.'),
+       ('crouchHurt', 'Hurtbox w kucki, poza atakiem.'), ('airHurt', 'Hurtbox w powietrzu, poza atakiem.'), ('moves', 'Lista ruchów (6.4).')]
+T([['Pole', 'Znaczenie', chars[0]['name'], chars[1]['name']]] +
+  [[f, d, str(chars[0].get(f, '')) if f != 'moves' else str(len(chars[0]['moves'])),
+    str(chars[1].get(f, '')) if f != 'moves' else str(len(chars[1]['moves']))] for f, d in _cf],
+  [28, 82, 30, 30], mono_cols=(0, 2, 3))
+B('Loader odrzuca nieznany klucz, dodatnią grawitację i skok, który trwa poza 20–90 klatkami (2 · jumpVelocity / −gravity, D69).',
+  'Testy w data/ wymagają normala dla każdego przycisku na stojąco i w kucki, rzutu i supera. Maksymalnie 32 ruchy.',
+  'Ruch wybiera się według reguł z 4.6; kolejność w pliku to indeks ruchu i kolejność tabeli ruch → tag.',
+  'pushbox zwykle ma szerokość standHurt. Jest stały dla postaci i nigdy nie trafia ani nie jest trafiany.')
+
+H2('6.7 Boxy: hurtbox, hitbox, pushbox')
+P('Box to [x, y, szer, wys]: lewy dolny róg względem stóp postaci patrzącej w prawo. Symulacja odbija go według facing. '
+  'Ruch opisuje boxy listą keyframe\'ów {frame, hurt, hit, hitNum}. Keyframe obowiązuje od swojej klatki ruchu (0 = pierwsza klatka) '
+  'do klatki następnego keyframe\'a. Każdy keyframe ma do 4 hurtboxów i do 4 hitboxów.')
+H3('Hurtbox w czasie ataku')
+B('Atak ma własne hurtboxy. Od pierwszego keyframe\'a lista hurt zastępuje standHurt, crouchHurt albo airHurt w całości, nie dokłada się '
+  'do nich. Na wyprostowanym ciosie hurtbox wydłuża się do przodu, bo kończyna też może dostać.',
+  'Keyframe bez klucza hurt to zero hurtboxów, czyli nietykalność na tych klatkach. Wpisuj hurt w każdym keyframe\'ie, a celową '
+  'nietykalność ustaw polem invuln [od, do) (klatki ruchu, przedział prawostronnie otwarty).',
+  'Klatki przed pierwszym keyframe\'em używają hurtboxa postawy, dlatego pierwszy keyframe ma zwykle frame 0.',
+  'Leżąca postać (knockdown) nie ma hurtboxów wcale.',
+  'Częsta praktyka: wydłużony hurtbox zostaje kilka klatek w recovery, żeby chybiony cios dało się ukarać. Obecne dane wracają do '
+  'postawy od razu po active.')
+H3('Hitbox')
+B('Hitboxy są tylko w keyframe\'ach. Keyframe z hit zaczyna się na frame = startup, a następny keyframe (bez hit) na '
+  'frame = startup + active. Tabela frame data i przewaga na bloku liczą się ze startup, active i recovery, a trafienie z keyframe\'ów, '
+  'więc rozjazd daje ruch, który działa inaczej, niż mówi tabela. Test TestBoxesFollowTheFrameData sprawdza to tylko dla pierwszego ruchu; '
+  'resztę sprawdź w ?training&amp;boxes.',
+  'Jedno okno active trafia raz. Ruch wielotrafieniowy to kolejne keyframe\'y z hitNum 1, 2, 3 (D120).',
+  'Rzut ma hitbox jak cios (to zasięg chwytu), throw: true i blockstun 0; nie da się go zablokować.',
+  'Pocisk ma własny box w projectile.box, względem pozycji pocisku, a punkt startu w projectile.spawn [x, y] względem stóp. Keyframe '
+  'ruchu pocisku nie ma hit, to tylko poza rzutu.')
+H3('Przeliczanie z rysunku')
+P('Dla płótna ze stopami w (64, 152): x = (px − 64) / 2, y = (152 − py) / 2. Prostokąt narysowany w Aseprite od (x0, y0) do (x1, y1) '
+  '(y1 na dole) to box [(x0 − 64) / 2, (152 − y1) / 2, (x1 − x0) / 2, (y1 − y0) / 2]. Przy innym slice\'u origin podstaw jego współrzędne. '
+  'Wygodnie jest narysować boxy na ukrytej warstwie guides, przepisać liczby i sprawdzić w ?training&amp;boxes.')
+H3('Przykład: ' + chars[0]['name'] + ' 5HP')
+def _move_json(m):
+    lines = ['{']
+    for k, v in m.items():
+        if k == 'boxes':
+            lines.append('  "boxes": [')
+            lines += [f'    {json.dumps(b)},' for b in v]
+            lines[-1] = lines[-1].rstrip(',')
+            lines.append('  ],')
+        else:
+            lines.append(f'  {json.dumps(k)}: {json.dumps(v)},')
+    lines[-1] = lines[-1].rstrip(',')
+    return '\n'.join(lines + ['}'])
+C(_move_json(byid(chars[0])['5HP']))
+_h = byid(chars[0])['5HP']
+P(f"Klatki 0–{_h['startup'] - 1}: zamach, hurtbox postawy. Klatki {_h['startup']}–{_h['startup'] + _h['active'] - 1}: hitbox przed "
+  f"postacią i dłuższy hurtbox. Od klatki {_h['startup'] + _h['active']}: recovery, hurtbox wraca do postawy. Całość "
+  f"{_h['startup'] + _h['active'] + _h['recovery']} klatek.")
+H3('Po zmianie')
+B('go test ./data ./sim, potem gra w ?training&amp;boxes.',
+  'Nowy albo przemianowany ruch: python3 tools/sprites.py (tabela ruch → tag).',
+  'Każda zmiana w data/ zmienia Version(): wygeneruj logi korpusu jak w 15.1.')
+
 # ==================================================================================================
 H1('7. Klient (client/)')
 P('Klient to aplikacja Vite. src/main.tsx wybiera stronę: zwykle App, a dla ?sweep stronę pomiarową. Cała powłoka (menu, opcje, '
