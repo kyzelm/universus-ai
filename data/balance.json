@@ -44,14 +44,14 @@
   "superOnSpecial": 100,
   "superFreeze": 40,
 
-  "aiDecisionFrames": 8,
+  "aiDecisionFrames": 4,
   "aiCloseRange": 40,
   "aiMidRange": 110,
   "aiAntiAirRange": 70,
-  "aiThrowPercent": 25,
-  "aiProjectilePercent": 55,
-  "aiReversalPercent": 30,
-  "aiReaction": 16,
-  "aiBlockPercent": 70,
-  "aiRandomPercent": 20
+  "aiThrowPercent": 45,
+  "aiProjectilePercent": 70,
+  "aiReversalPercent": 60,
+  "aiReaction": 10,
+  "aiBlockPercent": 95,
+  "aiRandomPercent": 5
 }

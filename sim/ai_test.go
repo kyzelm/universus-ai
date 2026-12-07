@@ -155,3 +155,32 @@ func pressedSomething(in []uint16) bool {
 	}
 	return false
 }
+
+// A low is blocked crouching, or every sweep beats the AI.
+func TestAIBlocksALowCrouching(t *testing.T) {
+	certain(t)
+
+	s := NewStateOf(Setup{AI: true})
+	s.Players[0].X = FromInt(-20)
+	s.Players[1].X = FromInt(20)
+	c := CharacterAt(s.Players[0].Char)
+	s.Players[0].MoveIndex = -1
+	for k := int32(0); k < c.NumMoves; k++ {
+		if c.Moves[k].Level == LevelLow {
+			s.Players[0].MoveIndex = k
+			break
+		}
+	}
+	if s.Players[0].MoveIndex < 0 {
+		t.Fatal("the test character has no low")
+	}
+	s.Players[0].State = StateAttack
+	s.Players[0].StateFrame = 0 // seen, with the reaction switched off
+	b := balance
+	b.AIReaction = 0
+	LoadBalance(b)
+
+	if got := aiDecide(&s, 1, &s); got != aiBlockLow {
+		t.Errorf("decided plan %d against a low, want the crouching block (%d)", got, aiBlockLow)
+	}
+}

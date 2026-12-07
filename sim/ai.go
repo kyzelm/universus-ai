@@ -10,6 +10,7 @@ const (
 	aiApproach
 	aiRetreat
 	aiBlock
+	aiBlockLow // crouching, against a low
 	aiJab
 	aiPunish
 	aiSweep
@@ -87,6 +88,8 @@ func aiPress(plan, age int32, facing int32) uint16 {
 		// Blocking *is* holding away, so the plan that blocks and the plan that backs off are the
 		// same input.
 		return back
+	case aiBlockLow:
+		return back | InDown
 	case aiJab:
 		return press(age, InLP)
 	case aiPunish:
@@ -162,6 +165,9 @@ func aiDecide(s *GameState, i int, r aiRandom) int32 {
 	// Block what is coming, most of the time.
 	case aiIncoming(o) && dist <= balance.AIMidRange &&
 		aiSeen(o, react) && aiRoll(r, balance.AIBlockPercent):
+		if mv := o.move(); mv != nil && mv.Level == LevelLow {
+			return aiBlockLow
+		}
 		return aiBlock
 
 	// Reversal out of pressure.
