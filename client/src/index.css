@@ -191,7 +191,7 @@ body:has(.cabinet) {
   height: 216px;
   padding: 16px 8px 8px;
   box-sizing: border-box;
-  background: #000 url(/stage.png) center / auto 100%;
+  background: #000 url(/stages/hall.png) center / auto 100%;
   image-rendering: pixelated;
   font: 8px / 1 'Press Start 2P', monospace;
   text-transform: uppercase;

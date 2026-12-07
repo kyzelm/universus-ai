@@ -2,6 +2,7 @@ import {useEffect, useRef, useState} from 'react'
 import {play, refreshVolume} from './audio'
 import {gridNav} from './arcade'
 import {ACTIONS, DEFAULTS, keyName, options, rebind, setOptions, type Action} from './options'
+import {STAGES} from './stages'
 
 const LABELS: Record<Action, string> = {
   up: 'up', down: 'down', left: 'left', right: 'right',
@@ -9,7 +10,7 @@ const LABELS: Record<Action, string> = {
   lk: 'light kick', mk: 'medium kick', hk: 'heavy kick', throw: 'throw',
 }
 
-/** Volume and both seats' keys, as a page of the arcade screen. */
+/** Volume, the stage and both seats' keys, as a page of the arcade screen. */
 export default function Options({onBack}: {onBack?: () => void}) {
   const [o, setO] = useState(options)
   // The binding waiting for a key press.
@@ -47,8 +48,11 @@ export default function Options({onBack}: {onBack?: () => void}) {
   }, [waiting])
 
   const nudge = (el: HTMLElement, d: number) => {
-    const k = el.dataset.level as 'volume' | 'music'
-    save({...o, [k]: Math.min(1, Math.max(0, Math.round(o[k] * 10 + d) / 10))})
+    const k = el.dataset.level as 'volume' | 'music' | 'stage'
+    if (k === 'stage') {
+      const i = STAGES.indexOf(o.stage) + Math.sign(d)
+      save({...o, stage: STAGES[(i + STAGES.length) % STAGES.length]})
+    } else save({...o, [k]: Math.min(1, Math.max(0, Math.round(o[k] * 10 + d) / 10))})
     play('select')
   }
 
@@ -76,6 +80,13 @@ export default function Options({onBack}: {onBack?: () => void}) {
           </div>
         ))}
 
+        <div className="tr">
+          <span>stage</span>
+          <button type="button" className="wide" data-r={2} data-level="stage" onClick={(e) => nudge(e.currentTarget, 1)}>
+            ‹ {o.stage} ›
+          </button>
+        </div>
+
         <div className="tr head">
           <span />
           <span>1P</span>
@@ -86,7 +97,7 @@ export default function Options({onBack}: {onBack?: () => void}) {
           <div key={a} className="tr">
             <span>{LABELS[a]}</span>
             {[0, 1].map((seat) => (
-              <button key={seat} type="button" data-r={i + 2} data-c={seat} onClick={() => listen(seat, a)}>
+              <button key={seat} type="button" data-r={i + 3} data-c={seat} onClick={() => listen(seat, a)}>
                 {waiting?.[0] === seat && waiting[1] === a ? 'press' : keyName(o.keys[seat][a])}
               </button>
             ))}
@@ -94,18 +105,18 @@ export default function Options({onBack}: {onBack?: () => void}) {
         ))}
 
         <div className="tr">
-          <button type="button" className="wide" data-r={ACTIONS.length + 2} onClick={() => save(DEFAULTS)}>
+          <button type="button" className="wide" data-r={ACTIONS.length + 3} onClick={() => save(DEFAULTS)}>
             reset to defaults
           </button>
           {onBack && (
-            <button type="button" data-r={ACTIONS.length + 2} data-c={1} onClick={onBack}>
+            <button type="button" data-r={ACTIONS.length + 3} data-c={1} onClick={onBack}>
               back
             </button>
           )}
         </div>
       </div>
 
-      <p className="blurb">{waiting ? 'press a key · esc cancels' : '←→ volume · enter rebinds'}</p>
+      <p className="blurb">{waiting ? 'press a key · esc cancels' : '←→ volume, stage · enter rebinds'}</p>
     </div>
   )
 }

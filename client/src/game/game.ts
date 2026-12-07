@@ -14,6 +14,7 @@ import {createDummy, type DummyMode} from './dummy'
 import {announcement, averageDepth, costByDepth, costHud, localHud, netHud} from './hud'
 import {createInput} from './input'
 import {loadSheet} from './sprites'
+import {options} from '../options'
 import {advantageText, createLab} from './lab'
 import {createSamples} from './stats'
 
@@ -115,7 +116,7 @@ export async function startGame(parent: HTMLElement, o: GameOptions = {}): Promi
   sizer.observe(app.canvas)
 
   // The stage is view-only: one picture behind the fighters, never in GameState.
-  const stage: Texture = await Assets.load('/stage.png')
+  const stage: Texture = await Assets.load(`/stages/${options.stage}.png`)
   const scene = createScene(app, sheets, chars, stage, showBoxes, training, debug)
   const lab = training ? createLab() : null
   const dummy = training ? createDummy() : null

@@ -5,8 +5,9 @@ import {DEFAULTS, parseOptions, rebind} from './options'
 test('stored options fall back to the defaults field by field', () => {
   expect(parseOptions(null)).toEqual(DEFAULTS)
   expect(parseOptions('not json')).toEqual(DEFAULTS)
-  const o = parseOptions(JSON.stringify({volume: 7, keys: [{up: 'KeyT', lp: 3}]}))
+  const o = parseOptions(JSON.stringify({volume: 7, stage: 'gone', keys: [{up: 'KeyT', lp: 3}]}))
   expect(o.volume).toBe(DEFAULTS.volume)
+  expect(o.stage).toBe(DEFAULTS.stage)
   expect(o.music).toBe(DEFAULTS.music)
   expect(o.keys[0].up).toBe('KeyT')
   expect(o.keys[0].lp).toBe(DEFAULTS.keys[0].lp)

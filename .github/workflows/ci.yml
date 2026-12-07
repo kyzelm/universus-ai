@@ -67,9 +67,9 @@ jobs:
         run: |
           python3 -m pip install --quiet Pillow
           python3 tools/sprites.py
-          if ! git diff --quiet -- 'client/public/sprites/*.json'; then
+          if ! git diff --quiet -- 'client/public/sprites/*.json' client/src/stages.ts; then
             echo "::error::sprite sheets are stale — run tools/sprites.py and commit"
-            git diff -- 'client/public/sprites/*.json'
+            git diff -- 'client/public/sprites/*.json' client/src/stages.ts
             exit 1
           fi
 

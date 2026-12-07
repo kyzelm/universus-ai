@@ -1,4 +1,6 @@
 /** Per-user settings, kept in localStorage and never seen by the sim (D127). */
+import {STAGES} from './stages'
+
 export const ACTIONS = ['up', 'down', 'left', 'right', 'lp', 'mp', 'hp', 'lk', 'mk', 'hk', 'throw'] as const
 export type Action = (typeof ACTIONS)[number]
 
@@ -10,12 +12,15 @@ export interface Options {
   volume: number
   /** Music, 0 to 1. */
   music: number
+  /** The backdrop's name, one of STAGES. */
+  stage: string
   keys: [Bindings, Bindings]
 }
 
 export const DEFAULTS: Options = {
   volume: 0.5,
   music: 0.3,
+  stage: STAGES[0],
   keys: [
     {
       up: 'KeyW', down: 'KeyS', left: 'KeyA', right: 'KeyD',
@@ -49,6 +54,7 @@ export function parseOptions(json: string | null): Options {
   return {
     volume: level(raw.volume, DEFAULTS.volume),
     music: level(raw.music, DEFAULTS.music),
+    stage: STAGES.includes(raw.stage as string) ? (raw.stage as string) : DEFAULTS.stage,
     keys: [seat(0), seat(1)],
   }
 }

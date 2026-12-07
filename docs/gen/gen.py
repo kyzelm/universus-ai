@@ -151,7 +151,7 @@ P('Przeglądarkowa bijatyka 2D z deterministyczną symulacją i rollback netcode
 story.append(Spacer(1, 30 * mm))
 P('Co robi każda część kodu, dlaczego istnieje, jak wygląda w bajtach, jak ją zmierzyć, przepisać i uruchomić.', small)
 story.append(Spacer(1, 4 * mm))
-P('Stan repozytorium: 6 grudnia 2026 (Decision Log do D131)', small)
+P('Stan repozytorium: 7 grudnia 2026 (Decision Log do D135)', small)
 
 story.append(PageBreak())
 P('Spis treści', ParagraphStyle('toch', parent=h1))
@@ -269,7 +269,7 @@ T([['Katalog', 'Zawartość'],
    ['client/public/', 'Zasoby statyczne: sprite\'y (generowane), dźwięki .mp3, fonty, po buildzie main.wasm i wasm_exec.js.'],
    ['tools/', 'Narzędzia: replay (powtórki i checksumy), bramka determinizmu, benchmark, generator sprite\'ów, generator dźwięków, skrypt dev.'],
    ['testdata/', 'Korpus logów wejść. Każdy znaleziony błąd desync trafia tu jako log regresyjny.'],
-   ['art/', 'Ręcznie rysowane eksporty z Aseprite (art/&lt;postać&gt;/), tło sceny (art/stage.png) i nagrania dźwięków (art/sounds/). Katalog powstaje razem z pierwszą grafiką.'],
+   ['art/', 'Ręcznie rysowane eksporty z Aseprite (art/&lt;postać&gt;/), tła scen (art/stages/&lt;nazwa&gt;.png) i nagrania dźwięków (art/sounds/). Katalog powstaje razem z pierwszą grafiką.'],
    ['docs/', 'Ta dokumentacja.'],
    ['.github/workflows/', 'Jeden workflow CI: lint, testy, bramka determinizmu, wydajność, build klienta.'],
    ['Dockerfile, compose.yaml', 'Obraz z serwerem i zbudowanym klientem; compose stawia go razem z Postgresem.'],
@@ -659,7 +659,7 @@ T([['Plik', 'Co robi', 'Dlaczego'],
    ['main.tsx', 'Wybiera App albo stronę pomiarową Sweep.', 'Pomiar M-A sam steruje symulacją.'],
    ['App.tsx', 'Uruchamia przebieg gry według ustawień, zapisuje log wejść, nakładki nad meczem: menu Esc, lobby online, ekran wyniku, splash.', 'Spina menu, grę i sieć w jeden przebieg.'],
    ['Menu.tsx', 'Strony ekranu arcade: tytuł (tryby, replay z pliku, historia, sterowanie, opcje), wybór postaci z przypisaniami obu miejsc (online tylko własne miejsce, przeciwnik jako ?), ekran VS, historia meczów, lista ruchów jednej postaci (w pauzie tylko postaci z meczu).', 'Tryb i para postaci to jedyne decyzje potrzebne do startu.'],
-   ['Options.tsx, options.ts', 'Głośność efektów i muzyki oraz klawisze obu graczy (11 akcji), w localStorage pod kluczem universus.options, z walidacją pola po polu (D127).', 'Ustawienia rozwiązują się przed bitfieldem.'],
+   ['Options.tsx, options.ts', 'Głośność efektów i muzyki, scena (D135) oraz klawisze obu graczy (11 akcji), w localStorage pod kluczem universus.options, z walidacją pola po polu (D127).', 'Ustawienia rozwiązują się przed bitfieldem.'],
    ['flags.ts', 'Wszystkie parametry URL, czytane raz.', 'Jedno miejsce zamiast parsowania po całym kodzie.'],
    ['setup.ts', 'Tryby (local, ai, training, online) i ustawienia przebiegu z URL.', 'Każdy przebieg da się opisać linkiem.'],
    ['arcade.ts', 'Rozdzielczość ekranu arcade, skalowanie do okna, nawigacja strzałkami po siatce.', 'Menu i mecz mają ten sam letterbox.'],
@@ -1463,7 +1463,7 @@ T([['Rozdział pracy', 'Co z przepisywania'],
 
 H2('13.15 Co się kopiuje, a co zostaje')
 B('Kopiowane, nie przepisywane: data/*.json (muszą być identyczne bajt w bajt), testdata/*.inputs, client/public/ (sprite\'y, '
-  'dźwięki, fonty, stage.png), art/, tools/sprites.py, tools/sounds.py, Dockerfile, .dockerignore, compose.yaml, tools/dev.sh. '
+  'dźwięki, fonty, stages/), client/src/stages.ts (generowany przez sprites.py), art/, tools/sprites.py, tools/sounds.py, Dockerfile, .dockerignore, compose.yaml, tools/dev.sh. '
   'index.css to Twoja decyzja wobec warunku „minimalnego AI”: to pierwszy szczebel drabiny cięć.',
   f'Zostaje w referencji: ~{num(all_tests - gate_total, 100)} linii testów, które sprawdzają to, co już pokrywa diff z referencją. Jeśli diff znajdzie błąd, '
   'który przeszedł przez testy bramkowe, przenosi się test referencji dla tego zachowania.',
@@ -1560,7 +1560,8 @@ B('Rysuj w Aseprite. Tag animacji = id ruchu albo nazwa stanu symulacji (D113).'
   'Każdy eksport potrzebuje slice\'a origin wskazującego stopy (D117). Eksportuj jako JSON Array do art/&lt;postać&gt;/, nigdy do '
   'client/public/sprites/. Rozmiar płótna wynika z eksportu; placeholder ma 192×160 ze stopami w (64, 152).',
   'Czasy trwania klatek z Aseprite stają się klatkami symulacji, więc suma powinna odpowiadać długości ruchu (Su + Ac + Re z rozdziału 6).',
-  'Tło sceny to art/stage.png, 1280×450, linia podłogi na y=380.',
+  'Tło sceny to art/stages/&lt;nazwa&gt;.png, 1280×450, linia podłogi na y=380. Narysowana scena zastępuje placeholder o tej samej nazwie, '
+  'nowa nazwa dochodzi do listy w opcjach (D135).',
   'Uruchom tools/sprites.py. Narysowane tagi zastępują placeholdery jeden po drugim.')
 H2('15.4 Dodanie dźwięku')
 B('Nazwy dźwięków są w client/public/sounds/README.txt: hit, block, throw, super, fireball, swing, jump, land, knockdown, ko, fight, '
@@ -1665,7 +1666,9 @@ DEC = [('D6', 'Symulacja w Go, kompilowana do WASM dla przeglądarki.'), ('D15',
        ('D122', 'Bez Drive i Burnout; EX z super meter; chip może zabić.'), ('D123', 'Jeden super na postać.'), ('D124', 'Jedno AI, bez poziomów.'),
        ('D125', 'Manekin bez nagrywania.'), ('D126', 'Super freeze 40 klatek w GameState.Freeze.'), ('D127', 'Opcje w localStorage, rozwiązywane przed bitfieldem.'),
        ('D128', 'Loader dekoduje JSON prosto do struktur sim.'), ('D129', 'Historia i powtórki z danych weryfikacji, bez nowej tabeli.'),
-       ('D130', 'Zderzenia pocisków z wytrzymałością.'), ('D131', 'Pociski w dwóch wymiarach z grawitacją.')]
+       ('D130', 'Zderzenia pocisków z wytrzymałością.'), ('D131', 'Pociski w dwóch wymiarach z grawitacją.'),
+       ('D132', 'Online każdy wybiera własną postać; host sadza obie.'), ('D133', 'Kod tylko dla testów żyje w testach.'),
+       ('D134', 'Ekran 320 jednostek, widok przybliża.'), ('D135', 'Kilka scen do wyboru w opcjach, tylko w widoku.')]
 T([['Nr', 'Decyzja']] + [list(x) for x in DEC], [14, 156])
 P('Pełne uzasadnienia: vault, 00 Meta/Decision Log.md.')
 
