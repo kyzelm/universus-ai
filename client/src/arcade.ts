@@ -75,15 +75,18 @@ export function watchPointer() {
     timer = setTimeout(hide, 2000)
   })
 
-  let last: HTMLElement | null = null
+  // The cursor stays drawn on the last focused cell when the window or a backdrop click takes focus away.
   addEventListener('focusin', (e) => {
-    if (e.target instanceof HTMLElement && e.target.dataset.r) last = e.target
+    if (!(e.target instanceof HTMLElement)) return
+    document.querySelector<HTMLElement>('[data-sel]')?.removeAttribute('data-sel')
+    e.target.dataset.sel = ''
   })
   addEventListener('keydown', (e) => {
     hide()
     // Focus falls to <body> when the window loses it or the backdrop is clicked, and gridNav sits on the menu.
     if (document.activeElement !== document.body || !(e.key in DIRS || e.key === 'Enter')) return
-    const cell = last?.isConnected && last.checkVisibility()
+    const last = document.querySelector<HTMLElement>('[data-sel]')
+    const cell = last?.checkVisibility()
       ? last
       : [...document.querySelectorAll<HTMLElement>('[data-r]')].find((x) => x.checkVisibility())
     if (!cell) return

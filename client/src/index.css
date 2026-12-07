@@ -281,14 +281,14 @@ body:has(.cabinet) {
   animation: appear 1ms calc(var(--i) * 60ms) backwards;
 }
 
-.arcade .modes button:focus,
-.arcade .pane button:focus {
+.arcade .modes button:is(:focus, [data-sel]),
+.arcade .pane button:is(:focus, [data-sel]) {
   color: #ffe14a;
 }
 
 /* The cursor: a pixel triangle that nudges every eight frames. */
-.arcade .modes button:focus::before,
-.arcade .pane button:focus::before {
+.arcade .modes button:is(:focus, [data-sel])::before,
+.arcade .pane button:is(:focus, [data-sel])::before {
   content: '';
   position: absolute;
   left: 0;
@@ -593,7 +593,7 @@ body:has(.cabinet) {
   background: #8fd3ff;
 }
 
-.arcade .level:focus i.on {
+.arcade .level:is(:focus, [data-sel]) i.on {
   background: #ffe14a;
 }
 
@@ -654,7 +654,7 @@ body:has(.cabinet) {
   outline: none;
 }
 
-.arcade input:focus {
+.arcade input:is(:focus, [data-sel]) {
   border-color: #ffe14a;
 }
 

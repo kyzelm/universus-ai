@@ -9,9 +9,11 @@ test('a key puts lost focus back on the menu and hides the pointer', () => {
   b.focus()
   b.blur()
   expect(document.activeElement).toBe(document.body)
+  expect(b.dataset.sel).toBe('') // still drawn as selected
 
   window.dispatchEvent(new KeyboardEvent('keydown', {key: 'ArrowDown'}))
   expect(document.activeElement).toBe(b) // the last cell, not the first
+  expect(document.querySelectorAll('[data-sel]').length).toBe(1)
   expect(document.documentElement.classList.contains('idle')).toBe(true)
 
   window.dispatchEvent(new MouseEvent('mousemove'))
