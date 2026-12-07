@@ -136,23 +136,27 @@ interface SelectProps {
   onBack(): void
 }
 
-/** Two seats, one grid. Local versus picks side by side; every other mode picks seat 1, then seat 2. */
+/**
+ * Two seats, one grid. Local versus picks side by side; AI and training pick seat 1, then seat 2; online
+ * picks only this player's fighter, and the opponent's is shown once a match is found.
+ */
 function Select({mode, roster, scale, onStart, onBack}: SelectProps) {
   const [cursors, setCursors] = useState<[number, number]>([0, Math.min(1, roster.length - 1)])
   const [locked, setLocked] = useState<[boolean, boolean]>([false, false])
   const solo = mode !== 'local'
-  const done = locked[0] && locked[1]
-  const seat2 = mode === 'training' ? 'dummy' : mode === 'ai' ? 'cpu' : '2P'
+  const online = mode === 'online'
+  const done = locked[0] && (online || locked[1])
+  const seat2 = mode === 'training' ? 'dummy' : mode === 'ai' ? 'cpu' : online ? 'opponent' : '2P'
 
   useEffect(() => {
     if (!done) return
-    const t = setTimeout(
-      () => onStart({mode, ai: mode === 'ai', chars: [roster[cursors[0]].index, roster[cursors[1]].index]}),
-      VS_MS,
-    )
+    const mine = roster[cursors[0]].index
+    // Online the second seat is a placeholder until the room seats the opponent's own pick.
+    const chars: [number, number] = [mine, online ? mine : roster[cursors[1]].index]
+    const t = setTimeout(() => onStart({mode, ai: mode === 'ai', chars}), VS_MS)
     return () => clearTimeout(t)
     // Nothing else changes once both seats lock, so these never restart the timer.
-  }, [done, mode, roster, cursors, onStart])
+  }, [done, mode, online, roster, cursors, onStart])
 
   function act(seat: number, a: SelectAction) {
     if (done) return
@@ -206,8 +210,8 @@ function Select({mode, roster, scale, onStart, onBack}: SelectProps) {
     play('confirm')
   }
 
-  // A lone player's second cursor waits until the first seat is decided.
-  const shown = [true, !solo || locked[0]]
+  // A lone player's second cursor waits until the first seat is decided; online it never comes.
+  const shown = [true, !online && (!solo || locked[0])]
 
   return (
     <div className={`arcade select ${done ? 'done' : ''}`} key="select" style={{zoom: scale}}>
@@ -218,9 +222,15 @@ function Select({mode, roster, scale, onStart, onBack}: SelectProps) {
           key={seat}
           className={`seat seat${seat} ${locked[seat] ? 'locked' : ''} ${shown[seat] ? '' : 'waiting'}`}
         >
-          <Portrait key={cursors[seat]} name={roster[cursors[seat]].name.toLowerCase()} flip={seat === 1} />
-          <b>{roster[cursors[seat]].name}</b>
-          <span>{seat === 0 ? '1P' : seat2}</span>
+          {online && seat === 1 ? (
+            <b>?</b>
+          ) : (
+            <>
+              <Portrait key={cursors[seat]} name={roster[cursors[seat]].name.toLowerCase()} flip={seat === 1} />
+              <b>{roster[cursors[seat]].name}</b>
+            </>
+          )}
+          <span>{seat === 1 ? seat2 : online ? 'you' : '1P'}</span>
         </div>
       ))}
 

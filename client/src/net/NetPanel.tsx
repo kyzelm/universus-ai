@@ -67,10 +67,11 @@ export default function NetPanel({game, onFound}: {game: Game | null; onFound(ch
     }
   }
 
+  // Seat 1 of the run is this player's own pick; the opponent's arrives with the pairing.
   const queueUp = (mode: 'ranked' | 'casual') =>
-    enter(`searching for a ${mode} match`, (g) => joinQueue(mode, (d) => g.receive(d), g.chars))
+    enter(`searching for a ${mode} match`, (g) => joinQueue(mode, (d) => g.receive(d), g.chars[0]))
   const connectRoom = (joining = code) =>
-    enter(`waiting in room ${joining}`, (g) => joinRoom(joining, (d) => g.receive(d), g.chars))
+    enter(`waiting in room ${joining}`, (g) => joinRoom(joining, (d) => g.receive(d), g.chars[0]))
 
   // ?room=CODE joins on load.
   useEffect(() => {

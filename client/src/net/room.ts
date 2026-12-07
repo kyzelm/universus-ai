@@ -18,10 +18,7 @@ export interface Session {
   readonly kind: Kind
   /** The host drives P1. */
   readonly seat: 0 | 1
-  /**
-   * The characters the match is played with, decided by the host for both ends, exactly as the
-   * transport is.
-   */
+  /** The characters the match is played with: each end picks its own, and the host seats them. */
   readonly chars: [number, number]
   /** The match this pairing was recorded as, or 0 for one that was not. */
   readonly matchID: number
@@ -47,18 +44,18 @@ export interface Connectors {
 export async function joinRoom(
   code: string,
   onMessage: (data: ArrayBuffer) => void,
-  chars: [number, number],
+  pick: number,
 ): Promise<Session> {
-  return negotiate(await openRoom(relayURL(code)), onMessage, chars)
+  return negotiate(await openRoom(relayURL(code)), onMessage, pick)
 }
 
 /** The matchmaking queue (02 Architecture/Backend Services.md). */
 export async function joinQueue(
   mode: 'ranked' | 'casual',
   onMessage: (data: ArrayBuffer) => void,
-  chars: [number, number],
+  pick: number,
 ): Promise<Session> {
-  return negotiate(await openRoom(queueURL(mode)), onMessage, chars)
+  return negotiate(await openRoom(queueURL(mode)), onMessage, pick)
 }
 
 /** Where the page came from — `location`, or a stand-in in a test. */
@@ -82,10 +79,11 @@ function socketBase(origin: Origin): string {
   return parseFlags(origin.search).relay ?? `${scheme}//${origin.host}`
 }
 
+/** @param pick this end's own character; the opponent's arrives with the pairing. */
 export async function negotiate(
   sig: Signal,
   onMessage: (data: ArrayBuffer) => void,
-  chars: [number, number],
+  pick: number,
   connectors: Connectors = {host, guest},
   fallbackMs = FALLBACK_MS,
 ): Promise<Session> {
@@ -107,25 +105,35 @@ export async function negotiate(
       ? await connectors.host(onMessage)
       : await connectors.guest(await text.next(), onMessage)
   sig.send(conn.localBlob)
+  // The guest's pick rides behind its answer, so the host has both before it decides anything.
+  if (role === 'guest') sig.send(`pick ${pick}`)
   if (role === 'host') await conn.accept!(await text.next())
 
   const verdict =
     role === 'host'
-      ? await decide(conn, sig, fallbackMs, chars)
+      ? await decide(conn, sig, fallbackMs, [pick, decodePick(await text.next())])
       : await follow(conn, text, fallbackMs)
-  const {kind} = verdict
+  const {kind, chars} = verdict
   const seat = role === 'host' ? 0 : 1
-  const agreed = role === 'host' ? chars : verdict.chars
 
   if (kind === 'p2p') {
     const peer = await conn.ready
     sig.close() // the room has done its job
-    return {peer, kind, seat, chars: agreed, matchID, close: () => conn.close()}
+    return {peer, kind, seat, chars, matchID, close: () => conn.close()}
   }
 
   conn.close()
   sig.onBinary(onMessage)
-  return {peer: sig.asPeer(), kind, seat, chars: agreed, matchID, close: () => sig.close()}
+  return {peer: sig.asPeer(), kind, seat, chars, matchID, close: () => sig.close()}
+}
+
+function decodePick(text: string): number {
+  const [tag, n] = text.split(' ')
+  const c = Number(n)
+  if (tag !== 'pick' || n === undefined || !Number.isInteger(c) || c < 0) {
+    throw new Error(`the guest sent ${JSON.stringify(text)} where a character belongs`)
+  }
+  return c
 }
 
 /** The host's verdict on the wire. */

@@ -115,9 +115,8 @@ export async function startGame(parent: HTMLElement, o: GameOptions = {}): Promi
   chars = [chars[0] % count, chars[1] % count]
   reset(training, ai, chars)
 
-  // A sheet per seat, named after the character.
-  const names = roster()
-  const sheets = await Promise.all(chars.map((c) => loadSheet(names[c].name.toLowerCase())))
+  // Every character's sheet, by roster index: an online match learns its pair only on connect().
+  const sheets = await Promise.all(roster().map((c) => loadSheet(c.name.toLowerCase())))
 
   const app = new Application()
   await app.init({width: VIEW_W, height: VIEW_H, background: 0x14161a, antialias: false})
@@ -131,7 +130,7 @@ export async function startGame(parent: HTMLElement, o: GameOptions = {}): Promi
 
   // The stage is view-only: one picture behind the fighters, never in GameState.
   const stage: Texture = await Assets.load('/stage.png')
-  const scene = createScene(app, sheets, stage, showBoxes, training, debug)
+  const scene = createScene(app, sheets, chars, stage, showBoxes, training, debug)
   const lab = training ? createLab() : null
   const dummy = training ? createDummy() : null
 
@@ -298,7 +297,7 @@ export async function startGame(parent: HTMLElement, o: GameOptions = {}): Promi
       reset(training, ai, chars)
       pump.reset()
       lab?.reset()
-      scene.reset()
+      scene.reset(chars)
       recorded.length = 0
     },
 
@@ -313,7 +312,7 @@ export async function startGame(parent: HTMLElement, o: GameOptions = {}): Promi
     connect(peer, seat, session) {
       // Never into a training match: the mode is in the state, so two ends that disagreed about it
       // would desync on frame 0.
-      chars = session?.chars ?? chars
+      chars = (session?.chars ?? chars).map((c) => c % count) as [number, number]
       // Zero for a private match by code, which is not recorded.
       matchID = session?.matchID ?? 0
       transport = session?.transport
@@ -324,7 +323,7 @@ export async function startGame(parent: HTMLElement, o: GameOptions = {}): Promi
       reset(false, false, chars)
       // The match restarts at frame 0, so what has been fired restarts with it.
       pump.reset()
-      scene.reset()
+      scene.reset(chars)
       ticks = 0
       longFrames = 0
       // Both ends of a measured run open the same URL, so the seat is the only thing that can make

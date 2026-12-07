@@ -84,13 +84,14 @@ export interface Scene {
   spark(snap: Snapshot, seat: number, bits: number): void
   draw(snap: Snapshot, o: Overlay): void
   setHud(text: string): void
-  /** Drops what belonged to the match that just ended. */
-  reset(): void
+  /** Drops what belonged to the match that just ended and seats the next one's characters. */
+  reset(chars: readonly [number, number]): void
 }
 
-/** Builds the stage, back to front. */
+/** Builds the stage, back to front. `sheets` is the whole roster, by index. */
 export function createScene(
-  app: Application, sheets: Sheet[], stage: Texture, showBoxes: boolean, training: boolean, debug: boolean,
+  app: Application, sheets: Sheet[], chars: readonly [number, number], stage: Texture, showBoxes: boolean,
+  training: boolean, debug: boolean,
 ): Scene {
   // The world scrolls under a fixed camera; the stage layer does not.
   const world = new Container()
@@ -110,12 +111,15 @@ export function createScene(
   world.addChild(backdrop)
 
   // Fighters go under the overlay: boxes are a thing drawn *on* a character.
-  const fighters = sheets.map((sheet) => {
-    const s = new Sprite()
-    s.anchor.set(sheet.anchor.x, sheet.anchor.y)
-    world.addChild(s)
-    return s
-  })
+  const fighters = [new Sprite(), new Sprite()]
+  fighters.forEach((f) => world.addChild(f))
+  // Each seat's sheet, set again on every reset because an online match is seated on connect().
+  let seats: Sheet[] = []
+  const cast = (pair: readonly [number, number]) => {
+    seats = pair.map((c) => sheets[c])
+    fighters.forEach((f, i) => f.anchor.set(seats[i].anchor.x, seats[i].anchor.y))
+  }
+  cast(chars)
 
   // Projectiles have no sprite yet, so they are drawn as the hitbox they are.
   const projectiles = new Graphics()
@@ -184,10 +188,11 @@ export function createScene(
       hud.text = text
     },
 
-    reset() {
+    reset(pair) {
       sparks.length = 0
       flashLife = 0
       lim = limits()
+      cast(pair)
     },
 
     draw(snap, {net, banner, lab}) {
@@ -220,7 +225,7 @@ export function createScene(
       for (let i = 0; i < fighters.length; i++) {
         const p = snap.players[i]
         const f = fighters[i]
-        f.texture = sheets[i].texture(p.state, p.stateFrame, p.moveIndex)
+        f.texture = seats[i].texture(p.state, p.stateFrame, p.moveIndex)
         f.position.set(p.x * SCALE, GROUND_PX - p.y * SCALE)
         // Facing is the sim's, and it flips the sprite rather than the data.
         f.scale.set(p.facing, 1)

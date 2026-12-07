@@ -5,8 +5,8 @@ import type {Connection, Peer} from './peer'
 /** Drains pending microtasks and any timer due now. */
 const flush = () => vi.advanceTimersByTimeAsync(0)
 
-/** What this end picked in the character select. */
-const PICKED: [number, number] = [1, 0]
+/** What this end picked in the character select: its own fighter only. */
+const PICK = 1
 
 function fakeSignal() {
   const sent: string[] = []
@@ -71,7 +71,7 @@ describe('room negotiation', () => {
     const sig = fakeSignal()
     const rtc = fakeConnectors()
 
-    const session = negotiate(sig.signal, () => {}, PICKED, rtc.connectors)
+    const session = negotiate(sig.signal, () => {}, PICK, rtc.connectors)
     sig.arrive('host')
     await flush()
 
@@ -79,6 +79,7 @@ describe('room negotiation', () => {
     expect(sig.sent).toEqual(['local-blob'])
 
     sig.arrive('their-answer')
+    sig.arrive('pick 0')
     await flush()
     expect(rtc.accepted).toEqual(['their-answer'])
 
@@ -100,10 +101,11 @@ describe('room negotiation', () => {
     const rtc = fakeConnectors()
     const got: ArrayBuffer[] = []
 
-    const session = negotiate(sig.signal, (d) => got.push(d), PICKED, rtc.connectors)
+    const session = negotiate(sig.signal, (d) => got.push(d), PICK, rtc.connectors)
     sig.arrive('host')
     await flush()
     sig.arrive('their-answer')
+    sig.arrive('pick 0')
 
     await vi.advanceTimersByTimeAsync(FALLBACK_MS - 1)
     expect(sig.sent).toEqual(['local-blob'])
@@ -127,7 +129,7 @@ describe('room negotiation', () => {
     const sig = fakeSignal()
     const rtc = fakeConnectors()
 
-    const session = negotiate(sig.signal, () => {}, PICKED, rtc.connectors)
+    const session = negotiate(sig.signal, () => {}, PICK, rtc.connectors)
     sig.arrive('guest')
     await flush()
 
@@ -137,7 +139,8 @@ describe('room negotiation', () => {
     sig.arrive('their-offer')
     await flush()
     expect(rtc.accepted).toEqual(['their-offer'])
-    expect(sig.sent).toEqual(['local-blob'])
+    // The answer, then its own fighter and nobody else's.
+    expect(sig.sent).toEqual(['local-blob', 'pick 1'])
 
     rtc.connect()
     sig.arrive('p2p 0,1')
@@ -153,7 +156,7 @@ describe('room negotiation', () => {
     const sig = fakeSignal()
     const rtc = fakeConnectors()
 
-    const session = negotiate(sig.signal, () => {}, PICKED, rtc.connectors)
+    const session = negotiate(sig.signal, () => {}, PICK, rtc.connectors)
     sig.arrive('guest')
     await flush()
     sig.arrive('their-offer')
@@ -170,7 +173,7 @@ describe('room negotiation', () => {
     const sig = fakeSignal()
     const rtc = fakeConnectors()
 
-    const session = negotiate(sig.signal, () => {}, PICKED, rtc.connectors)
+    const session = negotiate(sig.signal, () => {}, PICK, rtc.connectors)
     sig.arrive('guest')
     await flush()
     sig.arrive('their-offer')
@@ -182,12 +185,12 @@ describe('room negotiation', () => {
     await failed
   })
 
-  /** The host picks the fighters for both ends, the way it picks the transport. */
-  it('joins: plays the host\'s pair rather than its own', async () => {
+  /** The host seats both picks, the way it picks the transport. */
+  it('joins: plays the pair the host seated', async () => {
     const sig = fakeSignal()
     const rtc = fakeConnectors()
 
-    const session = negotiate(sig.signal, () => {}, PICKED, rtc.connectors)
+    const session = negotiate(sig.signal, () => {}, PICK, rtc.connectors)
     sig.arrive('guest')
     await flush()
     sig.arrive('their-offer')
@@ -197,24 +200,37 @@ describe('room negotiation', () => {
     sig.arrive('p2p 0,1')
     await flush()
 
-    const s = await session
-    expect(s.chars).toEqual([0, 1])
-    expect(s.chars).not.toEqual(PICKED)
+    expect((await session).chars).toEqual([0, 1])
   })
 
-  it('hosts: plays its own pair and says so', async () => {
+  it('hosts: seats itself as P1 and the guest\'s pick as P2', async () => {
     const sig = fakeSignal()
     const rtc = fakeConnectors()
 
-    const session = negotiate(sig.signal, () => {}, PICKED, rtc.connectors)
+    const session = negotiate(sig.signal, () => {}, PICK, rtc.connectors)
     sig.arrive('host')
     await flush()
     sig.arrive('their-answer')
+    sig.arrive('pick 2')
     await flush()
     rtc.connect()
     await flush()
 
-    expect((await session).chars).toEqual(PICKED)
+    expect((await session).chars).toEqual([1, 2])
+    expect(sig.sent).toEqual(['local-blob', 'p2p 1,2'])
+  })
+
+  // A guest that sends no pick is running a different build.
+  it('hosts: refuses a pick that is not one', async () => {
+    const sig = fakeSignal()
+    const rtc = fakeConnectors()
+
+    const session = negotiate(sig.signal, () => {}, PICK, rtc.connectors)
+    sig.arrive('host')
+    await flush()
+    sig.arrive('their-answer')
+    sig.arrive('pick x')
+    await expect(session).rejects.toThrow(/where a character belongs/)
   })
 
   // A verdict that parses as a transport and not as a pair is a peer running a different build, and
@@ -223,7 +239,7 @@ describe('room negotiation', () => {
     const sig = fakeSignal()
     const rtc = fakeConnectors()
 
-    const session = negotiate(sig.signal, () => {}, PICKED, rtc.connectors)
+    const session = negotiate(sig.signal, () => {}, PICK, rtc.connectors)
     sig.arrive('guest')
     await flush()
     sig.arrive('their-offer')
@@ -243,7 +259,7 @@ describe('room negotiation', () => {
       const sig = fakeSignal()
       const rtc = fakeConnectors()
 
-      const session = negotiate(sig.signal, () => {}, PICKED, rtc.connectors)
+      const session = negotiate(sig.signal, () => {}, PICK, rtc.connectors)
       sig.arrive(opening) // the role frame is what carries the id
       await flush()
       sig.arrive('their-offer')
@@ -259,7 +275,7 @@ describe('room negotiation', () => {
 
   it('fails on a room that does not speak the protocol', async () => {
     const sig = fakeSignal()
-    const session = negotiate(sig.signal, () => {}, PICKED, fakeConnectors().connectors)
+    const session = negotiate(sig.signal, () => {}, PICK, fakeConnectors().connectors)
 
     sig.arrive('room full')
     await expect(session).rejects.toThrow(/where a role belongs/)
