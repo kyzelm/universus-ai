@@ -163,3 +163,17 @@ test('the throw key presses both buttons on the same frame', () => {
 
   input.dispose()
 })
+
+test('keys typed into a text field are not played', () => {
+  const field = document.createElement('input')
+  document.body.append(field)
+  const input = createInput(window)
+
+  const e = new KeyboardEvent('keydown', {code: 'KeyA', cancelable: true, bubbles: true})
+  field.dispatchEvent(e)
+  expect(input.poll()).toEqual([0, 0])
+  expect(e.defaultPrevented).toBe(false)
+
+  input.dispose()
+  field.remove()
+})

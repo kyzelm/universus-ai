@@ -94,6 +94,8 @@ export function createInput(target: EventTarget = window): Input {
 
   const down = (e: Event) => {
     const {code} = e as KeyboardEvent
+    // A text field gets its letters: the lobby's sign-in sits over a running match.
+    if (e.target instanceof HTMLInputElement) return
     // Bindings are read at use, so a rebind applies to the very next press.
     if (options.keys.some((b) => Object.values(b).includes(code))) {
       held.add(code)
