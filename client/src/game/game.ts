@@ -3,21 +3,7 @@ import {Application, Assets, type Texture} from 'pixi.js'
 import {CLEAN, createLink, type Impairment, type Link} from '../net/impair'
 import {createNetplay, depthP99, type Netplay} from '../net/netplay'
 import type {Peer} from '../net/peer'
-import {
-  advance,
-  checksum,
-  dataVersion,
-  eventsAt,
-  loadSim,
-  NOBODY,
-  numCharacters,
-  PHASE_MATCH_END,
-  readSnapshot,
-  reset,
-  rewind,
-  roster,
-  type Setup,
-} from '../sim/wasm'
+import {eventsAt, loadSim, NOBODY, PHASE_MATCH_END, readSnapshot, reset, roster, type Setup} from '../sim/wasm'
 import type {Bot} from './bot'
 import {encodeLog} from './log'
 import {awaitStanding, uploadResult, type Standing} from '../net/report'
@@ -111,7 +97,7 @@ export async function startGame(parent: HTMLElement, o: GameOptions = {}): Promi
   let played = 0
   await loadSim()
   // The characters arrive from the URL, so they are user input and clamped here.
-  const count = numCharacters()
+  const count = sim.numCharacters()
   chars = [chars[0] % count, chars[1] % count]
   reset(training, ai, chars)
 
@@ -166,7 +152,7 @@ export async function startGame(parent: HTMLElement, o: GameOptions = {}): Promi
   const logBytes = (): ArrayBuffer => {
     const src = net ? net.log : recorded
     const setup: Setup = net ? {training: false, ai: false, chars} : {training, ai, chars}
-    return encodeLog(setup, dataVersion(), src)
+    return encodeLog(setup, sim.dataVersion(), src)
   }
 
   /** Uploads a finished ranked or casual match, then waits for the ladder. */
@@ -224,7 +210,7 @@ export async function startGame(parent: HTMLElement, o: GameOptions = {}): Promi
         net.step(p1)
         if (++ticks % PING_EVERY === 0) net.ping()
       } else {
-        advance(p1, p2in)
+        sim.advance(p1, p2in)
         // What the sim was fed, dummy included.
         recorded.push(p1, p2in)
       }
@@ -329,7 +315,7 @@ export async function startGame(parent: HTMLElement, o: GameOptions = {}): Promi
       // Both ends of a measured run open the same URL, so the seat is the only thing that can make
       // the two input streams differ.
       bot?.reseed(seat + 1)
-      net = createNetplay({advance, rewind, checksum, dataVersion}, (data) => peer.send(data), seat)
+      net = createNetplay(sim, (data) => peer.send(data), seat)
       // Every arriving packet goes through the impairment layer, whatever it is set to.
       link = createLink((data) => net?.receive(data), CLEAN)
       net.hello()

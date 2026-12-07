@@ -1,6 +1,7 @@
 import {useEffect, useRef, useState} from 'react'
 import {play} from './audio'
 import {decodeLog} from './game/log'
+import {sheetMeta, type SheetMeta} from './game/sprites'
 import {gridNav, useScreenScale} from './arcade'
 import {account, matchHistory, replayLog, type PlayedMatch} from './net/account'
 import {keyName, options, type Action} from './options'
@@ -26,29 +27,7 @@ const TITLE = 'UNIVERSUS'
 /** How long the VS screen holds once both seats have locked in. */
 const VS_MS = 1500
 
-/** The part of a sheet's JSON the menu reads. */
-interface Sheet {
-  frames: {frame: {x: number; y: number; w: number; h: number}}[]
-  meta: {
-    size: {w: number; h: number}
-    origin: {x: number; y: number}
-    frameTags: {name: string; from: number; to: number}[]
-  }
-}
-
-const sheets = new Map<string, Promise<Sheet>>()
-
-/** Each sheet's JSON, fetched once. */
-function sheet(name: string): Promise<Sheet> {
-  let p = sheets.get(name)
-  if (!p) {
-    p = fetch(`/sprites/${name}.json`).then((r) => r.json() as Promise<Sheet>)
-    sheets.set(name, p)
-  }
-  return p
-}
-
-function idleTag(s: Sheet) {
+function idleTag(s: SheetMeta) {
   return s.meta.frameTags.find((t) => t.name === 'idle')
 }
 
@@ -59,7 +38,7 @@ export function Portrait({name, flip = false}: {name: string; flip?: boolean}) {
   useEffect(() => {
     let raf = 0
     let cancelled = false
-    void sheet(name)
+    void sheetMeta(name)
       .then((s) => {
         const idle = idleTag(s)
         if (cancelled || !idle || !el.current) return
@@ -99,7 +78,7 @@ function Icon({name}: {name: string}) {
   const el = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    void sheet(name)
+    void sheetMeta(name)
       .then((s) => {
         const idle = idleTag(s)
         const div = el.current
@@ -153,7 +132,7 @@ function Select({mode, roster, scale, onStart, onBack}: SelectProps) {
     const mine = roster[cursors[0]].index
     // Online the second seat is a placeholder until the room seats the opponent's own pick.
     const chars: [number, number] = [mine, online ? mine : roster[cursors[1]].index]
-    const t = setTimeout(() => onStart({mode, ai: mode === 'ai', chars}), VS_MS)
+    const t = setTimeout(() => onStart({mode, chars}), VS_MS)
     return () => clearTimeout(t)
     // Nothing else changes once both seats lock, so these never restart the timer.
   }, [done, mode, online, roster, cursors, onStart])
@@ -440,21 +419,11 @@ export default function Menu({roster, onStart, initial}: MenuProps) {
     if (started && mode === null && page === null) list.current?.querySelectorAll('button')[cursor]?.focus()
   }, [started, mode, page, cursor])
 
-  /** Up and down walk the list and wrap, like a cabinet's stick. */
-  function moveCursor(e: React.KeyboardEvent<HTMLDivElement>) {
-    const d = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0
-    if (!d) return
-    e.preventDefault()
-    const buttons = [...e.currentTarget.querySelectorAll('button')]
-    buttons[(cursor + d + buttons.length) % buttons.length].focus()
-    play('select')
-  }
-
   /** An input log is a whole run: its header carries the mode and the fighters. */
   function playLog(log: ArrayBuffer) {
     const {setup, inputs} = decodeLog(log)
     const mode: Mode = setup.training ? 'training' : setup.ai ? 'ai' : 'local'
-    onStart({mode, ai: setup.ai, chars: setup.chars, replay: inputs})
+    onStart({mode, chars: setup.chars, replay: inputs})
   }
 
   async function watch(f: File | undefined) {
@@ -507,11 +476,13 @@ export default function Menu({roster, onStart, initial}: MenuProps) {
         <p className="tagline">a fighting game that rolls back</p>
 
         {started ? (
-          <div className="modes" ref={list} onKeyDown={moveCursor}>
+          // Up and down walk the list and wrap, like a cabinet's stick.
+          <div className="modes" ref={list} onKeyDown={(e) => gridNav(e)}>
             {items.map((item, i) => (
               <button
                 key={item.label}
                 type="button"
+                data-r={i}
                 style={{'--i': i} as React.CSSProperties}
                 onFocus={() => setCursor(i)}
                 onMouseEnter={(e) => e.currentTarget.focus()}

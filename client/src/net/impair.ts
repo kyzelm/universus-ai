@@ -1,3 +1,4 @@
+import {xorshift} from '../game/bot'
 import {createSamples, type Samples} from '../game/stats'
 
 /** The artificial network condition layer. */
@@ -36,7 +37,9 @@ export function createLink(
   cfg: Impairment = CLEAN,
   seed = 1,
 ): Link {
-  const rand = createRng(seed)
+  // Seeded, so the same seed drops the same packets.
+  let x = seed >>> 0 || 1
+  const rand = () => (x = xorshift(x)) / 0x100000000
   const stats: LinkStats = {arrived: 0, dropped: 0, delay: createSamples()}
   const pending = new Set<ReturnType<typeof setTimeout>>()
   let current = {...cfg}
@@ -87,18 +90,5 @@ export function createLink(
       for (const id of pending) clearTimeout(id)
       pending.clear()
     },
-  }
-}
-
-/** xorshift32, the same generator the sim uses, for the same reason. */
-function createRng(seed: number): () => number {
-  let x = seed >>> 0 || 1
-  return () => {
-    x ^= x << 13
-    x >>>= 0
-    x ^= x >>> 17
-    x ^= x << 5
-    x >>>= 0
-    return x / 0x100000000
   }
 }

@@ -1,5 +1,6 @@
 import {useEffect, useState} from 'react'
-import {advance, loadSim, reset, rewind} from '../sim/wasm'
+import {saveFile} from '../arcade'
+import {loadSim, reset} from '../sim/wasm'
 import {runSweep, toCSV, type SweepRow} from './sweep'
 
 /**
@@ -27,7 +28,7 @@ export default function Sweep() {
         try {
           await loadSim()
           reset()
-          setRows(await runSweep({reset: () => reset(), advance, rewind}, {}, setAt))
+          setRows(await runSweep({reset: () => reset(), advance: sim.advance, rewind: sim.rewind}, {}, setAt))
         } catch (e) {
           setError(String(e))
         } finally {
@@ -98,7 +99,7 @@ export default function Sweep() {
             </p>
           )}
 
-          <button type="button" onClick={() => download(toCSV(rows, note))}>
+          <button type="button" onClick={() => saveFile(new Blob([toCSV(rows, note)], {type: 'text/csv'}), 'm-a-sweep.csv')}>
             save CSV
           </button>
           <p className="note">{note}</p>
@@ -106,13 +107,4 @@ export default function Sweep() {
       )}
     </main>
   )
-}
-
-function download(csv: string) {
-  const url = URL.createObjectURL(new Blob([csv], {type: 'text/csv'}))
-  const a = document.createElement('a')
-  a.href = url
-  a.download = 'm-a-sweep.csv'
-  a.click()
-  URL.revokeObjectURL(url)
 }

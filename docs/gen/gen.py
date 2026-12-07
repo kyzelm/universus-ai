@@ -469,7 +469,7 @@ P('Klatka z rollbackiem 8 klatek uruchamia symulację 9 razy i nadal musi zmieś
 # ==================================================================================================
 H1('5. Granica WASM i formaty binarne')
 P('Przez granicę WASM przechodzą tylko liczby i bajty snapshotu. GameState nigdy jej nie przekracza, a JSON nie jest używany. '
-  'sim/wasm/main.go rejestruje obiekt globalny sim z poniższymi funkcjami; client/src/sim/wasm.ts je opakowuje.')
+  'sim/wasm/main.go rejestruje obiekt globalny sim z poniższymi funkcjami. client/src/sim/wasm.ts deklaruje ich typy, czyta snapshot i opakowuje tylko te, do których coś dodaje (reset, eventsAt, roster, stageGeometry); resztę klient woła wprost, np. sim.advance.')
 T([['Funkcja JS', 'Argumenty → wynik', 'Działanie'],
    ['advance', '(p1, p2) → void', 'Jedna klatka przez Session.Advance, potem WriteSnapshot do bufora'],
    ['reset', '(training, ai, c1, c2) → void', 'Nowy mecz z podanym ustawieniem'],

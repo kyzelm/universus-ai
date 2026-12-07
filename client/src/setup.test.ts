@@ -13,10 +13,10 @@ test('a bare URL is the only one that gets the menu', () => {
 })
 
 test('the URL names the same setup the menu builds', () => {
-  expect(setupFromURL(parseFlags('?training&p2=1'))).toEqual({mode: 'training', ai: false, chars: [0, 1]})
-  expect(setupFromURL(parseFlags('?ai&p1=1&p2=1'))).toEqual({mode: 'ai', ai: true, chars: [1, 1]})
-  expect(setupFromURL(parseFlags('?room=ABC'))).toEqual({mode: 'online', ai: false, chars: [0, 0]})
-  expect(setupFromURL(parseFlags('?bot'))).toEqual({mode: 'local', ai: false, chars: [0, 0]})
+  expect(setupFromURL(parseFlags('?training&p2=1'))).toEqual({mode: 'training', chars: [0, 1]})
+  expect(setupFromURL(parseFlags('?ai&p1=1&p2=1'))).toEqual({mode: 'ai', chars: [1, 1]})
+  expect(setupFromURL(parseFlags('?room=ABC'))).toEqual({mode: 'online', chars: [0, 0]})
+  expect(setupFromURL(parseFlags('?bot'))).toEqual({mode: 'local', chars: [0, 0]})
 
   // Training wins over the AI, which is the precedence the sim had before the menu existed.
   expect(setupFromURL(parseFlags('?training&ai'))?.mode).toBe('training')

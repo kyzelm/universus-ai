@@ -41,21 +41,9 @@ export interface Connectors {
   guest(offer: string, onMessage: (data: ArrayBuffer) => void): Promise<Connection>
 }
 
-export async function joinRoom(
-  code: string,
-  onMessage: (data: ArrayBuffer) => void,
-  pick: number,
-): Promise<Session> {
-  return negotiate(await openRoom(relayURL(code)), onMessage, pick)
-}
-
-/** The matchmaking queue (02 Architecture/Backend Services.md). */
-export async function joinQueue(
-  mode: 'ranked' | 'casual',
-  onMessage: (data: ArrayBuffer) => void,
-  pick: number,
-): Promise<Session> {
-  return negotiate(await openRoom(queueURL(mode)), onMessage, pick)
+/** A room by code (`/ws?room=…`) or the matchmaking queue (`/ws/queue?mode=…`), from the same socket and negotiation. */
+export async function join(path: string, onMessage: (data: ArrayBuffer) => void, pick: number): Promise<Session> {
+  return negotiate(await openRoom(socketURL(path)), onMessage, pick)
 }
 
 /** Where the page came from — `location`, or a stand-in in a test. */
@@ -66,17 +54,9 @@ export interface Origin {
 }
 
 /** The signalling server, defaulting to the origin that served the page. */
-export function relayURL(code: string, origin: Origin = location): string {
-  return `${socketBase(origin)}/ws?room=${encodeURIComponent(code)}`
-}
-
-export function queueURL(mode: string, origin: Origin = location): string {
-  return `${socketBase(origin)}/ws/queue?mode=${encodeURIComponent(mode)}`
-}
-
-function socketBase(origin: Origin): string {
+export function socketURL(path: string, origin: Origin = location): string {
   const scheme = origin.protocol === 'https:' ? 'wss:' : 'ws:'
-  return parseFlags(origin.search).relay ?? `${scheme}//${origin.host}`
+  return (parseFlags(origin.search).relay ?? `${scheme}//${origin.host}`) + path
 }
 
 /** @param pick this end's own character; the opponent's arrives with the pairing. */

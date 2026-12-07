@@ -8,6 +8,7 @@ import {STATE_NAMES} from '../sim/wasm'
 export interface SheetMeta {
   frames: {frame: {x: number; y: number; w: number; h: number}}[]
   meta: {
+    size: {w: number; h: number}
     origin: {x: number; y: number}
     frameTags: {name: string; from: number; to: number}[]
     moveTags: string[]
@@ -106,11 +107,24 @@ export function buildSheet(meta: SheetMeta, base: Texture): Sheet {
   }
 }
 
+const metas = new Map<string, Promise<SheetMeta>>()
+
+/** One character's sheet JSON, fetched once for the menu and the match alike. */
+export function sheetMeta(name: string): Promise<SheetMeta> {
+  let p = metas.get(name)
+  if (!p) {
+    p = fetch(`/sprites/${name}.json`).then((res) => {
+      if (!res.ok) throw new Error(`sprites: /sprites/${name}.json (${res.status})`)
+      return res.json() as Promise<SheetMeta>
+    })
+    metas.set(name, p)
+  }
+  return p
+}
+
 /** Fetches and slices one character's sheet. */
 export async function loadSheet(name: string): Promise<Sheet> {
-  const res = await fetch(`/sprites/${name}.json`)
-  if (!res.ok) throw new Error(`sprites: /sprites/${name}.json (${res.status})`)
-  const meta = (await res.json()) as SheetMeta
+  const meta = await sheetMeta(name)
   const base: Texture = await Assets.load(`/sprites/${name}.png`)
   // The renderer draws at display resolution, so sprites are magnified on the GPU now, not by the
   // browser's CSS scale.

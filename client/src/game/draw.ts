@@ -9,7 +9,6 @@ import {
   EVENT_KNOCKDOWN,
   EVENT_SUPER,
   EVENT_THROWN,
-  limits,
   type Limits,
   type PlayerSnapshot,
   type Snapshot,
@@ -99,7 +98,7 @@ export function createScene(
   const {stageHalf, camHalf: screenHalf} = stageGeometry()
   let camHalf = screenHalf
   // The bars' full scale, re-read on reset because a new match can bring new characters.
-  let lim = limits()
+  let lim = sim.limits()
   app.stage.addChild(world)
 
   world.addChild(new Graphics().rect(-2000, GROUND_PX, 4000, VIEW_H - GROUND_PX).fill(0x2a2f38))
@@ -191,7 +190,7 @@ export function createScene(
     reset(pair) {
       sparks.length = 0
       flashLife = 0
-      lim = limits()
+      lim = sim.limits()
       cast(pair)
     },
 

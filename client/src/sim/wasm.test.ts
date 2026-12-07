@@ -2,13 +2,10 @@ import {readFileSync} from 'node:fs'
 import {beforeAll, expect, test} from 'vitest'
 import '../../public/wasm_exec.js'
 import {
-  advance,
   BAR_UNITS,
   EVENT_HIT,
   eventsAt,
   initSim,
-  limits,
-  numCharacters,
   readSnapshot,
   reset,
 } from './wasm'
@@ -43,10 +40,10 @@ test('limits follow the characters of the match', () => {
   for (const chars of [[0, 1], [1, 0]] as [number, number][]) {
     reset(false, false, chars)
     const full = readSnapshot().players.map((p) => p.health)
-    expect(limits().health).toEqual(full)
+    expect(sim.limits().health).toEqual(full)
   }
-  expect(limits().superMax % BAR_UNITS).toBe(0)
-  expect(limits().roundsToWin).toBeGreaterThan(0)
+  expect(sim.limits().superMax % BAR_UNITS).toBe(0)
+  expect(sim.limits().roundsToWin).toBeGreaterThan(0)
 })
 
 // The meter is read from the same block as health and one field further along.
@@ -59,12 +56,12 @@ test('the super meter crosses the boundary', () => {
   // Same walk-in as the hit test: they start out of range of everything, and holding away walks the
   // defender back out of it again.
   const walkIn = () => {
-    for (let i = 0; i < 60; i++) advance(RIGHT, LEFT)
+    for (let i = 0; i < 60; i++) sim.advance(RIGHT, LEFT)
   }
 
   // A blocked normal costs nothing.
   walkIn()
-  for (let i = 0; i < 40; i++) advance(i === 0 ? LP : 0, RIGHT)
+  for (let i = 0; i < 40; i++) sim.advance(i === 0 ? LP : 0, RIGHT)
   const blocked = readSnapshot()
   expect(blocked.players[1].health).toBe(start.players[1].health)
 
@@ -72,14 +69,14 @@ test('the super meter crosses the boundary', () => {
   walkIn()
   const before = readSnapshot().players[1].health
   for (let i = 0; i < 40; i++) {
-    advance(i === 0 ? LP : 0, 0)
+    sim.advance(i === 0 ? LP : 0, 0)
     if (readSnapshot().players[1].health < before) break
   }
   const hit = readSnapshot()
   expect(hit.players[0].super).toBeGreaterThan(0)
   expect(hit.players[1].super).toBeGreaterThan(0)
   expect(hit.players[0].super).toBeGreaterThan(hit.players[1].super)
-  expect(hit.players[0].super).toBeLessThanOrEqual(limits().superMax)
+  expect(hit.players[0].super).toBeLessThanOrEqual(sim.limits().superMax)
 
   // The combo readout is read from two fields further along the same block, so a wrong offset here
   // would draw the pushbox width as a hit count.
@@ -97,10 +94,10 @@ test('boxes cross the boundary and follow the frame data', () => {
   expect(s.players[0].pushbox.w).toBeGreaterThan(0)
 
   // The jab is 4 startup, 3 active: a hitbox appears and then goes away.
-  advance(LP, 0)
+  sim.advance(LP, 0)
   let sawHitbox = false
   for (let i = 0; i < 13; i++) {
-    advance(0, 0)
+    sim.advance(0, 0)
     s = readSnapshot()
     if (s.players[0].hitboxes.length > 0) sawHitbox = true
   }
@@ -113,11 +110,11 @@ test('a connecting hit costs health and freezes both fighters', () => {
   const full = readSnapshot().players[1].health
 
   // They start 120 units apart and the jab reaches 34, so walk in first.
-  for (let i = 0; i < 60; i++) advance(RIGHT, LEFT)
+  for (let i = 0; i < 60; i++) sim.advance(RIGHT, LEFT)
 
   let sawHitstop = false
   for (let i = 0; i < 40; i++) {
-    advance(LP, 0)
+    sim.advance(LP, 0)
     if (readSnapshot().hitstop > 0) sawHitstop = true
   }
 
@@ -129,11 +126,11 @@ test('a connecting hit costs health and freezes both fighters', () => {
 /** The event flags across the real boundary, packed and unpacked. */
 test('a hit reports an event on the frame it landed', () => {
   reset()
-  for (let i = 0; i < 60; i++) advance(RIGHT, LEFT)
+  for (let i = 0; i < 60; i++) sim.advance(RIGHT, LEFT)
 
   let hitFrame = -1
   for (let i = 0; i < 40 && hitFrame < 0; i++) {
-    advance(LP, 0)
+    sim.advance(LP, 0)
     const s = readSnapshot()
     // The frame that produced this snapshot is the one before its counter.
     if (eventsAt(s.frame - 1)[1] & EVENT_HIT) hitFrame = s.frame - 1
@@ -148,7 +145,7 @@ test('a hit reports an event on the frame it landed', () => {
 test('the same inputs produce the same snapshot bytes', () => {
   const play = () => {
     reset()
-    for (let f = 0; f < 600; f++) advance((f * 7) % 13 & 0xf, (f * 11) % 17 & 0xf)
+    for (let f = 0; f < 600; f++) sim.advance((f * 7) % 13 & 0xf, (f * 11) % 17 & 0xf)
     return JSON.stringify(readSnapshot())
   }
   expect(play()).toBe(play())
@@ -162,13 +159,13 @@ test('actionability crosses the boundary', () => {
   reset()
   expect(readSnapshot().players.map((p) => p.actionable)).toEqual([1, 1])
 
-  advance(LP, 0)
+  sim.advance(LP, 0)
   expect(readSnapshot().players.map((p) => p.actionable)).toEqual([0, 1])
 
   // The jab runs out and hands back control.
   let free = 0
   for (free = 1; free < 60; free++) {
-    advance(0, 0)
+    sim.advance(0, 0)
     if (readSnapshot().players[0].actionable === 1) break
   }
   expect(free).toBeLessThan(60)
@@ -185,7 +182,7 @@ test('an AI seat plays without anybody pressing anything', () => {
   let moved = false
   const startX = readSnapshot().players[1].x
   for (let f = 0; f < 600 && !(attacked && moved); f++) {
-    advance(0, 0)
+    sim.advance(0, 0)
     const p2 = readSnapshot().players[1]
     if (p2.moveIndex >= 0) attacked = true
     if (p2.x !== startX) moved = true
@@ -197,7 +194,7 @@ test('an AI seat plays without anybody pressing anything', () => {
   // And a match with no AI stays still, which is what says the two are the same sim in different
   // modes rather than two behaviours of one.
   reset()
-  for (let f = 0; f < 600; f++) advance(0, 0)
+  for (let f = 0; f < 600; f++) sim.advance(0, 0)
   expect(readSnapshot().players[1].moveIndex).toBe(-1)
 })
 
@@ -221,5 +218,5 @@ test('a run plays the characters it was reset with', () => {
   expect(health([1, 0])).toEqual([grappler, shoto])
 
   // A roster the sim does not have is the first entry, not a fighter who cannot move.
-  expect(numCharacters()).toBe(2)
+  expect(sim.numCharacters()).toBe(2)
 })

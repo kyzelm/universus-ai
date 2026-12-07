@@ -6,9 +6,8 @@ export type Mode = (typeof MODES)[number]
 
 /** Everything a run is started from. */
 export interface RunSetup {
+  /** In mode `ai`, seat 2 is the scripted opponent. */
   mode: Mode
-  /** Seat 2 is the scripted opponent: true only in mode `ai`. */
-  ai: boolean
   chars: [number, number]
   /** Input pairs from a saved log, when the run is a replay of one. */
   replay?: number[]
@@ -20,5 +19,5 @@ export function setupFromURL(f: Flags = flags): RunSetup | null {
 
   const mode: Mode = f.training ? 'training' : f.ai ? 'ai' : f.room !== null ? 'online' : 'local'
 
-  return {mode, ai: mode === 'ai', chars: f.chars}
+  return {mode, chars: f.chars}
 }

@@ -98,7 +98,8 @@ export interface PlayedMatch {
   lpChange: number | null
 }
 
-async function authed(path: string): Promise<Response> {
+/** A GET with the session's token; a failure throws the server's own message. */
+export async function authed(path: string): Promise<Response> {
   let res: Response
   try {
     res = await fetch(path, {headers: {Authorization: `Bearer ${token()}`}})

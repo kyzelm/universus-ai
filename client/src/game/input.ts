@@ -75,7 +75,7 @@ export function packBits(held: ReadonlySet<string>, keys: Record<string, number>
   for (const code in keys) {
     if (held.has(code)) bits |= keys[code]
   }
-  return resolveSOCD(bits)
+  return bits
 }
 
 export interface Input {
@@ -121,7 +121,7 @@ export function createInput(target: EventTarget = window): Input {
       // First two connected pads take seat 0 and seat 1.
       const connected = pads().filter((p): p is Gamepad => p !== null)
 
-      // Resolve SOCD once more after merging.
+      // SOCD resolves once, after keyboard and pad are merged.
       return [
         resolveSOCD(packBits(pressed, keyMasks(options.keys[0])) | (connected[0] ? packPad(connected[0]) : 0)),
         resolveSOCD(packBits(pressed, keyMasks(options.keys[1])) | (connected[1] ? packPad(connected[1]) : 0)),

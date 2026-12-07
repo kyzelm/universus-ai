@@ -1,4 +1,4 @@
-import {token} from './account'
+import {authed, token} from './account'
 
 /** Uploading a finished match (02 Architecture/Anti-Cheat and Verification.md). */
 export interface MatchReport {
@@ -34,17 +34,8 @@ export async function uploadResult(matchID: number, r: MatchReport): Promise<str
     const res = await fetch(`/api/match/${matchID}/result`, {
       method: 'POST',
       headers: {'Content-Type': 'application/json', Authorization: `Bearer ${token()}`},
-      body: JSON.stringify({
-        winner: r.winner,
-        endFrame: r.endFrame,
-        chars: r.chars,
-        disconnect: r.disconnect ?? false,
-        transport: r.transport ?? '',
-        rttMs: r.rttMs ?? 0,
-        rollbackAvg: r.rollbackAvg ?? 0,
-        inputLog: base64(r.inputLog),
-        checksums: base64(r.checksums),
-      }),
+      // A field left out is the server's zero, which is what each optional one means.
+      body: JSON.stringify({...r, inputLog: base64(r.inputLog), checksums: base64(r.checksums)}),
     })
     const body = (await res.json().catch(() => ({}))) as {status?: string; error?: string}
     return body.status ?? body.error ?? `upload failed (${res.status})`
@@ -67,14 +58,10 @@ const POLL_TRIES = 15
 export async function awaitStanding(matchID: number): Promise<Standing> {
   for (let i = 0; i < POLL_TRIES; i++) {
     try {
-      const res = await fetch(`/api/match/${matchID}/result`, {
-        headers: {Authorization: `Bearer ${token()}`},
-      })
-      const body = (await res.json()) as Standing & {error?: string}
-      if (!res.ok) return {status: body.error ?? `could not read the result (${res.status})`}
+      const body = (await (await authed(`/api/match/${matchID}/result`)).json()) as Standing
       if (body.status !== 'waiting') return body
-    } catch {
-      return {status: 'could not reach the server'}
+    } catch (e) {
+      return {status: (e as Error).message}
     }
     await new Promise((r) => setTimeout(r, POLL_MS))
   }

@@ -4,7 +4,7 @@ import {createBot} from './game/bot'
 import {DUMMY_MODES} from './game/dummy'
 import {loadSim, roster as loadRoster} from './sim/wasm'
 import {startGame, type Game, type MatchResult} from './game/game'
-import {gridNav, useScreenScale} from './arcade'
+import {gridNav, saveFile, useScreenScale} from './arcade'
 import Menu, {Controls, Portrait} from './Menu'
 import {flags} from './flags'
 import {setupFromURL, type Mode, type RunSetup} from './setup'
@@ -17,16 +17,6 @@ declare global {
     /** Installed while a game is running; see Game.measure. */
     universus?: () => Record<string, unknown>
   }
-}
-
-/** Writes the session's inputs out in the replay log format, for testdata/. */
-function saveLog(game: Game) {
-  const url = URL.createObjectURL(game.inputLog())
-  const a = document.createElement('a')
-  a.href = url
-  a.download = 'playtest.inputs'
-  a.click()
-  URL.revokeObjectURL(url)
 }
 
 /** How long the opponent-found splash stays up; index.css animates inside it. */
@@ -105,7 +95,7 @@ function Pause({open, lobby, scale, info, game, onResume, onQuit, children}: Pau
     ...(lobby ? [] : [{label: 'resume', go: onResume}]),
     {label: 'controls', go: () => setPage('controls')},
     {label: 'options', go: () => setPage('options')},
-    {label: 'save input log', go: () => game && saveLog(game), disabled: !game},
+    {label: 'save input log', go: () => game && saveFile(game.inputLog(), 'playtest.inputs'), disabled: !game},
     ...(onQuit ? [{label: 'quit to title', go: onQuit}] : []),
   ]
 
@@ -177,7 +167,7 @@ export default function App() {
     }
   }, [])
 
-  const ai = setup?.ai ?? false
+  const ai = setup?.mode === 'ai'
 
   // How the match ended, or null while it is being played.
   const [result, setResult] = useState<MatchResult | null>(null)
@@ -240,7 +230,8 @@ export default function App() {
     // The box overlay is the lab's whole job (03 Game Design/Game Modes.md), so training gets it
     // without asking.
     const showBoxes = training || flags.boxes
-    const {ai, chars} = setup
+    const {chars} = setup
+    const ai = setup.mode === 'ai'
 
     // StrictMode mounts twice in dev, and startGame is async.
     let started: Game | undefined

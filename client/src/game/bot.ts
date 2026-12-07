@@ -23,17 +23,17 @@ export interface Bot {
 const DIRECTIONS = [0, IN_LEFT, IN_RIGHT, IN_DOWN, IN_UP, IN_DOWN | IN_RIGHT, IN_DOWN | IN_LEFT]
 const ATTACKS = [IN_LP, IN_MP, IN_HP, IN_LK, IN_MK, IN_HK]
 
+/** xorshift32, the same step the sim uses; zero is its fixed point, so seeds avoid it. */
+export function xorshift(x: number): number {
+  x ^= x << 13
+  x ^= x >>> 17
+  x ^= x << 5
+  return x >>> 0
+}
+
 export function createBot(seed = 1): Bot {
   let s = seed >>> 0 || 1
-
-  // xorshift32, the same generator the sim uses.
-  const rand = () => {
-    s ^= s << 13
-    s ^= s >>> 17
-    s ^= s << 5
-    s >>>= 0
-    return s
-  }
+  const rand = () => (s = xorshift(s))
 
   let dir = 0
   let dirFrames = 0

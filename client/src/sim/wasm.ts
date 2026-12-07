@@ -4,18 +4,24 @@ declare class Go {
   run(instance: WebAssembly.Instance): Promise<void>
 }
 
+/** The sim, as sim/wasm/main.go registers it; call it directly where this file adds nothing. */
 declare global {
   let sim: {
+    /** One frame from two input bitfields, then the snapshot is refreshed. */
     advance(p1: number, p2: number): void
+    /** Restores the state at the start of `frame`. */
     rewind(frame: number): boolean
     eventsAt(frame: number): number
     reset(training?: boolean, ai?: boolean, c0?: number, c1?: number): void
+    /** FNV-1a over the packed state. */
     checksum(): number
+    /** Hash of the embedded character data. */
     dataVersion(): number
     numCharacters(): number
     characterName(i: number): string
     stageHalfWidth(): number
     cameraHalfWidth(): number
+    /** What the bars are drawn against; read after every reset, since the characters can change. */
     limits(): Limits
     snapshotPtr(): number
     snapshotLen(): number
@@ -176,15 +182,6 @@ function snapshot(): DataView {
   return view
 }
 
-export function advance(p1: number, p2: number): void {
-  sim.advance(p1, p2)
-}
-
-/** Restores the state at the start of `frame`. */
-export function rewind(frame: number): boolean {
-  return sim.rewind(frame)
-}
-
 /** What happened on a frame, per seat. */
 export function eventsAt(frame: number): [number, number] {
   const packed = sim.eventsAt(frame)
@@ -205,7 +202,7 @@ export function reset(training = false, ai = false, chars: [number, number] = [0
 
 /** The roster, as the character select needs it. */
 export function roster(): {index: number; name: string}[] {
-  return Array.from({length: numCharacters()}, (_, index) => ({
+  return Array.from({length: sim.numCharacters()}, (_, index) => ({
     index,
     name: sim.characterName(index),
   }))
@@ -223,26 +220,6 @@ export interface Limits {
   /** The whole gauge, in meter units. */
   superMax: number
   roundsToWin: number
-}
-
-/** Read after every reset, since the characters, and with them the health, can change. */
-export function limits(): Limits {
-  return sim.limits()
-}
-
-/** How many entries the loaded roster has. */
-export function numCharacters(): number {
-  return sim.numCharacters()
-}
-
-/** FNV-1a over the packed state. */
-export function checksum(): number {
-  return sim.checksum()
-}
-
-/** Hash of the embedded character data. */
-export function dataVersion(): number {
-  return sim.dataVersion()
 }
 
 function readBox(v: DataView, o: number): Box {
