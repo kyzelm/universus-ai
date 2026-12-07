@@ -177,3 +177,18 @@ test('keys typed into a text field are not played', () => {
   input.dispose()
   field.remove()
 })
+
+test('keys pressed in a menu over the match are not played', () => {
+  const overlay = document.createElement('div')
+  overlay.className = 'overlay'
+  const button = document.createElement('button')
+  overlay.append(button)
+  document.body.append(overlay)
+  const input = createInput(window)
+
+  button.dispatchEvent(new KeyboardEvent('keydown', {code: 'ArrowLeft', bubbles: true}))
+  expect(input.poll()).toEqual([0, 0])
+
+  input.dispose()
+  overlay.remove()
+})

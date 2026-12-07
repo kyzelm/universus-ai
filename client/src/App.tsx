@@ -207,6 +207,8 @@ export default function App() {
 
   // The panel under the game: Esc shows and hides it over the canvas.
   const [panel, setPanel] = useState(false)
+  // An offline match stands still under the panel; the game ignores this once netplay is connected.
+  useEffect(() => game?.pause(panel), [game, panel])
   // Only in a run: in the menu Esc means back, and a toggle there would open the panel at the next match.
   // Not over the result screen either, whose menu has the focus.
   useEffect(() => {

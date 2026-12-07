@@ -1535,11 +1535,11 @@ T([['Akcja', 'Gracz 1', 'Gracz 2'],
    ['EX', 'motion + dwa ciosy (PP)', 'jak obok'],
    ['Gamepad', 'standardowe mapowanie: ciosy w górnym rzędzie, kopnięcia w dolnym', ''],
    ['Menu', 'strzałki, Enter/Spacja = wybór, Esc = wstecz', ''],
-   ['W meczu', 'Esc otwiera i zamyka menu pauzy', ''],
+   ['W meczu', 'Esc otwiera i zamyka menu pauzy; mecz offline stoi, online biegnie dalej', ''],
    ['Trening', 'klawisze 0–5: zachowanie manekina (0 = sterowanie ręczne)', ''],
    ], [34, 76, 60])
 P('Strona CONTROLS pokazuje ruchy jednej postaci, strzałki w lewo i prawo zmieniają postać. W menu pauzy są tylko postaci z '
-  'bieżącego meczu. Pola tekstowe (logowanie w lobby) dostają litery, gra ich nie czyta.')
+  'bieżącego meczu. Pola tekstowe (logowanie w lobby) i otwarte menu nad meczem dostają klawisze, gra ich nie czyta.')
 P('Notacja ruchów: klawiatura numeryczna przy postaci patrzącej w prawo. 6 = do przodu, 4 = do tyłu, 2 = dół, 236 = QCF, 623 = DP, '
   '214 = QCB, 63214 = HCB, 236236 = podwójne QCF (super).')
 

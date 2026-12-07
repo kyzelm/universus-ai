@@ -44,6 +44,8 @@ export interface Game {
   restart(): void
   /** Picks what the dummy does with seat 2. */
   setDummy(mode: DummyMode): void
+  /** Stops or restarts the sim while the Esc menu is open; ignored once connected, since netplay cannot wait. */
+  pause(on: boolean): void
   /**
    * The figures the HUD draws, as plain numbers, for the measurement harness (01 Thesis/Measurement
    * Methodology.md).
@@ -140,6 +142,7 @@ export async function startGame(parent: HTMLElement, o: GameOptions = {}): Promi
   let mySeat: 0 | 1 = 0
   /** The peer stopped sending. */
   let opponentLeft = false
+  let paused = false
   /** What the server made of the upload, for the HUD. */
   let uploadStatus = ''
   let ticks = 0
@@ -191,7 +194,7 @@ export async function startGame(parent: HTMLElement, o: GameOptions = {}): Promi
     if (ticker.deltaMS > STEP_MS * 1.5) longFrames++
 
     // Once the opponent has gone the match is over (D51).
-    for (let i = opponentLeft || holding ? 0 : clock.tick(ticker.deltaMS); i > 0; i--) {
+    for (let i = opponentLeft || holding || (paused && !net) ? 0 : clock.tick(ticker.deltaMS); i > 0; i--) {
       // A replay is a device too: the log's pair for this frame, and the end of the log is the end.
       if (replay && played * 2 >= replay.length) {
         holding = true
@@ -290,6 +293,10 @@ export async function startGame(parent: HTMLElement, o: GameOptions = {}): Promi
 
     setDummy(mode) {
       dummy?.setMode(mode)
+    },
+
+    pause(on) {
+      paused = on
     },
 
     inputLog() {
