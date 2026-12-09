@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """One PixelLab animation as an Aseprite-style export in art/<name>/, ready for tools/sprites.py.
 
-python3 art/pixellab.py <animate_image_pixminimax job id> <name> <tag> [--hold N] [--keep-first] [--take N] [--settle] [--origin X,Y]
+python3 art/pixellab.py <animate_image_pixminimax job id> <name> <tag> [--hold N] [--keep-first] [--take N] [--settle] [--reverse] [--origin X,Y]
 
 Art tooling only (D137): not part of the engine, not ported.
 """
@@ -89,6 +89,8 @@ def main():
     p.add_argument("--take", type=int, help="keep only the first N frames, to cut a tail that leaves the pose")
     p.add_argument("--origin", help="X,Y feet to use instead of the input's: for a clip that starts from another "
                    "clip's frame, such as a crouch loop from the crouch pose")
+    p.add_argument("--reverse", action="store_true",
+                   help="play the frames backwards: a forward walk played back is a walk backwards")
     p.add_argument("--settle", action="store_true",
                    help="move every frame so the first kept one's feet sit on the base's: for a clip that "
                         "travels in its canvas (jump), as the sim already moves the fighter")
@@ -100,6 +102,8 @@ def main():
     if not a.keep_first:
         frames = frames[1:]
     frames = frames[:a.take]
+    if a.reverse:
+        frames.reverse()
     # PixelLab's west view is the better pose; the game wants right-facing art and mirrors it.
     frames = [f.transpose(Image.FLIP_LEFT_RIGHT) for f in frames]
     origin = (tuple(map(int, a.origin.split(","))) if a.origin
