@@ -318,7 +318,7 @@ T([['Plik', 'Co robi', 'Dlaczego jest potrzebny'],
    ['damage.go', 'Skalowanie obrażeń: starter, numer trafienia w combo, minimum, counter hit i punish.', 'Bez skalowania zapętlone combo zabija. Kolejność działań jest częścią specyfikacji.'],
    ['knockback.go', 'Odrzut obrońcy, juggle, rosnąca grawitacja przy kolejnych trafieniach w powietrzu, korekta przy ścianie.', 'Combo w powietrzu samo się kończy, zamiast trwać w nieskończoność.'],
    ['projectile.go', 'Pociski w GameState (maks. 4): lot 2D z grawitacją, wytrzymałość, zderzenia pocisków, trafienia.', 'Fireball żyje dłużej niż ruch, który go wystrzelił, więc musi być stanem.'],
-   ['throw.go', 'Rzuty i tech (ucieczka z rzutu w oknie 5 klatek).', 'Bez rzutu blok wygrywa ze wszystkim.'],
+   ['throw.go', 'Rzuty i tech (ucieczka z rzutu: wciśnięcie w 10 klatkach do chwili trafienia rzutu, D154).', 'Bez rzutu blok wygrywa ze wszystkim.'],
    ['resource.go', 'Super meter (3000 jednostek, 3 paski), przyrost, tryb treningowy z pełnymi zasobami; struktura Balance.', 'Płaci za EX i super (D122). Wartości z balance.json.'],
    ['round.go', 'Rundy: do dwóch wygranych, 99 s, KO, czas, fazy przejściowe, zwycięzca meczu.', 'Przejścia rund to stan symulacji, więc też się cofają.'],
    ['events.go', '12 flag zdarzeń w stanie (bity 0–11 na gracza).', 'Bez tego dźwięk trafienia zagrałby 8 razy podczas rollbacku.'],
@@ -1226,7 +1226,7 @@ T([['Kontrakt', 'Gdzie jest zdefiniowany', 'Kto go czyta', 'Co się psuje po zmi
    ['Pakiet: [uint8 typ][uint32 startFrame][uint8 count][uint16 × count], typy 1 wejścia, 2 checksum, 3 ping, 4 kontrola', 'net/packet.ts', 'netplay.ts po obu stronach', 'gra online'],
    ['Eksporty WASM na globalThis.sim: advance, reset, aiPress, rewind, eventsAt, numCharacters, stageHalfWidth, cameraHalfWidth, limits, characterName, dataVersion, dump, frame, checksum, snapshotPtr, snapshotLen, noop, quit', 'sim/wasm/main.go', 'sim/wasm.ts, tools/wasm-*.mjs, bench.mjs', 'klient i bramka determinizmu'],
    ['Kadencja checksumów: co 30 klatek, mniej niż 32 klatki historii wejść', 'net/netplay.ts', 'server/verify.go, test kadencji', 'weryfikacja i wykrywanie desynców'],
-   ['Tag sprite\'a = id ruchu albo nazwa stanu (D113); tabela indeks ruchu → tag w arkuszu; po jednorazowym tagu gra w pętli &lt;tag&gt;_loop, jeśli arkusz go ma (D148); idle zaczyna się od &lt;tag&gt;_end poprzedniego stanu (D151)', 'tools/sprites.py (kopiowany)', 'game/sprites.ts', 'zła animacja, bez błędu'],
+   ['Tag sprite\'a = id ruchu albo nazwa stanu (D113); tabela indeks ruchu → tag w arkuszu; po jednorazowym tagu gra w pętli &lt;tag&gt;_loop, jeśli arkusz go ma (D148); idle zaczyna się od &lt;tag&gt;_end poprzedniego stanu (D151); trafiony w powietrzu gra hitstun_air (D153)', 'tools/sprites.py (kopiowany)', 'game/sprites.ts', 'zła animacja, bez błędu'],
    ['HTTP: POST /api/auth/register, POST /api/auth/login, GET /api/profile, POST i GET /api/match/{id}/result, GET /api/replay/{id}; WebSocket /ws i /ws/queue', 'server/auth.go, server/main.go', 'net/*.ts, vite.config.ts (proxy)', 'konta, kolejka, wyniki'],
    ['Serwer: flagi -addr (:8080) i -static; zmienne DATABASE_URL, UNIVERSUS_JWT_SECRET, TEST_DATABASE_URL', 'server/main.go, testy', 'Dockerfile, compose.yaml, CI', 'uruchomienie i CI'],
    ['localStorage: universus.options, universus.session', 'options.ts, net/account.ts', 'przeglądarka gracza', 'utrata ustawień i sesji (niegroźne)'],
@@ -1780,7 +1780,7 @@ FUNCS = [
     ('projectile.go', [('advanceProjectiles', 'Krok 5: lot, wygaśnięcie, nowe pociski, zderzenia'), ('clashProjectiles', 'Wszystkie pary wrogich pocisków tracą po trafieniu (D130)'),
                        ('spawn, spec', 'Nowy pocisk w pierwszym wolnym slocie; dane ruchu, który go wystrzelił'), ('resolveProjectiles', 'Trafienia pocisków (kroki 6–7)'),
                        ('ProjectileBox', 'Hitbox pocisku w świecie')]),
-    ('throw.go', [('throwable, techFrame', 'Czy obrońcę można rzucić; czy wcisnął tech w oknie'), ('throwOf, applyThrow, tech', 'Zwykły rzut postaci, skutek rzutu, ucieczka')]),
+    ('throw.go', [('throwable, techFrame', 'Czy obrońcę można rzucić; czy wcisnął tech w oknie'), ('throwOf, applyThrow, tech', 'Zwykły rzut postaci, skutek rzutu, ucieczka: obaj odsuwają się płynnie, z prędkością wygasającą jak odrzut (D152)')]),
     ('resource.go', [('LoadBalance, BalanceOf', 'Instalacja i odczyt tunables'), ('updateResources, anyoneStunned, gainSuper', 'Krok 8: zasoby, trening, przyrost meter z limitem')]),
     ('round.go', [('updateRound, aheadOnHealth, endRound', 'KO i koniec czasu, zwycięzca rundy'), ('enterPhase, phaseLength, advancePhase', 'Fazy przejściowe'),
                   ('matchWinner, startRound', 'Koniec meczu; reset postaci na następną rundę')]),
@@ -1833,7 +1833,10 @@ DEC = [('D6', 'Symulacja w Go, kompilowana do WASM dla przeglądarki.'), ('D15',
        ('D148', 'Po jednorazowym tagu widok gra w pętli &lt;tag&gt;_loop, jeśli arkusz go ma (kucanie z oddechem).'),
        ('D149', 'Arkusz sprite\'ów przycięty: każdy rysunek tylko swoimi pikselami, upakowany w rzędy; ok. 1000 rysunków na postać.'),
        ('D150', 'Pushbox w powietrzu ucięty od dołu o 8 jednostek (airPushbox): przeskok działa z 4–6 jednostek dalej.'),
-       ('D151', 'Wstawanie z kucania: idle zaczyna się od &lt;stan&gt;_end stanu, z którego postać wyszła; widok pamięta tylko poprzedni stan.')]
+       ('D151', 'Wstawanie z kucania: idle zaczyna się od &lt;stan&gt;_end stanu, z którego postać wyszła; widok pamięta tylko poprzedni stan.'),
+       ('D152', 'Tech odsuwa obu graczy płynnie: prędkość wygasa jak odrzut, ok. 24 jednostki w ok. 10 klatek, zamiast skoku w jednej klatce.'),
+       ('D153', 'Trafiony w powietrzu ma własną animację hitstun_air; widok wybiera ją, gdy postać w hitstunie jest nad podłogą.'),
+       ('D154', 'Okno techu 5 → 10 klatek, liczone wstecz od klatki, w której rzut trafia.')]
 T([['Nr', 'Decyzja']] + [list(x) for x in DEC], [14, 156])
 P('Pełne uzasadnienia: vault, 00 Meta/Decision Log.md.')
 

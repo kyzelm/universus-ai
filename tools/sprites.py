@@ -38,14 +38,15 @@ FRAMES = {
 HOLD = {"idle": 8, "walk": 5}
 
 # The thirteen state tags, `crouch_loop`, which the view plays once `crouch` has (D148), and
-# `crouch_end`, which opens idle after a crouch (D151);
+# `crouch_end`, which opens idle after a crouch (D151), and `hitstun_air` for a hit above the
+# floor (D153);
 # `thrown` is the throw tech and any throw without its own victim tag.
 STATE_TAGS = [
     ("idle", "idle"), ("walk_f", "walk"), ("walk_b", "walk"),
     ("crouch", "crouch"), ("crouch_loop", "crouched"), ("crouch_end", "crouched"),
     ("dash", "dash"), ("dash_b", "dash"),
     ("prejump", "crouch"), ("jump", "jump"), ("landing", "crouch"),
-    ("hitstun", "stun"), ("blockstun", "block"),
+    ("hitstun", "stun"), ("hitstun_air", "stun"), ("blockstun", "block"),
     ("thrown", "thrown"), ("knockdown", "down"),
 ]
 
