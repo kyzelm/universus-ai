@@ -171,6 +171,8 @@ type Move struct {
 	// Throw marks a throw: unblockable, refused against anyone airborne or in stun, and escapable
 	// by teching (03 Game Design/Movement and Defense.md).
 	Throw int32
+	// ThrowDistance is where a throw holds its victim, in front of the thrower's feet (D156).
+	ThrowDistance Fix
 
 	// Meter is the move's cost in super meter units: an EX special or a super.
 	Meter int32

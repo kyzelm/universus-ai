@@ -271,7 +271,7 @@ func testCharacter() Character {
 	// A throw, on two buttons.
 	c.Moves[10] = Move{
 		Startup: 5, Active: 3, Recovery: 20,
-		Damage: 400, Hitstun: 40, Hitstop: 8,
+		Damage: 400, Hitstun: 40, Hitstop: 8, ThrowDistance: FromInt(30),
 		Level: LevelMid, Stance: StanceStand, Button: InLP | InLK,
 		Throw:     1,
 		Knockdown: 1,
@@ -372,7 +372,7 @@ func testCharacter() Character {
 	// A command throw: the grappler's move, and the fixture's second throw.
 	c.Moves[16] = Move{
 		Startup: 5, Active: 3, Recovery: 20,
-		Damage: 400, Hitstun: 40, Hitstop: 8,
+		Damage: 400, Hitstun: 40, Hitstop: 8, ThrowDistance: FromInt(30),
 		Level: LevelMid, Stance: StanceStand, Button: InHP,
 		Motion:    MotionHCF,
 		Throw:     1,

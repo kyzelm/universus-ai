@@ -205,6 +205,9 @@ func (j *move) convert() (sim.Move, error) {
 	}
 
 	m.Super, m.Knockdown, m.Throw = flag(j.Super), flag(j.Knockdown), flag(j.Throw)
+	if j.Throw && m.ThrowDistance <= 0 {
+		return m, fmt.Errorf("a throw needs a throwDistance, where it holds its victim (D156)")
+	}
 	if j.NeedsHit != nil && !*j.NeedsHit {
 		m.Whiff = 1
 	}

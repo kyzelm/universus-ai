@@ -70,6 +70,20 @@ func TestAThrowBeatsBlocking(t *testing.T) {
 	}
 }
 
+// A throw holds its victim at its own distance, from point blank and from the edge of its range.
+func TestAThrowHoldsTheVictimAtItsDistance(t *testing.T) {
+	want := char().Moves[throwIndex].ThrowDistance
+	for _, gap := range []int{26, 44} {
+		s := throwUntil(t, gap, 0, resolved)
+		if s.Players[1].State != StateThrown {
+			t.Fatalf("from %d: state %d, want thrown", gap, s.Players[1].State)
+		}
+		if got := s.Players[1].X - s.Players[0].X; got != want {
+			t.Errorf("from %d apart the victim is held %d away, want %d", gap, got, want)
+		}
+	}
+}
+
 // …and loses to jumping, which is what makes the pre-jump frames being grounded a rule rather than
 // an animation detail.
 func TestAThrowMissesTheAirborneAndCatchesPreJump(t *testing.T) {

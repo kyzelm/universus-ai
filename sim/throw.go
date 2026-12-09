@@ -40,6 +40,9 @@ func (s *GameState) applyThrow(attacker, defender int, mv *Move, now uint32) {
 		return
 	}
 
+	// The victim is held where the thrower's hands are, whatever range the throw caught them at
+	// (D156); the walls have their say in step 4.
+	dp.X = ap.X + ap.forward(mv.ThrowDistance)
 	dp.enter(StateThrown)
 	dp.Stun = mv.Hitstun
 	dp.Events |= EventThrown
