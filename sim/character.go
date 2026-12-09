@@ -288,6 +288,7 @@ type Character struct {
 	PreJumpFrames int32
 
 	Pushbox    Box
+	AirPushbox Box // the pushbox while airborne, its bottom cut so a jump clears a body sooner (D150)
 	StandHurt  Box
 	CrouchHurt Box
 	AirHurt    Box

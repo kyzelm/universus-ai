@@ -119,6 +119,7 @@ func testCharacter() Character {
 		PreJumpFrames: 4,
 
 		Pushbox:    Box{X: FromInt(-12), Y: 0, W: FromInt(24), H: FromInt(48)},
+		AirPushbox: Box{X: FromInt(-12), Y: 0, W: FromInt(24), H: FromInt(48)},
 		StandHurt:  Box{X: FromInt(-12), Y: 0, W: FromInt(24), H: FromInt(48)},
 		CrouchHurt: Box{X: FromInt(-12), Y: 0, W: FromInt(24), H: FromInt(32)},
 		AirHurt:    Box{X: FromInt(-12), Y: FromInt(4), W: FromInt(24), H: FromInt(40)},

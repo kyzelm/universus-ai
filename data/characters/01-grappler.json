@@ -19,6 +19,7 @@
   "preJumpFrames": 5,
 
   "pushbox": [-14, 0, 28, 44],
+  "airPushbox": [-14, 8, 28, 36],
   "standHurt": [-14, 0, 28, 52],
   "crouchHurt": [-14, 0, 28, 36],
   "airHurt": [-14, 4, 28, 44],

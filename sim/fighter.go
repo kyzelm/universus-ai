@@ -552,7 +552,11 @@ func (s *GameState) Hitboxes(i int, out *[MaxBoxes]Box) int32 {
 // Pushbox is the player's world-space pushbox.
 func (s *GameState) Pushbox(i int) Box {
 	p := &s.Players[i]
-	return CharacterAt(p.Char).Pushbox.World(p.X, p.Y, p.Facing)
+	c := CharacterAt(p.Char)
+	if p.Airborne() {
+		return c.AirPushbox.World(p.X, p.Y, p.Facing)
+	}
+	return c.Pushbox.World(p.X, p.Y, p.Facing)
 }
 
 // Blocking reports whether the player is holding away from the opponent and is therefore blocking,
