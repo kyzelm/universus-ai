@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """One PixelLab animation as an Aseprite-style export in art/<name>/, ready for tools/sprites.py.
 
-python3 art/pixellab.py <animate_image_pixminimax job id> <name> <tag> [--hold N] [--keep-first] [--frames A:B] [--settle] [--center] [--reverse] [--origin X,Y]
+python3 art/pixellab.py <animate_image_pixminimax job id> <name> <tag> [--hold N] [--keep-first] [--frames A:B|i,j,k] [--settle] [--center] [--reverse] [--origin X,Y]
 
 Art tooling only (D137): not part of the engine, not ported.
 """
@@ -86,8 +86,8 @@ def main():
     p.add_argument("tag", help="move id or state name (D113)")
     p.add_argument("--hold", type=int, default=8, help="game frames each drawn frame is shown")
     p.add_argument("--keep-first", action="store_true", help="keep frame 0, the input image")
-    p.add_argument("--frames", default=":", help="A:B, a Python slice of the generated frames: drops a start "
-                   "that repeats the input or a tail that leaves the pose")
+    p.add_argument("--frames", default=":", help="A:B, a Python slice of the generated frames, or a list like "
+                   "0,2,5: drops a start that repeats the input, a tail that leaves the pose, or a drawn effect")
     p.add_argument("--origin", help="X,Y feet to use instead of the input's: for a clip that starts from another "
                    "clip's frame, such as a crouch loop from the crouch pose")
     p.add_argument("--reverse", action="store_true",
@@ -105,7 +105,10 @@ def main():
     base = frames[0]
     if not a.keep_first:
         frames = frames[1:]
-    frames = frames[slice(*(int(n) if n else None for n in a.frames.split(":")))]
+    if ":" in a.frames:
+        frames = frames[slice(*(int(n) if n else None for n in a.frames.split(":")))]
+    else:
+        frames = [frames[int(n)] for n in a.frames.split(",")]
     if a.reverse:
         frames.reverse()
     # PixelLab's west view is the better pose; the game wants right-facing art and mirrors it.
