@@ -118,6 +118,10 @@ export function createScene(
 
   // Fighters go under the overlay: boxes are a thing drawn *on* a character.
   const fighters = [new Sprite(), new Sprite()]
+  // The state each fighter is in and the one before it: the only thing the view remembers, for a
+  // stand-up that plays over the start of idle (D151).
+  const inState = [-1, -1]
+  const cameFrom = [-1, -1]
   fighters.forEach((f) => world.addChild(f))
   // Each seat's sheet, set again on every reset because an online match is seated on connect().
   let seats: Sheet[] = []
@@ -195,6 +199,8 @@ export function createScene(
     },
 
     reset(pair) {
+      inState.fill(-1)
+      cameFrom.fill(-1)
       sparks.length = 0
       flashLife = 0
       zoomAt = 0
@@ -235,14 +241,15 @@ export function createScene(
         if (--s.life <= 0) sparks.splice(i, 1)
       }
 
-      // The animation is a pure function of the snapshot.
+      // The animation is a function of the snapshot and of the state each fighter left.
       for (let i = 0; i < fighters.length; i++) {
         const p = snap.players[i]
         const f = fighters[i]
+        if (p.state !== inState[i]) [cameFrom[i], inState[i]] = [inState[i], p.state]
         // A thrown fighter plays the victim half of whichever grab the other fighter is in (D143).
         const o = snap.players[1 - i]
         const thrownBy = seats[1 - i].thrownTag(o.state, o.moveIndex)
-        f.texture = seats[i].texture(p.state, p.stateFrame, p.moveIndex, thrownBy)
+        f.texture = seats[i].texture(p.state, p.stateFrame, p.moveIndex, thrownBy, cameFrom[i])
         f.position.set(Math.round(p.x * SCALE), Math.round(GROUND_PX - p.y * SCALE))
         // Facing is the sim's, and it flips the sprite rather than the data.
         f.scale.set(p.facing, 1)

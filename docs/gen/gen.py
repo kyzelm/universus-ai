@@ -659,7 +659,8 @@ _cf = [('id', 'Indeks postaci, równy pozycji pliku w rosterze.'), ('name', 'Naz
        ('dashDistance', 'Dystans dasha [j].'), ('dashFrames', 'Długość dasha [klatki].'), ('backdashFrames', 'Długość backdasha.'),
        ('jumpVelocity', 'Prędkość pionowa na starcie skoku.'), ('jumpForwardVX', 'Prędkość pozioma skoku w przód/tył.'),
        ('gravity', 'Dodawana do prędkości pionowej co klatkę; ujemna.'), ('preJumpFrames', 'Przysiad przed skokiem [klatki].'),
-       ('pushbox', 'Box rozpychania [x, y, szer, wys]: postacie nie wchodzą w siebie.'), ('standHurt', 'Hurtbox stojąc, poza atakiem.'),
+       ('pushbox', 'Box rozpychania [x, y, szer, wys]: postacie nie wchodzą w siebie.'),
+       ('airPushbox', 'Pushbox w powietrzu, ucięty od dołu (D150).'), ('standHurt', 'Hurtbox stojąc, poza atakiem.'),
        ('crouchHurt', 'Hurtbox w kucki, poza atakiem.'), ('airHurt', 'Hurtbox w powietrzu, poza atakiem.'), ('moves', 'Lista ruchów (6.4).')]
 T([['Pole', 'Znaczenie', chars[0]['name'], chars[1]['name']]] +
   [[f, d, str(chars[0].get(f, '')) if f != 'moves' else str(len(chars[0]['moves'])),
@@ -668,7 +669,7 @@ T([['Pole', 'Znaczenie', chars[0]['name'], chars[1]['name']]] +
 B('Loader odrzuca nieznany klucz, dodatnią grawitację i skok, który trwa poza 20–90 klatkami (2 · jumpVelocity / −gravity, D69).',
   'Testy w data/ wymagają normala dla każdego przycisku na stojąco i w kucki, rzutu i supera. Maksymalnie 32 ruchy.',
   'Ruch wybiera się według reguł z 4.6; kolejność w pliku to indeks ruchu i kolejność tabeli ruch → tag.',
-  'pushbox zwykle ma szerokość standHurt. Jest stały dla postaci i nigdy nie trafia ani nie jest trafiany.')
+  'pushbox zwykle ma szerokość standHurt. Nigdy nie trafia ani nie jest trafiany; w powietrzu zastępuje go airPushbox.')
 
 H2('6.7 Boxy: hurtbox, hitbox, pushbox')
 P('Box to [x, y, szer, wys]: lewy dolny róg względem stóp postaci patrzącej w prawo. Symulacja odbija go według facing. '
@@ -1225,7 +1226,7 @@ T([['Kontrakt', 'Gdzie jest zdefiniowany', 'Kto go czyta', 'Co się psuje po zmi
    ['Pakiet: [uint8 typ][uint32 startFrame][uint8 count][uint16 × count], typy 1 wejścia, 2 checksum, 3 ping, 4 kontrola', 'net/packet.ts', 'netplay.ts po obu stronach', 'gra online'],
    ['Eksporty WASM na globalThis.sim: advance, reset, aiPress, rewind, eventsAt, numCharacters, stageHalfWidth, cameraHalfWidth, limits, characterName, dataVersion, dump, frame, checksum, snapshotPtr, snapshotLen, noop, quit', 'sim/wasm/main.go', 'sim/wasm.ts, tools/wasm-*.mjs, bench.mjs', 'klient i bramka determinizmu'],
    ['Kadencja checksumów: co 30 klatek, mniej niż 32 klatki historii wejść', 'net/netplay.ts', 'server/verify.go, test kadencji', 'weryfikacja i wykrywanie desynców'],
-   ['Tag sprite\'a = id ruchu albo nazwa stanu (D113); tabela indeks ruchu → tag w arkuszu; po jednorazowym tagu gra w pętli &lt;tag&gt;_loop, jeśli arkusz go ma (D148)', 'tools/sprites.py (kopiowany)', 'game/sprites.ts', 'zła animacja, bez błędu'],
+   ['Tag sprite\'a = id ruchu albo nazwa stanu (D113); tabela indeks ruchu → tag w arkuszu; po jednorazowym tagu gra w pętli &lt;tag&gt;_loop, jeśli arkusz go ma (D148); idle zaczyna się od &lt;tag&gt;_end poprzedniego stanu (D151)', 'tools/sprites.py (kopiowany)', 'game/sprites.ts', 'zła animacja, bez błędu'],
    ['HTTP: POST /api/auth/register, POST /api/auth/login, GET /api/profile, POST i GET /api/match/{id}/result, GET /api/replay/{id}; WebSocket /ws i /ws/queue', 'server/auth.go, server/main.go', 'net/*.ts, vite.config.ts (proxy)', 'konta, kolejka, wyniki'],
    ['Serwer: flagi -addr (:8080) i -static; zmienne DATABASE_URL, UNIVERSUS_JWT_SECRET, TEST_DATABASE_URL', 'server/main.go, testy', 'Dockerfile, compose.yaml, CI', 'uruchomienie i CI'],
    ['localStorage: universus.options, universus.session', 'options.ts, net/account.ts', 'przeglądarka gracza', 'utrata ustawień i sesji (niegroźne)'],
@@ -1827,7 +1828,12 @@ DEC = [('D6', 'Symulacja w Go, kompilowana do WASM dla przeglądarki.'), ('D15',
        ('D143', 'Każdy tag ma własną animację: osobne siły specjali, prejump i landing, rzucany osobno dla każdego chwytu.'),
        ('D144', 'Skok w przód i w tył o 40% krótszy przy tym samym czasie lotu (jumpForwardVX 1,5 i 1,25).'),
        ('D145', 'Pushbox niższy od ciała (40 i 44), skok 1,8 i 1,5: z bliska da się przeskoczyć przeciwnika w każdej parze.'),
-       ('D146', 'Gdy jeden gracz jest w powietrzu, a drugi stoi, całe nachodzenie pushboxów przesuwa tylko tego w powietrzu.')]
+       ('D146', 'Gdy jeden gracz jest w powietrzu, a drugi stoi, całe nachodzenie pushboxów przesuwa tylko tego w powietrzu.'),
+       ('D147', 'Scanlines jako opcja: nad meczem i menu (domyślnie), tylko nad menu albo wcale.'),
+       ('D148', 'Po jednorazowym tagu widok gra w pętli &lt;tag&gt;_loop, jeśli arkusz go ma (kucanie z oddechem).'),
+       ('D149', 'Arkusz sprite\'ów przycięty: każdy rysunek tylko swoimi pikselami, upakowany w rzędy; ok. 1000 rysunków na postać.'),
+       ('D150', 'Pushbox w powietrzu ucięty od dołu o 8 jednostek (airPushbox): przeskok działa z 4–6 jednostek dalej.'),
+       ('D151', 'Wstawanie z kucania: idle zaczyna się od &lt;stan&gt;_end stanu, z którego postać wyszła; widok pamięta tylko poprzedni stan.')]
 T([['Nr', 'Decyzja']] + [list(x) for x in DEC], [14, 156])
 P('Pełne uzasadnienia: vault, 00 Meta/Decision Log.md.')
 

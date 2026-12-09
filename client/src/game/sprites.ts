@@ -26,8 +26,11 @@ export interface Sheet {
    * lands with its feet there.
    */
   readonly anchor: {x: number; y: number}
-  /** The texture a fighter in this state is on; `thrownBy` is the other fighter's `thrownTag`. */
-  texture(state: number, stateFrame: number, moveIndex: number, thrownBy: string): Texture
+  /**
+   * The texture a fighter in this state is on; `thrownBy` is the other fighter's `thrownTag`, `from`
+   * the state it was in before this one.
+   */
+  texture(state: number, stateFrame: number, moveIndex: number, thrownBy: string, from: number): Texture
   /** The tag this fighter's current move puts the other fighter in, or '' if it is not throwing. */
   thrownTag(state: number, moveIndex: number): string
 }
@@ -120,10 +123,13 @@ export function buildSheet(meta: SheetMeta, base: Texture): Sheet {
 
   return {
     anchor: {x: meta.meta.origin.x / cell.w, y: meta.meta.origin.y / cell.h},
-    texture(state, stateFrame, moveIndex, thrownBy) {
+    texture(state, stateFrame, moveIndex, thrownBy, from) {
       // Startup validation means every tag resolves, so the fallbacks below are for the two things
       // it cannot cover.
       const tag = tagFor(meta, state, moveIndex, thrownBy)
+      // Idle opens with the `<tag>_end` run of the state it came from, if the sheet has one (D151).
+      const end = tag === 'idle' ? runs.get(`${STATE_TAG[STATE_NAMES[from]]}_end`) : undefined
+      if (end && stateFrame < end.run.length) return end.run[Math.max(stateFrame, 0)]
       const {run, loopFrom} = runs.get(tag) ?? idle
       return run[frameOf(stateFrame, run.length, loopFrom)]
     },

@@ -37,11 +37,13 @@ FRAMES = {
 # Game frames each placeholder drawing is held in the tags that loop.
 HOLD = {"idle": 8, "walk": 5}
 
-# The thirteen state tags, and `crouch_loop`, which the view plays once `crouch` has (D148);
+# The thirteen state tags, `crouch_loop`, which the view plays once `crouch` has (D148), and
+# `crouch_end`, which opens idle after a crouch (D151);
 # `thrown` is the throw tech and any throw without its own victim tag.
 STATE_TAGS = [
     ("idle", "idle"), ("walk_f", "walk"), ("walk_b", "walk"),
-    ("crouch", "crouch"), ("crouch_loop", "crouched"), ("dash", "dash"), ("dash_b", "dash"),
+    ("crouch", "crouch"), ("crouch_loop", "crouched"), ("crouch_end", "crouched"),
+    ("dash", "dash"), ("dash_b", "dash"),
     ("prejump", "crouch"), ("jump", "jump"), ("landing", "crouch"),
     ("hitstun", "stun"), ("blockstun", "block"),
     ("thrown", "thrown"), ("knockdown", "down"),
