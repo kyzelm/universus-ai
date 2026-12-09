@@ -17,6 +17,7 @@ func TestSnapshotLayout(t *testing.T) {
 	s.Players[0].X = FromInt(-25)
 	s.Players[0].Y = FromInt(10)
 	s.Players[1].Health = 4321
+	s.Players[1].HasHit = 2
 	s.Phase = PhaseRoundEnd
 	s.Timer = 1234
 	s.Wins = [2]int32{1, 0}
@@ -74,6 +75,9 @@ func TestSnapshotLayout(t *testing.T) {
 	if got := i32(p1[24:]); got != 4321 {
 		t.Errorf("p1 health = %d", got)
 	}
+	if got := i32(p1[44:]); got != 2 {
+		t.Errorf("p1 hasHit = %d, want 2", got)
+	}
 }
 
 // The buffer is reused every frame, so a frame with fewer boxes than the last must not leave the
@@ -89,7 +93,7 @@ func TestSnapshotLeavesNoStaleBoxes(t *testing.T) {
 	}
 	s.WriteSnapshot(b)
 
-	hitOff := headerSize + 64 + MaxBoxes*boxSize
+	hitOff := headerSize + 68 + MaxBoxes*boxSize
 	if u32(b[hitOff:]) == 0 {
 		t.Fatal("setup: expected a hitbox")
 	}

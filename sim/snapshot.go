@@ -5,7 +5,7 @@ const (
 	boxSize = 4 * 4
 	// headerSize covers the match-level fields above.
 	headerSize         = 9 * 4
-	PlayerSnapshotSize = 11*4 + boxSize + 2*(4+MaxBoxes*boxSize)
+	PlayerSnapshotSize = 12*4 + boxSize + 2*(4+MaxBoxes*boxSize)
 	projOffset         = headerSize + 2*PlayerSnapshotSize
 	SnapshotSize       = projOffset + 4 + MaxProjectiles*boxSize
 )
@@ -73,15 +73,17 @@ func (s *GameState) WriteSnapshot(b []byte) {
 		// Whether this player may act this frame, which is the sim's own predicate and not a state
 		// list the view keeps beside it.
 		putI32(o[40:], b2i(Actionable(p.State)))
-		putBox(o[44:], s.Pushbox(i))
+		// How many hits the current move has landed; a throw with none has missed.
+		putI32(o[44:], p.HasHit)
+		putBox(o[48:], s.Pushbox(i))
 
 		n := s.Hurtboxes(i, &boxes)
-		putU32(o[60:], uint32(n))
+		putU32(o[64:], uint32(n))
 		for k := int32(0); k < n; k++ {
-			putBox(o[64+int(k)*boxSize:], boxes[k])
+			putBox(o[68+int(k)*boxSize:], boxes[k])
 		}
 
-		hitOff := 64 + MaxBoxes*boxSize
+		hitOff := 68 + MaxBoxes*boxSize
 		n = s.Hitboxes(i, &boxes)
 		putU32(o[hitOff:], uint32(n))
 		for k := int32(0); k < n; k++ {

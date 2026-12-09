@@ -28,10 +28,12 @@ export interface Sheet {
   readonly anchor: {x: number; y: number}
   /**
    * The texture a fighter in this state is on; `thrownBy` is the other fighter's `thrownTag`, `from`
-   * the state it was in before this one, `airborne` whether it is above the floor.
+   * the state it was in before this one, `airborne` whether it is above the floor, `hit` whether its
+   * move has connected.
    */
   texture(
     state: number, stateFrame: number, moveIndex: number, thrownBy: string, from: number, airborne: boolean,
+    hit: boolean,
   ): Texture
   /** The tag this fighter's current move puts the other fighter in, or '' if it is not throwing. */
   thrownTag(state: number, moveIndex: number): string
@@ -125,12 +127,14 @@ export function buildSheet(meta: SheetMeta, base: Texture): Sheet {
 
   return {
     anchor: {x: meta.meta.origin.x / cell.w, y: meta.meta.origin.y / cell.h},
-    texture(state, stateFrame, moveIndex, thrownBy, from, airborne) {
+    texture(state, stateFrame, moveIndex, thrownBy, from, airborne, hit) {
       // Startup validation means every tag resolves, so the fallbacks below are for the two things
       // it cannot cover.
       let tag = tagFor(meta, state, moveIndex, thrownBy)
       // A hit in the air has its own reaction, if the sheet has one (D153).
       if (tag === 'hitstun' && airborne && runs.has('hitstun_air')) tag = 'hitstun_air'
+      // A move that has not connected plays its `<tag>_whiff` run, if the sheet has one (D160).
+      if (state === ATTACK && !hit && runs.has(`${tag}_whiff`)) tag = `${tag}_whiff`
       // A knockdown after a throw starts on the floor, because the throw drew the fall (D155).
       if (tag === 'knockdown' && from === THROWN && runs.has('knockdown_floor')) tag = 'knockdown_floor'
       // Idle opens with the `<tag>_end` run of the state it came from, if the sheet has one (D151).

@@ -88,9 +88,10 @@ def move_category(mv):
 
 
 def tags_for(key, rosters):
-    """Every tag this character's sheet must carry, in draw order: states, its moves, then being thrown by every grab in the roster."""
+    """Every tag this character's sheet must carry, in draw order: states, its moves and each grab's miss (D160), then being thrown by every grab in the roster."""
     moves = rosters[key]["moves"]
     tags = list(STATE_TAGS) + [(mv["id"], move_category(mv)) for mv in moves]
+    tags += [(f"{mv['id']}_whiff", move_category(mv)) for mv in moves if mv.get("throw")]
     tags += [(thrown_tag(name, mv), "thrown") for name, c in rosters.items() for mv in c["moves"] if mv.get("throw")]
     return tags, [mv["id"] for mv in moves], [thrown_tag(key, mv) for mv in moves]
 
@@ -399,6 +400,7 @@ def check(rosters):
 
     # Kai is thrown differently by each grab in the roster, his own included.
     assert {"thrown_kai_LPLK", "thrown_torv_LPLK", "thrown_torv_63214HP"} <= set(names)
+    assert "LPLK_whiff" in names and "5LP_whiff" not in names
     assert thrown[moves.index("LPLK")] == "thrown_kai_LPLK" and thrown[moves.index("5LP")] == ""
     print("tag rules ok")
 

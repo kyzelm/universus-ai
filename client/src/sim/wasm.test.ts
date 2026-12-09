@@ -84,6 +84,9 @@ test('the super meter crosses the boundary', () => {
   expect(hit.players[1].combo).toBe(1)
   expect(hit.players[1].counter).toBe(0) // an idle defender is no counter hit
   expect(hit.players[0].combo).toBe(0)
+  // A missed throw draws its own clip from this (D160).
+  expect(hit.players[0].hasHit).toBe(1)
+  expect(hit.players[1].hasHit).toBe(0)
 })
 
 // The overlay is only worth having if it shows the boxes the sim collides.

@@ -185,7 +185,7 @@ T([['Pojęcie', 'Znaczenie'],
    ['Opóźnienie wejścia', 'Własne wejście jest stosowane 2 klatki później, niż zostało wciśnięte. Daje to pakietowi czas na dotarcie i zmniejsza liczbę rollbacków.'],
    ['Fixed-point 16.16', 'Liczby z przecinkiem zapisane jako int32: 16 bitów części całkowitej, 16 ułamkowej. 1.0 = 65536. Zastępują float, bo float może dawać różne wyniki na różnych platformach.'],
    ['GameState', 'Jedna płaska struktura z całym stanem gry: 688 bajtów. Zapis i odczyt stanu to zwykła kopia bajtów (saved := s).'],
-   ['RenderSnapshot', 'Binarny obraz stanu dla widoku (496 bajtów), zapisywany w pamięci WASM i czytany przez jeden DataView.'],
+   ['RenderSnapshot', 'Binarny obraz stanu dla widoku (504 bajty), zapisywany w pamięci WASM i czytany przez jeden DataView.'],
    ['Checksum', 'Skrót FNV-1a liczony z bajtów stanu. Dwie maszyny porównują checksumy co 30 klatek i tak wykrywają rozjazd (desync).'],
    ['Desync', 'Dwie maszyny mają inny stan dla tej samej klatki. Zawsze błąd: stan poza GameState, float, kolejność albo nierówne wejścia.'],
    ['Frame data', 'Liczby opisujące ruch: startup (klatki do trafienia), active (klatki z hitboxem), recovery (klatki powrotu), hitstun, blockstun.'],
@@ -325,7 +325,7 @@ T([['Plik', 'Co robi', 'Dlaczego jest potrzebny'],
    ['rand.go', 'Generator xorshift32 ze stanem w GameState.', 'Losowość musi się cofać i powtarzać tak samo jak reszta stanu.'],
    ['checksum.go', 'FNV-1a nad bajtami stanu.', 'Wykrywanie desync.'],
    ['rollback.go', 'Session: pierścień 12 stanów, pierścień 64 zdarzeń, Rewind do 8 klatek wstecz.', 'Mechanizm rollbacku po stronie symulacji, alokowany raz.'],
-   ['snapshot.go', 'RenderSnapshot: 496 bajtów little-endian.', 'GameState nigdy nie przechodzi przez granicę WASM.'],
+   ['snapshot.go', 'RenderSnapshot: 504 bajty little-endian.', 'GameState nigdy nie przechodzi przez granicę WASM.'],
    ['ai.go', 'Jeden przeciwnik skryptowy (D124): reguły w kolejności priorytetu, plan co 4 klatki, opóźnienie reakcji 10 klatek, low blokowany w kucki.', 'AI generuje tylko bitfield wejścia, dokładnie jak gracz.'],
    ['dump.go', 'Wypisanie każdego pola stanu.', 'Diagnostyka: pokazuje, które pole się różni.'],
    ['replaylog/log.go', 'Format logu wejść: 16-bajtowy nagłówek UNIV, potem pary uint16.', 'Wspólny dla klienta, narzędzia replay, weryfikatora i powtórek.'],
@@ -508,19 +508,19 @@ T([['Funkcja JS', 'Argumenty → wynik', 'Działanie'],
    ], [44, 44, 82], mono_cols=(0, 1))
 N('Pamięć Go w WASM może urosnąć, a wtedy każdy ArrayBuffer zostaje odłączony. wasm.ts tworzy DataView raz i odtwarza go, gdy '
   'zmieni się wasmMemory.buffer.byteLength. Bez tego widok czyta zera po pierwszym wzroście pamięci.')
-H2('5.1 RenderSnapshot (496 B, little-endian)')
-G(D.layout_bar('RenderSnapshot', [('nagłówek', 36, D.GREY), ('gracz 1', 196, D.BLUE), ('gracz 2', 196, D.BLUE), ('pociski', 68, D.AMBER)], 496))
+H2('5.1 RenderSnapshot (504 B, little-endian)')
+G(D.layout_bar('RenderSnapshot', [('nagłówek', 36, D.GREY), ('gracz 1', 200, D.BLUE), ('gracz 2', 200, D.BLUE), ('pociski', 68, D.AMBER)], 504))
 T([['Offset', 'Pole', 'Uwagi'],
    ['0', 'Frame', 'uint32'],
    ['4', 'CamX', 'Fix'],
    ['8', 'Hitstop', ''],
    ['12', 'Phase, Timer', 'Timer w klatkach; widok dzieli przez 60, bo tylko widok może mieć liczbę niecałkowitą'],
    ['20', 'Wins[0], Wins[1], RoundWinner, Winner', ''],
-   ['36 + 196·i', 'gracz i: X, Y, Facing, MoveIndex, State, StateFrame, Health, Super, Combo, Counter, Actionable', '11 × int32 (44 B); Actionable to predykat sim, nie lista stanów w widoku'],
-   ['+44', 'Pushbox', 'Box: x, y, w, h (16 B), w świecie'],
-   ['+60', 'liczba hurtboxów, 4 × Box', '4 + 64 B'],
-   ['+128', 'liczba hitboxów, 4 × Box', '4 + 64 B'],
-   ['428', 'liczba pocisków, 4 × Box', 'Spakowane od początku, nie po slotach'],
+   ['36 + 200·i', 'gracz i: X, Y, Facing, MoveIndex, State, StateFrame, Health, Super, Combo, Counter, Actionable, HasHit', '12 × int32 (48 B); Actionable to predykat sim, nie lista stanów w widoku; HasHit = 0 to chybiony ruch (D160)'],
+   ['+48', 'Pushbox', 'Box: x, y, w, h (16 B), w świecie'],
+   ['+64', 'liczba hurtboxów, 4 × Box', '4 + 64 B'],
+   ['+132', 'liczba hitboxów, 4 × Box', '4 + 64 B'],
+   ['436', 'liczba pocisków, 4 × Box', 'Spakowane od początku, nie po slotach'],
    ], [22, 76, 72], mono_cols=(1,))
 P('Offsety w wasm.ts muszą zgadzać się z snapshot.go; pilnuje tego test TestSnapshotLayout po stronie Go i wasm.test.ts, który '
   'ładuje prawdziwy WASM, nie atrapę.')
@@ -1221,12 +1221,12 @@ T([['Kontrakt', 'Gdzie jest zdefiniowany', 'Kto go czyta', 'Co się psuje po zmi
    ['Kolejność, typy i liczba pól GameState, PlayerState, Projectile (same pola 4-bajtowe, 688 B)', 'sim/state.go, sim/projectile.go', 'Checksum, Dump, diff z referencją', 'każdy checksum, choć gra działa tak samo'],
    ['data/*.json bajt w bajt; klucze JSON = nazwy pól struktur (D128); nieznany klucz odrzucany', 'data/', 'data.go, Version(), tools/sprites.py', 'handshake online, diff z referencją, tabela tagów'],
    ['Bitfield wejścia uint16: bit 0 góra, 1 dół, 2 lewo, 3 prawo, 4 LP, 5 MP, 6 HP, 8 LK, 9 MK, 10 HK (7 i 11 wolne)', 'sim/input.go, game/input.ts', 'sim, sieć, log, serwer', 'wszystko naraz'],
-   ['RenderSnapshot: 496 B, little-endian (rozdział 5.1)', 'sim/snapshot.go', 'client/src/sim/wasm.ts', 'widok czyta śmieci; TestSnapshotLayout i wasm.test.ts'],
+   ['RenderSnapshot: 504 B, little-endian (rozdział 5.1)', 'sim/snapshot.go', 'client/src/sim/wasm.ts', 'widok czyta śmieci; TestSnapshotLayout i wasm.test.ts'],
    ['Log wejść: nagłówek 16 B + pary uint16 (rozdział 5.2)', 'sim/replaylog/log.go', 'tools/replay, game/log.ts, server/verify.go', 'korpus się nie wczytuje, weryfikacja odrzuca mecze'],
    ['Pakiet: [uint8 typ][uint32 startFrame][uint8 count][uint16 × count], typy 1 wejścia, 2 checksum, 3 ping, 4 kontrola', 'net/packet.ts', 'netplay.ts po obu stronach', 'gra online'],
    ['Eksporty WASM na globalThis.sim: advance, reset, aiPress, rewind, eventsAt, numCharacters, stageHalfWidth, cameraHalfWidth, limits, characterName, dataVersion, dump, frame, checksum, snapshotPtr, snapshotLen, noop, quit', 'sim/wasm/main.go', 'sim/wasm.ts, tools/wasm-*.mjs, bench.mjs', 'klient i bramka determinizmu'],
    ['Kadencja checksumów: co 30 klatek, mniej niż 32 klatki historii wejść', 'net/netplay.ts', 'server/verify.go, test kadencji', 'weryfikacja i wykrywanie desynców'],
-   ['Tag sprite\'a = id ruchu albo nazwa stanu (D113); tabela indeks ruchu → tag w arkuszu; po jednorazowym tagu gra w pętli &lt;tag&gt;_loop, jeśli arkusz go ma (D148); idle zaczyna się od &lt;tag&gt;_end poprzedniego stanu (D151); trafiony w powietrzu gra hitstun_air (D153); knockdown po rzucie gra knockdown_floor (D155)', 'tools/sprites.py (kopiowany)', 'game/sprites.ts', 'zła animacja, bez błędu'],
+   ['Tag sprite\'a = id ruchu albo nazwa stanu (D113); tabela indeks ruchu → tag w arkuszu; po jednorazowym tagu gra w pętli &lt;tag&gt;_loop, jeśli arkusz go ma (D148); idle zaczyna się od &lt;tag&gt;_end poprzedniego stanu (D151); trafiony w powietrzu gra hitstun_air (D153); knockdown po rzucie gra knockdown_floor (D155); ruch, który nie trafił, gra &lt;tag&gt;_whiff, jeśli arkusz go ma (D160)', 'tools/sprites.py (kopiowany)', 'game/sprites.ts', 'zła animacja, bez błędu'],
    ['HTTP: POST /api/auth/register, POST /api/auth/login, GET /api/profile, POST i GET /api/match/{id}/result, GET /api/replay/{id}; WebSocket /ws i /ws/queue', 'server/auth.go, server/main.go', 'net/*.ts, vite.config.ts (proxy)', 'konta, kolejka, wyniki'],
    ['Serwer: flagi -addr (:8080) i -static; zmienne DATABASE_URL, UNIVERSUS_JWT_SECRET, TEST_DATABASE_URL', 'server/main.go, testy', 'Dockerfile, compose.yaml, CI', 'uruchomienie i CI'],
    ['localStorage: universus.options, universus.session', 'options.ts, net/account.ts', 'przeglądarka gracza', 'utrata ustawień i sesji (niegroźne)'],
@@ -1790,7 +1790,7 @@ FUNCS = [
                ('NewAIDevice, Press, RandN', 'Urządzenie AI z własnym ziarnem dla bota i replay bot')]),
     ('rollback.go', [('NewSession, NewSessionOf', 'Sesja z pierścieniami'), ('Advance, Rewind, EventsAt', 'Klatka z zapisem, cofnięcie, zdarzenia'),
                      ('State, Frame, Checksum', 'Odczyt')]),
-    ('snapshot.go', [('WriteSnapshot', 'Pakowanie RenderSnapshot (496 B) do bufora')]),
+    ('snapshot.go', [('WriteSnapshot', 'Pakowanie RenderSnapshot (504 B) do bufora')]),
     ('dump.go', [('Dump', 'Każde pole stanu w kolejności deklaracji, linia po linii')]),
     ('replaylog/log.go', [('Encode, Decode', 'Zapis i odczyt logu; Decode odrzuca wszystko, czego nie odtworzy wiernie')]),
     ('wasm/main.go', [('main', 'Ładuje dane, rejestruje obiekt sim z 17 funkcjami, czeka')]),
@@ -1840,7 +1840,9 @@ DEC = [('D6', 'Symulacja w Go, kompilowana do WASM dla przeglądarki.'), ('D15',
        ('D155', 'Knockdown po rzucie zaczyna się od leżenia (knockdown_floor): upadek rysuje animacja rzucanego.'),
        ('D156', 'Rzut ustawia ofiarę w throwDistance przed rzucającym, niezależnie od zasięgu, z którego chwycił (Kai 30 jednostek).'),
        ('D157', 'Rzut i rzucany generowani jako jedna animacja dwóch postaci (ofiara na zielono), rozdzielana kolorem na dwa eksporty (art/pair.py).'),
-       ('D158', 'Trafienie odwraca obrońcę twarzą do atakującego, także w powietrzu i w hitstunie, gdzie sam się nie obraca.')]
+       ('D158', 'Trafienie odwraca obrońcę twarzą do atakującego, także w powietrzu i w hitstunie, gdzie sam się nie obraca.'),
+       ('D159', 'Postaci w backdashu nie da się rzucić żadnym rzutem, także komendowym.'),
+       ('D160', 'Chybiony rzut ma własną animację &lt;id&gt;_whiff; RenderSnapshot niesie HasHit, widok gra ją, dopóki ruch nie trafił.')]
 T([['Nr', 'Decyzja']] + [list(x) for x in DEC], [14, 156])
 P('Pełne uzasadnienia: vault, 00 Meta/Decision Log.md.')
 
