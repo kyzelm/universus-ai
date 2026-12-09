@@ -506,8 +506,8 @@ func (s *GameState) cleanHit(attacker, defender int, mv *Move) {
 	s.applyKnockback(attacker, defender, mv, false)
 }
 
-// separate pushes overlapping pushboxes apart, half the overlap each, then the stage clamp runs
-// after.
+// separate pushes overlapping pushboxes apart, half the overlap each, or all of it onto the one in
+// the air when the other stands (D146); the stage clamp runs after.
 func (s *GameState) separate() {
 	a, b := s.Pushbox(0), s.Pushbox(1)
 
@@ -521,15 +521,23 @@ func (s *GameState) separate() {
 		return
 	}
 
+	// Each player's share of the overlap.
+	share := [2]Fix{overlap / 2, overlap / 2}
+	switch air0, air1 := s.Players[0].Airborne(), s.Players[1].Airborne(); {
+	case air0 && !air1:
+		share = [2]Fix{overlap, 0}
+	case air1 && !air0:
+		share = [2]Fix{0, overlap}
+	}
+
 	// The tie at identical positions breaks by player index, which is the only property that
 	// matters.
-	push := overlap / 2
 	if s.Players[0].X <= s.Players[1].X {
-		s.Players[0].X -= push
-		s.Players[1].X += push
+		s.Players[0].X -= share[0]
+		s.Players[1].X += share[1]
 	} else {
-		s.Players[0].X += push
-		s.Players[1].X -= push
+		s.Players[0].X += share[0]
+		s.Players[1].X -= share[1]
 	}
 }
 

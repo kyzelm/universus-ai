@@ -14,11 +14,11 @@
   "backdashFrames": 24,
 
   "jumpVelocity": 5.32,
-  "jumpForwardVX": 1.25,
+  "jumpForwardVX": 1.5,
   "gravity": -0.252,
   "preJumpFrames": 5,
 
-  "pushbox": [-14, 0, 28, 52],
+  "pushbox": [-14, 0, 28, 44],
   "standHurt": [-14, 0, 28, 52],
   "crouchHurt": [-14, 0, 28, 36],
   "airHurt": [-14, 4, 28, 44],

@@ -153,6 +153,21 @@ func TestPlayersDoNotMerge(t *testing.T) {
 	}
 }
 
+// A fighter jumping into a standing one is pushed alone; the standing one does not slide (D146).
+func TestAJumperIsPushedAndTheStanderStays(t *testing.T) {
+	s := New()
+	// One unit apart, so the jump's rise runs into the other pushbox.
+	s.Players[0].X, s.Players[1].X = -FromInt(25)/2, FromInt(25)/2
+	hold(&s, int(char().PreJumpFrames), InUp|InRight)
+	x := s.Players[1].X
+	for f := range 60 { // past the landing
+		s.Advance([2]uint16{})
+		if s.Players[1].X != x {
+			t.Fatalf("frame %d: the standing fighter moved from %d to %d", f, x, s.Players[1].X)
+		}
+	}
+}
+
 // The camera is gameplay: a desynced camera is a desynced corner.
 func TestCameraFollowsAndStopsAtTheWalls(t *testing.T) {
 	s := New()

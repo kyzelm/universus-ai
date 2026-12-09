@@ -209,3 +209,26 @@ func TestEXMovesTakeAnyTwoOfAKind(t *testing.T) {
 		t.Error("no EX moves in the roster")
 	}
 }
+
+// A forward jump from close range lands on the far side, in every pairing (D145).
+func TestEveryPairingCanJumpOver(t *testing.T) {
+	if err := Install(); err != nil {
+		t.Fatal(err)
+	}
+	for a := range sim.NumCharacters() {
+		for b := range sim.NumCharacters() {
+			s := sim.NewMatch(a, b)
+			s.Players[0].X, s.Players[1].X = -sim.FromInt(15), sim.FromInt(15)
+			for f := range 90 {
+				in := uint16(0)
+				if f < 8 {
+					in = sim.InUp | sim.InRight
+				}
+				s.Advance([2]uint16{in, 0})
+			}
+			if s.Players[0].X <= s.Players[1].X {
+				t.Errorf("character %d cannot jump over character %d from 30 units", a, b)
+			}
+		}
+	}
+}

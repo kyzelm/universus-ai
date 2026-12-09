@@ -151,7 +151,7 @@ P('Przeglądarkowa bijatyka 2D z deterministyczną symulacją i rollback netcode
 story.append(Spacer(1, 30 * mm))
 P('Co robi każda część kodu, dlaczego istnieje, jak wygląda w bajtach, jak ją zmierzyć, przepisać i uruchomić.', small)
 story.append(Spacer(1, 4 * mm))
-P('Stan repozytorium: 9 grudnia 2026 (Decision Log do D144)', small)
+P('Stan repozytorium: 9 grudnia 2026 (Decision Log do D146)', small)
 
 story.append(PageBreak())
 P('Spis treści', ParagraphStyle('toch', parent=h1))
@@ -1075,6 +1075,7 @@ GATE_GO = [
     ('3', ['TestEmbeddedRosterLoads'], 'wbudowany roster się ładuje'),
     ('3', ['TestCoupledJumpConstantsAreChecked'], 'loader sprawdza powiązane stałe skoku (D69)'),
     ('3', ['TestUnknownKeyIsRefused'], 'nieznany klucz w JSON jest odrzucany'),
+    ('3', ['TestEveryPairingCanJumpOver'], 'skok w przód z bliska przelatuje nad przeciwnikiem w każdej parze postaci (D145)'),
     ('4', ['TestRollbackReplayMatchesStraightRun'], 'test poprawności rollbacku: głębokości 1–8 dają ten sam checksum co bieg prosty'),
     ('4', ['TestAdjustReplaysTheCorrectedInput', 'TestAdjustRejectsOutsideTheWindow'], 'korekta wejścia w oknie jest odtwarzana, poza oknem odrzucana'),
     ('4', ['BenchmarkAdvance', 'BenchmarkAdvanceWithRollback8'], 'koszt kroku i klatki z rollbackiem 8 (natywnie)'),
@@ -1234,7 +1235,7 @@ T([['Kontrakt', 'Gdzie jest zdefiniowany', 'Kto go czyta', 'Co się psuje po zmi
 H2('13.5 Etapy w skrócie')
 stages = [('1', 'fixed-point, stan, checksum', 340, 'go.mod, fix.go, rand.go, checksum.go, projectile.go 1–' + str(PROJ_SPLIT) + ' (struktura Projectile), stała InputHistory, state.go 1–' + str(STATE_SPLIT) + ' z namiastką Advance. <b>Trzy struktury w całości od razu</b>: układ to checksum', 'cały fix_test.go, TestFNV1aMatchesKnownVectors, TestSaveLoadReplayReproducesChecksum, TestGameStateIsFlatAndFixedSize, TestGameStateHasNoImplicitPadding; CI: vet, zakaz floatów, go test'),
           ('2', 'wejście', 210, 'input.go', 'TestMotionsAreRecognised, TestDPBeatsQCF, TestSuperMotionBeatsDP, TestInputHistoryRollsBack'),
-          ('3', 'postać, ruchy, trafienia, rundy', 2410, 'character, resource, damage, events, fighter, knockback, throw, projectile.go ' + f'{PROJ_SPLIT + 1}–{nlines("sim/projectile.go")}' + ' (zderzenia, lot 2D), round, state.go ' + f'{STATE_SPLIT + 1}–{nlines("sim/state.go")}' + ' bez gałęzi AI, data.go', 'main_test.go, testy skalowania, TestBoxOverlapEdges, TestBoxMirrorsWithFacing, TestTradeDoesNotDependOnPlayerOrder, TestEqualFireballsCancel, TestALobbedProjectileArcsIntoTheFloor, TestEmbeddedRosterLoads, TestCoupledJumpConstantsAreChecked, TestUnknownKeyIsRefused'),
+          ('3', 'postać, ruchy, trafienia, rundy', 2410, 'character, resource, damage, events, fighter, knockback, throw, projectile.go ' + f'{PROJ_SPLIT + 1}–{nlines("sim/projectile.go")}' + ' (zderzenia, lot 2D), round, state.go ' + f'{STATE_SPLIT + 1}–{nlines("sim/state.go")}' + ' bez gałęzi AI, data.go', 'main_test.go, testy skalowania, TestBoxOverlapEdges, TestBoxMirrorsWithFacing, TestTradeDoesNotDependOnPlayerOrder, TestEqualFireballsCancel, TestALobbedProjectileArcsIntoTheFloor, TestEmbeddedRosterLoads, TestCoupledJumpConstantsAreChecked, TestUnknownKeyIsRefused, TestEveryPairingCanJumpOver'),
           ('4', 'rollback i replay', 510, 'rollback.go, dump.go, replaylog/log.go, tools/replay (bez bot), ci.yml', 'rollback_test.go, TestReplayingAFrameDoesNotRepeatItsEvents, TestTheByteLayoutIsTheDocumentedOne; <b>diff z referencją pusty</b> dla obu logów'),
           ('5', 'WASM, snapshot, widok', 2300, 'snapshot.go, wasm/main.go, bramka determinizmu, bench, szkielet klienta, main/flags/setup, wasm.ts, clock, input, events, audio, sound, sprites, draw, hud, game.ts (część lokalna), <b>tymczasowy App.tsx</b> (~25 linii: setupFromURL → startGame)', 'TestSnapshotLayout, testy SOCD, events.test.ts, <b>determinism.sh zgodny</b>, dwóch graczy na jednej klawiaturze w przeglądarce (?p1=0&amp;p2=1)'),
           ('6', 'netplay i serwer pokoi', 1600, 'packet, impair, stats, bot, log, netplay, account.ts (tylko token), peer, room, server/main.go, game.ts (część netplay)', 'packet/impair.test.ts, <b>botmatch.test.ts</b>, wybrane netplay.test.ts, TestPairAndForward; test w dwóch widocznych oknach, ?ice=off na jednym'),
@@ -1318,7 +1319,7 @@ B('Najpierw data.go, bo testy potrzebują rosteru. Binarka testów ma własny pu
   'Chip i obrażenia przez pancerz mogą zabić (D122).',
   'Super freeze liczy się w GameState.Freeze (D126); zamrożony mecz nie przyjmuje wejść ani trafień.',
   'Gałąź AI na górze Advance czeka do etapu 8. Pole AI jest już w stanie.')
-C('T=\'TestScalingFollowsTheTable|TestMinimumDamageHoldsUnderTheScaling\'\nT+=\'|TestCounterBonusIsAppliedAfterTheFloor|TestBoxOverlapEdges|TestBoxMirrorsWithFacing\'\nT+=\'|TestTradeDoesNotDependOnPlayerOrder|TestEqualFireballsCancel\'\nT+=\'|TestALobbedProjectileArcsIntoTheFloor\'\ngo test ./sim -run "$T"\ngo test ./data -run \\\n  \'TestEmbeddedRosterLoads|TestCoupledJumpConstantsAreChecked|TestUnknownKeyIsRefused\'')
+C('T=\'TestScalingFollowsTheTable|TestMinimumDamageHoldsUnderTheScaling\'\nT+=\'|TestCounterBonusIsAppliedAfterTheFloor|TestBoxOverlapEdges|TestBoxMirrorsWithFacing\'\nT+=\'|TestTradeDoesNotDependOnPlayerOrder|TestEqualFireballsCancel\'\nT+=\'|TestALobbedProjectileArcsIntoTheFloor\'\ngo test ./sim -run "$T"\ngo test ./data -run \\\n  \'TestEmbeddedRosterLoads|TestCoupledJumpConstantsAreChecked|TestUnknownKeyIsRefused\'\ngo test ./data -run TestEveryPairingCanJumpOver')
 P('Diffu z referencją jeszcze nie ma (brak narzędzia replay), więc w tym etapie najlepszą kontrolą są testy i uważne czytanie. '
   'Pierwsze uruchomienie diffu w etapie 4 zwykle znajduje kilka błędów z etapu 3. To normalne i na to jest zaplanowany czas etapu 4.')
 
@@ -1755,7 +1756,7 @@ FUNCS = [
                   ('absorbHit', 'Trafienie pochłonięte przez pancerz: zmniejszone obrażenia, bez stunu'),
                   ('blockHit', 'Blok: blockstun, chip, odrzut; nie zaczyna ani nie kończy combo'),
                   ('cleanHit', 'Trafienie: stun, obrażenia, meter, odrzut, w tej kolejności'),
-                  ('separate, clampToStage, wallCorrection', 'Krok 4: rozsunięcie pushboxów po połowie i ściany'),
+                  ('separate, clampToStage, wallCorrection', 'Krok 4: rozsunięcie pushboxów (po połowie, albo całe na gracza w powietrzu, D146) i ściany'),
                   ('updateFacing', 'Obrót postaci do siebie'), ('centreCamera, updateCamera, clampCamera', 'Kamera: środek między graczami, ruch tylko gdy trzeba, w granicach sceny')]),
     ('input.go', [('direction', 'Bitfield → kierunek numpad względem strony'), ('at, latest', 'Odczyt historii z pierścienia'),
                   ('Motion, MotionAt, matches, scan, satisfies', 'Rozpoznanie motion o najwyższym priorytecie, skan wstecz'),
@@ -1824,7 +1825,9 @@ DEC = [('D6', 'Symulacja w Go, kompilowana do WASM dla przeglądarki.'), ('D15',
        ('D141', 'Skok niższy o 30% przy tym samym czasie lotu; widok płynnie oddala się do 0,8 przy wysokim skoku i dużym dystansie.'),
        ('D142', 'Ekran 398×224, najbliżej 16:9 przy wysokości CPS3; kamera 83 jednostki; pozycja startowa w danych (startX).'),
        ('D143', 'Każdy tag ma własną animację: osobne siły specjali, prejump i landing, rzucany osobno dla każdego chwytu.'),
-       ('D144', 'Skok w przód i w tył o 40% krótszy przy tym samym czasie lotu (jumpForwardVX 1,5 i 1,25).')]
+       ('D144', 'Skok w przód i w tył o 40% krótszy przy tym samym czasie lotu (jumpForwardVX 1,5 i 1,25).'),
+       ('D145', 'Pushbox niższy od ciała (40 i 44), skok 1,8 i 1,5: z bliska da się przeskoczyć przeciwnika w każdej parze.'),
+       ('D146', 'Gdy jeden gracz jest w powietrzu, a drugi stoi, całe nachodzenie pushboxów przesuwa tylko tego w powietrzu.')]
 T([['Nr', 'Decyzja']] + [list(x) for x in DEC], [14, 156])
 P('Pełne uzasadnienia: vault, 00 Meta/Decision Log.md.')
 
