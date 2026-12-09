@@ -14,7 +14,7 @@
   "backdashFrames": 24,
 
   "jumpVelocity": 5.32,
-  "jumpForwardVX": 2.1,
+  "jumpForwardVX": 1.25,
   "gravity": -0.252,
   "preJumpFrames": 5,
 

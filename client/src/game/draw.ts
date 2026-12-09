@@ -217,7 +217,10 @@ export function createScene(
       const edge = stageHalf - camHalf / z
       const cx = Math.max(-edge, Math.min(edge, snap.camX))
       world.scale.set(z)
-      world.position.set(Math.round(VIEW_W / 2 - cx * SCALE * z), Math.round(GROUND_PX * (1 - z)))
+      // Rounded to device pixels: whole game pixels made the scaled ground saw up and down while zooming.
+      const r = app.renderer.resolution
+      const snapPx = (v: number) => Math.round(v * r) / r
+      world.position.set(snapPx(VIEW_W / 2 - cx * SCALE * z), snapPx(GROUND_PX * (1 - z)))
 
       flash.alpha = (0.6 * flashLife) / FLASH_FRAMES
       if (flashLife > 0) flashLife--

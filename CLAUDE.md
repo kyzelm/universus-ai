@@ -240,7 +240,9 @@ now that fighters are sprites; `?boxes` brings it back anywhere.
 - Record an input log for every playtest and every fixed desync; commit it to `testdata/`. A change
   to anything under `data/` moves `Version()`: re-stamp with `replay gen 10000 testdata/m0-10k.inputs`
   and `replay bot testdata/botmatch.inputs`.
-- Check anything visual in a real browser. Headless Chrome renders the Pixi canvas black.
+- Check anything visual in a real browser. Plain headless Chrome renders the Pixi canvas black;
+  headless with the GPU renders it at 60 fps and opens no window: `google-chrome-stable
+  --headless=new --mute-audio --use-angle=gl --enable-gpu --ignore-gpu-blocklist`, driven over CDP.
 - New locked decision → append to the vault's Decision Log with the next D-number **and the reason**.
 - Migrations are numbered `.sql` files applied by the Go binary at startup. No framework.
 - Deliberately absent, do not add: Redis, message broker, microservices, k8s, migration framework,

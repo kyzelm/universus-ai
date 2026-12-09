@@ -151,7 +151,7 @@ P('Przeglądarkowa bijatyka 2D z deterministyczną symulacją i rollback netcode
 story.append(Spacer(1, 30 * mm))
 P('Co robi każda część kodu, dlaczego istnieje, jak wygląda w bajtach, jak ją zmierzyć, przepisać i uruchomić.', small)
 story.append(Spacer(1, 4 * mm))
-P('Stan repozytorium: 9 grudnia 2026 (Decision Log do D143)', small)
+P('Stan repozytorium: 9 grudnia 2026 (Decision Log do D144)', small)
 
 story.append(PageBreak())
 P('Spis treści', ParagraphStyle('toch', parent=h1))
@@ -1823,7 +1823,8 @@ DEC = [('D6', 'Symulacja w Go, kompilowana do WASM dla przeglądarki.'), ('D15',
        ('D140', 'Świat w skali 2,4 px na jednostkę, ekran 160 jednostek: Kai ma 115 px wzrostu.'),
        ('D141', 'Skok niższy o 30% przy tym samym czasie lotu; widok płynnie oddala się do 0,8 przy wysokim skoku i dużym dystansie.'),
        ('D142', 'Ekran 398×224, najbliżej 16:9 przy wysokości CPS3; kamera 83 jednostki; pozycja startowa w danych (startX).'),
-       ('D143', 'Każdy tag ma własną animację: osobne siły specjali, prejump i landing, rzucany osobno dla każdego chwytu.')]
+       ('D143', 'Każdy tag ma własną animację: osobne siły specjali, prejump i landing, rzucany osobno dla każdego chwytu.'),
+       ('D144', 'Skok w przód i w tył o 40% krótszy przy tym samym czasie lotu (jumpForwardVX 1,5 i 1,25).')]
 T([['Nr', 'Decyzja']] + [list(x) for x in DEC], [14, 156])
 P('Pełne uzasadnienia: vault, 00 Meta/Decision Log.md.')
 
