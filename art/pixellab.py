@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """One PixelLab animation as an Aseprite-style export in art/<name>/, ready for tools/sprites.py.
 
-python3 art/pixellab.py <animate_image_pixminimax job id> <name> <tag> [--hold N] [--keep-first] [--take N] [--settle] [--reverse] [--origin X,Y]
+python3 art/pixellab.py <animate_image_pixminimax job id> <name> <tag> [--hold N] [--keep-first] [--frames A:B] [--settle] [--center] [--reverse] [--origin X,Y]
 
 Art tooling only (D137): not part of the engine, not ported.
 """
@@ -86,11 +86,15 @@ def main():
     p.add_argument("tag", help="move id or state name (D113)")
     p.add_argument("--hold", type=int, default=8, help="game frames each drawn frame is shown")
     p.add_argument("--keep-first", action="store_true", help="keep frame 0, the input image")
-    p.add_argument("--take", type=int, help="keep only the first N frames, to cut a tail that leaves the pose")
+    p.add_argument("--frames", default=":", help="A:B, a Python slice of the generated frames: drops a start "
+                   "that repeats the input or a tail that leaves the pose")
     p.add_argument("--origin", help="X,Y feet to use instead of the input's: for a clip that starts from another "
                    "clip's frame, such as a crouch loop from the crouch pose")
     p.add_argument("--reverse", action="store_true",
                    help="play the frames backwards: a forward walk played back is a walk backwards")
+    p.add_argument("--center", action="store_true",
+                   help="move every frame sideways so its middle sits over the base's: for a clip whose body "
+                        "travels away from the fighter's position (a fall onto the back)")
     p.add_argument("--settle", action="store_true",
                    help="move every frame so the first kept one's feet sit on the base's: for a clip that "
                         "travels in its canvas (jump), as the sim already moves the fighter")
@@ -101,16 +105,21 @@ def main():
     base = frames[0]
     if not a.keep_first:
         frames = frames[1:]
-    frames = frames[:a.take]
+    frames = frames[slice(*(int(n) if n else None for n in a.frames.split(":")))]
     if a.reverse:
         frames.reverse()
     # PixelLab's west view is the better pose; the game wants right-facing art and mirrors it.
     frames = [f.transpose(Image.FLIP_LEFT_RIGHT) for f in frames]
+    if not frames:
+        raise SystemExit(f"--frames {a.frames} keeps no frame")
     origin = (tuple(map(int, a.origin.split(","))) if a.origin
               else feet(base.transpose(Image.FLIP_LEFT_RIGHT)))
     if a.settle:
         own = feet(frames[0])
         frames = [settled(f, origin[0] - own[0], origin[1] - own[1]) for f in frames]
+    if a.center:
+        mid = sum(base.transpose(Image.FLIP_LEFT_RIGHT).getbbox()[0::2]) // 2
+        frames = [settled(f, mid - sum(f.getbbox()[0::2]) // 2, 0) for f in frames]
     path, origin = export(frames, a.name, a.tag, a.hold, origin)
     print(f"{path.relative_to(ART.parent)}: {len(frames)} frames, {frames[0].size[0]}x{frames[0].size[1]}, "
           f"origin {origin}, {a.hold} game frames each")
