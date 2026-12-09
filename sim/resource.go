@@ -63,6 +63,8 @@ type Balance struct {
 	StageHalfWidth  Fix
 	CameraHalfWidth Fix
 	CameraMargin    Fix
+	// How far from the centre each fighter starts a round.
+	StartX Fix
 
 	// The scripted opponent (ai.go).
 	AIReaction          int32

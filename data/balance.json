@@ -15,8 +15,9 @@
   "throwTechPush": 24,
 
   "stageHalfWidth": 320,
-  "cameraHalfWidth": 160,
-  "cameraMargin": 60,
+  "cameraHalfWidth": 83,
+  "cameraMargin": 28,
+  "startX": 60,
 
   "knockdownFrames": 40,
 
@@ -38,7 +39,7 @@
   "chipPercent": 12,
   "armorDamagePercent": 40,
 
-  "superMax": 2000,
+  "superMax": 3000,
   "superDealtPercent": 30,
   "superTakenPercent": 15,
   "superOnSpecial": 100,

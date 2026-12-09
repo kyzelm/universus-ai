@@ -27,6 +27,7 @@ test('frame 0 is readable before the first advance', () => {
   const s = readSnapshot()
   expect(s.frame).toBe(0)
   expect(s.camX).toBe(0)
+  // startX from the embedded balance file.
   expect(s.players.map((p) => [p.x, p.y, p.facing])).toEqual([
     [-60, 0, 1],
     [60, 0, -1],

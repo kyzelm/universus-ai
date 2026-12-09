@@ -1,0 +1,93 @@
+#!/usr/bin/env python3
+"""One PixelLab animation as an Aseprite-style export in art/<name>/, ready for tools/sprites.py.
+
+python3 art/pixellab.py <animate_image_pixminimax job id> <name> <tag> [--hold N] [--keep-first]
+
+Art tooling only (D137): not part of the engine, not ported.
+"""
+
+import argparse
+import io
+import json
+import pathlib
+import urllib.error
+import urllib.request
+
+from PIL import Image
+
+ART = pathlib.Path(__file__).resolve().parent
+FRAME_MS = 1000 / 60
+
+
+def frames_of(job):
+    """The frames of one animation job, fetched by index until PixelLab answers 404."""
+    frames = []
+    while True:
+        url = f"https://api.pixellab.ai/mcp/images/{job}/download?index={len(frames)}"
+        try:
+            with urllib.request.urlopen(url) as r:
+                frames.append(Image.open(io.BytesIO(r.read())).convert("RGBA"))
+        except urllib.error.HTTPError as e:
+            if e.code == 404 and frames:
+                return frames
+            raise
+
+
+def feet(img):
+    """The middle of the stance, and a floor line halfway between the near foot and the far one."""
+    a = img.getchannel("A")
+    w, h = img.size
+    rows = [y for y in range(h) if any(a.getpixel((x, y)) for x in range(w))]
+    bottom = rows[-1]
+    # The 3/4 view draws the far foot higher; each leg column's lowest pixel finds both feet.
+    lows = sorted(max(y for y in range(bottom - 20, bottom + 1) if a.getpixel((x, y)))
+                  for x in range(w) if any(a.getpixel((x, y)) for y in range(bottom - 20, bottom + 1)))
+    far = lows[len(lows) // 2]
+    xs = [x for y in range(far - 3, bottom + 1) for x in range(w) if a.getpixel((x, y))]
+    return (min(xs) + max(xs)) // 2, (bottom + far) // 2 + 1
+
+
+def export(frames, name, tag, hold):
+    w, h = frames[0].size
+    sheet = Image.new("RGBA", (w * len(frames), h))
+    for i, f in enumerate(frames):
+        sheet.paste(f, (i * w, 0))
+    ox, oy = feet(frames[0])
+    out = ART / name
+    out.mkdir(exist_ok=True)
+    sheet.save(out / f"{tag}.png")
+    (out / f"{tag}.json").write_text(json.dumps({
+        "frames": [{"frame": {"x": i * w, "y": 0, "w": w, "h": h}, "duration": round(hold * FRAME_MS)}
+                   for i in range(len(frames))],
+        "meta": {
+            "image": f"{tag}.png",
+            "frameTags": [{"name": tag, "from": 0, "to": len(frames) - 1, "direction": "forward"}],
+            # The pivot is the feet; bounds are one pixel so the pivot is the point itself.
+            "slices": [{"name": "origin", "keys": [{"frame": 0, "bounds": {"x": ox, "y": oy - 1, "w": 1, "h": 1},
+                                                    "pivot": {"x": 0, "y": 1}}]}],
+        },
+    }, indent=1) + "\n")
+    return out / f"{tag}.json", (ox, oy)
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("job", help="animate_image_pixminimax job id")
+    p.add_argument("name", help="art/<name>/, the character's sprite key")
+    p.add_argument("tag", help="move id or state name (D113)")
+    p.add_argument("--hold", type=int, default=8, help="game frames each drawn frame is shown")
+    p.add_argument("--keep-first", action="store_true", help="keep frame 0, the input image")
+    a = p.parse_args()
+
+    frames = frames_of(a.job)
+    if not a.keep_first:
+        frames = frames[1:]
+    # PixelLab's west view is the better pose; the game wants right-facing art and mirrors it.
+    frames = [f.transpose(Image.FLIP_LEFT_RIGHT) for f in frames]
+    path, origin = export(frames, a.name, a.tag, a.hold)
+    print(f"{path.relative_to(ART.parent)}: {len(frames)} frames, {frames[0].size[0]}x{frames[0].size[1]}, "
+          f"origin {origin}, {a.hold} game frames each")
+
+
+if __name__ == "__main__":
+    main()

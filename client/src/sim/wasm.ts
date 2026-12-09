@@ -210,7 +210,7 @@ export function roster(): {index: number; name: string}[] {
 
 /** Half the stage and half the screen, in units — balance data, read once. */
 export function stageGeometry(): {stageHalf: number; camHalf: number} {
-  return {stageHalf: sim.stageHalfWidth(), camHalf: sim.cameraHalfWidth()}
+  return {stageHalf: sim.stageHalfWidth(), camHalf: sim.cameraHalfWidth() / ONE}
 }
 
 /** What the bars are drawn against, from the data rather than a copy of it. */

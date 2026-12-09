@@ -151,7 +151,7 @@ P('Przeglądarkowa bijatyka 2D z deterministyczną symulacją i rollback netcode
 story.append(Spacer(1, 30 * mm))
 P('Co robi każda część kodu, dlaczego istnieje, jak wygląda w bajtach, jak ją zmierzyć, przepisać i uruchomić.', small)
 story.append(Spacer(1, 4 * mm))
-P('Stan repozytorium: 7 grudnia 2026 (Decision Log do D137)', small)
+P('Stan repozytorium: 9 grudnia 2026 (Decision Log do D142)', small)
 
 story.append(PageBreak())
 P('Spis treści', ParagraphStyle('toch', parent=h1))
@@ -195,7 +195,7 @@ T([['Pojęcie', 'Znaczenie'],
    ['SOCD', 'Jednoczesne przeciwne kierunki (lewo+prawo, góra+dół). Lewo+prawo daje neutral, góra wygrywa z dołem. Rozwiązywane w kliencie przed spakowaniem.'],
    ['Cancel', 'Przerwanie ruchu, który trafił, innym ruchem (np. normal w special), zanim skończy się jego recovery.'],
    ['Motion', 'Sekwencja kierunków przed przyciskiem w notacji numpad: 236 (QCF) dla fireballa, 623 (DP) dla uppercuta, 214 (QCB), 63214 (HCB), 236236 dla supera.'],
-   ['Super meter', 'Jedyny zasób postaci (D122): 2000 jednostek. EX kosztuje 400, super 1000.'],
+   ['Super meter', 'Jedyny zasób postaci (D122): 3 paski po 1000 jednostek. EX kosztuje 1 pasek, super 3 (D139).'],
    ['EX', 'Mocniejsza wersja specjala: ten sam motion i dowolne dwa ciosy (PP) albo dwa kopnięcia (KK). Osobny ruch z własnymi frame data.'],
    ['Super freeze', 'Po starcie supera cały mecz staje na 40 klatek (superFreeze), licznik GameState.Freeze (D126).'],
    ['Juggle', 'Trafianie przeciwnika w powietrzu. Licznik Juggle i rosnąca grawitacja kończą takie combo.'],
@@ -319,7 +319,7 @@ T([['Plik', 'Co robi', 'Dlaczego jest potrzebny'],
    ['knockback.go', 'Odrzut obrońcy, juggle, rosnąca grawitacja przy kolejnych trafieniach w powietrzu, korekta przy ścianie.', 'Combo w powietrzu samo się kończy, zamiast trwać w nieskończoność.'],
    ['projectile.go', 'Pociski w GameState (maks. 4): lot 2D z grawitacją, wytrzymałość, zderzenia pocisków, trafienia.', 'Fireball żyje dłużej niż ruch, który go wystrzelił, więc musi być stanem.'],
    ['throw.go', 'Rzuty i tech (ucieczka z rzutu w oknie 5 klatek).', 'Bez rzutu blok wygrywa ze wszystkim.'],
-   ['resource.go', 'Super meter (2000 jednostek), przyrost, tryb treningowy z pełnymi zasobami; struktura Balance.', 'Płaci za EX i super (D122). Wartości z balance.json.'],
+   ['resource.go', 'Super meter (3000 jednostek, 3 paski), przyrost, tryb treningowy z pełnymi zasobami; struktura Balance.', 'Płaci za EX i super (D122). Wartości z balance.json.'],
    ['round.go', 'Rundy: do dwóch wygranych, 99 s, KO, czas, fazy przejściowe, zwycięzca meczu.', 'Przejścia rund to stan symulacji, więc też się cofają.'],
    ['events.go', '12 flag zdarzeń w stanie (bity 0–11 na gracza).', 'Bez tego dźwięk trafienia zagrałby 8 razy podczas rollbacku.'],
    ['rand.go', 'Generator xorshift32 ze stanem w GameState.', 'Losowość musi się cofać i powtarzać tak samo jak reszta stanu.'],
@@ -431,9 +431,9 @@ B('Target combo (5LP &gt; 5LK &gt; 5MP u Kaia, 5HP &gt; 5HP u Torva): kolejny ci
   'Wiele trafień w jednym ruchu (np. 214HP Torva): keyframe z hitboxem ma "hitNum". Każdy numer trafia raz, a HasHit pamięta numer '
   'ostatniego trafienia (D120).')
 H2('4.8 Super, EX i super freeze')
-B('Jeden pasek super meter, 2000 jednostek (superMax). Drive i Burnout zostały usunięte (D122).',
-  'EX: motion i dwa ciosy albo dwa kopnięcia, koszt 400. Każdy EX to osobny ruch z własnymi frame data i tagiem sprite\'a.',
-  'Jeden super na postać, 236236 i dowolny przycisk swojego rodzaju: Kai 236236P, Torv 236236K, koszt 1000 (D123).',
+B('Jeden super meter z 3 pasków, 3000 jednostek (superMax, D139). Drive i Burnout zostały usunięte (D122).',
+  'EX: motion i dwa ciosy albo dwa kopnięcia, koszt 1000, czyli 1 pasek. Każdy EX to osobny ruch z własnymi frame data i tagiem sprite\'a.',
+  'Jeden super na postać, 236236 i dowolny przycisk swojego rodzaju: Kai 236236P, Torv 236236K, koszt 3000, czyli pełny meter (D123, D139).',
   'Start supera ustawia EventSuper; krok 8 ustawia Freeze = superFreeze (40). Widok błyska na tej samej fladze, tylko na potwierdzonych klatkach (D126).',
   'Chip (chipPercent = 12%) dotyczy zablokowanych specjali, EX i superów i może zabić, tak samo jak zmniejszone obrażenia przez pancerz (armorDamagePercent = 40%).')
 
@@ -631,7 +631,7 @@ T([['Pole', 'Znaczenie'],
    ['attackLevel', 'mid, high, low, overhead (overhead to high z dłuższym startupem). Low trzeba blokować w kucki, high na stojąco.'],
    ['cancel', 'W co ruch może być anulowany po trafieniu: chain, special, super.'],
    ['boxes', 'Keyframe\'y {frame, hurt, hit, hitNum} z boxami [x, y, szer, wys] względem stóp, dla postaci patrzącej w prawo.'],
-   ['meter, super, armor', 'Koszt w jednostkach meter (EX 400, super 1000), flaga supera postaci, liczba pochłanianych trafień.'],
+   ['meter, super, armor', 'Koszt w jednostkach meter (EX 1000, super 3000), flaga supera postaci, liczba pochłanianych trafień.'],
    ['launch, knockback, juggleLimit', 'Prędkość nadana atakującemu [vx, vy], odrzut obrońcy [vx, vy], limit trafień w powietrzu.'],
    ['invuln, landing, knockdown, throw', 'Okno nietykalności [od, do), recovery po wylądowaniu, powalenie, rzut.'],
    ['projectile', 'Pocisk: speed, speedY, gravity, life, spawn [x, y], box, durability.'],
@@ -642,7 +642,7 @@ H2('6.5 balance.json')
 P('Płaska lista wartości wspólnych dla wszystkich postaci, z kluczami równymi polom sim.Balance:')
 groups = [('Rundy', ['roundSeconds', 'roundsToWin', 'maxRounds', 'koFreeze', 'roundEndHold', 'introFrames']),
           ('Wejście, rzut', ['pairFrames', 'throwTechFrames', 'throwTechRecovery', 'throwTechPush']),
-          ('Scena', ['stageHalfWidth', 'cameraHalfWidth', 'cameraMargin']),
+          ('Scena', ['stageHalfWidth', 'cameraHalfWidth', 'cameraMargin', 'startX']),
           ('Powalenie, odrzut, juggle', ['knockdownFrames', 'knockbackHit', 'knockbackBlock', 'knockbackDecay', 'juggleLimit', 'juggleGravityPercent']),
           ('Obrażenia', ['starterLight', 'starterMedium', 'starterHeavy', 'minDamagePercent', 'counterHitPercent', 'counterHitstun', 'punishHitstun', 'chipPercent', 'armorDamagePercent']),
           ('Super meter', ['superMax', 'superDealtPercent', 'superTakenPercent', 'superOnSpecial', 'superFreeze']),
@@ -653,7 +653,7 @@ T([['Grupa', 'Klucze = wartości']] + [[g, ', '.join(f'{x} = {balance[x]}' for x
 H2('6.6 Plik postaci krok po kroku')
 P('Jednostki: odległości w jednostkach symulacji, prędkości w jednostkach na klatkę, czasy w klatkach (60 na sekundę). Oś x rośnie '
   'do przodu (postać patrzy w prawo), oś y w górę od stóp. Wartości z ułamkiem (prędkości, grawitacja) to fixed-point 16.16, czytane '
-  'bez floatów (D68). Jedna jednostka to 2 piksele sprite\'a.')
+  'bez floatów (D68). Jedna jednostka to 2,4 piksela sprite\'a (D140).')
 _cf = [('id', 'Indeks postaci, równy pozycji pliku w rosterze.'), ('name', 'Nazwa; małymi literami daje art/&lt;name&gt;/ i arkusz sprite\'ów.'),
        ('health', 'Punkty życia.'), ('walkForward', 'Prędkość chodu do przodu [j/klatkę].'), ('walkBack', 'Prędkość chodu do tyłu.'),
        ('dashDistance', 'Dystans dasha [j].'), ('dashFrames', 'Długość dasha [klatki].'), ('backdashFrames', 'Długość backdasha.'),
@@ -693,8 +693,8 @@ B('Hitboxy są tylko w keyframe\'ach. Keyframe z hit zaczyna się na frame = sta
   'Pocisk ma własny box w projectile.box, względem pozycji pocisku, a punkt startu w projectile.spawn [x, y] względem stóp. Keyframe '
   'ruchu pocisku nie ma hit, to tylko poza rzutu.')
 H3('Przeliczanie z rysunku')
-P('Dla płótna ze stopami w (64, 152): x = (px − 64) / 2, y = (152 − py) / 2. Prostokąt narysowany w Aseprite od (x0, y0) do (x1, y1) '
-  '(y1 na dole) to box [(x0 − 64) / 2, (152 − y1) / 2, (x1 − x0) / 2, (y1 − y0) / 2]. Przy innym slice\'u origin podstaw jego współrzędne. '
+P('Dla płótna ze stopami w (77, 182): x = (px − 77) / 2,4, y = (182 − py) / 2,4. Prostokąt narysowany w Aseprite od (x0, y0) do (x1, y1) '
+  '(y1 na dole) to box [(x0 − 77) / 2,4, (182 − y1) / 2,4, (x1 − x0) / 2,4, (y1 − y0) / 2,4], zaokrąglone do całych jednostek. Przy innym slice\'u origin podstaw jego współrzędne. '
   'Wygodnie jest narysować boxy na ukrytej warstwie guides, przepisać liczby i sprawdzić w ?training&amp;boxes.')
 H3('Przykład: ' + chars[0]['name'] + ' 5HP')
 def _move_json(m):
@@ -722,7 +722,7 @@ B('go test ./data ./sim, potem gra w ?training&amp;boxes.',
 # ==================================================================================================
 H1('7. Klient (client/)')
 P('Klient to aplikacja Vite. src/main.tsx wybiera stronę: zwykle App, a dla ?sweep stronę pomiarową. Cała powłoka (menu, opcje, '
-  'historia, nakładki) to jeden ekran „arcade” 384×216 w React, 16:9 jak mecz, powiększany do okna (arcade.ts), z fontem Press '
+  'historia, nakładki) to jeden ekran „arcade” 398×224 w React, tego samego rozmiaru co mecz (D138, D142), dopasowany do okna (arcade.ts), z fontem Press '
   'Start 2P i animacjami steps(). PixiJS rysuje tylko mecz.')
 T([['Plik', 'Co robi', 'Dlaczego'],
    ['main.tsx', 'Wybiera App albo stronę pomiarową Sweep.', 'Pomiar M-A sam steruje symulacją.'],
@@ -1395,7 +1395,7 @@ B('Gałąź AI na górze Advance zastępuje wejście siedzenia sterowanego przez
   'Opcje i klawisze w localStorage (universus.options), rozwiązywane przed spakowaniem bitfieldu. Nic, co czyta sim, nie zależy od '
   'ustawienia lokalnego (D127).',
   'replay bot musi dać plik identyczny bajt w bajt z testdata/botmatch.inputs referencji. To sprawdza AI tak, jak diff sprawdza symulację.',
-  'Menu: ekran 384×216 skalowany przez arcade.ts, nawigacja strzałkami po siatce. Esc przełącza panel tylko w trakcie meczu. '
+  'Menu: ekran 398×224 dopasowany do okna przez arcade.ts, nawigacja strzałkami po siatce. Esc przełącza panel tylko w trakcie meczu. '
   'Wybór postaci czyta przypisania klawiszy każdego siedzenia.')
 C("go test ./sim -run 'TestAnAIMatchIsReproducible|TestAIDecisionsRollBack'\ngo run ./tools/replay bot /tmp/bot.inputs\ncmp /tmp/bot.inputs ~/Dev/universus-ai/testdata/botmatch.inputs   # brak wyjścia = OK\ncd client && pnpm exec vitest run src/options.test.ts")
 H3(f'Etap 9: backend (~{hours(stage_hours["9"])} h)')
@@ -1625,18 +1625,18 @@ B('Utwórz data/characters/NN-nazwa.json (kolejny numer = indeks) z pełnym zest
   'Uruchom tools/sprites.py: każda postać dostaje arkusz nazwany jak jej pole name małymi literami (D118).',
   'Testy w data/ sprawdzą kompletność normali, rzut i supera. Potem jak w 15.1: nowe logi korpusu.')
 H2('15.3 Grafika w Aseprite')
-P('Krótko: płótno 192×160, stopy w (64, 152) zaznaczone slice\'em origin, postać patrzy w prawo, jeden tag na animację nazwany '
+P('Krótko: płótno 230×192, stopy w (77, 182) zaznaczone slice\'em origin, postać patrzy w prawo, jeden tag na animację nazwany '
   'dokładnie jak niżej, czasy klatek w wielokrotnościach 17 ms, eksport JSON Array bez przycinania, ze slice\'ami, do art/&lt;postać&gt;/, '
   'potem python3 tools/sprites.py.')
 H3('Nowy projekt')
-B('File → New: szerokość 192, wysokość 160, Color Mode RGBA, tło przezroczyste. Plik .aseprite zapisz w art/&lt;postać&gt;/, gdzie '
+B('File → New: szerokość 230, wysokość 192, Color Mode RGBA, tło przezroczyste. Plik .aseprite zapisz w art/&lt;postać&gt;/, gdzie '
   'nazwa to pole name z JSON postaci małymi literami (art/kai/, art/torv/). Pliki .aseprite to źródła, commituj je obok eksportów.',
   'Liczba plików jest dowolna (D118): jeden na animację (idle.aseprite, 5HP.aseprite), jeden na grupę (normals, specials) albo jeden '
   'na wszystko. Każdy plik może mieć własne płótno, np. szerokie dla knockdown. Generator wyrównuje je po stopach. Warunki: każdy '
   'plik ma własny slice origin, a każdy tag jest tylko w jednym pliku.',
   'Ołówek z włączonym Pixel-perfect, mała paleta, onion skin na osi czasu przy animowaniu.')
 H3('Stopy: slice origin (D117)')
-B('Narzędzie Slice (Shift+C), przeciągnij dowolny prostokąt, dwuklik otwiera Slice Properties: nazwa origin, bounds x 64, y 152, '
+B('Narzędzie Slice (Shift+C), przeciągnij dowolny prostokąt, dwuklik otwiera Slice Properties: nazwa origin, bounds x 77, y 182, '
   'w 1, h 1, zaznacz Pivot i ustaw 0, 0.',
   'Slice stoi w połowie między stopami, pod biodrami: to pozycja postaci w symulacji, środek hurtboxa i oś odbicia sprite\'a.',
   'Slice nie rusza się między klatkami. Wypad rysuje się w miejscu, a przesuwa postać gra. Generator odrzuca brak slice\'a i slice, '
@@ -1644,18 +1644,18 @@ B('Narzędzie Slice (Shift+C), przeciągnij dowolny prostokąt, dwuklik otwiera 
 H3('Warstwa pomocnicza')
 P('Dodaj warstwę guides w jaskrawym kolorze i ukryj ją przed eksportem (eksportują się tylko widoczne warstwy). Narysuj na niej '
   'linię ziemi, hurtbox stojący, który ciało powinno wypełniać, górę hurtboxa w kucki i pionową linię zasięgu bieżącego ciosu. '
-  'Jeden piksel grafiki to pół jednostki symulacji (świat rysowany jest w skali 2 px na jednostkę, sprite\'y 1:1). Wartości z data/:')
+  'Jednostka symulacji to 2,4 piksela grafiki (świat rysowany jest w skali 2,4 px na jednostkę, sprite\'y 1:1, D140). Wartości z data/:')
 def _hurt(c):
     x, y, w, h = c['standHurt']
-    cx, cy = 64, 152
-    return [c['name'], f'{cx + 2 * x}–{cx + 2 * (x + w)}, {cy - 2 * (y + h)}–{cy - 2 * y} ({2 * w}×{2 * h} px)',
-            str(cy - 2 * (c['crouchHurt'][1] + c['crouchHurt'][3])), '152']
+    cx, cy, k = 77, 182, 2.4
+    return [c['name'], f'{round(cx + k * x)}–{round(cx + k * (x + w))}, {round(cy - k * (y + h))}–{round(cy - k * y)} ({round(k * w)}×{round(k * h)} px)',
+            str(round(cy - k * (c['crouchHurt'][1] + c['crouchHurt'][3]))), '182']
 T([['Postać', 'Hurtbox stojący (x, y na płótnie)', 'Góra w kucki (y)', 'Ziemia (y)']] + [_hurt(c) for c in chars], [30, 70, 35, 35])
 H3('Kierunek i skala')
 B('Rysuj zawsze postać patrzącą w prawo. Widok odbija sprite według facing z symulacji (draw.ts: f.scale.set(p.facing, 1)), więc '
   'wersji patrzącej w lewo nie ma i nie trzeba jej rysować. Asymetryczne detale (opaska na jednym oku, broń w jednej ręce) odbijają się '
   'razem z postacią, jak w większości bijatyk 2D.',
-  'Płótno daje 64 px za stopami, 127 px przed nimi i 152 px nad nimi. Gdy cios się nie mieści, powiększ płótno tego pliku. Arkusz '
+  'Płótno daje 77 px za stopami, 153 px przed nimi i 182 px nad nimi. Gdy cios się nie mieści, powiększ płótno tego pliku. Arkusz '
   'używa jednej komórki dla największego płótna, a generator odrzuca arkusz większy niż 4096 px.',
   'Wszystko większe od ciała (błysk supera, smuga, kurz) to osobny efekt, nie klatka arkusza. Pociski rysuje gra; ruch pocisku to '
   'tylko poza rzutu.')
@@ -1697,7 +1697,8 @@ B('cd client &amp;&amp; pnpm dev, potem http://localhost:5173/?training&amp;boxe
   'active, płynne pętle idle i walk.',
   'Commituj art/&lt;postać&gt;/ (pliki .aseprite i eksporty) razem z client/public/sprites/&lt;postać&gt;.*. CI uruchamia generator '
   'ponownie i pada na nieaktualnym arkuszu.',
-  'Tło sceny to art/stages/&lt;nazwa&gt;.png, 1280×450, linia podłogi na y=380. Narysowana scena zastępuje placeholder o tej samej '
+  'Tło sceny to art/stages/&lt;nazwa&gt;.png, 1536×320, stopy postaci na y=300, a tylna krawędź podłogi na y=288, '
+  'żeby postacie stały na podłodze, a nie na jej krawędzi. Niebo nad ekranem widać, gdy kamera się oddala (D141). Narysowana scena zastępuje placeholder o tej samej '
   'nazwie, nowa nazwa dochodzi do wyboru sceny po wyborze postaci (D136).')
 H3('Grafika z AI (D137)')
 B('Grafikę postaci i scen wolno robić narzędziami AI; w pracy trzeba podać narzędzie i to, co nim powstało. Przed oddaniem sprawdź '
@@ -1815,7 +1816,12 @@ DEC = [('D6', 'Symulacja w Go, kompilowana do WASM dla przeglądarki.'), ('D15',
        ('D130', 'Zderzenia pocisków z wytrzymałością.'), ('D131', 'Pociski w dwóch wymiarach z grawitacją.'),
        ('D132', 'Online każdy wybiera własną postać; host sadza obie.'), ('D133', 'Kod tylko dla testów żyje w testach.'),
        ('D134', 'Ekran 320 jednostek, widok przybliża.'), ('D135', 'Kilka scen jako tła, tylko w widoku.'), ('D136', 'Scena wybierana po wyborze postaci offline, losowa online.'),
-       ('D137', 'Grafika może powstać z AI (PixelLab), deklarowane w pracy.')]
+       ('D137', 'Grafika może powstać z AI (PixelLab), deklarowane w pracy.'),
+       ('D138', 'Mecz i menu 384×224 jak CPS3, ekran 192 jednostki, bez zoomu, sharp bilinear do okna.'),
+       ('D139', 'Meter z 3 pasków: EX 1 pasek, super 3.'),
+       ('D140', 'Świat w skali 2,4 px na jednostkę, ekran 160 jednostek: Kai ma 115 px wzrostu.'),
+       ('D141', 'Skok niższy o 30% przy tym samym czasie lotu; widok płynnie oddala się do 0,8 przy wysokim skoku i dużym dystansie.'),
+       ('D142', 'Ekran 398×224, najbliżej 16:9 przy wysokości CPS3; kamera 83 jednostki; pozycja startowa w danych (startX).')]
 T([['Nr', 'Decyzja']] + [list(x) for x in DEC], [14, 156])
 P('Pełne uzasadnienia: vault, 00 Meta/Decision Log.md.')
 

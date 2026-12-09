@@ -84,13 +84,13 @@ func main() {
 		return int(sim.NumCharacters())
 	}))
 
-	// stageHalfWidth() and cameraHalfWidth() are the walls and the screen, in whole units, so the
-	// view frames what the sim collides against rather than a copy of it.
+	// stageHalfWidth() is the walls in whole units and cameraHalfWidth() the screen as a raw 16.16
+	// value, which may be a half unit; the view frames what the sim collides against, not a copy.
 	api.Set("stageHalfWidth", js.FuncOf(func(js.Value, []js.Value) any {
 		return sim.BalanceOf().StageHalfWidth.ToInt()
 	}))
 	api.Set("cameraHalfWidth", js.FuncOf(func(js.Value, []js.Value) any {
-		return sim.BalanceOf().CameraHalfWidth.ToInt()
+		return int32(sim.BalanceOf().CameraHalfWidth)
 	}))
 
 	// limits() is what the bars are drawn against: each seat's full health, the gauge and the rounds.

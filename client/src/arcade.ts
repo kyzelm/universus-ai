@@ -1,17 +1,17 @@
 import {useEffect, useState} from 'react'
 import {play} from './audio'
 
-/** The menu's resolution: 16:9 like the match canvas, so both letterbox the same. */
-const SCREEN_W = 384
-const SCREEN_H = 216
+/** The menu's resolution, the match canvas's too: 398x224, as near 16:9 as whole pixels get at the CPS3 board's height (D138, D142). */
+const SCREEN_W = 398
+const SCREEN_H = 224
 
-/** As large as fits the window, aspect kept; fractional, so pixels are uneven by one device pixel at most. */
-function fitScale() {
-  return Math.min(innerWidth / SCREEN_W, innerHeight / SCREEN_H)
+/** As large as fits the window, aspect kept; the match renders at the next whole scale and is shrunk to this. */
+export function fitScale(w = SCREEN_W, h = SCREEN_H) {
+  return Math.min(innerWidth / w, innerHeight / h)
 }
 
 export function useScreenScale() {
-  const [scale, setScale] = useState(fitScale)
+  const [scale, setScale] = useState(() => fitScale())
   useEffect(() => {
     const onResize = () => setScale(fitScale())
     window.addEventListener('resize', onResize)

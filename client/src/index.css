@@ -34,7 +34,7 @@ main {
 }
 
 /*
- * Drawn at 800x450 and stretched by CSS; height follows the width attributes'
+ * Drawn at 398x224; in a match game.ts sets its size, elsewhere height follows the width attributes'
  * ratio, so the aspect never changes.
  */
 canvas {
@@ -96,7 +96,7 @@ button.on {
 }
 
 /*
- * In a match the canvas fills the window, letterboxed at 16:9, and the panel
+ * In a match the canvas fills the window at 398x224's aspect (game.ts), and the panel
  * (keys, menu, log, netplay) is an overlay Esc toggles.
  */
 /* #root's padding would otherwise give the match a page scrollbar. */
@@ -114,8 +114,9 @@ body:has(.cabinet) {
 }
 
 .stage canvas {
-  width: min(100vw, 100vh * 16 / 9);
   box-shadow: none;
+  /* The renderer draws a whole scale above the window; nearest would drop rows shrinking it. */
+  image-rendering: auto;
 }
 
 /* "Esc menu", in the corner of a match. */
@@ -177,7 +178,7 @@ body:has(.cabinet) {
 }
 
 /*
- * The title screen: a 384x216 arcade screen, 16:9 like the match, zoomed to the window.
+ * The title screen: a 398x224 arcade screen like the match, zoomed to the window.
  * Lengths below are screen pixels; motion is steps(), never eased.
  */
 @font-face {
@@ -193,8 +194,8 @@ body:has(.cabinet) {
   display: grid;
   grid-template-rows: 48px 16px 1fr 24px 16px;
   justify-items: center;
-  width: 384px;
-  height: 216px;
+  width: 398px;
+  height: 224px;
   padding: 16px 8px 8px;
   box-sizing: border-box;
   background: #000 url(/stages/hall.png) center / auto 100%;
@@ -322,7 +323,7 @@ body:has(.cabinet) {
   animation: flash 0.1s steps(1) backwards;
 }
 
-/* Character select: everything placed by hand on the 384x216 screen. */
+/* Character select: everything placed by hand on the 398x224 screen. */
 .arcade.select {
   display: block;
 }
@@ -346,11 +347,11 @@ body:has(.cabinet) {
 /* A seat's box is the point its fighter's feet stand on. */
 .arcade .seat {
   top: 168px;
-  left: 72px;
+  left: 79px;
 }
 
 .arcade .seat1 {
-  left: 312px;
+  left: 319px;
 }
 
 .arcade .seat > * {

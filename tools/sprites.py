@@ -22,10 +22,12 @@ FRAME_MS = 1000 / 60
 
 # The placeholder canvas, used until a character has a drawn export, whose own
 # canvas then wins.
-CELL = (192, 160)
+CELL = (230, 192)
 COLS = 16
 # The feet, matching the simulation's coordinate origin.
-ORIGIN = (64, 152)
+ORIGIN = (77, 182)
+# Screen px per placeholder px: the metrics below were written at 2 px per unit, the world is 2.4 (D140).
+PX = 1.2
 
 # Frames per animation, by category.
 FRAMES = {
@@ -160,7 +162,7 @@ def draw(d, body, p, ox, oy):
             # Lying down: rotate the whole body onto its back about the feet.
             if down:
                 x, y = x + y * down * 0.95 + recentre, y * (1 - down * 0.86)
-            pts.append((ox + x + lean * (y / body["height"]), oy - y))
+            pts.append((ox + PX * (x + lean * (y / body["height"])), oy - PX * y))
         d.rectangle([min(pts[0][0], pts[1][0]), min(pts[0][1], pts[1][1]),
                      max(pts[0][0], pts[1][0]), max(pts[0][1], pts[1][1])], fill=color)
 
@@ -353,7 +355,7 @@ def check_composite(roster):
         tmp = pathlib.Path(tmp)
         (tmp / "kai").mkdir()
         # Wider behind the feet and taller than the placeholder canvas...
-        export(tmp / "kai", "idle", 200, 170, (70, 159), "idle", [100, 17])
+        export(tmp / "kai", "idle", 260, 200, (90, 190), "idle", [100, 17])
         # ...and one that is small, but deeper below its feet than either.
         export(tmp / "kai", "walk", 100, 100, (50, 80), "walk_f", [100])
         build("kai", roster, art=tmp, out=tmp / "out")
@@ -366,14 +368,14 @@ def check_composite(roster):
         assert tags["walk_b"]["to"] - tags["walk_b"]["from"] + 1 == FRAMES["walk"] * HOLD["walk"]
         assert len(tags) == len(tags_for(roster)[0]) and sheet["meta"]["moveTags"]
 
-        # Behind: 70 (idle).
-        assert {(f["frame"]["w"], f["frame"]["h"]) for f in sheet["frames"]} == {(200, 179)}
-        assert sheet["meta"]["origin"] == {"x": 70, "y": 159}, sheet["meta"]["origin"]
+        # Behind: 90 and above: 190 (idle), below: 20 (walk).
+        assert {(f["frame"]["w"], f["frame"]["h"]) for f in sheet["frames"]} == {(260, 210)}
+        assert sheet["meta"]["origin"] == {"x": 90, "y": 190}, sheet["meta"]["origin"]
         # The walk cell's feet are on the shared feet: its 100x100 canvas starts
-        # at (70-50, 159-80) inside its cell, and nothing is drawn left of it.
+        # at (90-50, 190-80) inside its cell, and nothing is drawn left of it.
         r = sheet["frames"][tags["walk_f"]["from"]]["frame"]
-        assert img.getpixel((r["x"] + 20, r["y"] + 79))[3] == 255
-        assert img.getpixel((r["x"] + 19, r["y"] + 79))[3] == 0
+        assert img.getpixel((r["x"] + 40, r["y"] + 110))[3] == 255
+        assert img.getpixel((r["x"] + 39, r["y"] + 110))[3] == 0
     print("composite ok")
 
 
@@ -398,8 +400,11 @@ def check(rosters):
 
 
 # A stage background covers the whole stage at one image pixel per view pixel.
-STAGE = (1280, 450)
-STAGE_FLOOR = 380
+# 1536 is the 320-unit stage at 2.4 px per unit; 300 px above the feet is sky for a zoomed-out view (D141).
+STAGE = (1536, 320)
+STAGE_FLOOR = 300
+# The floor's back edge: fighters stand in front of it, not on it.
+FLOOR_BACK = STAGE_FLOOR - 12
 # Placeholder stages by name: sky colour and how much it brightens per band, pillar, floor.
 PLACEHOLDER_STAGES = {
     "hall": ((18, 20, 28), (1, 2, 3), (30, 36, 50), (42, 47, 56)),
@@ -411,13 +416,14 @@ def placeholder_stage(sky, step, pillar, floor):
     w, h = STAGE
     img = Image.new("RGB", STAGE)
     d = ImageDraw.Draw(img)
-    for i in range(STAGE_FLOOR // 20):
-        d.rectangle([0, i * 20, w, i * 20 + 20], fill=tuple(c + i * s for c, s in zip(sky, step)))
+    for i in range(FLOOR_BACK // 10 + 1):
+        d.rectangle([0, i * 10, w, i * 10 + 10], fill=tuple(c + i * s for c, s in zip(sky, step)))
     for x in range(40, w, 160):
-        d.rectangle([x, 150, x + 56, STAGE_FLOOR], fill=pillar)
-        d.rectangle([x - 8, 150, x + 64, 162], fill=tuple(c + 8 for c in pillar))
-    d.rectangle([0, STAGE_FLOOR, w, h], fill=floor)
-    d.line([0, STAGE_FLOOR, w, STAGE_FLOOR], fill=tuple(c + 28 for c in floor), width=2)
+        top = FLOOR_BACK - 122
+        d.rectangle([x, top, x + 56, FLOOR_BACK], fill=pillar)
+        d.rectangle([x - 8, top, x + 64, top + 8], fill=tuple(c + 8 for c in pillar))
+    d.rectangle([0, FLOOR_BACK, w, h], fill=floor)
+    d.line([0, FLOOR_BACK, w, FLOOR_BACK], fill=tuple(c + 28 for c in floor), width=2)
     return img
 
 
@@ -432,7 +438,9 @@ def build_stages():
         if name not in drawn:
             placeholder_stage(*palette).save(out / f"{name}.png")
     for name, src in drawn.items():
-        Image.open(src).save(out / f"{name}.png")
+        img = Image.open(src)
+        assert img.size == STAGE, f"{src}: {img.size}, a stage is {STAGE}"
+        img.save(out / f"{name}.png")
     # Placeholders first, in table order, so the default stage never moves when one is drawn.
     names = list(PLACEHOLDER_STAGES) + sorted(n for n in drawn if n not in PLACEHOLDER_STAGES)
     (ROOT / "client" / "src" / "stages.ts").write_text(

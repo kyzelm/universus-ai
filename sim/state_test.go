@@ -171,6 +171,35 @@ func TestCameraFollowsAndStopsAtTheWalls(t *testing.T) {
 	}
 }
 
+// A fighter backing into the screen edge stops there, for either seat and with the narrower
+// pushbox on either side: the camera must not creep toward one fighter and drag the other.
+func TestBackingOffDoesNotDragTheScreen(t *testing.T) {
+	oldB, oldC := balance, characters
+	defer func() { balance, characters = oldB, oldC }()
+	// A screen small enough to pin both fighters, and a wider pushbox on the second entry.
+	balance.CameraHalfWidth, balance.CameraMargin = FromInt(80), FromInt(28)
+	characters[1].Pushbox.X -= FromInt(2)
+	characters[1].Pushbox.W += FromInt(4)
+
+	for _, tc := range []struct {
+		name   string
+		c0, c1 int32
+		in     [2]uint16
+	}{
+		{"narrow player 1 backs off", 0, 1, [2]uint16{InLeft, 0}},
+		{"wide player 2 backs off", 0, 1, [2]uint16{0, InRight}},
+		{"wide player 1 backs off", 1, 0, [2]uint16{InLeft, 0}},
+		{"narrow player 2 backs off", 1, 0, [2]uint16{0, InRight}},
+	} {
+		s := NewMatch(tc.c0, tc.c1)
+		s.centreCamera()
+		run(&s, 600, tc.in)
+		if s.CamX < -FromInt(10) || s.CamX > FromInt(10) {
+			t.Errorf("%s: camera crept to %d units", tc.name, s.CamX.ToInt())
+		}
+	}
+}
+
 // Dash recognition, including the sequences that must NOT dash.
 func TestDashRecognition(t *testing.T) {
 	// Numpad, from player 0's point of view (it starts facing right).

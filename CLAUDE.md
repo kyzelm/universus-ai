@@ -154,14 +154,15 @@ results chapter and they are painful to retrofit.
 AI, bot-vs-bot harness, and the whole backend spine: auth, Postgres with embedded migrations, ranked
 and casual queues, match results, the ladder, disconnect handling, verification by re-simulation,
 all three anti-cheat checks, match history with replays, menus, character select, options and a
-result screen. Decision Log runs to **D137**.
+result screen. Decision Log runs to **D142**.
 
 What the refactor changed, so old notes and old habits do not bring it back:
 
-- **One gauge.** Drive and Burnout are gone (D122). EX specials cost 400 of the 2000-unit super
-  meter and take the motion plus any two punches or any two kicks; a move's press is a button set
+- **One gauge.** Drive and Burnout are gone (D122). EX specials cost one bar (1000) of the three-bar, 3000-unit
+  super meter (D139) and take the motion plus any two punches or any two kicks; a move's press is a button set
   plus how many of it must be down. Chip damage and armour damage can kill.
-- **One super per character**, on any button of its kind (`236236P`, `236236K`), no levels (D123).
+- **One super per character**, on any button of its kind (`236236P`, `236236K`), no levels (D123); it
+  costs the full three bars.
   It freezes the match for `superFreeze` frames, counted in `GameState.Freeze` (D126).
 - **One AI**, no tiers; `?ai` takes no value (D124). **No dummy recording** (D125).
 - **Options are client-side**: volume and keybinds in `localStorage`, read when the bitfield is
@@ -169,7 +170,7 @@ What the refactor changed, so old notes and old habits do not bring it back:
 - `sim.Advance` is the nine documented steps, one function each. `client/src/game/` is `game.ts`
   (loop), `draw.ts` (Pixi scene), `hud.ts` (HUD text), `sound.ts` (match event sounds).
 - **The shell is React, styled as one arcade screen; Pixi draws only the match.** Every menu and
-  overlay is a 384×216 `.arcade` screen, 16:9 like the match, zoomed to fit the window by
+  overlay is a 398×224 `.arcade` screen, the match's own size (D138, D142), zoomed to fit the window by
   `client/src/arcade.ts` (which also holds the arrow-key grid navigation), in Press Start 2P with
   `steps()` motion. The title, character select, history, controls and options are pages of it
   (`Menu.tsx`, `Options.tsx`); the Esc menu, online lobby, result screen and splash sit over the
@@ -216,9 +217,19 @@ Art pipeline, unchanged by the refactor:
   never over `client/public/sprites/*`. The generator composites them over the placeholders tag by
   tag, so a half-drawn sheet still loads. Frame durations become sim frames. Canvas size comes from
   the export and the feet from a slice named `origin` (D117). Every character in `data/characters/`
-  gets a sheet (D118). Stages are `art/stages/<name>.png`, 1280×450, floor line at y=380; a drawn
+  gets a sheet (D118). Stages are `art/stages/<name>.png`, 1536×320, feet on y=300 and the floor's back edge
+  drawn at y=288, so fighters stand on the floor and not at its edge; the sky above the screen is
+  for zooming out (D141); a drawn
   one replaces the placeholder of its name, a new name joins the stage select (D136). Rerun the
   generator after every export.
+
+The match is 398×224, as near 16:9 as whole pixels get at the CPS3 board's height, one sprite pixel per screen pixel at rest, drawn at the
+next whole scale and shrunk smoothly to fill the window (sharp bilinear). The world is 2.4 px per
+unit, so Kai's 48-unit hurtbox is 115 px; the camera is `cameraHalfWidth` 83 and the view throws if
+the two disagree by more than a pixel (D138, D140). The view zooms out to 0.8 when a fighter
+is high in a jump or the two are further apart than at round start, easing over ~0.2 s toward a
+target computed from the snapshot (D141). Sprite canvas 230×192, feet
+at (77, 182).
 
 Placeholder art throughout; art never blocks engineering. AI-made art is allowed (D137, PixelLab) and is declared in the thesis; it goes through the same Aseprite pipeline. The view mirrors sprites by facing, so only right-facing art exists. The box overlay is off outside training
 now that fighters are sprites; `?boxes` brings it back anywhere.

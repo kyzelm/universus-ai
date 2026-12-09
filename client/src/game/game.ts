@@ -17,6 +17,7 @@ import {loadSheet} from './sprites'
 import {advantageText, createLab} from './lab'
 import {createSamples} from './stats'
 import {STAGES} from '../stages'
+import {fitScale} from '../arcade'
 
 /** The loop: input, the fixed step, netplay, and what gets reported. */
 
@@ -113,11 +114,16 @@ export async function startGame(parent: HTMLElement, o: GameOptions = {}): Promi
   await app.init({width: VIEW_W, height: VIEW_H, background: 0x14161a, antialias: false})
   parent.appendChild(app.canvas)
 
-  // CSS stretches the canvas to the window (index.css).
-  const sizer = new ResizeObserver(() =>
-    app.renderer.resize(VIEW_W, VIEW_H, (app.canvas.clientWidth * devicePixelRatio) / VIEW_W),
-  )
-  sizer.observe(app.canvas)
+  // Sharp bilinear: drawn at the next whole number of device pixels per game pixel, so every pixel
+  // is the same size, then shrunk smoothly by the browser to fill the window.
+  const fit = () => {
+    const k = fitScale(VIEW_W, VIEW_H)
+    app.canvas.style.width = `${VIEW_W * k}px`
+    app.canvas.style.height = `${VIEW_H * k}px`
+    app.renderer.resize(VIEW_W, VIEW_H, Math.ceil(k * devicePixelRatio))
+  }
+  fit()
+  addEventListener('resize', fit)
 
   // The stage is view-only: one picture behind the fighters, never in GameState.
   const stageName = o.stage ?? STAGES[Math.floor(Math.random() * STAGES.length)]
@@ -378,7 +384,7 @@ export async function startGame(parent: HTMLElement, o: GameOptions = {}): Promi
       link?.dispose()
       // The Go runtime keeps running: quit() cannot be undone and loadSim is cached, so a remount
       // would have no sim.
-      sizer.disconnect()
+      removeEventListener('resize', fit)
       app.destroy(true, {children: true})
     },
   }

@@ -35,6 +35,7 @@ func testBalance() Balance {
 		StageHalfWidth:  FromInt(320),
 		CameraHalfWidth: FromInt(200),
 		CameraMargin:    FromInt(60),
+		StartX:          FromInt(60),
 
 		ChipPercent: 10,
 

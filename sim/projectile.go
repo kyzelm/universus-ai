@@ -62,10 +62,9 @@ func (s *GameState) advanceProjectiles() {
 		pr.Y += pr.VY
 		pr.Life--
 
-		// Out of life, off either side of the screen, or into the floor.
+		// Out of life, past either wall, or into the floor; a zoomed-out view shows past the camera (D141).
 		// ponytail: no ceiling; a shot that leaves the top is ended by its life.
-		if pr.Life <= 0 || pr.X < s.CamX-balance.CameraHalfWidth || pr.X > s.CamX+balance.CameraHalfWidth ||
-			pr.Y < GroundY {
+		if pr.Life <= 0 || pr.X < -balance.StageHalfWidth || pr.X > balance.StageHalfWidth || pr.Y < GroundY {
 			pr.Active = 0
 		}
 	}

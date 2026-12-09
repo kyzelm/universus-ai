@@ -161,8 +161,8 @@ func NewStateOf(u Setup) GameState {
 // NewMatch starts a match between two roster entries.
 func NewMatch(c0, c1 int32) GameState {
 	s := GameState{RNG: seed, Players: [2]PlayerState{
-		{X: Fix(-60) << FracBits, Facing: 1, Char: c0, Health: CharacterAt(c0).Health},
-		{X: Fix(60) << FracBits, Facing: -1, Char: c1, Health: CharacterAt(c1).Health},
+		{X: -balance.StartX, Facing: 1, Char: c0, Health: CharacterAt(c0).Health},
+		{X: balance.StartX, Facing: -1, Char: c1, Health: CharacterAt(c1).Health},
 	}}
 	for i := range s.Players {
 		s.Players[i].MoveIndex = -1
@@ -597,7 +597,10 @@ func (s *GameState) updateCamera() {
 	c := s.CamX
 	switch {
 	case hi-lo > 2*reach:
-		c = (lo + hi) / 2
+		// The middle of the outer pushbox edges, which the screen clamps: with two pushbox widths the
+		// middle of the centres is off-centre, and the camera would creep and drag a player along.
+		pa, pb := s.Pushbox(0), s.Pushbox(1)
+		c = (min(pa.X, pb.X) + max(pa.X+pa.W, pb.X+pb.W)) / 2
 	case hi > c+reach:
 		c = hi - reach
 	case lo < c-reach:
