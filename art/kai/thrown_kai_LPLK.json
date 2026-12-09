@@ -7,7 +7,7 @@
     "w": 256,
     "h": 160
    },
-   "duration": 33
+   "duration": 17
   },
   {
    "frame": {
@@ -89,6 +89,15 @@
     "h": 160
    },
    "duration": 33
+  },
+  {
+   "frame": {
+    "x": 2560,
+    "y": 0,
+    "w": 256,
+    "h": 160
+   },
+   "duration": 17
   }
  ],
  "meta": {
@@ -97,7 +106,7 @@
    {
     "name": "thrown_kai_LPLK",
     "from": 0,
-    "to": 9,
+    "to": 10,
     "direction": "forward"
    }
   ],
@@ -108,7 +117,7 @@
      {
       "frame": 0,
       "bounds": {
-       "x": 164,
+       "x": 128,
        "y": 144,
        "w": 1,
        "h": 1

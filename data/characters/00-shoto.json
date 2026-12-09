@@ -218,7 +218,7 @@
       "id": "LPLK",
       "input": { "stance": "stand", "button": "LP+LK" },
       "throw": true,
-      "throwDistance": 40,
+      "throwDistance": 30,
       "knockdown": true,
       "startup": 5,
       "active": 3,

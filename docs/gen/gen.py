@@ -1838,7 +1838,8 @@ DEC = [('D6', 'Symulacja w Go, kompilowana do WASM dla przeglądarki.'), ('D15',
        ('D153', 'Trafiony w powietrzu ma własną animację hitstun_air; widok wybiera ją, gdy postać w hitstunie jest nad podłogą.'),
        ('D154', 'Okno techu 5 → 10 klatek, liczone wstecz od klatki, w której rzut trafia.'),
        ('D155', 'Knockdown po rzucie zaczyna się od leżenia (knockdown_floor): upadek rysuje animacja rzucanego.'),
-       ('D156', 'Rzut ustawia ofiarę w throwDistance przed rzucającym (40 jednostek), niezależnie od zasięgu, z którego chwycił.')]
+       ('D156', 'Rzut ustawia ofiarę w throwDistance przed rzucającym, niezależnie od zasięgu, z którego chwycił (Kai 30 jednostek).'),
+       ('D157', 'Rzut i rzucany generowani jako jedna animacja dwóch postaci (ofiara na zielono), rozdzielana kolorem na dwa eksporty (art/pair.py).')]
 T([['Nr', 'Decyzja']] + [list(x) for x in DEC], [14, 156])
 P('Pełne uzasadnienia: vault, 00 Meta/Decision Log.md.')
 
