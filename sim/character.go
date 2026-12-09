@@ -168,7 +168,7 @@ type Move struct {
 	// Knockdown marks a move that puts the defender on the floor when its hitstun runs out.
 	Knockdown int32
 
-	// Throw marks a throw: unblockable, refused against anyone airborne or in stun, and escapable
+	// Throw marks a throw: unblockable, refused against anyone airborne, in stun or backdashing, and escapable
 	// by teching (03 Game Design/Movement and Defense.md).
 	Throw int32
 	// ThrowDistance is where a throw holds its victim, in front of the thrower's feet (D156).

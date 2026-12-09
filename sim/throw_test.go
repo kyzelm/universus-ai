@@ -220,3 +220,20 @@ func TestACommandThrowCannotBeTeched(t *testing.T) {
 		t.Error("the attacker is in the tech recovery: the command throw was teched")
 	}
 }
+
+// A backdash cannot be thrown, by any throw, for the whole of it.
+func TestABackdashIsNotThrowable(t *testing.T) {
+	s := facing(30)
+	for _, in := range []uint16{away, 0, away} {
+		s.Advance([2]uint16{0, in})
+	}
+	if s.Players[1].State != StateBackdash {
+		t.Fatalf("setup: state %d, want backdash", s.Players[1].State)
+	}
+	for s.Players[1].State == StateBackdash {
+		if s.throwable(1) {
+			t.Fatalf("frame %d of the backdash is throwable", s.Players[1].StateFrame)
+		}
+		s.Advance([2]uint16{0, 0})
+	}
+}

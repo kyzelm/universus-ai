@@ -382,7 +382,7 @@ H2('4.3 Maszyna stanów postaci')
 G(D.state_machine(), 'Rys. 4. Stany PlayerState.State (wartość w nawiasie to liczba zapisana w stanie; nowe stany tylko dopisuje się na końcu).')
 T([['Stan', 'Wejście', 'Wyjście', 'Actionable'],
    ['Idle, WalkF, WalkB, Crouch', 'Brak akcji / kierunek', 'Dowolna akcja', 'tak'],
-   ['Dash, Backdash', 'Dwa stuknięcia w 10 klatek', 'Po dashFrames / backdashFrames', 'nie'],
+   ['Dash, Backdash', 'Dwa stuknięcia w 10 klatek', 'Po dashFrames / backdashFrames; backdashu nie da się rzucić (D159)', 'nie'],
    ['PreJump', 'Góra', 'Air po preJumpFrames; ta klatka sprawia, że rzut bije skok', 'nie'],
    ['Air', 'Koniec PreJump, odrzut', 'Lądowanie (Idle) albo atak w powietrzu', 'atak'],
    ['Attack', 'moveFor wybrał ruch', 'Koniec ruchu, cancel, trafienie przeciwnika', 'tylko cancel'],
