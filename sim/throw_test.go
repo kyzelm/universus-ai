@@ -145,7 +145,20 @@ func TestATechEscapesTheThrow(t *testing.T) {
 	if a, b := s.Players[0].Stun, s.Players[1].Stun; a != b {
 		t.Errorf("recovery %d against %d: a tech leaves neither player at an advantage", a, b)
 	}
-	if now := s.Players[1].X - s.Players[0].X; now <= gap {
+	// They slide apart over the recovery rather than jumping on the tech frame (D152).
+	push := FromInt(int(balance.ThrowTechPush))
+	moving := 0
+	for s.Players[0].State == StateThrown {
+		before := s.Players[1].X - s.Players[0].X
+		s.Advance([2]uint16{0, 0})
+		if s.Players[1].X-s.Players[0].X != before {
+			moving++
+		}
+	}
+	if moving < 3 {
+		t.Errorf("the gap grew on %d frames: a tech is a slide, not a jump", moving)
+	}
+	if now := s.Players[1].X - s.Players[0].X; now < gap+push {
 		t.Errorf("the players are %d apart, were %d: a tech pushes them apart", now, gap)
 	}
 }

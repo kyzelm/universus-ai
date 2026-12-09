@@ -10,7 +10,7 @@
 
   "pairFrames": 4,
 
-  "throwTechFrames": 5,
+  "throwTechFrames": 10,
   "throwTechRecovery": 20,
   "throwTechPush": 24,
 

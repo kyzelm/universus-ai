@@ -68,26 +68,23 @@ func (s *GameState) applyThrow(attacker, defender int, mv *Move, now uint32) {
 	ap.HasHit = 1
 }
 
-// tech is the escape: both players push apart, neither takes damage, and both owe the same
+// tech is the escape: both players slide apart, neither takes damage, and both owe the same
 // recovery.
 func (s *GameState) tech(attacker, defender int) {
-	push := FromInt(int(balance.ThrowTechPush))
+	// The push is a distance. The thrown state bleeds velocity off by KnockbackDecay a frame, so a
+	// start of push × (100 − decay)% covers it as a slide (D152).
+	v := Fix(int64(FromInt(int(balance.ThrowTechPush))) * int64(100-balance.KnockbackDecay) / 100)
 
+	// Apart along the axis they are actually on, not along either player's facing.
+	if s.Players[attacker].X <= s.Players[defender].X {
+		v = -v
+	}
 	for _, i := range [2]int{attacker, defender} {
 		p := &s.Players[i]
 		p.enter(StateThrown)
 		p.Stun = balance.ThrowTechRecovery
-		p.VX = 0
 		p.VY = 0
 	}
-
-	// Apart along the axis they are actually on, not along either player's facing.
-	if s.Players[attacker].X <= s.Players[defender].X {
-		push = -push
-	}
-	s.Players[attacker].X += push
-	s.Players[defender].X -= push
-
-	// The walls have the final say, as they do after any other movement.
-	s.clampToStage()
+	s.Players[attacker].VX = v
+	s.Players[defender].VX = -v
 }
