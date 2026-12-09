@@ -1,7 +1,7 @@
 import {useEffect, useRef, useState} from 'react'
 import {play, refreshVolume} from './audio'
 import {gridNav} from './arcade'
-import {ACTIONS, DEFAULTS, keyName, options, rebind, setOptions, type Action} from './options'
+import {ACTIONS, DEFAULTS, SCANLINES, keyName, options, rebind, setOptions, type Action} from './options'
 
 const LABELS: Record<Action, string> = {
   up: 'up', down: 'down', left: 'left', right: 'right',
@@ -76,6 +76,21 @@ export default function Options({onBack}: {onBack?: () => void}) {
           </div>
         ))}
 
+        <div className="tr">
+          <span>scanlines</span>
+          <button
+            type="button"
+            className="wide"
+            data-r={2}
+            onClick={() => {
+              save({...o, scanlines: SCANLINES[(SCANLINES.indexOf(o.scanlines) + 1) % SCANLINES.length]})
+              play('select')
+            }}
+          >
+            {o.scanlines}
+          </button>
+        </div>
+
         <div className="tr head">
           <span />
           <span>1P</span>
@@ -86,7 +101,7 @@ export default function Options({onBack}: {onBack?: () => void}) {
           <div key={a} className="tr">
             <span>{LABELS[a]}</span>
             {[0, 1].map((seat) => (
-              <button key={seat} type="button" data-r={i + 2} data-c={seat} onClick={() => listen(seat, a)}>
+              <button key={seat} type="button" data-r={i + 3} data-c={seat} onClick={() => listen(seat, a)}>
                 {waiting?.[0] === seat && waiting[1] === a ? 'press' : keyName(o.keys[seat][a])}
               </button>
             ))}
@@ -94,11 +109,11 @@ export default function Options({onBack}: {onBack?: () => void}) {
         ))}
 
         <div className="tr">
-          <button type="button" className="wide" data-r={ACTIONS.length + 2} onClick={() => save(DEFAULTS)}>
+          <button type="button" className="wide" data-r={ACTIONS.length + 3} onClick={() => save(DEFAULTS)}>
             reset to defaults
           </button>
           {onBack && (
-            <button type="button" data-r={ACTIONS.length + 2} data-c={1} onClick={onBack}>
+            <button type="button" data-r={ACTIONS.length + 3} data-c={1} onClick={onBack}>
               back
             </button>
           )}

@@ -12,11 +12,17 @@ export interface Options {
   /** Music, 0 to 1. */
   music: number
   keys: [Bindings, Bindings]
+  /** Where the screen draws scanlines. */
+  scanlines: Scanlines
 }
+
+export const SCANLINES = ['all', 'menus', 'off'] as const
+export type Scanlines = (typeof SCANLINES)[number]
 
 export const DEFAULTS: Options = {
   volume: 0.5,
   music: 0.3,
+  scanlines: 'all',
   keys: [
     {
       up: 'KeyW', down: 'KeyS', left: 'KeyA', right: 'KeyD',
@@ -51,16 +57,24 @@ export function parseOptions(json: string | null): Options {
     volume: level(raw.volume, DEFAULTS.volume),
     music: level(raw.music, DEFAULTS.music),
     keys: [seat(0), seat(1)],
+    scanlines: SCANLINES.includes(raw.scanlines as Scanlines) ? (raw.scanlines as Scanlines) : DEFAULTS.scanlines,
   }
 }
 
 /** The live settings; read it at use, never copy it. */
 // Optional: the test environment has no storage.
 export let options = parseOptions(globalThis.localStorage?.getItem(STORAGE_KEY) ?? null)
+showScanlines()
 
 export function setOptions(next: Options): void {
   options = next
   globalThis.localStorage?.setItem(STORAGE_KEY, JSON.stringify(next))
+  showScanlines()
+}
+
+/** index.css reads the setting from the root element. */
+function showScanlines() {
+  if (globalThis.document) document.documentElement.dataset.scanlines = options.scanlines
 }
 
 /** Binds code to one action, taking it away from whatever held it before. */

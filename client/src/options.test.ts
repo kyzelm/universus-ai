@@ -11,6 +11,9 @@ test('stored options fall back to the defaults field by field', () => {
   expect(o.keys[0].up).toBe('KeyT')
   expect(o.keys[0].lp).toBe(DEFAULTS.keys[0].lp)
   expect(o.keys[1]).toEqual(DEFAULTS.keys[1])
+  expect(o.scanlines).toBe('all')
+  expect(parseOptions('{"scanlines":"menus"}').scanlines).toBe('menus')
+  expect(parseOptions('{"scanlines":"crt"}').scanlines).toBe('all')
 })
 
 test('a rebound key presses its new action and nothing else', () => {

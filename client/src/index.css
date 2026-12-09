@@ -113,6 +113,15 @@ body:has(.cabinet) {
   background: #000;
 }
 
+/* One scanline per game row over the match; game.ts sets --row, tiled from the centre like the canvas. */
+[data-scanlines='all'] .stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(transparent 50%, rgb(0 0 0 / 0.3) 50%) center / 100% var(--row);
+}
+
 .stage canvas {
   box-shadow: none;
   /* The renderer draws a whole scale above the window; nearest would drop rows shrinking it. */
@@ -217,6 +226,10 @@ body:has(.cabinet) {
 
 .arcade::before {
   background: rgb(0 0 20 / 0.6);
+}
+
+[data-scanlines='off'] .arcade::after {
+  display: none;
 }
 
 .arcade::after {

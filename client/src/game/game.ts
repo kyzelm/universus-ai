@@ -120,6 +120,7 @@ export async function startGame(parent: HTMLElement, o: GameOptions = {}): Promi
     const k = fitScale(VIEW_W, VIEW_H)
     app.canvas.style.width = `${VIEW_W * k}px`
     app.canvas.style.height = `${VIEW_H * k}px`
+    parent.style.setProperty('--row', `${k}px`)
     app.renderer.resize(VIEW_W, VIEW_H, Math.ceil(k * devicePixelRatio))
   }
   fit()
