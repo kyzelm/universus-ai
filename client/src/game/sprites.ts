@@ -12,6 +12,8 @@ export interface SheetMeta {
     origin: {x: number; y: number}
     frameTags: {name: string; from: number; to: number}[]
     moveTags: string[]
+    /** Move index to the tag the other fighter plays while this move throws them, or ''. */
+    thrownTags: string[]
   }
 }
 
@@ -21,11 +23,14 @@ export interface Sheet {
    * lands with its feet there.
    */
   readonly anchor: {x: number; y: number}
-  /** The texture a fighter in this state is on. */
-  texture(state: number, stateFrame: number, moveIndex: number): Texture
+  /** The texture a fighter in this state is on; `thrownBy` is the other fighter's `thrownTag`. */
+  texture(state: number, stateFrame: number, moveIndex: number, thrownBy: string): Texture
+  /** The tag this fighter's current move puts the other fighter in, or '' if it is not throwing. */
+  thrownTag(state: number, moveIndex: number): string
 }
 
 const ATTACK = STATE_NAMES.indexOf('attack')
+const THROWN = STATE_NAMES.indexOf('thrown')
 
 /** State to tag. */
 const STATE_TAG: Record<string, string> = {
@@ -35,12 +40,12 @@ const STATE_TAG: Record<string, string> = {
   crouch: 'crouch',
   dash: 'dash',
   backdash: 'dash_b',
-  prejump: 'crouch',
+  prejump: 'prejump',
   air: 'jump',
   attack: '', // the move names it, not the state
   hitstun: 'hitstun',
   blockstun: 'blockstun',
-  landing: 'crouch',
+  landing: 'landing',
   thrown: 'thrown',
   knockdown: 'knockdown',
 }
@@ -55,8 +60,10 @@ export function frameOf(tag: string, stateFrame: number, length: number): number
 }
 
 /** The tag a fighter in this state draws from, or '' if there is none. */
-export function tagFor(meta: SheetMeta, state: number, moveIndex: number): string {
+export function tagFor(meta: SheetMeta, state: number, moveIndex: number, thrownBy = ''): string {
   if (state === ATTACK) return meta.meta.moveTags[moveIndex] ?? ''
+  // A tech, or a throw that outlasts the thrower's move, has no thrower and plays plain `thrown`.
+  if (state === THROWN && thrownBy) return thrownBy
   return STATE_TAG[STATE_NAMES[state]] ?? ''
 }
 
@@ -97,12 +104,15 @@ export function buildSheet(meta: SheetMeta, base: Texture): Sheet {
 
   return {
     anchor: {x: meta.meta.origin.x / cell.w, y: meta.meta.origin.y / cell.h},
-    texture(state, stateFrame, moveIndex) {
+    texture(state, stateFrame, moveIndex, thrownBy) {
       // Startup validation means every tag resolves, so the fallbacks below are for the two things
       // it cannot cover.
-      const tag = tagFor(meta, state, moveIndex)
+      const tag = tagFor(meta, state, moveIndex, thrownBy)
       const run = runs.get(tag) ?? idle
       return run[frameOf(runs.has(tag) ? tag : 'idle', stateFrame, run.length)]
+    },
+    thrownTag(state, moveIndex) {
+      return state === ATTACK ? (meta.meta.thrownTags[moveIndex] ?? '') : ''
     },
   }
 }

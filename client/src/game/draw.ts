@@ -236,7 +236,10 @@ export function createScene(
       for (let i = 0; i < fighters.length; i++) {
         const p = snap.players[i]
         const f = fighters[i]
-        f.texture = seats[i].texture(p.state, p.stateFrame, p.moveIndex)
+        // A thrown fighter plays the victim half of whichever grab the other fighter is in (D143).
+        const o = snap.players[1 - i]
+        const thrownBy = seats[1 - i].thrownTag(o.state, o.moveIndex)
+        f.texture = seats[i].texture(p.state, p.stateFrame, p.moveIndex, thrownBy)
         f.position.set(Math.round(p.x * SCALE), Math.round(GROUND_PX - p.y * SCALE))
         // Facing is the sim's, and it flips the sprite rather than the data.
         f.scale.set(p.facing, 1)

@@ -151,7 +151,7 @@ P('Przeglądarkowa bijatyka 2D z deterministyczną symulacją i rollback netcode
 story.append(Spacer(1, 30 * mm))
 P('Co robi każda część kodu, dlaczego istnieje, jak wygląda w bajtach, jak ją zmierzyć, przepisać i uruchomić.', small)
 story.append(Spacer(1, 4 * mm))
-P('Stan repozytorium: 9 grudnia 2026 (Decision Log do D142)', small)
+P('Stan repozytorium: 9 grudnia 2026 (Decision Log do D143)', small)
 
 story.append(PageBreak())
 P('Spis treści', ParagraphStyle('toch', parent=h1))
@@ -1669,10 +1669,11 @@ B('W pętli: idle, walk_f, walk_b. Ostatnia klatka powinna przechodzić w pierws
   'klatka to poza, którą da się trzymać.',
   'Rysunek dłuższy od stanu zostaje ucięty. Nic się nie psuje.',
   'Atak ma trzy fazy zgodne z frame data z rozdziału 6: zamach (startup, kończyna jeszcze schowana), wyprost (active, to jest hitbox), '
-  'powrót (recovery). Warianty siły dzielą tag (236P to LP, MP i HP), więc czas ustaw pod najszybszy.')
+  'powrót (recovery). Każda siła ma własny tag (236LP, 236MP, 236HP), więc każdą rysuje się pod jej frame data (D143).')
 H3('Tagi (D113)')
 P('Zaznacz klatki na osi czasu, prawy przycisk → New Tag, nazwa dokładnie jak w tabeli, kierunek Forward. Tag stanu to nazwa stanu, '
-  'tag ataku to id ruchu. Literówka jest zgłaszana przez generator i ignorowana. Każdy nienarysowany tag zostaje szarym '
+  'tag ataku to id ruchu. Rzucany gra osobny tag dla każdego chwytu w rosterze, thrown_&lt;rzucający&gt;_&lt;id chwytu&gt; (np. '
+  'thrown_torv_63214HP), zsynchronizowany z animacją rzucającego; zwykły thrown to tech i zapas (D143). Literówka jest zgłaszana przez generator i ignorowana. Każdy nienarysowany tag zostaje szarym '
   'placeholderem, więc gra działa na każdym etapie rysowania. Lista czytana z obecnych arkuszy:')
 _sheets = [(c['name'], json.loads((REPO / f"client/public/sprites/{c['name'].lower()}.json").read_text())) for c in chars]
 T([['Postać', 'Tagi (liczba klatek placeholdera)']] +
@@ -1821,7 +1822,8 @@ DEC = [('D6', 'Symulacja w Go, kompilowana do WASM dla przeglądarki.'), ('D15',
        ('D139', 'Meter z 3 pasków: EX 1 pasek, super 3.'),
        ('D140', 'Świat w skali 2,4 px na jednostkę, ekran 160 jednostek: Kai ma 115 px wzrostu.'),
        ('D141', 'Skok niższy o 30% przy tym samym czasie lotu; widok płynnie oddala się do 0,8 przy wysokim skoku i dużym dystansie.'),
-       ('D142', 'Ekran 398×224, najbliżej 16:9 przy wysokości CPS3; kamera 83 jednostki; pozycja startowa w danych (startX).')]
+       ('D142', 'Ekran 398×224, najbliżej 16:9 przy wysokości CPS3; kamera 83 jednostki; pozycja startowa w danych (startX).'),
+       ('D143', 'Każdy tag ma własną animację: osobne siły specjali, prejump i landing, rzucany osobno dla każdego chwytu.')]
 T([['Nr', 'Decyzja']] + [list(x) for x in DEC], [14, 156])
 P('Pełne uzasadnienia: vault, 00 Meta/Decision Log.md.')
 

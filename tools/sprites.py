@@ -6,7 +6,6 @@ python3 tools/sprites.py
 
 import json
 import pathlib
-import re
 import sys
 import tempfile
 
@@ -39,11 +38,12 @@ FRAMES = {
 # Game frames each placeholder drawing is held in the tags that loop.
 HOLD = {"idle": 8, "walk": 5}
 
-# The eleven state tags.
+# The thirteen state tags; `thrown` is the throw tech and any throw without its own victim tag.
 STATE_TAGS = [
     ("idle", "idle"), ("walk_f", "walk"), ("walk_b", "walk"),
     ("crouch", "crouch"), ("dash", "dash"), ("dash_b", "dash"),
-    ("jump", "jump"), ("hitstun", "stun"), ("blockstun", "block"),
+    ("prejump", "crouch"), ("jump", "jump"), ("landing", "crouch"),
+    ("hitstun", "stun"), ("blockstun", "block"),
     ("thrown", "thrown"), ("knockdown", "down"),
 ]
 
@@ -66,20 +66,9 @@ BODIES = {
 DEFAULT_BODY = dict(BODIES["kai"], fill=(170, 170, 170), shade=(110, 110, 110), tails=False)
 
 
-def strength_groups(moves):
-    """Map each move id to the tag it draws from."""
-    stripped = {}
-    for mv in moves:
-        mid = mv["id"]
-        motion = mv.get("input", {}).get("motion", "")
-        m = re.fullmatch(r"(\d+)([LMH])([PK])", mid)
-        stripped[mid] = f"{m.group(1)}{m.group(3)}" if motion and m else mid
-
-    counts = {}
-    for name in stripped.values():
-        counts[name] = counts.get(name, 0) + 1
-    # A group of one keeps its own id.
-    return {mid: (name if counts[name] > 1 else mid) for mid, name in stripped.items()}
+def thrown_tag(thrower, mv):
+    """The victim's tag for one grab, named by the thrower too: both characters have an LPLK (D143)."""
+    return f"thrown_{thrower}_{mv['id']}" if mv.get("throw") else ""
 
 
 def move_category(mv):
@@ -95,20 +84,12 @@ def move_category(mv):
     return "normal"
 
 
-def tags_for(character):
-    """Every tag this character's sheet must carry, in draw order."""
-    tags = [(name, cat) for name, cat in STATE_TAGS]
-    groups = strength_groups(character["moves"])
-    seen = set()
-    move_tags = []
-    for mv in character["moves"]:
-        tag = groups[mv["id"]]
-        move_tags.append(tag)
-        if tag in seen:
-            continue
-        seen.add(tag)
-        tags.append((tag, move_category(mv)))
-    return tags, move_tags
+def tags_for(key, rosters):
+    """Every tag this character's sheet must carry, in draw order: states, its moves, then being thrown by every grab in the roster."""
+    moves = rosters[key]["moves"]
+    tags = list(STATE_TAGS) + [(mv["id"], move_category(mv)) for mv in moves]
+    tags += [(thrown_tag(name, mv), "thrown") for name, c in rosters.items() for mv in c["moves"] if mv.get("throw")]
+    return tags, [mv["id"] for mv in moves], [thrown_tag(key, mv) for mv in moves]
 
 
 def pose(cat, f, n):
@@ -272,10 +253,10 @@ def drawn(key, art):
     return tags, cell, origin
 
 
-def build(key, character, art=None, out=None):
+def build(key, rosters, art=None, out=None):
     art, out = art or ART, out or OUT
     body = BODIES.get(key, DEFAULT_BODY)
-    tags, move_tags = tags_for(character)
+    tags, move_tags, thrown_tags = tags_for(key, rosters)
     # Placeholders are drawn on the drawn canvas at the drawn feet, so the
     # two kinds of cell share one size and one anchor.
     have, (cw, ch), origin = drawn(key, art)
@@ -331,12 +312,14 @@ def build(key, character, art=None, out=None):
             "frameTags": frame_tags,
             # Move index to tag, in roster order.
             "moveTags": move_tags,
+            # Move index to the tag the other fighter plays while this move throws them, or "".
+            "thrownTags": thrown_tags,
         },
     }, indent=2) + "\n")
     return len(tags), total, len(have), img.size
 
 
-def check_composite(roster):
+def check_composite(rosters):
     """Drawn tags replace their placeholders, durations become sim frames, and two exports with different canvases land in one cell lined up on their feet — asserted on two tiny exports in a temp dir."""
 
     def export(d, name, w, h, origin, tag, durations):
@@ -358,7 +341,7 @@ def check_composite(roster):
         export(tmp / "kai", "idle", 260, 200, (90, 190), "idle", [100, 17])
         # ...and one that is small, but deeper below its feet than either.
         export(tmp / "kai", "walk", 100, 100, (50, 80), "walk_f", [100])
-        build("kai", roster, art=tmp, out=tmp / "out")
+        build("kai", rosters, art=tmp, out=tmp / "out")
         sheet = json.loads((tmp / "out/kai.json").read_text())
         img = Image.open(tmp / "out/kai.png")
 
@@ -366,7 +349,7 @@ def check_composite(roster):
         assert (tags["idle"]["from"], tags["idle"]["to"]) == (0, 6), tags["idle"]  # 100 ms = 6, + 1
         assert tags["walk_f"]["to"] - tags["walk_f"]["from"] + 1 == 6
         assert tags["walk_b"]["to"] - tags["walk_b"]["from"] + 1 == FRAMES["walk"] * HOLD["walk"]
-        assert len(tags) == len(tags_for(roster)[0]) and sheet["meta"]["moveTags"]
+        assert len(tags) == len(tags_for("kai", rosters)[0]) and sheet["meta"]["moveTags"]
 
         # Behind: 90 and above: 190 (idle), below: 20 (walk).
         assert {(f["frame"]["w"], f["frame"]["h"]) for f in sheet["frames"]} == {(260, 210)}
@@ -380,23 +363,18 @@ def check_composite(roster):
 
 
 def check(rosters):
-    """The collapse rule, asserted on the real roster."""
-    kai, torv = (strength_groups(rosters[name]["moves"]) for name in ("kai", "torv"))
+    """The tag rules, asserted on the real roster."""
+    tags, moves, thrown = tags_for("kai", rosters)
+    names = [n for n, _ in tags]
+    assert len(names) == len(set(names)), "a tag is listed twice"
 
-    # Three strengths of one special, one animation (D21, D113).
-    assert kai["236LP"] == kai["236MP"] == kai["236HP"] == "236P", kai["236LP"]
-    assert kai["623LP"] == kai["623HP"] == "623P"
-    assert torv["63214LP"] == torv["63214MP"] == torv["63214HP"] == "63214P"
+    # Every strength of a special draws from its own tag (D143).
+    assert {"236LP", "236MP", "236HP", "623LP", "623HP", "prejump", "landing"} <= set(names)
 
-    # Normals have no motion, so they never collapse however they are spelled.
-    for mid in ("5LP", "5MP", "5HP", "2LP", "2HP", "jLP", "jHP"):
-        assert kai[mid] == mid, f"{mid} collapsed to {kai[mid]}"
-
-    # A group of one keeps its own name.
-    for mid in ("236236P", "236EX", "623EX", "LPLK"):
-        assert kai[mid] == mid, f"{mid} renamed to {kai[mid]}"
-
-    print("collapse rule ok")
+    # Kai is thrown differently by each grab in the roster, his own included.
+    assert {"thrown_kai_LPLK", "thrown_torv_LPLK", "thrown_torv_63214HP"} <= set(names)
+    assert thrown[moves.index("LPLK")] == "thrown_kai_LPLK" and thrown[moves.index("5LP")] == ""
+    print("tag rules ok")
 
 
 # A stage background covers the whole stage at one image pixel per view pixel.
@@ -457,8 +435,8 @@ if __name__ == "__main__":
         c = json.loads(p.read_text())
         rosters[c["name"].lower()] = c
     check(rosters)
-    check_composite(rosters["kai"])
-    for key, c in rosters.items():
-        tags, total, art, size = build(key, c)
+    check_composite(rosters)
+    for key in rosters:
+        tags, total, art, size = build(key, rosters)
         print(f"{key:5} {tags:3} tags ({art} drawn) {total:4} cells  {size[0]}x{size[1]}")
     print(f"stages {build_stages()}")

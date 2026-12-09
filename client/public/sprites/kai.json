@@ -6951,6 +6951,1678 @@
         "h": 197
       },
       "duration": 100
+    },
+    {
+      "filename": "kai 212.aseprite",
+      "frame": {
+        "x": 960,
+        "y": 2561,
+        "w": 240,
+        "h": 197
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 197
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 197
+      },
+      "duration": 100
+    },
+    {
+      "filename": "kai 213.aseprite",
+      "frame": {
+        "x": 1200,
+        "y": 2561,
+        "w": 240,
+        "h": 197
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 197
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 197
+      },
+      "duration": 100
+    },
+    {
+      "filename": "kai 214.aseprite",
+      "frame": {
+        "x": 1440,
+        "y": 2561,
+        "w": 240,
+        "h": 197
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 197
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 197
+      },
+      "duration": 100
+    },
+    {
+      "filename": "kai 215.aseprite",
+      "frame": {
+        "x": 1680,
+        "y": 2561,
+        "w": 240,
+        "h": 197
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 197
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 197
+      },
+      "duration": 100
+    },
+    {
+      "filename": "kai 216.aseprite",
+      "frame": {
+        "x": 1920,
+        "y": 2561,
+        "w": 240,
+        "h": 197
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 197
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 197
+      },
+      "duration": 100
+    },
+    {
+      "filename": "kai 217.aseprite",
+      "frame": {
+        "x": 2160,
+        "y": 2561,
+        "w": 240,
+        "h": 197
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 197
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 197
+      },
+      "duration": 100
+    },
+    {
+      "filename": "kai 218.aseprite",
+      "frame": {
+        "x": 2400,
+        "y": 2561,
+        "w": 240,
+        "h": 197
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 197
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 197
+      },
+      "duration": 100
+    },
+    {
+      "filename": "kai 219.aseprite",
+      "frame": {
+        "x": 2640,
+        "y": 2561,
+        "w": 240,
+        "h": 197
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 197
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 197
+      },
+      "duration": 100
+    },
+    {
+      "filename": "kai 220.aseprite",
+      "frame": {
+        "x": 2880,
+        "y": 2561,
+        "w": 240,
+        "h": 197
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 197
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 197
+      },
+      "duration": 100
+    },
+    {
+      "filename": "kai 221.aseprite",
+      "frame": {
+        "x": 3120,
+        "y": 2561,
+        "w": 240,
+        "h": 197
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 197
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 197
+      },
+      "duration": 100
+    },
+    {
+      "filename": "kai 222.aseprite",
+      "frame": {
+        "x": 3360,
+        "y": 2561,
+        "w": 240,
+        "h": 197
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 197
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 197
+      },
+      "duration": 100
+    },
+    {
+      "filename": "kai 223.aseprite",
+      "frame": {
+        "x": 3600,
+        "y": 2561,
+        "w": 240,
+        "h": 197
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 197
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 197
+      },
+      "duration": 100
+    },
+    {
+      "filename": "kai 224.aseprite",
+      "frame": {
+        "x": 0,
+        "y": 2758,
+        "w": 240,
+        "h": 197
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 197
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 197
+      },
+      "duration": 100
+    },
+    {
+      "filename": "kai 225.aseprite",
+      "frame": {
+        "x": 240,
+        "y": 2758,
+        "w": 240,
+        "h": 197
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 197
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 197
+      },
+      "duration": 100
+    },
+    {
+      "filename": "kai 226.aseprite",
+      "frame": {
+        "x": 480,
+        "y": 2758,
+        "w": 240,
+        "h": 197
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 197
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 197
+      },
+      "duration": 100
+    },
+    {
+      "filename": "kai 227.aseprite",
+      "frame": {
+        "x": 720,
+        "y": 2758,
+        "w": 240,
+        "h": 197
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 197
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 197
+      },
+      "duration": 100
+    },
+    {
+      "filename": "kai 228.aseprite",
+      "frame": {
+        "x": 960,
+        "y": 2758,
+        "w": 240,
+        "h": 197
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 197
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 197
+      },
+      "duration": 100
+    },
+    {
+      "filename": "kai 229.aseprite",
+      "frame": {
+        "x": 1200,
+        "y": 2758,
+        "w": 240,
+        "h": 197
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 197
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 197
+      },
+      "duration": 100
+    },
+    {
+      "filename": "kai 230.aseprite",
+      "frame": {
+        "x": 1440,
+        "y": 2758,
+        "w": 240,
+        "h": 197
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 197
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 197
+      },
+      "duration": 100
+    },
+    {
+      "filename": "kai 231.aseprite",
+      "frame": {
+        "x": 1680,
+        "y": 2758,
+        "w": 240,
+        "h": 197
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 197
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 197
+      },
+      "duration": 100
+    },
+    {
+      "filename": "kai 232.aseprite",
+      "frame": {
+        "x": 1920,
+        "y": 2758,
+        "w": 240,
+        "h": 197
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 197
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 197
+      },
+      "duration": 100
+    },
+    {
+      "filename": "kai 233.aseprite",
+      "frame": {
+        "x": 2160,
+        "y": 2758,
+        "w": 240,
+        "h": 197
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 197
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 197
+      },
+      "duration": 100
+    },
+    {
+      "filename": "kai 234.aseprite",
+      "frame": {
+        "x": 2400,
+        "y": 2758,
+        "w": 240,
+        "h": 197
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 197
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 197
+      },
+      "duration": 100
+    },
+    {
+      "filename": "kai 235.aseprite",
+      "frame": {
+        "x": 2640,
+        "y": 2758,
+        "w": 240,
+        "h": 197
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 197
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 197
+      },
+      "duration": 100
+    },
+    {
+      "filename": "kai 236.aseprite",
+      "frame": {
+        "x": 2880,
+        "y": 2758,
+        "w": 240,
+        "h": 197
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 197
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 197
+      },
+      "duration": 100
+    },
+    {
+      "filename": "kai 237.aseprite",
+      "frame": {
+        "x": 3120,
+        "y": 2758,
+        "w": 240,
+        "h": 197
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 197
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 197
+      },
+      "duration": 100
+    },
+    {
+      "filename": "kai 238.aseprite",
+      "frame": {
+        "x": 3360,
+        "y": 2758,
+        "w": 240,
+        "h": 197
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 197
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 197
+      },
+      "duration": 100
+    },
+    {
+      "filename": "kai 239.aseprite",
+      "frame": {
+        "x": 3600,
+        "y": 2758,
+        "w": 240,
+        "h": 197
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 197
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 197
+      },
+      "duration": 100
+    },
+    {
+      "filename": "kai 240.aseprite",
+      "frame": {
+        "x": 0,
+        "y": 2955,
+        "w": 240,
+        "h": 197
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 197
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 197
+      },
+      "duration": 100
+    },
+    {
+      "filename": "kai 241.aseprite",
+      "frame": {
+        "x": 240,
+        "y": 2955,
+        "w": 240,
+        "h": 197
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 197
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 197
+      },
+      "duration": 100
+    },
+    {
+      "filename": "kai 242.aseprite",
+      "frame": {
+        "x": 480,
+        "y": 2955,
+        "w": 240,
+        "h": 197
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 197
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 197
+      },
+      "duration": 100
+    },
+    {
+      "filename": "kai 243.aseprite",
+      "frame": {
+        "x": 720,
+        "y": 2955,
+        "w": 240,
+        "h": 197
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 197
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 197
+      },
+      "duration": 100
+    },
+    {
+      "filename": "kai 244.aseprite",
+      "frame": {
+        "x": 960,
+        "y": 2955,
+        "w": 240,
+        "h": 197
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 197
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 197
+      },
+      "duration": 100
+    },
+    {
+      "filename": "kai 245.aseprite",
+      "frame": {
+        "x": 1200,
+        "y": 2955,
+        "w": 240,
+        "h": 197
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 197
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 197
+      },
+      "duration": 100
+    },
+    {
+      "filename": "kai 246.aseprite",
+      "frame": {
+        "x": 1440,
+        "y": 2955,
+        "w": 240,
+        "h": 197
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 197
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 197
+      },
+      "duration": 100
+    },
+    {
+      "filename": "kai 247.aseprite",
+      "frame": {
+        "x": 1680,
+        "y": 2955,
+        "w": 240,
+        "h": 197
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 197
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 197
+      },
+      "duration": 100
+    },
+    {
+      "filename": "kai 248.aseprite",
+      "frame": {
+        "x": 1920,
+        "y": 2955,
+        "w": 240,
+        "h": 197
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 197
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 197
+      },
+      "duration": 100
+    },
+    {
+      "filename": "kai 249.aseprite",
+      "frame": {
+        "x": 2160,
+        "y": 2955,
+        "w": 240,
+        "h": 197
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 197
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 197
+      },
+      "duration": 100
+    },
+    {
+      "filename": "kai 250.aseprite",
+      "frame": {
+        "x": 2400,
+        "y": 2955,
+        "w": 240,
+        "h": 197
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 197
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 197
+      },
+      "duration": 100
+    },
+    {
+      "filename": "kai 251.aseprite",
+      "frame": {
+        "x": 2640,
+        "y": 2955,
+        "w": 240,
+        "h": 197
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 197
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 197
+      },
+      "duration": 100
+    },
+    {
+      "filename": "kai 252.aseprite",
+      "frame": {
+        "x": 2880,
+        "y": 2955,
+        "w": 240,
+        "h": 197
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 197
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 197
+      },
+      "duration": 100
+    },
+    {
+      "filename": "kai 253.aseprite",
+      "frame": {
+        "x": 3120,
+        "y": 2955,
+        "w": 240,
+        "h": 197
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 197
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 197
+      },
+      "duration": 100
+    },
+    {
+      "filename": "kai 254.aseprite",
+      "frame": {
+        "x": 3360,
+        "y": 2955,
+        "w": 240,
+        "h": 197
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 197
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 197
+      },
+      "duration": 100
+    },
+    {
+      "filename": "kai 255.aseprite",
+      "frame": {
+        "x": 3600,
+        "y": 2955,
+        "w": 240,
+        "h": 197
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 197
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 197
+      },
+      "duration": 100
+    },
+    {
+      "filename": "kai 256.aseprite",
+      "frame": {
+        "x": 0,
+        "y": 3152,
+        "w": 240,
+        "h": 197
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 197
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 197
+      },
+      "duration": 100
+    },
+    {
+      "filename": "kai 257.aseprite",
+      "frame": {
+        "x": 240,
+        "y": 3152,
+        "w": 240,
+        "h": 197
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 197
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 197
+      },
+      "duration": 100
+    },
+    {
+      "filename": "kai 258.aseprite",
+      "frame": {
+        "x": 480,
+        "y": 3152,
+        "w": 240,
+        "h": 197
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 197
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 197
+      },
+      "duration": 100
+    },
+    {
+      "filename": "kai 259.aseprite",
+      "frame": {
+        "x": 720,
+        "y": 3152,
+        "w": 240,
+        "h": 197
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 197
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 197
+      },
+      "duration": 100
+    },
+    {
+      "filename": "kai 260.aseprite",
+      "frame": {
+        "x": 960,
+        "y": 3152,
+        "w": 240,
+        "h": 197
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 197
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 197
+      },
+      "duration": 100
+    },
+    {
+      "filename": "kai 261.aseprite",
+      "frame": {
+        "x": 1200,
+        "y": 3152,
+        "w": 240,
+        "h": 197
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 197
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 197
+      },
+      "duration": 100
+    },
+    {
+      "filename": "kai 262.aseprite",
+      "frame": {
+        "x": 1440,
+        "y": 3152,
+        "w": 240,
+        "h": 197
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 197
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 197
+      },
+      "duration": 100
+    },
+    {
+      "filename": "kai 263.aseprite",
+      "frame": {
+        "x": 1680,
+        "y": 3152,
+        "w": 240,
+        "h": 197
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 197
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 197
+      },
+      "duration": 100
+    },
+    {
+      "filename": "kai 264.aseprite",
+      "frame": {
+        "x": 1920,
+        "y": 3152,
+        "w": 240,
+        "h": 197
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 197
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 197
+      },
+      "duration": 100
+    },
+    {
+      "filename": "kai 265.aseprite",
+      "frame": {
+        "x": 2160,
+        "y": 3152,
+        "w": 240,
+        "h": 197
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 197
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 197
+      },
+      "duration": 100
+    },
+    {
+      "filename": "kai 266.aseprite",
+      "frame": {
+        "x": 2400,
+        "y": 3152,
+        "w": 240,
+        "h": 197
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 197
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 197
+      },
+      "duration": 100
+    },
+    {
+      "filename": "kai 267.aseprite",
+      "frame": {
+        "x": 2640,
+        "y": 3152,
+        "w": 240,
+        "h": 197
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 197
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 197
+      },
+      "duration": 100
+    },
+    {
+      "filename": "kai 268.aseprite",
+      "frame": {
+        "x": 2880,
+        "y": 3152,
+        "w": 240,
+        "h": 197
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 197
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 197
+      },
+      "duration": 100
+    },
+    {
+      "filename": "kai 269.aseprite",
+      "frame": {
+        "x": 3120,
+        "y": 3152,
+        "w": 240,
+        "h": 197
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 197
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 197
+      },
+      "duration": 100
+    },
+    {
+      "filename": "kai 270.aseprite",
+      "frame": {
+        "x": 3360,
+        "y": 3152,
+        "w": 240,
+        "h": 197
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 197
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 197
+      },
+      "duration": 100
+    },
+    {
+      "filename": "kai 271.aseprite",
+      "frame": {
+        "x": 3600,
+        "y": 3152,
+        "w": 240,
+        "h": 197
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 197
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 197
+      },
+      "duration": 100
+    },
+    {
+      "filename": "kai 272.aseprite",
+      "frame": {
+        "x": 0,
+        "y": 3349,
+        "w": 240,
+        "h": 197
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 197
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 197
+      },
+      "duration": 100
+    },
+    {
+      "filename": "kai 273.aseprite",
+      "frame": {
+        "x": 240,
+        "y": 3349,
+        "w": 240,
+        "h": 197
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 197
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 197
+      },
+      "duration": 100
+    },
+    {
+      "filename": "kai 274.aseprite",
+      "frame": {
+        "x": 480,
+        "y": 3349,
+        "w": 240,
+        "h": 197
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 197
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 197
+      },
+      "duration": 100
+    },
+    {
+      "filename": "kai 275.aseprite",
+      "frame": {
+        "x": 720,
+        "y": 3349,
+        "w": 240,
+        "h": 197
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 197
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 197
+      },
+      "duration": 100
+    },
+    {
+      "filename": "kai 276.aseprite",
+      "frame": {
+        "x": 960,
+        "y": 3349,
+        "w": 240,
+        "h": 197
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 197
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 197
+      },
+      "duration": 100
+    },
+    {
+      "filename": "kai 277.aseprite",
+      "frame": {
+        "x": 1200,
+        "y": 3349,
+        "w": 240,
+        "h": 197
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 197
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 197
+      },
+      "duration": 100
+    },
+    {
+      "filename": "kai 278.aseprite",
+      "frame": {
+        "x": 1440,
+        "y": 3349,
+        "w": 240,
+        "h": 197
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 197
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 197
+      },
+      "duration": 100
+    },
+    {
+      "filename": "kai 279.aseprite",
+      "frame": {
+        "x": 1680,
+        "y": 3349,
+        "w": 240,
+        "h": 197
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 197
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 197
+      },
+      "duration": 100
+    },
+    {
+      "filename": "kai 280.aseprite",
+      "frame": {
+        "x": 1920,
+        "y": 3349,
+        "w": 240,
+        "h": 197
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 197
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 197
+      },
+      "duration": 100
+    },
+    {
+      "filename": "kai 281.aseprite",
+      "frame": {
+        "x": 2160,
+        "y": 3349,
+        "w": 240,
+        "h": 197
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 197
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 197
+      },
+      "duration": 100
+    },
+    {
+      "filename": "kai 282.aseprite",
+      "frame": {
+        "x": 2400,
+        "y": 3349,
+        "w": 240,
+        "h": 197
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 197
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 197
+      },
+      "duration": 100
+    },
+    {
+      "filename": "kai 283.aseprite",
+      "frame": {
+        "x": 2640,
+        "y": 3349,
+        "w": 240,
+        "h": 197
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 197
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 197
+      },
+      "duration": 100
+    },
+    {
+      "filename": "kai 284.aseprite",
+      "frame": {
+        "x": 2880,
+        "y": 3349,
+        "w": 240,
+        "h": 197
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 197
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 197
+      },
+      "duration": 100
+    },
+    {
+      "filename": "kai 285.aseprite",
+      "frame": {
+        "x": 3120,
+        "y": 3349,
+        "w": 240,
+        "h": 197
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 197
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 197
+      },
+      "duration": 100
+    },
+    {
+      "filename": "kai 286.aseprite",
+      "frame": {
+        "x": 3360,
+        "y": 3349,
+        "w": 240,
+        "h": 197
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 197
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 197
+      },
+      "duration": 100
+    },
+    {
+      "filename": "kai 287.aseprite",
+      "frame": {
+        "x": 3600,
+        "y": 3349,
+        "w": 240,
+        "h": 197
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 197
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 197
+      },
+      "duration": 100
     }
   ],
   "meta": {
@@ -6960,7 +8632,7 @@
     "format": "RGBA8888",
     "size": {
       "w": 3840,
-      "h": 2758
+      "h": 3546
     },
     "scale": "1",
     "origin": {
@@ -7005,177 +8677,249 @@
         "direction": "forward"
       },
       {
-        "name": "jump",
+        "name": "prejump",
         "from": 138,
-        "to": 142,
+        "to": 141,
         "direction": "forward"
       },
       {
-        "name": "hitstun",
-        "from": 143,
+        "name": "jump",
+        "from": 142,
         "to": 146,
         "direction": "forward"
       },
       {
-        "name": "blockstun",
+        "name": "landing",
         "from": 147,
-        "to": 149,
+        "to": 150,
+        "direction": "forward"
+      },
+      {
+        "name": "hitstun",
+        "from": 151,
+        "to": 154,
+        "direction": "forward"
+      },
+      {
+        "name": "blockstun",
+        "from": 155,
+        "to": 157,
         "direction": "forward"
       },
       {
         "name": "thrown",
-        "from": 150,
-        "to": 155,
-        "direction": "forward"
-      },
-      {
-        "name": "knockdown",
-        "from": 156,
+        "from": 158,
         "to": 163,
         "direction": "forward"
       },
       {
-        "name": "236236P",
+        "name": "knockdown",
         "from": 164,
-        "to": 175,
+        "to": 171,
         "direction": "forward"
       },
       {
-        "name": "236EX",
-        "from": 176,
+        "name": "236236P",
+        "from": 172,
         "to": 183,
         "direction": "forward"
       },
       {
-        "name": "623EX",
+        "name": "236EX",
         "from": 184,
         "to": 191,
         "direction": "forward"
       },
       {
-        "name": "236P",
+        "name": "623EX",
         "from": 192,
         "to": 199,
         "direction": "forward"
       },
       {
-        "name": "623P",
+        "name": "236LP",
         "from": 200,
         "to": 207,
         "direction": "forward"
       },
       {
-        "name": "LPLK",
+        "name": "236MP",
         "from": 208,
-        "to": 213,
+        "to": 215,
         "direction": "forward"
       },
       {
-        "name": "5LP",
-        "from": 214,
-        "to": 219,
+        "name": "236HP",
+        "from": 216,
+        "to": 223,
         "direction": "forward"
       },
       {
-        "name": "2LK",
-        "from": 220,
-        "to": 225,
-        "direction": "forward"
-      },
-      {
-        "name": "5MP",
-        "from": 226,
+        "name": "623LP",
+        "from": 224,
         "to": 231,
         "direction": "forward"
       },
       {
-        "name": "5HP",
+        "name": "623MP",
         "from": 232,
-        "to": 237,
+        "to": 239,
+        "direction": "forward"
+      },
+      {
+        "name": "623HP",
+        "from": 240,
+        "to": 247,
+        "direction": "forward"
+      },
+      {
+        "name": "LPLK",
+        "from": 248,
+        "to": 253,
+        "direction": "forward"
+      },
+      {
+        "name": "5LP",
+        "from": 254,
+        "to": 259,
+        "direction": "forward"
+      },
+      {
+        "name": "2LK",
+        "from": 260,
+        "to": 265,
+        "direction": "forward"
+      },
+      {
+        "name": "5MP",
+        "from": 266,
+        "to": 271,
+        "direction": "forward"
+      },
+      {
+        "name": "5HP",
+        "from": 272,
+        "to": 277,
         "direction": "forward"
       },
       {
         "name": "5LK",
-        "from": 238,
-        "to": 243,
+        "from": 278,
+        "to": 283,
         "direction": "forward"
       },
       {
         "name": "5MK",
-        "from": 244,
-        "to": 249,
-        "direction": "forward"
-      },
-      {
-        "name": "5HK",
-        "from": 250,
-        "to": 255,
-        "direction": "forward"
-      },
-      {
-        "name": "2LP",
-        "from": 256,
-        "to": 261,
-        "direction": "forward"
-      },
-      {
-        "name": "2MP",
-        "from": 262,
-        "to": 267,
-        "direction": "forward"
-      },
-      {
-        "name": "2HP",
-        "from": 268,
-        "to": 273,
-        "direction": "forward"
-      },
-      {
-        "name": "2MK",
-        "from": 274,
-        "to": 279,
-        "direction": "forward"
-      },
-      {
-        "name": "2HK",
-        "from": 280,
-        "to": 285,
-        "direction": "forward"
-      },
-      {
-        "name": "jLP",
-        "from": 286,
+        "from": 284,
         "to": 289,
         "direction": "forward"
       },
       {
-        "name": "jHP",
+        "name": "5HK",
         "from": 290,
-        "to": 293,
+        "to": 295,
+        "direction": "forward"
+      },
+      {
+        "name": "2LP",
+        "from": 296,
+        "to": 301,
+        "direction": "forward"
+      },
+      {
+        "name": "2MP",
+        "from": 302,
+        "to": 307,
+        "direction": "forward"
+      },
+      {
+        "name": "2HP",
+        "from": 308,
+        "to": 313,
+        "direction": "forward"
+      },
+      {
+        "name": "2MK",
+        "from": 314,
+        "to": 319,
+        "direction": "forward"
+      },
+      {
+        "name": "2HK",
+        "from": 320,
+        "to": 325,
+        "direction": "forward"
+      },
+      {
+        "name": "jLP",
+        "from": 326,
+        "to": 329,
+        "direction": "forward"
+      },
+      {
+        "name": "jHP",
+        "from": 330,
+        "to": 333,
         "direction": "forward"
       },
       {
         "name": "jHK",
-        "from": 294,
-        "to": 297,
+        "from": 334,
+        "to": 337,
         "direction": "forward"
       },
       {
         "name": "5LP>5LK",
-        "from": 298,
-        "to": 303,
+        "from": 338,
+        "to": 343,
         "direction": "forward"
       },
       {
         "name": "5LP>5LK>5MP",
-        "from": 304,
-        "to": 309,
+        "from": 344,
+        "to": 349,
         "direction": "forward"
       },
       {
         "name": "236P>6P",
-        "from": 310,
-        "to": 315,
+        "from": 350,
+        "to": 355,
+        "direction": "forward"
+      },
+      {
+        "name": "thrown_kai_LPLK",
+        "from": 356,
+        "to": 361,
+        "direction": "forward"
+      },
+      {
+        "name": "thrown_torv_63214EX",
+        "from": 362,
+        "to": 367,
+        "direction": "forward"
+      },
+      {
+        "name": "thrown_torv_63214LP",
+        "from": 368,
+        "to": 373,
+        "direction": "forward"
+      },
+      {
+        "name": "thrown_torv_63214MP",
+        "from": 374,
+        "to": 379,
+        "direction": "forward"
+      },
+      {
+        "name": "thrown_torv_63214HP",
+        "from": 380,
+        "to": 385,
+        "direction": "forward"
+      },
+      {
+        "name": "thrown_torv_LPLK",
+        "from": 386,
+        "to": 391,
         "direction": "forward"
       }
     ],
@@ -7183,12 +8927,12 @@
       "236236P",
       "236EX",
       "623EX",
-      "236P",
-      "236P",
-      "236P",
-      "623P",
-      "623P",
-      "623P",
+      "236LP",
+      "236MP",
+      "236HP",
+      "623LP",
+      "623MP",
+      "623HP",
       "LPLK",
       "5LP",
       "2LK",
@@ -7208,6 +8952,36 @@
       "5LP>5LK",
       "5LP>5LK>5MP",
       "236P>6P"
+    ],
+    "thrownTags": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "thrown_kai_LPLK",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
     ]
   }
 }
