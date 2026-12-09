@@ -1,0 +1,71 @@
+{
+ "frames": [
+  {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 160,
+    "h": 160
+   },
+   "duration": 17
+  },
+  {
+   "frame": {
+    "x": 160,
+    "y": 0,
+    "w": 160,
+    "h": 160
+   },
+   "duration": 17
+  },
+  {
+   "frame": {
+    "x": 320,
+    "y": 0,
+    "w": 160,
+    "h": 160
+   },
+   "duration": 17
+  },
+  {
+   "frame": {
+    "x": 480,
+    "y": 0,
+    "w": 160,
+    "h": 160
+   },
+   "duration": 17
+  }
+ ],
+ "meta": {
+  "image": "prejump.png",
+  "frameTags": [
+   {
+    "name": "prejump",
+    "from": 0,
+    "to": 3,
+    "direction": "forward"
+   }
+  ],
+  "slices": [
+   {
+    "name": "origin",
+    "keys": [
+     {
+      "frame": 0,
+      "bounds": {
+       "x": 87,
+       "y": 144,
+       "w": 1,
+       "h": 1
+      },
+      "pivot": {
+       "x": 0,
+       "y": 1
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

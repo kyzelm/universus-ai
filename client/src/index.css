@@ -432,6 +432,15 @@ body:has(.cabinet) {
 .arcade .icon {
   width: 24px;
   height: 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* The feet sit at (12, 52), below the cell, so only the head shows. */
+.arcade .icon div {
+  position: absolute;
+  left: 12px;
+  top: 52px;
 }
 
 /* 1P outside the cell, 2P inside, so both show when they share one; a cursor blinks until it locks. */

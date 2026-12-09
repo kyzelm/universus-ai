@@ -22,7 +22,6 @@ FRAME_MS = 1000 / 60
 # The placeholder canvas, used until a character has a drawn export, whose own
 # canvas then wins.
 CELL = (230, 192)
-COLS = 16
 # The feet, matching the simulation's coordinate origin.
 ORIGIN = (77, 182)
 # Screen px per placeholder px: the metrics below were written at 2 px per unit, the world is 2.4 (D140).
@@ -30,7 +29,7 @@ PX = 1.2
 
 # Frames per animation, by category.
 FRAMES = {
-    "idle": 6, "walk": 6, "crouch": 4, "dash": 5, "jump": 5,
+    "idle": 6, "walk": 6, "crouch": 4, "crouched": 1, "dash": 5, "jump": 5,
     "stun": 4, "block": 3, "thrown": 6, "down": 8,
     "normal": 6, "air": 4, "special": 8, "super": 12, "throw": 6,
 }
@@ -38,10 +37,11 @@ FRAMES = {
 # Game frames each placeholder drawing is held in the tags that loop.
 HOLD = {"idle": 8, "walk": 5}
 
-# The thirteen state tags; `thrown` is the throw tech and any throw without its own victim tag.
+# The thirteen state tags, and `crouch_loop`, which the view plays once `crouch` has (D148);
+# `thrown` is the throw tech and any throw without its own victim tag.
 STATE_TAGS = [
     ("idle", "idle"), ("walk_f", "walk"), ("walk_b", "walk"),
-    ("crouch", "crouch"), ("dash", "dash"), ("dash_b", "dash"),
+    ("crouch", "crouch"), ("crouch_loop", "crouched"), ("dash", "dash"), ("dash_b", "dash"),
     ("prejump", "crouch"), ("jump", "jump"), ("landing", "crouch"),
     ("hitstun", "stun"), ("blockstun", "block"),
     ("thrown", "thrown"), ("knockdown", "down"),
@@ -101,6 +101,8 @@ def pose(cat, f, n):
         return dict(bob=[0, 1, 0, -1][f % 4], split=[0, 6, 9, 6, 0, -6][f % 6])
     if cat == "crouch":
         return dict(squash=1 - 0.3 * min(t * 2, 1))
+    if cat == "crouched":
+        return dict(squash=0.7)
     if cat == "dash":
         return dict(lean=4 + 6 * t, split=8, squash=0.94)
     if cat == "jump":
@@ -266,39 +268,52 @@ def build(key, rosters, art=None, out=None):
     for name in sorted(set(have) - {n for n, _ in tags}):
         print(f"{key}: art tag {name!r} matches no state or move, ignored", file=sys.stderr)
 
-    total = sum(len(have[n]) if n in have else FRAMES[cat] for n, cat in tags)
-    cols = min(COLS, MAX_TEXTURE // cw)
-    rows = (total + cols - 1) // cols
-    if rows * ch > MAX_TEXTURE:
-        raise SystemExit(f"{key}: {total} cells of {cw}x{ch} need a {cols * cw}x{rows * ch} "
-                         f"sheet, over the {MAX_TEXTURE} px texture limit — shrink the largest "
-                         "canvas, or move effects out of the character's exports")
-    img = Image.new("RGBA", (cols * cw, rows * ch), (0, 0, 0, 0))
-    d = ImageDraw.Draw(img)
-
-    frames, frame_tags, i = [], [], 0
+    # Every drawing at its cell's size and anchor, then cut down to its own pixels.
+    drawings, frame_tags, count = [], [], 0
     for name, cat in tags:
-        first = len(frames)
-        n = FRAMES[cat]
-        for f in range(len(have[name]) if name in have else n):
-            cx, cy = (i % cols) * cw, (i // cols) * ch
+        first = count
+        n = len(have[name]) if name in have else FRAMES[cat]
+        for f in range(n):
             if name in have:
                 cell, reps = have[name][f]
-                img.paste(cell, (cx, cy))
             else:
-                draw(d, body, pose(cat, f, n), cx + origin[0], cy + origin[1])
+                cell = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
+                draw(ImageDraw.Draw(cell), body, pose(cat, f, n), *origin)
                 reps = HOLD.get(cat, 1)
-            # A held pose is one cell listed several times, not several cells.
-            frames += [{
-                "filename": f"{key} {i}.aseprite",
-                "frame": {"x": cx, "y": cy, "w": cw, "h": ch},
-                "rotated": False, "trimmed": False,
-                "spriteSourceSize": {"x": 0, "y": 0, "w": cw, "h": ch},
-                "sourceSize": {"w": cw, "h": ch},
-                "duration": round(FRAME_MS) if name in have else 100,
-            }] * reps
-            i += 1
-        frame_tags.append({"name": name, "from": first, "to": len(frames) - 1, "direction": "forward"})
+            box = cell.getbbox() or (0, 0, 1, 1)
+            drawings.append((cell.crop(box), box, reps, name in have))
+            count += reps
+        frame_tags.append({"name": name, "from": first, "to": count - 1, "direction": "forward"})
+
+    # Shelf packing, tallest first, a pixel apart so no drawing samples its neighbour.
+    # ponytail: one page; a second texture page if a character outgrows 4096x4096.
+    at, x, y, shelf = {}, 0, 0, 0
+    for i in sorted(range(len(drawings)), key=lambda i: -drawings[i][0].height):
+        w, h = drawings[i][0].size
+        if x + w > MAX_TEXTURE:
+            x, y, shelf = 0, y + shelf + 1, 0
+        at[i] = (x, y)
+        x, shelf = x + w + 1, max(shelf, h)
+    width = max(at[i][0] + d[0].width for i, d in enumerate(drawings))
+    height = y + shelf
+    if height > MAX_TEXTURE:
+        raise SystemExit(f"{key}: {len(drawings)} drawings need a {width}x{height} sheet, over the "
+                         f"{MAX_TEXTURE} px texture limit — a second texture page is the next step")
+
+    img = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+    frames = []
+    for i, (crop, box, reps, is_drawn) in enumerate(drawings):
+        img.paste(crop, at[i])
+        # A held pose is one drawing listed several times, not several drawings.
+        frames += [{
+            "filename": f"{key} {i}.aseprite",
+            "frame": {"x": at[i][0], "y": at[i][1], "w": crop.width, "h": crop.height},
+            "rotated": False, "trimmed": True,
+            "spriteSourceSize": {"x": box[0], "y": box[1], "w": crop.width, "h": crop.height},
+            "sourceSize": {"w": cw, "h": ch},
+            "duration": round(FRAME_MS) if is_drawn else 100,
+        }] * reps
+    total = len(drawings)
 
     out.mkdir(parents=True, exist_ok=True)
     img.save(out / f"{key}.png")
@@ -352,13 +367,21 @@ def check_composite(rosters):
         assert len(tags) == len(tags_for("kai", rosters)[0]) and sheet["meta"]["moveTags"]
 
         # Behind: 90 and above: 190 (idle), below: 20 (walk).
-        assert {(f["frame"]["w"], f["frame"]["h"]) for f in sheet["frames"]} == {(260, 210)}
+        assert {(f["sourceSize"]["w"], f["sourceSize"]["h"]) for f in sheet["frames"]} == {(260, 210)}
         assert sheet["meta"]["origin"] == {"x": 90, "y": 190}, sheet["meta"]["origin"]
-        # The walk cell's feet are on the shared feet: its 100x100 canvas starts
-        # at (90-50, 190-80) inside its cell, and nothing is drawn left of it.
-        r = sheet["frames"][tags["walk_f"]["from"]]["frame"]
-        assert img.getpixel((r["x"] + 40, r["y"] + 110))[3] == 255
-        assert img.getpixel((r["x"] + 39, r["y"] + 110))[3] == 0
+        # The walk drawing is cut to its 100x100 canvas, which sits at (90-50, 190-80) in its cell,
+        # and the sheet holds exactly those pixels at its frame.
+        fr = sheet["frames"][tags["walk_f"]["from"]]
+        assert fr["trimmed"] and fr["spriteSourceSize"] == {"x": 40, "y": 110, "w": 100, "h": 100}, fr
+        r = fr["frame"]
+        assert (r["w"], r["h"]) == (100, 100)
+        assert img.getpixel((r["x"], r["y"]))[3] == 255 and img.getpixel((r["x"] + 99, r["y"] + 99))[3] == 255
+        # No two drawings overlap on the sheet.
+        rects = {(f["frame"]["x"], f["frame"]["y"], f["frame"]["w"], f["frame"]["h"]) for f in sheet["frames"]}
+        for a in rects:
+            for b in rects:
+                assert a == b or a[0] + a[2] <= b[0] or b[0] + b[2] <= a[0] or a[1] + a[3] <= b[1] \
+                    or b[1] + b[3] <= a[1], (a, b)
     print("composite ok")
 
 
@@ -438,5 +461,5 @@ if __name__ == "__main__":
     check_composite(rosters)
     for key in rosters:
         tags, total, art, size = build(key, rosters)
-        print(f"{key:5} {tags:3} tags ({art} drawn) {total:4} cells  {size[0]}x{size[1]}")
+        print(f"{key:5} {tags:3} tags ({art} drawn) {total:4} drawings  {size[0]}x{size[1]}")
     print(f"stages {build_stages()}")

@@ -4,9 +4,12 @@ import {Assets, Rectangle, Texture} from 'pixi.js'
 
 import {STATE_NAMES} from '../sim/wasm'
 
-/** Aseprite's JSON export, plus the move table the generator adds (D113). */
+interface Rect {x: number; y: number; w: number; h: number}
+
+/** Aseprite's JSON export, trimmed, plus the move table the generator adds (D113). */
 export interface SheetMeta {
-  frames: {frame: {x: number; y: number; w: number; h: number}}[]
+  /** `frame` is the drawing's pixels on the sheet, `spriteSourceSize` where they sit in the cell. */
+  frames: {frame: Rect; spriteSourceSize: Rect; sourceSize: {w: number; h: number}}[]
   meta: {
     size: {w: number; h: number}
     origin: {x: number; y: number}
@@ -53,10 +56,10 @@ const STATE_TAG: Record<string, string> = {
 /** Tags that cycle for as long as the state lasts. */
 const LOOPS = new Set(['idle', 'walk_f', 'walk_b'])
 
-/** Which frame of a run of `length` a fighter `stateFrame` frames in shows. */
-export function frameOf(tag: string, stateFrame: number, length: number): number {
+/** Which frame of a run a fighter `stateFrame` frames in shows: straight through, then cycling from `loopFrom`. */
+export function frameOf(stateFrame: number, length: number, loopFrom: number): number {
   const f = Math.max(stateFrame, 0)
-  return LOOPS.has(tag) ? f % length : Math.min(f, length - 1)
+  return f < length ? f : loopFrom + ((f - loopFrom) % (length - loopFrom))
 }
 
 /** The tag a fighter in this state draws from, or '' if there is none. */
@@ -89,18 +92,31 @@ export function buildSheet(meta: SheetMeta, base: Texture): Sheet {
     throw new Error(`sprites: sheet is missing ${missing.length} tag(s): ${missing.join(', ')}`)
   }
 
-  const runs = new Map<string, Texture[]>()
+  const textures = new Map<string, Texture[]>()
   for (const tag of meta.meta.frameTags) {
     const run: Texture[] = []
     for (let i = tag.from; i <= tag.to; i++) {
-      const f = meta.frames[i].frame
-      run.push(new Texture({source: base.source, frame: new Rectangle(f.x, f.y, f.w, f.h)}))
+      const {frame: f, spriteSourceSize: t, sourceSize: c} = meta.frames[i]
+      run.push(new Texture({
+        source: base.source,
+        frame: new Rectangle(f.x, f.y, f.w, f.h),
+        orig: new Rectangle(0, 0, c.w, c.h),
+        trim: new Rectangle(t.x, t.y, t.w, t.h),
+      }))
     }
-    runs.set(tag.name, run)
+    textures.set(tag.name, run)
+  }
+
+  // A one-shot tag holds its last frame, or goes on into its `<tag>_loop` run if the sheet has one (D148).
+  const runs = new Map<string, {run: Texture[]; loopFrom: number}>()
+  for (const [name, run] of textures) {
+    const tail = textures.get(`${name}_loop`) ?? []
+    const loopFrom = LOOPS.has(name) ? 0 : tail.length ? run.length : run.length - 1
+    runs.set(name, {run: [...run, ...tail], loopFrom})
   }
 
   const idle = runs.get('idle')!
-  const cell = meta.frames[0].frame
+  const cell = meta.frames[0].sourceSize
 
   return {
     anchor: {x: meta.meta.origin.x / cell.w, y: meta.meta.origin.y / cell.h},
@@ -108,8 +124,8 @@ export function buildSheet(meta: SheetMeta, base: Texture): Sheet {
       // Startup validation means every tag resolves, so the fallbacks below are for the two things
       // it cannot cover.
       const tag = tagFor(meta, state, moveIndex, thrownBy)
-      const run = runs.get(tag) ?? idle
-      return run[frameOf(runs.has(tag) ? tag : 'idle', stateFrame, run.length)]
+      const {run, loopFrom} = runs.get(tag) ?? idle
+      return run[frameOf(stateFrame, run.length, loopFrom)]
     },
     thrownTag(state, moveIndex) {
       return state === ATTACK ? (meta.meta.thrownTags[moveIndex] ?? '') : ''

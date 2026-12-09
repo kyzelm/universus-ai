@@ -32,6 +32,18 @@ function idleTag(s: SheetMeta) {
   return s.meta.frameTags.find((t) => t.name === 'idle')
 }
 
+/** Frame `i` of a trimmed sheet on `div` at `scale`: its pixels, its size, and its offset from the feet. */
+function placeFrame(div: HTMLDivElement, s: SheetMeta, i: number, scale: number, flip = false) {
+  const {frame: f, spriteSourceSize: t} = s.frames[i]
+  const {origin, size} = s.meta
+  div.style.width = `${f.w * scale}px`
+  div.style.height = `${f.h * scale}px`
+  div.style.marginLeft = `${(flip ? origin.x - t.x - t.w : t.x - origin.x) * scale}px`
+  div.style.marginTop = `${(t.y - origin.y) * scale}px`
+  div.style.backgroundSize = `${size.w * scale}px ${size.h * scale}px`
+  div.style.backgroundPosition = `${-f.x * scale}px ${-f.y * scale}px`
+}
+
 /** A fighter's idle loop, one cell per sim frame, its feet on the parent's position. */
 export function Portrait({name, flip = false}: {name: string; flip?: boolean}) {
   const el = useRef<HTMLDivElement>(null)
@@ -44,18 +56,11 @@ export function Portrait({name, flip = false}: {name: string; flip?: boolean}) {
         const idle = idleTag(s)
         if (cancelled || !idle || !el.current) return
         const div = el.current
-        const {w, h} = s.frames[idle.from].frame
-        const {x, y} = s.meta.origin
-        div.style.width = `${w}px`
-        div.style.height = `${h}px`
-        div.style.marginLeft = `${-(flip ? w - x : x)}px`
-        div.style.marginTop = `${-y}px`
         div.style.backgroundImage = `url(/sprites/${name}.png)`
         const start = performance.now()
         const tick = (now: number) => {
           const n = idle.to - idle.from + 1
-          const f = s.frames[idle.from + (Math.floor(((now - start) * 60) / 1000) % n)].frame
-          div.style.backgroundPosition = `${-f.x}px ${-f.y}px`
+          placeFrame(div, s, idle.from + (Math.floor(((now - start) * 60) / 1000) % n), 1, flip)
           raf = requestAnimationFrame(tick)
         }
         raf = requestAnimationFrame(tick)
@@ -74,7 +79,7 @@ export function Portrait({name, flip = false}: {name: string; flip?: boolean}) {
   )
 }
 
-/** A grid cell's face: the first idle frame at half size, feet at (12, 52) so the head shows. */
+/** A grid cell's face: the first idle frame at half size, feet at (12, 52) so the head shows; the cell clips it. */
 function Icon({name}: {name: string}) {
   const el = useRef<HTMLDivElement>(null)
 
@@ -84,16 +89,17 @@ function Icon({name}: {name: string}) {
         const idle = idleTag(s)
         const div = el.current
         if (!idle || !div) return
-        const f = s.frames[idle.from].frame
-        const {origin, size} = s.meta
         div.style.backgroundImage = `url(/sprites/${name}.png)`
-        div.style.backgroundSize = `${size.w / 2}px ${size.h / 2}px`
-        div.style.backgroundPosition = `${12 - (f.x + origin.x) / 2}px ${52 - (f.y + origin.y) / 2}px`
+        placeFrame(div, s, idle.from, 1 / 2)
       })
       .catch(() => {})
   }, [name])
 
-  return <div ref={el} className="icon" />
+  return (
+    <div className="icon">
+      <div ref={el} />
+    </div>
+  )
 }
 
 type SelectAction = 'left' | 'right' | 'ok' | 'back'

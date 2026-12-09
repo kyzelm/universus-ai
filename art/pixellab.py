@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """One PixelLab animation as an Aseprite-style export in art/<name>/, ready for tools/sprites.py.
 
-python3 art/pixellab.py <animate_image_pixminimax job id> <name> <tag> [--hold N] [--keep-first]
+python3 art/pixellab.py <animate_image_pixminimax job id> <name> <tag> [--hold N] [--keep-first] [--take N] [--settle] [--origin X,Y]
 
 Art tooling only (D137): not part of the engine, not ported.
 """
@@ -47,12 +47,21 @@ def feet(img):
     return (min(xs) + max(xs)) // 2, (bottom + far) // 2 + 1
 
 
-def export(frames, name, tag, hold):
+def settled(img, dx, dy):
+    """img moved by (dx, dy) in its canvas, refusing to cut any of it off."""
+    out = Image.new("RGBA", img.size)
+    out.paste(img, (dx, dy))
+    if out.getchannel("A").histogram()[0] != img.getchannel("A").histogram()[0]:
+        raise SystemExit(f"moving the frame by ({dx}, {dy}) pushes it out of its canvas")
+    return out
+
+
+def export(frames, name, tag, hold, origin):
     w, h = frames[0].size
     sheet = Image.new("RGBA", (w * len(frames), h))
     for i, f in enumerate(frames):
         sheet.paste(f, (i * w, 0))
-    ox, oy = feet(frames[0])
+    ox, oy = origin
     out = ART / name
     out.mkdir(exist_ok=True)
     sheet.save(out / f"{tag}.png")
@@ -77,14 +86,28 @@ def main():
     p.add_argument("tag", help="move id or state name (D113)")
     p.add_argument("--hold", type=int, default=8, help="game frames each drawn frame is shown")
     p.add_argument("--keep-first", action="store_true", help="keep frame 0, the input image")
+    p.add_argument("--take", type=int, help="keep only the first N frames, to cut a tail that leaves the pose")
+    p.add_argument("--origin", help="X,Y feet to use instead of the input's: for a clip that starts from another "
+                   "clip's frame, such as a crouch loop from the crouch pose")
+    p.add_argument("--settle", action="store_true",
+                   help="move every frame so the first kept one's feet sit on the base's: for a clip that "
+                        "travels in its canvas (jump), as the sim already moves the fighter")
     a = p.parse_args()
 
     frames = frames_of(a.job)
+    # Every clip starts from the same base, so the base's feet register them all on one point.
+    base = frames[0]
     if not a.keep_first:
         frames = frames[1:]
+    frames = frames[:a.take]
     # PixelLab's west view is the better pose; the game wants right-facing art and mirrors it.
     frames = [f.transpose(Image.FLIP_LEFT_RIGHT) for f in frames]
-    path, origin = export(frames, a.name, a.tag, a.hold)
+    origin = (tuple(map(int, a.origin.split(","))) if a.origin
+              else feet(base.transpose(Image.FLIP_LEFT_RIGHT)))
+    if a.settle:
+        own = feet(frames[0])
+        frames = [settled(f, origin[0] - own[0], origin[1] - own[1]) for f in frames]
+    path, origin = export(frames, a.name, a.tag, a.hold, origin)
     print(f"{path.relative_to(ART.parent)}: {len(frames)} frames, {frames[0].size[0]}x{frames[0].size[1]}, "
           f"origin {origin}, {a.hold} game frames each")
 

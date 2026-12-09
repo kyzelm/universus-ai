@@ -883,7 +883,7 @@ T([['Narzędzie', 'Co robi', 'Dlaczego'],
    ['tools/determinism.sh', 'Buduje WASM, puszcza każdy log z testdata/ natywnie i w WASM (Node), porównuje checksumy klatka po klatce, przy rozjeździe pokazuje różnicę stanu.', 'Bramka determinizmu, najważniejszy test projektu.'],
    ['tools/wasm-replay.mjs, wasm-load.mjs', 'Uruchamiają WASM pod Node i wypisują checksumy w formacie replay run.', 'Druga strona porównania.'],
    ['tools/bench.mjs', 'Mierzy przejście granicy, krok i klatkę z rollbackiem 8 w WASM (partie po 500/100, rozgrzewka JIT, percentyle).', 'Regresja wydajności: progi M0 0,5 ms i 4 ms.'],
-   ['tools/sprites.py', 'Zastępcze arkusze sprite\'ów, tabela indeks ruchu → tag i tło sceny; nakłada rysunki z art/ tag po tagu.', 'Arkusz zawsze pasuje do rostera.'],
+   ['tools/sprites.py', 'Zastępcze arkusze sprite\'ów, tabela indeks ruchu → tag i tło sceny; nakłada rysunki z art/ tag po tagu; przycina każdy rysunek do jego pikseli i pakuje je w rzędy (D149).', 'Arkusz zawsze pasuje do rostera.'],
    ['tools/sounds.py', 'Syntezuje dźwięki i pętle muzyczne; nagranie z art/sounds/ wygrywa (numpy, lame, espeak-ng).', 'Dźwięk nie blokuje pracy.'],
    ['tools/dev.sh', 'Dzieli kartę kitty: Postgres z compose, pnpm dev, go run ./server, lazydocker.', 'Jedno polecenie na pętlę deweloperską.'],
    ], [34, 90, 46])
@@ -1225,7 +1225,7 @@ T([['Kontrakt', 'Gdzie jest zdefiniowany', 'Kto go czyta', 'Co się psuje po zmi
    ['Pakiet: [uint8 typ][uint32 startFrame][uint8 count][uint16 × count], typy 1 wejścia, 2 checksum, 3 ping, 4 kontrola', 'net/packet.ts', 'netplay.ts po obu stronach', 'gra online'],
    ['Eksporty WASM na globalThis.sim: advance, reset, aiPress, rewind, eventsAt, numCharacters, stageHalfWidth, cameraHalfWidth, limits, characterName, dataVersion, dump, frame, checksum, snapshotPtr, snapshotLen, noop, quit', 'sim/wasm/main.go', 'sim/wasm.ts, tools/wasm-*.mjs, bench.mjs', 'klient i bramka determinizmu'],
    ['Kadencja checksumów: co 30 klatek, mniej niż 32 klatki historii wejść', 'net/netplay.ts', 'server/verify.go, test kadencji', 'weryfikacja i wykrywanie desynców'],
-   ['Tag sprite\'a = id ruchu albo nazwa stanu (D113); tabela indeks ruchu → tag w arkuszu', 'tools/sprites.py (kopiowany)', 'game/sprites.ts', 'zła animacja, bez błędu'],
+   ['Tag sprite\'a = id ruchu albo nazwa stanu (D113); tabela indeks ruchu → tag w arkuszu; po jednorazowym tagu gra w pętli &lt;tag&gt;_loop, jeśli arkusz go ma (D148)', 'tools/sprites.py (kopiowany)', 'game/sprites.ts', 'zła animacja, bez błędu'],
    ['HTTP: POST /api/auth/register, POST /api/auth/login, GET /api/profile, POST i GET /api/match/{id}/result, GET /api/replay/{id}; WebSocket /ws i /ws/queue', 'server/auth.go, server/main.go', 'net/*.ts, vite.config.ts (proxy)', 'konta, kolejka, wyniki'],
    ['Serwer: flagi -addr (:8080) i -static; zmienne DATABASE_URL, UNIVERSUS_JWT_SECRET, TEST_DATABASE_URL', 'server/main.go, testy', 'Dockerfile, compose.yaml, CI', 'uruchomienie i CI'],
    ['localStorage: universus.options, universus.session', 'options.ts, net/account.ts', 'przeglądarka gracza', 'utrata ustawień i sesji (niegroźne)'],
@@ -1657,7 +1657,7 @@ B('Rysuj zawsze postać patrzącą w prawo. Widok odbija sprite według facing z
   'wersji patrzącej w lewo nie ma i nie trzeba jej rysować. Asymetryczne detale (opaska na jednym oku, broń w jednej ręce) odbijają się '
   'razem z postacią, jak w większości bijatyk 2D.',
   'Płótno daje 77 px za stopami, 153 px przed nimi i 182 px nad nimi. Gdy cios się nie mieści, powiększ płótno tego pliku. Arkusz '
-  'używa jednej komórki dla największego płótna, a generator odrzuca arkusz większy niż 4096 px.',
+  'jest przycięty (D149): każdy rysunek zajmuje tylko swoje piksele, więc duże płótno nic nie kosztuje; generator odrzuca arkusz większy niż 4096 px.',
   'Wszystko większe od ciała (błysk supera, smuga, kurz) to osobny efekt, nie klatka arkusza. Pociski rysuje gra; ruch pocisku to '
   'tylko poza rzutu.')
 H3('Czas klatek')
