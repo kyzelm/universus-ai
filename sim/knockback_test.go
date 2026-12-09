@@ -54,6 +54,26 @@ func TestAHitPushesTheDefenderAway(t *testing.T) {
 	}
 }
 
+// A hit turns the defender to face the attacker, even one that cannot turn itself (D158).
+func TestAHitTurnsTheDefenderToTheAttacker(t *testing.T) {
+	s := facing(40)
+	// Stunned with its back to player 0, as after a cross-up.
+	p := &s.Players[1]
+	p.State, p.Stun, p.Facing = StateHitstun, 60, 1
+	for range 60 {
+		s.Advance([2]uint16{InLP, 0})
+		if s.Players[0].HasHit != 0 {
+			break
+		}
+	}
+	if s.Players[0].HasHit == 0 {
+		t.Fatal("the jab never connected")
+	}
+	if got := s.Players[1].Facing; got != -1 {
+		t.Errorf("the defender faces %d after the hit, want -1, toward the attacker", got)
+	}
+}
+
 // The corner rule, and the reason pushback is worth having at all.
 func TestTheCornerPushesTheAttackerBack(t *testing.T) {
 	s := facing(40)

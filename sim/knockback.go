@@ -26,14 +26,17 @@ func (m *Move) JuggleLimitOf() int32 {
 	return balance.JuggleLimit
 }
 
-// applyKnockback pushes the defender away from the attacker.
+// applyKnockback pushes the defender away from the attacker and turns it to face them: a reaction
+// faces whatever caused it, even for a defender in the air or in stun, who cannot turn itself (D158).
 // ponytail: the attacker is not pushed back except by the corner rule.
 func (s *GameState) applyKnockback(attacker, defender int, mv *Move, blocked bool) {
 	ap, dp := &s.Players[attacker], &s.Players[defender]
 
 	vx, vy := mv.Knockback(blocked)
+	dp.Facing = -1
 	if dp.X < ap.X || (dp.X == ap.X && ap.Facing < 0) {
 		vx = -vx
+		dp.Facing = 1
 	}
 	dp.VX, dp.VY = vx, vy
 }
