@@ -62,6 +62,15 @@
     "h": 160
    },
    "duration": 50
+  },
+  {
+   "frame": {
+    "x": 1792,
+    "y": 0,
+    "w": 256,
+    "h": 160
+   },
+   "duration": 50
   }
  ],
  "meta": {
@@ -70,7 +79,7 @@
    {
     "name": "LPLK",
     "from": 0,
-    "to": 6,
+    "to": 7,
     "direction": "forward"
    }
   ],

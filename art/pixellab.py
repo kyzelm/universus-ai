@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """One PixelLab animation as an Aseprite-style export in art/<name>/, ready for tools/sprites.py.
 
-python3 art/pixellab.py <animate_image_pixminimax job id> <name> <tag> [--hold N] [--keep-first] [--frames A:B|i,j,k] [--settle] [--clean] [--center] [--reverse] [--origin X,Y]
+python3 art/pixellab.py <animate_image_pixminimax job id> <name> <tag> [--hold N] [--keep-first] [--frames A:B|i,j,k] [--settle] [--shift N] [--clean] [--center] [--reverse] [--origin X,Y]
 
 Art tooling only (D137): not part of the engine, not ported.
 """
@@ -123,6 +123,9 @@ def main():
                         "travels away from the fighter's position (a fall onto the back)")
     p.add_argument("--clean", action="store_true",
                    help="keep only each frame's largest blob, dropping effects drawn apart from the body")
+    p.add_argument("--shift", type=int, default=0,
+                   help="move every frame this many pixels forward, after --center: a throw's victim drawn "
+                        "nearer the thrower than its own position (D156)")
     p.add_argument("--settle", action="store_true",
                    help="move every frame so the first kept one's feet sit on the base's: for a clip that "
                         "travels in its canvas (jump), as the sim already moves the fighter")
@@ -153,6 +156,8 @@ def main():
     if a.center:
         mid = sum(base.transpose(Image.FLIP_LEFT_RIGHT).getbbox()[0::2]) // 2
         frames = [settled(f, mid - sum(f.getbbox()[0::2]) // 2, 0) for f in frames]
+    # Moving the feet back is moving every frame forward, and it cannot run out of canvas.
+    origin = (origin[0] - a.shift, origin[1])
     path, origin = export(frames, a.name, a.tag, a.hold, origin)
     print(f"{path.relative_to(ART.parent)}: {len(frames)} frames, {frames[0].size[0]}x{frames[0].size[1]}, "
           f"origin {origin}, {a.hold} game frames each")
