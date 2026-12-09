@@ -7,7 +7,7 @@
     "w": 256,
     "h": 160
    },
-   "duration": 67
+   "duration": 33
   },
   {
    "frame": {
@@ -16,7 +16,7 @@
     "w": 256,
     "h": 160
    },
-   "duration": 67
+   "duration": 33
   },
   {
    "frame": {
@@ -25,7 +25,7 @@
     "w": 256,
     "h": 160
    },
-   "duration": 67
+   "duration": 33
   },
   {
    "frame": {
@@ -34,7 +34,7 @@
     "w": 256,
     "h": 160
    },
-   "duration": 67
+   "duration": 33
   },
   {
    "frame": {
@@ -43,7 +43,52 @@
     "w": 256,
     "h": 160
    },
-   "duration": 67
+   "duration": 33
+  },
+  {
+   "frame": {
+    "x": 1280,
+    "y": 0,
+    "w": 256,
+    "h": 160
+   },
+   "duration": 33
+  },
+  {
+   "frame": {
+    "x": 1536,
+    "y": 0,
+    "w": 256,
+    "h": 160
+   },
+   "duration": 33
+  },
+  {
+   "frame": {
+    "x": 1792,
+    "y": 0,
+    "w": 256,
+    "h": 160
+   },
+   "duration": 33
+  },
+  {
+   "frame": {
+    "x": 2048,
+    "y": 0,
+    "w": 256,
+    "h": 160
+   },
+   "duration": 33
+  },
+  {
+   "frame": {
+    "x": 2304,
+    "y": 0,
+    "w": 256,
+    "h": 160
+   },
+   "duration": 33
   }
  ],
  "meta": {
@@ -52,7 +97,7 @@
    {
     "name": "thrown_kai_LPLK",
     "from": 0,
-    "to": 4,
+    "to": 9,
     "direction": "forward"
    }
   ],

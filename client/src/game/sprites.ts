@@ -131,6 +131,8 @@ export function buildSheet(meta: SheetMeta, base: Texture): Sheet {
       let tag = tagFor(meta, state, moveIndex, thrownBy)
       // A hit in the air has its own reaction, if the sheet has one (D153).
       if (tag === 'hitstun' && airborne && runs.has('hitstun_air')) tag = 'hitstun_air'
+      // A knockdown after a throw starts on the floor, because the throw drew the fall (D155).
+      if (tag === 'knockdown' && from === THROWN && runs.has('knockdown_floor')) tag = 'knockdown_floor'
       // Idle opens with the `<tag>_end` run of the state it came from, if the sheet has one (D151).
       const end = tag === 'idle' ? runs.get(`${STATE_TAG[STATE_NAMES[from]]}_end`) : undefined
       if (end && stateFrame < end.run.length) return end.run[Math.max(stateFrame, 0)]

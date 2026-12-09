@@ -1226,7 +1226,7 @@ T([['Kontrakt', 'Gdzie jest zdefiniowany', 'Kto go czyta', 'Co się psuje po zmi
    ['Pakiet: [uint8 typ][uint32 startFrame][uint8 count][uint16 × count], typy 1 wejścia, 2 checksum, 3 ping, 4 kontrola', 'net/packet.ts', 'netplay.ts po obu stronach', 'gra online'],
    ['Eksporty WASM na globalThis.sim: advance, reset, aiPress, rewind, eventsAt, numCharacters, stageHalfWidth, cameraHalfWidth, limits, characterName, dataVersion, dump, frame, checksum, snapshotPtr, snapshotLen, noop, quit', 'sim/wasm/main.go', 'sim/wasm.ts, tools/wasm-*.mjs, bench.mjs', 'klient i bramka determinizmu'],
    ['Kadencja checksumów: co 30 klatek, mniej niż 32 klatki historii wejść', 'net/netplay.ts', 'server/verify.go, test kadencji', 'weryfikacja i wykrywanie desynców'],
-   ['Tag sprite\'a = id ruchu albo nazwa stanu (D113); tabela indeks ruchu → tag w arkuszu; po jednorazowym tagu gra w pętli &lt;tag&gt;_loop, jeśli arkusz go ma (D148); idle zaczyna się od &lt;tag&gt;_end poprzedniego stanu (D151); trafiony w powietrzu gra hitstun_air (D153)', 'tools/sprites.py (kopiowany)', 'game/sprites.ts', 'zła animacja, bez błędu'],
+   ['Tag sprite\'a = id ruchu albo nazwa stanu (D113); tabela indeks ruchu → tag w arkuszu; po jednorazowym tagu gra w pętli &lt;tag&gt;_loop, jeśli arkusz go ma (D148); idle zaczyna się od &lt;tag&gt;_end poprzedniego stanu (D151); trafiony w powietrzu gra hitstun_air (D153); knockdown po rzucie gra knockdown_floor (D155)', 'tools/sprites.py (kopiowany)', 'game/sprites.ts', 'zła animacja, bez błędu'],
    ['HTTP: POST /api/auth/register, POST /api/auth/login, GET /api/profile, POST i GET /api/match/{id}/result, GET /api/replay/{id}; WebSocket /ws i /ws/queue', 'server/auth.go, server/main.go', 'net/*.ts, vite.config.ts (proxy)', 'konta, kolejka, wyniki'],
    ['Serwer: flagi -addr (:8080) i -static; zmienne DATABASE_URL, UNIVERSUS_JWT_SECRET, TEST_DATABASE_URL', 'server/main.go, testy', 'Dockerfile, compose.yaml, CI', 'uruchomienie i CI'],
    ['localStorage: universus.options, universus.session', 'options.ts, net/account.ts', 'przeglądarka gracza', 'utrata ustawień i sesji (niegroźne)'],
@@ -1836,7 +1836,8 @@ DEC = [('D6', 'Symulacja w Go, kompilowana do WASM dla przeglądarki.'), ('D15',
        ('D151', 'Wstawanie z kucania: idle zaczyna się od &lt;stan&gt;_end stanu, z którego postać wyszła; widok pamięta tylko poprzedni stan.'),
        ('D152', 'Tech odsuwa obu graczy płynnie: prędkość wygasa jak odrzut, ok. 24 jednostki w ok. 10 klatek, zamiast skoku w jednej klatce.'),
        ('D153', 'Trafiony w powietrzu ma własną animację hitstun_air; widok wybiera ją, gdy postać w hitstunie jest nad podłogą.'),
-       ('D154', 'Okno techu 5 → 10 klatek, liczone wstecz od klatki, w której rzut trafia.')]
+       ('D154', 'Okno techu 5 → 10 klatek, liczone wstecz od klatki, w której rzut trafia.'),
+       ('D155', 'Knockdown po rzucie zaczyna się od leżenia (knockdown_floor): upadek rysuje animacja rzucanego.')]
 T([['Nr', 'Decyzja']] + [list(x) for x in DEC], [14, 156])
 P('Pełne uzasadnienia: vault, 00 Meta/Decision Log.md.')
 

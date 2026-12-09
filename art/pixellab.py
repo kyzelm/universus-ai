@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """One PixelLab animation as an Aseprite-style export in art/<name>/, ready for tools/sprites.py.
 
-python3 art/pixellab.py <animate_image_pixminimax job id> <name> <tag> [--hold N] [--keep-first] [--frames A:B|i,j,k] [--settle] [--center] [--reverse] [--origin X,Y]
+python3 art/pixellab.py <animate_image_pixminimax job id> <name> <tag> [--hold N] [--keep-first] [--frames A:B|i,j,k] [--settle] [--clean] [--center] [--reverse] [--origin X,Y]
 
 Art tooling only (D137): not part of the engine, not ported.
 """
@@ -45,6 +45,32 @@ def feet(img):
     far = lows[len(lows) // 2]
     xs = [x for y in range(far - 3, bottom + 1) for x in range(w) if a.getpixel((x, y))]
     return (min(xs) + max(xs)) // 2, (bottom + far) // 2 + 1
+
+
+def cleaned(img):
+    """img with only its largest 8-connected blob: drops a drawn streak, flash or stray hand floating beside the body."""
+    w, h = img.size
+    a = img.getchannel("A").load()
+    seen, best = set(), []
+    for start in ((x, y) for y in range(h) for x in range(w)):
+        if start in seen or not a[start]:
+            continue
+        blob, todo = [], [start]
+        seen.add(start)
+        while todo:
+            x, y = todo.pop()
+            blob.append((x, y))
+            for nx in (x - 1, x, x + 1):
+                for ny in (y - 1, y, y + 1):
+                    if 0 <= nx < w and 0 <= ny < h and (nx, ny) not in seen and a[nx, ny]:
+                        seen.add((nx, ny))
+                        todo.append((nx, ny))
+        best = max(best, blob, key=len)
+    out = Image.new("RGBA", img.size)
+    px, src = out.load(), img.load()
+    for p in best:
+        px[p] = src[p]
+    return out
 
 
 def settled(img, dx, dy):
@@ -95,6 +121,8 @@ def main():
     p.add_argument("--center", action="store_true",
                    help="move every frame sideways so its middle sits over the base's: for a clip whose body "
                         "travels away from the fighter's position (a fall onto the back)")
+    p.add_argument("--clean", action="store_true",
+                   help="keep only each frame's largest blob, dropping effects drawn apart from the body")
     p.add_argument("--settle", action="store_true",
                    help="move every frame so the first kept one's feet sit on the base's: for a clip that "
                         "travels in its canvas (jump), as the sim already moves the fighter")
@@ -111,6 +139,8 @@ def main():
         frames = [frames[int(n)] for n in a.frames.split(",")]
     if a.reverse:
         frames.reverse()
+    if a.clean:
+        frames = [cleaned(f) for f in frames]
     # PixelLab's west view is the better pose; the game wants right-facing art and mirrors it.
     frames = [f.transpose(Image.FLIP_LEFT_RIGHT) for f in frames]
     if not frames:

@@ -39,7 +39,7 @@ HOLD = {"idle": 8, "walk": 5}
 
 # The thirteen state tags, `crouch_loop`, which the view plays once `crouch` has (D148), and
 # `crouch_end`, which opens idle after a crouch (D151), and `hitstun_air` for a hit above the
-# floor (D153);
+# floor (D153), and `knockdown_floor`, a knockdown after a throw, which starts lying down (D155);
 # `thrown` is the throw tech and any throw without its own victim tag.
 STATE_TAGS = [
     ("idle", "idle"), ("walk_f", "walk"), ("walk_b", "walk"),
@@ -47,7 +47,7 @@ STATE_TAGS = [
     ("dash", "dash"), ("dash_b", "dash"),
     ("prejump", "crouch"), ("jump", "jump"), ("landing", "crouch"),
     ("hitstun", "stun"), ("hitstun_air", "stun"), ("blockstun", "block"),
-    ("thrown", "thrown"), ("knockdown", "down"),
+    ("thrown", "thrown"), ("knockdown", "down"), ("knockdown_floor", "down"),
 ]
 
 # Silhouette metrics, in sim units at 1 px each, measured up from the feet.

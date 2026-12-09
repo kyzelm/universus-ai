@@ -179,7 +179,7 @@
     {
       "filename": "torv 1.aseprite",
       "frame": {
-        "x": 497,
+        "x": 568,
         "y": 124,
         "w": 70,
         "h": 122
@@ -201,7 +201,7 @@
     {
       "filename": "torv 1.aseprite",
       "frame": {
-        "x": 497,
+        "x": 568,
         "y": 124,
         "w": 70,
         "h": 122
@@ -223,7 +223,7 @@
     {
       "filename": "torv 1.aseprite",
       "frame": {
-        "x": 497,
+        "x": 568,
         "y": 124,
         "w": 70,
         "h": 122
@@ -245,7 +245,7 @@
     {
       "filename": "torv 1.aseprite",
       "frame": {
-        "x": 497,
+        "x": 568,
         "y": 124,
         "w": 70,
         "h": 122
@@ -267,7 +267,7 @@
     {
       "filename": "torv 1.aseprite",
       "frame": {
-        "x": 497,
+        "x": 568,
         "y": 124,
         "w": 70,
         "h": 122
@@ -289,7 +289,7 @@
     {
       "filename": "torv 1.aseprite",
       "frame": {
-        "x": 497,
+        "x": 568,
         "y": 124,
         "w": 70,
         "h": 122
@@ -311,7 +311,7 @@
     {
       "filename": "torv 1.aseprite",
       "frame": {
-        "x": 497,
+        "x": 568,
         "y": 124,
         "w": 70,
         "h": 122
@@ -333,28 +333,6 @@
     {
       "filename": "torv 1.aseprite",
       "frame": {
-        "x": 497,
-        "y": 124,
-        "w": 70,
-        "h": 122
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 42,
-        "y": 59,
-        "w": 70,
-        "h": 122
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "torv 2.aseprite",
-      "frame": {
         "x": 568,
         "y": 124,
         "w": 70,
@@ -377,7 +355,7 @@
     {
       "filename": "torv 2.aseprite",
       "frame": {
-        "x": 568,
+        "x": 639,
         "y": 124,
         "w": 70,
         "h": 122
@@ -399,7 +377,7 @@
     {
       "filename": "torv 2.aseprite",
       "frame": {
-        "x": 568,
+        "x": 639,
         "y": 124,
         "w": 70,
         "h": 122
@@ -421,7 +399,7 @@
     {
       "filename": "torv 2.aseprite",
       "frame": {
-        "x": 568,
+        "x": 639,
         "y": 124,
         "w": 70,
         "h": 122
@@ -443,7 +421,7 @@
     {
       "filename": "torv 2.aseprite",
       "frame": {
-        "x": 568,
+        "x": 639,
         "y": 124,
         "w": 70,
         "h": 122
@@ -465,7 +443,7 @@
     {
       "filename": "torv 2.aseprite",
       "frame": {
-        "x": 568,
+        "x": 639,
         "y": 124,
         "w": 70,
         "h": 122
@@ -487,7 +465,7 @@
     {
       "filename": "torv 2.aseprite",
       "frame": {
-        "x": 568,
+        "x": 639,
         "y": 124,
         "w": 70,
         "h": 122
@@ -509,7 +487,29 @@
     {
       "filename": "torv 2.aseprite",
       "frame": {
-        "x": 568,
+        "x": 639,
+        "y": 124,
+        "w": 70,
+        "h": 122
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 42,
+        "y": 59,
+        "w": 70,
+        "h": 122
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "torv 2.aseprite",
+      "frame": {
+        "x": 639,
         "y": 124,
         "w": 70,
         "h": 122
@@ -707,7 +707,7 @@
     {
       "filename": "torv 4.aseprite",
       "frame": {
-        "x": 639,
+        "x": 710,
         "y": 124,
         "w": 70,
         "h": 122
@@ -729,7 +729,7 @@
     {
       "filename": "torv 4.aseprite",
       "frame": {
-        "x": 639,
+        "x": 710,
         "y": 124,
         "w": 70,
         "h": 122
@@ -751,7 +751,7 @@
     {
       "filename": "torv 4.aseprite",
       "frame": {
-        "x": 639,
+        "x": 710,
         "y": 124,
         "w": 70,
         "h": 122
@@ -773,7 +773,7 @@
     {
       "filename": "torv 4.aseprite",
       "frame": {
-        "x": 639,
+        "x": 710,
         "y": 124,
         "w": 70,
         "h": 122
@@ -795,7 +795,7 @@
     {
       "filename": "torv 4.aseprite",
       "frame": {
-        "x": 639,
+        "x": 710,
         "y": 124,
         "w": 70,
         "h": 122
@@ -817,7 +817,7 @@
     {
       "filename": "torv 4.aseprite",
       "frame": {
-        "x": 639,
+        "x": 710,
         "y": 124,
         "w": 70,
         "h": 122
@@ -839,7 +839,7 @@
     {
       "filename": "torv 4.aseprite",
       "frame": {
-        "x": 639,
+        "x": 710,
         "y": 124,
         "w": 70,
         "h": 122
@@ -861,28 +861,6 @@
     {
       "filename": "torv 4.aseprite",
       "frame": {
-        "x": 639,
-        "y": 124,
-        "w": 70,
-        "h": 122
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 42,
-        "y": 62,
-        "w": 70,
-        "h": 122
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "torv 5.aseprite",
-      "frame": {
         "x": 710,
         "y": 124,
         "w": 70,
@@ -905,7 +883,7 @@
     {
       "filename": "torv 5.aseprite",
       "frame": {
-        "x": 710,
+        "x": 781,
         "y": 124,
         "w": 70,
         "h": 122
@@ -927,7 +905,7 @@
     {
       "filename": "torv 5.aseprite",
       "frame": {
-        "x": 710,
+        "x": 781,
         "y": 124,
         "w": 70,
         "h": 122
@@ -949,7 +927,7 @@
     {
       "filename": "torv 5.aseprite",
       "frame": {
-        "x": 710,
+        "x": 781,
         "y": 124,
         "w": 70,
         "h": 122
@@ -971,7 +949,7 @@
     {
       "filename": "torv 5.aseprite",
       "frame": {
-        "x": 710,
+        "x": 781,
         "y": 124,
         "w": 70,
         "h": 122
@@ -993,7 +971,7 @@
     {
       "filename": "torv 5.aseprite",
       "frame": {
-        "x": 710,
+        "x": 781,
         "y": 124,
         "w": 70,
         "h": 122
@@ -1015,7 +993,7 @@
     {
       "filename": "torv 5.aseprite",
       "frame": {
-        "x": 710,
+        "x": 781,
         "y": 124,
         "w": 70,
         "h": 122
@@ -1037,7 +1015,29 @@
     {
       "filename": "torv 5.aseprite",
       "frame": {
-        "x": 710,
+        "x": 781,
+        "y": 124,
+        "w": 70,
+        "h": 122
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 42,
+        "y": 62,
+        "w": 70,
+        "h": 122
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "torv 5.aseprite",
+      "frame": {
+        "x": 781,
         "y": 124,
         "w": 70,
         "h": 122
@@ -1169,7 +1169,7 @@
     {
       "filename": "torv 7.aseprite",
       "frame": {
-        "x": 781,
+        "x": 852,
         "y": 124,
         "w": 70,
         "h": 122
@@ -1191,7 +1191,7 @@
     {
       "filename": "torv 7.aseprite",
       "frame": {
-        "x": 781,
+        "x": 852,
         "y": 124,
         "w": 70,
         "h": 122
@@ -1213,7 +1213,7 @@
     {
       "filename": "torv 7.aseprite",
       "frame": {
-        "x": 781,
+        "x": 852,
         "y": 124,
         "w": 70,
         "h": 122
@@ -1235,7 +1235,7 @@
     {
       "filename": "torv 7.aseprite",
       "frame": {
-        "x": 781,
+        "x": 852,
         "y": 124,
         "w": 70,
         "h": 122
@@ -1257,7 +1257,7 @@
     {
       "filename": "torv 7.aseprite",
       "frame": {
-        "x": 781,
+        "x": 852,
         "y": 124,
         "w": 70,
         "h": 122
@@ -1389,7 +1389,7 @@
     {
       "filename": "torv 9.aseprite",
       "frame": {
-        "x": 852,
+        "x": 923,
         "y": 124,
         "w": 70,
         "h": 122
@@ -1411,7 +1411,7 @@
     {
       "filename": "torv 9.aseprite",
       "frame": {
-        "x": 852,
+        "x": 923,
         "y": 124,
         "w": 70,
         "h": 122
@@ -1433,7 +1433,7 @@
     {
       "filename": "torv 9.aseprite",
       "frame": {
-        "x": 852,
+        "x": 923,
         "y": 124,
         "w": 70,
         "h": 122
@@ -1455,7 +1455,7 @@
     {
       "filename": "torv 9.aseprite",
       "frame": {
-        "x": 852,
+        "x": 923,
         "y": 124,
         "w": 70,
         "h": 122
@@ -1477,7 +1477,7 @@
     {
       "filename": "torv 9.aseprite",
       "frame": {
-        "x": 852,
+        "x": 923,
         "y": 124,
         "w": 70,
         "h": 122
@@ -1609,7 +1609,7 @@
     {
       "filename": "torv 11.aseprite",
       "frame": {
-        "x": 923,
+        "x": 994,
         "y": 124,
         "w": 70,
         "h": 122
@@ -1631,7 +1631,7 @@
     {
       "filename": "torv 11.aseprite",
       "frame": {
-        "x": 923,
+        "x": 994,
         "y": 124,
         "w": 70,
         "h": 122
@@ -1653,7 +1653,7 @@
     {
       "filename": "torv 11.aseprite",
       "frame": {
-        "x": 923,
+        "x": 994,
         "y": 124,
         "w": 70,
         "h": 122
@@ -1675,7 +1675,7 @@
     {
       "filename": "torv 11.aseprite",
       "frame": {
-        "x": 923,
+        "x": 994,
         "y": 124,
         "w": 70,
         "h": 122
@@ -1697,7 +1697,7 @@
     {
       "filename": "torv 11.aseprite",
       "frame": {
-        "x": 923,
+        "x": 994,
         "y": 124,
         "w": 70,
         "h": 122
@@ -1829,7 +1829,7 @@
     {
       "filename": "torv 13.aseprite",
       "frame": {
-        "x": 994,
+        "x": 1065,
         "y": 124,
         "w": 70,
         "h": 122
@@ -1851,7 +1851,7 @@
     {
       "filename": "torv 13.aseprite",
       "frame": {
-        "x": 994,
+        "x": 1065,
         "y": 124,
         "w": 70,
         "h": 122
@@ -1873,7 +1873,7 @@
     {
       "filename": "torv 13.aseprite",
       "frame": {
-        "x": 994,
+        "x": 1065,
         "y": 124,
         "w": 70,
         "h": 122
@@ -1895,7 +1895,7 @@
     {
       "filename": "torv 13.aseprite",
       "frame": {
-        "x": 994,
+        "x": 1065,
         "y": 124,
         "w": 70,
         "h": 122
@@ -1917,7 +1917,7 @@
     {
       "filename": "torv 13.aseprite",
       "frame": {
-        "x": 994,
+        "x": 1065,
         "y": 124,
         "w": 70,
         "h": 122
@@ -2049,7 +2049,7 @@
     {
       "filename": "torv 15.aseprite",
       "frame": {
-        "x": 1065,
+        "x": 1136,
         "y": 124,
         "w": 70,
         "h": 122
@@ -2071,7 +2071,7 @@
     {
       "filename": "torv 15.aseprite",
       "frame": {
-        "x": 1065,
+        "x": 1136,
         "y": 124,
         "w": 70,
         "h": 122
@@ -2093,7 +2093,7 @@
     {
       "filename": "torv 15.aseprite",
       "frame": {
-        "x": 1065,
+        "x": 1136,
         "y": 124,
         "w": 70,
         "h": 122
@@ -2115,7 +2115,7 @@
     {
       "filename": "torv 15.aseprite",
       "frame": {
-        "x": 1065,
+        "x": 1136,
         "y": 124,
         "w": 70,
         "h": 122
@@ -2137,7 +2137,7 @@
     {
       "filename": "torv 15.aseprite",
       "frame": {
-        "x": 1065,
+        "x": 1136,
         "y": 124,
         "w": 70,
         "h": 122
@@ -2269,7 +2269,7 @@
     {
       "filename": "torv 17.aseprite",
       "frame": {
-        "x": 1136,
+        "x": 1207,
         "y": 124,
         "w": 70,
         "h": 122
@@ -2291,7 +2291,7 @@
     {
       "filename": "torv 17.aseprite",
       "frame": {
-        "x": 1136,
+        "x": 1207,
         "y": 124,
         "w": 70,
         "h": 122
@@ -2313,7 +2313,7 @@
     {
       "filename": "torv 17.aseprite",
       "frame": {
-        "x": 1136,
+        "x": 1207,
         "y": 124,
         "w": 70,
         "h": 122
@@ -2335,7 +2335,7 @@
     {
       "filename": "torv 17.aseprite",
       "frame": {
-        "x": 1136,
+        "x": 1207,
         "y": 124,
         "w": 70,
         "h": 122
@@ -2357,7 +2357,7 @@
     {
       "filename": "torv 17.aseprite",
       "frame": {
-        "x": 1136,
+        "x": 1207,
         "y": 124,
         "w": 70,
         "h": 122
@@ -2401,7 +2401,7 @@
     {
       "filename": "torv 19.aseprite",
       "frame": {
-        "x": 708,
+        "x": 779,
         "y": 606,
         "w": 70,
         "h": 98
@@ -2423,7 +2423,7 @@
     {
       "filename": "torv 20.aseprite",
       "frame": {
-        "x": 1083,
+        "x": 1244,
         "y": 606,
         "w": 70,
         "h": 86
@@ -2445,7 +2445,7 @@
     {
       "filename": "torv 21.aseprite",
       "frame": {
-        "x": 1154,
+        "x": 1315,
         "y": 606,
         "w": 70,
         "h": 86
@@ -2467,7 +2467,7 @@
     {
       "filename": "torv 22.aseprite",
       "frame": {
-        "x": 1225,
+        "x": 1386,
         "y": 606,
         "w": 70,
         "h": 86
@@ -2489,7 +2489,7 @@
     {
       "filename": "torv 23.aseprite",
       "frame": {
-        "x": 1296,
+        "x": 1457,
         "y": 606,
         "w": 70,
         "h": 86
@@ -2511,7 +2511,7 @@
     {
       "filename": "torv 24.aseprite",
       "frame": {
-        "x": 1068,
+        "x": 1168,
         "y": 488,
         "w": 71,
         "h": 115
@@ -2533,7 +2533,7 @@
     {
       "filename": "torv 25.aseprite",
       "frame": {
-        "x": 1140,
+        "x": 1240,
         "y": 488,
         "w": 71,
         "h": 115
@@ -2555,7 +2555,7 @@
     {
       "filename": "torv 26.aseprite",
       "frame": {
-        "x": 1212,
+        "x": 1312,
         "y": 488,
         "w": 72,
         "h": 115
@@ -2577,7 +2577,7 @@
     {
       "filename": "torv 27.aseprite",
       "frame": {
-        "x": 1285,
+        "x": 1385,
         "y": 488,
         "w": 72,
         "h": 115
@@ -2599,7 +2599,7 @@
     {
       "filename": "torv 28.aseprite",
       "frame": {
-        "x": 1358,
+        "x": 1458,
         "y": 488,
         "w": 72,
         "h": 115
@@ -2621,7 +2621,7 @@
     {
       "filename": "torv 29.aseprite",
       "frame": {
-        "x": 1431,
+        "x": 1531,
         "y": 488,
         "w": 71,
         "h": 115
@@ -2643,7 +2643,7 @@
     {
       "filename": "torv 30.aseprite",
       "frame": {
-        "x": 1503,
+        "x": 1603,
         "y": 488,
         "w": 71,
         "h": 115
@@ -2665,7 +2665,7 @@
     {
       "filename": "torv 31.aseprite",
       "frame": {
-        "x": 1575,
+        "x": 1675,
         "y": 488,
         "w": 72,
         "h": 115
@@ -2687,7 +2687,7 @@
     {
       "filename": "torv 32.aseprite",
       "frame": {
-        "x": 1648,
+        "x": 1748,
         "y": 488,
         "w": 72,
         "h": 115
@@ -2709,7 +2709,7 @@
     {
       "filename": "torv 33.aseprite",
       "frame": {
-        "x": 1721,
+        "x": 1821,
         "y": 488,
         "w": 72,
         "h": 115
@@ -2753,7 +2753,7 @@
     {
       "filename": "torv 35.aseprite",
       "frame": {
-        "x": 779,
+        "x": 850,
         "y": 606,
         "w": 70,
         "h": 98
@@ -2775,7 +2775,7 @@
     {
       "filename": "torv 36.aseprite",
       "frame": {
-        "x": 1367,
+        "x": 1528,
         "y": 606,
         "w": 70,
         "h": 86
@@ -2797,7 +2797,7 @@
     {
       "filename": "torv 37.aseprite",
       "frame": {
-        "x": 1438,
+        "x": 1599,
         "y": 606,
         "w": 70,
         "h": 86
@@ -2819,7 +2819,7 @@
     {
       "filename": "torv 38.aseprite",
       "frame": {
-        "x": 1011,
+        "x": 1172,
         "y": 606,
         "w": 71,
         "h": 89
@@ -2841,7 +2841,7 @@
     {
       "filename": "torv 39.aseprite",
       "frame": {
-        "x": 1509,
+        "x": 1670,
         "y": 606,
         "w": 71,
         "h": 86
@@ -2863,7 +2863,7 @@
     {
       "filename": "torv 40.aseprite",
       "frame": {
-        "x": 1723,
+        "x": 1884,
         "y": 606,
         "w": 71,
         "h": 83
@@ -2885,7 +2885,7 @@
     {
       "filename": "torv 41.aseprite",
       "frame": {
-        "x": 1795,
+        "x": 1956,
         "y": 606,
         "w": 71,
         "h": 81
@@ -2907,7 +2907,7 @@
     {
       "filename": "torv 42.aseprite",
       "frame": {
-        "x": 1867,
+        "x": 2028,
         "y": 606,
         "w": 71,
         "h": 78
@@ -2951,7 +2951,7 @@
     {
       "filename": "torv 44.aseprite",
       "frame": {
-        "x": 850,
+        "x": 921,
         "y": 606,
         "w": 70,
         "h": 98
@@ -2973,7 +2973,7 @@
     {
       "filename": "torv 45.aseprite",
       "frame": {
-        "x": 1581,
+        "x": 1742,
         "y": 606,
         "w": 70,
         "h": 86
@@ -2995,7 +2995,7 @@
     {
       "filename": "torv 46.aseprite",
       "frame": {
-        "x": 1652,
+        "x": 1813,
         "y": 606,
         "w": 70,
         "h": 86
@@ -3017,7 +3017,7 @@
     {
       "filename": "torv 47.aseprite",
       "frame": {
-        "x": 500,
+        "x": 600,
         "y": 488,
         "w": 70,
         "h": 116
@@ -3039,7 +3039,7 @@
     {
       "filename": "torv 48.aseprite",
       "frame": {
-        "x": 571,
+        "x": 671,
         "y": 488,
         "w": 70,
         "h": 116
@@ -3061,7 +3061,7 @@
     {
       "filename": "torv 49.aseprite",
       "frame": {
-        "x": 642,
+        "x": 742,
         "y": 488,
         "w": 70,
         "h": 116
@@ -3083,7 +3083,7 @@
     {
       "filename": "torv 50.aseprite",
       "frame": {
-        "x": 713,
+        "x": 813,
         "y": 488,
         "w": 70,
         "h": 116
@@ -3105,7 +3105,7 @@
     {
       "filename": "torv 51.aseprite",
       "frame": {
-        "x": 784,
+        "x": 884,
         "y": 488,
         "w": 70,
         "h": 116
@@ -3127,7 +3127,7 @@
     {
       "filename": "torv 52.aseprite",
       "frame": {
-        "x": 855,
+        "x": 955,
         "y": 488,
         "w": 70,
         "h": 116
@@ -3149,7 +3149,7 @@
     {
       "filename": "torv 53.aseprite",
       "frame": {
-        "x": 926,
+        "x": 1026,
         "y": 488,
         "w": 70,
         "h": 116
@@ -3171,7 +3171,7 @@
     {
       "filename": "torv 54.aseprite",
       "frame": {
-        "x": 997,
+        "x": 1097,
         "y": 488,
         "w": 70,
         "h": 116
@@ -3193,7 +3193,7 @@
     {
       "filename": "torv 55.aseprite",
       "frame": {
-        "x": 2016,
+        "x": 2099,
         "y": 248,
         "w": 78,
         "h": 119
@@ -3215,7 +3215,7 @@
     {
       "filename": "torv 56.aseprite",
       "frame": {
-        "x": 2095,
+        "x": 2178,
         "y": 248,
         "w": 78,
         "h": 119
@@ -3237,7 +3237,7 @@
     {
       "filename": "torv 57.aseprite",
       "frame": {
-        "x": 2174,
+        "x": 2257,
         "y": 248,
         "w": 78,
         "h": 119
@@ -3259,7 +3259,7 @@
     {
       "filename": "torv 58.aseprite",
       "frame": {
-        "x": 2291,
+        "x": 2391,
         "y": 488,
         "w": 69,
         "h": 104
@@ -3281,7 +3281,7 @@
     {
       "filename": "torv 59.aseprite",
       "frame": {
-        "x": 2361,
+        "x": 2461,
         "y": 488,
         "w": 70,
         "h": 104
@@ -3303,7 +3303,7 @@
     {
       "filename": "torv 60.aseprite",
       "frame": {
-        "x": 2432,
+        "x": 2532,
         "y": 488,
         "w": 70,
         "h": 104
@@ -3325,7 +3325,7 @@
     {
       "filename": "torv 61.aseprite",
       "frame": {
-        "x": 2503,
+        "x": 2603,
         "y": 488,
         "w": 70,
         "h": 104
@@ -3347,7 +3347,7 @@
     {
       "filename": "torv 62.aseprite",
       "frame": {
-        "x": 2574,
+        "x": 2674,
         "y": 488,
         "w": 70,
         "h": 104
@@ -3369,7 +3369,7 @@
     {
       "filename": "torv 63.aseprite",
       "frame": {
-        "x": 1794,
+        "x": 1894,
         "y": 488,
         "w": 70,
         "h": 105
@@ -3413,7 +3413,7 @@
     {
       "filename": "torv 65.aseprite",
       "frame": {
-        "x": 921,
+        "x": 992,
         "y": 606,
         "w": 89,
         "h": 90
@@ -3435,7 +3435,7 @@
     {
       "filename": "torv 66.aseprite",
       "frame": {
-        "x": 1939,
+        "x": 2100,
         "y": 606,
         "w": 119,
         "h": 57
@@ -3457,7 +3457,7 @@
     {
       "filename": "torv 67.aseprite",
       "frame": {
-        "x": 2059,
+        "x": 2340,
         "y": 606,
         "w": 149,
         "h": 24
@@ -3479,7 +3479,7 @@
     {
       "filename": "torv 68.aseprite",
       "frame": {
-        "x": 2209,
+        "x": 2640,
         "y": 606,
         "w": 155,
         "h": 18
@@ -3501,7 +3501,7 @@
     {
       "filename": "torv 69.aseprite",
       "frame": {
-        "x": 2365,
+        "x": 2796,
         "y": 606,
         "w": 155,
         "h": 18
@@ -3523,7 +3523,7 @@
     {
       "filename": "torv 70.aseprite",
       "frame": {
-        "x": 2521,
+        "x": 2952,
         "y": 606,
         "w": 155,
         "h": 18
@@ -3545,7 +3545,7 @@
     {
       "filename": "torv 71.aseprite",
       "frame": {
-        "x": 2677,
+        "x": 3108,
         "y": 606,
         "w": 155,
         "h": 18
@@ -3589,18 +3589,18 @@
     {
       "filename": "torv 73.aseprite",
       "frame": {
-        "x": 1287,
-        "y": 124,
-        "w": 81,
-        "h": 121
+        "x": 1082,
+        "y": 606,
+        "w": 89,
+        "h": 90
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 42,
-        "y": 62,
-        "w": 81,
-        "h": 121
+        "x": 37,
+        "y": 93,
+        "w": 89,
+        "h": 90
       },
       "sourceSize": {
         "w": 230,
@@ -3611,18 +3611,18 @@
     {
       "filename": "torv 74.aseprite",
       "frame": {
-        "x": 2800,
-        "y": 124,
-        "w": 90,
-        "h": 120
+        "x": 2220,
+        "y": 606,
+        "w": 119,
+        "h": 57
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 43,
-        "y": 63,
-        "w": 90,
-        "h": 120
+        "x": 21,
+        "y": 126,
+        "w": 119,
+        "h": 57
       },
       "sourceSize": {
         "w": 230,
@@ -3633,18 +3633,18 @@
     {
       "filename": "torv 75.aseprite",
       "frame": {
-        "x": 2253,
-        "y": 248,
-        "w": 100,
-        "h": 119
+        "x": 2490,
+        "y": 606,
+        "w": 149,
+        "h": 24
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 43,
-        "y": 64,
-        "w": 100,
-        "h": 119
+        "x": 4,
+        "y": 159,
+        "w": 149,
+        "h": 24
       },
       "sourceSize": {
         "w": 230,
@@ -3655,18 +3655,18 @@
     {
       "filename": "torv 76.aseprite",
       "frame": {
-        "x": 3506,
-        "y": 248,
-        "w": 109,
-        "h": 118
+        "x": 3264,
+        "y": 606,
+        "w": 155,
+        "h": 18
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 44,
-        "y": 65,
-        "w": 109,
-        "h": 118
+        "x": 1,
+        "y": 165,
+        "w": 155,
+        "h": 18
       },
       "sourceSize": {
         "w": 230,
@@ -3677,18 +3677,18 @@
     {
       "filename": "torv 77.aseprite",
       "frame": {
-        "x": 2116,
-        "y": 369,
-        "w": 119,
-        "h": 117
+        "x": 3420,
+        "y": 606,
+        "w": 155,
+        "h": 18
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 44,
-        "y": 66,
-        "w": 119,
-        "h": 117
+        "x": 1,
+        "y": 165,
+        "w": 155,
+        "h": 18
       },
       "sourceSize": {
         "w": 230,
@@ -3699,18 +3699,18 @@
     {
       "filename": "torv 78.aseprite",
       "frame": {
-        "x": 3616,
-        "y": 248,
-        "w": 110,
-        "h": 118
+        "x": 3576,
+        "y": 606,
+        "w": 155,
+        "h": 18
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 44,
-        "y": 65,
-        "w": 110,
-        "h": 118
+        "x": 1,
+        "y": 165,
+        "w": 155,
+        "h": 18
       },
       "sourceSize": {
         "w": 230,
@@ -3721,18 +3721,18 @@
     {
       "filename": "torv 79.aseprite",
       "frame": {
-        "x": 2354,
-        "y": 248,
-        "w": 103,
-        "h": 119
+        "x": 3732,
+        "y": 606,
+        "w": 155,
+        "h": 18
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 43,
-        "y": 64,
-        "w": 103,
-        "h": 119
+        "x": 1,
+        "y": 165,
+        "w": 155,
+        "h": 18
       },
       "sourceSize": {
         "w": 230,
@@ -3742,72 +3742,6 @@
     },
     {
       "filename": "torv 80.aseprite",
-      "frame": {
-        "x": 2891,
-        "y": 124,
-        "w": 95,
-        "h": 120
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 43,
-        "y": 63,
-        "w": 95,
-        "h": 120
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "torv 81.aseprite",
-      "frame": {
-        "x": 1369,
-        "y": 124,
-        "w": 86,
-        "h": 121
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 43,
-        "y": 62,
-        "w": 86,
-        "h": 121
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "torv 82.aseprite",
-      "frame": {
-        "x": 1207,
-        "y": 124,
-        "w": 79,
-        "h": 122
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 42,
-        "y": 61,
-        "w": 79,
-        "h": 122
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "torv 83.aseprite",
       "frame": {
         "x": 923,
         "y": 0,
@@ -3829,7 +3763,227 @@
       "duration": 100
     },
     {
+      "filename": "torv 81.aseprite",
+      "frame": {
+        "x": 1358,
+        "y": 124,
+        "w": 81,
+        "h": 121
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 42,
+        "y": 62,
+        "w": 81,
+        "h": 121
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "torv 82.aseprite",
+      "frame": {
+        "x": 2871,
+        "y": 124,
+        "w": 90,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 43,
+        "y": 63,
+        "w": 90,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "torv 83.aseprite",
+      "frame": {
+        "x": 2336,
+        "y": 248,
+        "w": 100,
+        "h": 119
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 43,
+        "y": 64,
+        "w": 100,
+        "h": 119
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
       "filename": "torv 84.aseprite",
+      "frame": {
+        "x": 3589,
+        "y": 248,
+        "w": 109,
+        "h": 118
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 44,
+        "y": 65,
+        "w": 109,
+        "h": 118
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "torv 85.aseprite",
+      "frame": {
+        "x": 2219,
+        "y": 369,
+        "w": 119,
+        "h": 117
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 44,
+        "y": 66,
+        "w": 119,
+        "h": 117
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "torv 86.aseprite",
+      "frame": {
+        "x": 3699,
+        "y": 248,
+        "w": 110,
+        "h": 118
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 44,
+        "y": 65,
+        "w": 110,
+        "h": 118
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "torv 87.aseprite",
+      "frame": {
+        "x": 2437,
+        "y": 248,
+        "w": 103,
+        "h": 119
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 43,
+        "y": 64,
+        "w": 103,
+        "h": 119
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "torv 88.aseprite",
+      "frame": {
+        "x": 2962,
+        "y": 124,
+        "w": 95,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 43,
+        "y": 63,
+        "w": 95,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "torv 89.aseprite",
+      "frame": {
+        "x": 1440,
+        "y": 124,
+        "w": 86,
+        "h": 121
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 43,
+        "y": 62,
+        "w": 86,
+        "h": 121
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "torv 90.aseprite",
+      "frame": {
+        "x": 1278,
+        "y": 124,
+        "w": 79,
+        "h": 122
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 42,
+        "y": 61,
+        "w": 79,
+        "h": 122
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "torv 91.aseprite",
       "frame": {
         "x": 994,
         "y": 0,
@@ -3851,139 +4005,7 @@
       "duration": 100
     },
     {
-      "filename": "torv 85.aseprite",
-      "frame": {
-        "x": 1456,
-        "y": 124,
-        "w": 84,
-        "h": 121
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 42,
-        "y": 62,
-        "w": 84,
-        "h": 121
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "torv 86.aseprite",
-      "frame": {
-        "x": 2458,
-        "y": 248,
-        "w": 97,
-        "h": 119
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 43,
-        "y": 64,
-        "w": 97,
-        "h": 119
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "torv 87.aseprite",
-      "frame": {
-        "x": 2236,
-        "y": 369,
-        "w": 110,
-        "h": 117
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 44,
-        "y": 66,
-        "w": 110,
-        "h": 117
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "torv 88.aseprite",
-      "frame": {
-        "x": 3727,
-        "y": 248,
-        "w": 102,
-        "h": 118
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 44,
-        "y": 65,
-        "w": 102,
-        "h": 118
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "torv 89.aseprite",
-      "frame": {
-        "x": 2987,
-        "y": 124,
-        "w": 92,
-        "h": 120
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 43,
-        "y": 63,
-        "w": 92,
-        "h": 120
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "torv 90.aseprite",
-      "frame": {
-        "x": 1541,
-        "y": 124,
-        "w": 82,
-        "h": 121
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 42,
-        "y": 62,
-        "w": 82,
-        "h": 121
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "torv 91.aseprite",
+      "filename": "torv 92.aseprite",
       "frame": {
         "x": 1065,
         "y": 0,
@@ -4005,31 +4027,9 @@
       "duration": 100
     },
     {
-      "filename": "torv 92.aseprite",
-      "frame": {
-        "x": 1136,
-        "y": 0,
-        "w": 70,
-        "h": 123
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 42,
-        "y": 60,
-        "w": 70,
-        "h": 123
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
       "filename": "torv 93.aseprite",
       "frame": {
-        "x": 1624,
+        "x": 1527,
         "y": 124,
         "w": 84,
         "h": 121
@@ -4051,7 +4051,7 @@
     {
       "filename": "torv 94.aseprite",
       "frame": {
-        "x": 2556,
+        "x": 2541,
         "y": 248,
         "w": 97,
         "h": 119
@@ -4073,7 +4073,7 @@
     {
       "filename": "torv 95.aseprite",
       "frame": {
-        "x": 2347,
+        "x": 2339,
         "y": 369,
         "w": 110,
         "h": 117
@@ -4095,7 +4095,7 @@
     {
       "filename": "torv 96.aseprite",
       "frame": {
-        "x": 3830,
+        "x": 3810,
         "y": 248,
         "w": 102,
         "h": 118
@@ -4117,7 +4117,7 @@
     {
       "filename": "torv 97.aseprite",
       "frame": {
-        "x": 3080,
+        "x": 3058,
         "y": 124,
         "w": 92,
         "h": 120
@@ -4139,7 +4139,7 @@
     {
       "filename": "torv 98.aseprite",
       "frame": {
-        "x": 1709,
+        "x": 1612,
         "y": 124,
         "w": 82,
         "h": 121
@@ -4161,7 +4161,7 @@
     {
       "filename": "torv 99.aseprite",
       "frame": {
-        "x": 1207,
+        "x": 1136,
         "y": 0,
         "w": 70,
         "h": 123
@@ -4183,7 +4183,7 @@
     {
       "filename": "torv 100.aseprite",
       "frame": {
-        "x": 1278,
+        "x": 1207,
         "y": 0,
         "w": 70,
         "h": 123
@@ -4205,7 +4205,7 @@
     {
       "filename": "torv 101.aseprite",
       "frame": {
-        "x": 1792,
+        "x": 1695,
         "y": 124,
         "w": 84,
         "h": 121
@@ -4227,7 +4227,7 @@
     {
       "filename": "torv 102.aseprite",
       "frame": {
-        "x": 2654,
+        "x": 2639,
         "y": 248,
         "w": 97,
         "h": 119
@@ -4249,7 +4249,7 @@
     {
       "filename": "torv 103.aseprite",
       "frame": {
-        "x": 2458,
+        "x": 2450,
         "y": 369,
         "w": 110,
         "h": 117
@@ -4271,7 +4271,7 @@
     {
       "filename": "torv 104.aseprite",
       "frame": {
-        "x": 3933,
+        "x": 3913,
         "y": 248,
         "w": 102,
         "h": 118
@@ -4293,7 +4293,7 @@
     {
       "filename": "torv 105.aseprite",
       "frame": {
-        "x": 3173,
+        "x": 3151,
         "y": 124,
         "w": 92,
         "h": 120
@@ -4315,7 +4315,7 @@
     {
       "filename": "torv 106.aseprite",
       "frame": {
-        "x": 1877,
+        "x": 1780,
         "y": 124,
         "w": 82,
         "h": 121
@@ -4337,7 +4337,7 @@
     {
       "filename": "torv 107.aseprite",
       "frame": {
-        "x": 1349,
+        "x": 1278,
         "y": 0,
         "w": 70,
         "h": 123
@@ -4359,7 +4359,7 @@
     {
       "filename": "torv 108.aseprite",
       "frame": {
-        "x": 1420,
+        "x": 1349,
         "y": 0,
         "w": 70,
         "h": 123
@@ -4381,7 +4381,7 @@
     {
       "filename": "torv 109.aseprite",
       "frame": {
-        "x": 1960,
+        "x": 1863,
         "y": 124,
         "w": 84,
         "h": 121
@@ -4403,7 +4403,7 @@
     {
       "filename": "torv 110.aseprite",
       "frame": {
-        "x": 2752,
+        "x": 2737,
         "y": 248,
         "w": 97,
         "h": 119
@@ -4425,7 +4425,7 @@
     {
       "filename": "torv 111.aseprite",
       "frame": {
-        "x": 2569,
+        "x": 2561,
         "y": 369,
         "w": 110,
         "h": 117
@@ -4469,7 +4469,7 @@
     {
       "filename": "torv 113.aseprite",
       "frame": {
-        "x": 3266,
+        "x": 3244,
         "y": 124,
         "w": 92,
         "h": 120
@@ -4491,7 +4491,7 @@
     {
       "filename": "torv 114.aseprite",
       "frame": {
-        "x": 2045,
+        "x": 1948,
         "y": 124,
         "w": 82,
         "h": 121
@@ -4513,7 +4513,7 @@
     {
       "filename": "torv 115.aseprite",
       "frame": {
-        "x": 1491,
+        "x": 1420,
         "y": 0,
         "w": 70,
         "h": 123
@@ -4535,7 +4535,7 @@
     {
       "filename": "torv 116.aseprite",
       "frame": {
-        "x": 1562,
+        "x": 1491,
         "y": 0,
         "w": 70,
         "h": 123
@@ -4557,7 +4557,7 @@
     {
       "filename": "torv 117.aseprite",
       "frame": {
-        "x": 2128,
+        "x": 2031,
         "y": 124,
         "w": 84,
         "h": 121
@@ -4579,7 +4579,7 @@
     {
       "filename": "torv 118.aseprite",
       "frame": {
-        "x": 2850,
+        "x": 2835,
         "y": 248,
         "w": 97,
         "h": 119
@@ -4601,7 +4601,7 @@
     {
       "filename": "torv 119.aseprite",
       "frame": {
-        "x": 2680,
+        "x": 2672,
         "y": 369,
         "w": 110,
         "h": 117
@@ -4645,7 +4645,7 @@
     {
       "filename": "torv 121.aseprite",
       "frame": {
-        "x": 3359,
+        "x": 3337,
         "y": 124,
         "w": 92,
         "h": 120
@@ -4667,7 +4667,7 @@
     {
       "filename": "torv 122.aseprite",
       "frame": {
-        "x": 2213,
+        "x": 2116,
         "y": 124,
         "w": 82,
         "h": 121
@@ -4689,7 +4689,7 @@
     {
       "filename": "torv 123.aseprite",
       "frame": {
-        "x": 1633,
+        "x": 1562,
         "y": 0,
         "w": 70,
         "h": 123
@@ -4711,7 +4711,7 @@
     {
       "filename": "torv 124.aseprite",
       "frame": {
-        "x": 1704,
+        "x": 1633,
         "y": 0,
         "w": 70,
         "h": 123
@@ -4733,7 +4733,7 @@
     {
       "filename": "torv 125.aseprite",
       "frame": {
-        "x": 2296,
+        "x": 2199,
         "y": 124,
         "w": 84,
         "h": 121
@@ -4755,7 +4755,7 @@
     {
       "filename": "torv 126.aseprite",
       "frame": {
-        "x": 2948,
+        "x": 2933,
         "y": 248,
         "w": 97,
         "h": 119
@@ -4777,7 +4777,7 @@
     {
       "filename": "torv 127.aseprite",
       "frame": {
-        "x": 2791,
+        "x": 2783,
         "y": 369,
         "w": 110,
         "h": 117
@@ -4821,7 +4821,7 @@
     {
       "filename": "torv 129.aseprite",
       "frame": {
-        "x": 3452,
+        "x": 3430,
         "y": 124,
         "w": 92,
         "h": 120
@@ -4843,7 +4843,7 @@
     {
       "filename": "torv 130.aseprite",
       "frame": {
-        "x": 2381,
+        "x": 2284,
         "y": 124,
         "w": 82,
         "h": 121
@@ -4865,7 +4865,7 @@
     {
       "filename": "torv 131.aseprite",
       "frame": {
-        "x": 1775,
+        "x": 1704,
         "y": 0,
         "w": 70,
         "h": 123
@@ -4887,7 +4887,7 @@
     {
       "filename": "torv 132.aseprite",
       "frame": {
-        "x": 1846,
+        "x": 1775,
         "y": 0,
         "w": 70,
         "h": 123
@@ -4909,7 +4909,7 @@
     {
       "filename": "torv 133.aseprite",
       "frame": {
-        "x": 2464,
+        "x": 2367,
         "y": 124,
         "w": 84,
         "h": 121
@@ -4931,7 +4931,7 @@
     {
       "filename": "torv 134.aseprite",
       "frame": {
-        "x": 3046,
+        "x": 3031,
         "y": 248,
         "w": 97,
         "h": 119
@@ -4953,7 +4953,7 @@
     {
       "filename": "torv 135.aseprite",
       "frame": {
-        "x": 2902,
+        "x": 2894,
         "y": 369,
         "w": 110,
         "h": 117
@@ -4997,7 +4997,7 @@
     {
       "filename": "torv 137.aseprite",
       "frame": {
-        "x": 3545,
+        "x": 3523,
         "y": 124,
         "w": 92,
         "h": 120
@@ -5019,7 +5019,7 @@
     {
       "filename": "torv 138.aseprite",
       "frame": {
-        "x": 2549,
+        "x": 2452,
         "y": 124,
         "w": 82,
         "h": 121
@@ -5041,7 +5041,7 @@
     {
       "filename": "torv 139.aseprite",
       "frame": {
-        "x": 1917,
+        "x": 1846,
         "y": 0,
         "w": 70,
         "h": 123
@@ -5063,7 +5063,7 @@
     {
       "filename": "torv 140.aseprite",
       "frame": {
-        "x": 1988,
+        "x": 1917,
         "y": 0,
         "w": 70,
         "h": 123
@@ -5085,7 +5085,7 @@
     {
       "filename": "torv 141.aseprite",
       "frame": {
-        "x": 2632,
+        "x": 2535,
         "y": 124,
         "w": 84,
         "h": 121
@@ -5107,7 +5107,7 @@
     {
       "filename": "torv 142.aseprite",
       "frame": {
-        "x": 3144,
+        "x": 3129,
         "y": 248,
         "w": 97,
         "h": 119
@@ -5129,7 +5129,7 @@
     {
       "filename": "torv 143.aseprite",
       "frame": {
-        "x": 3013,
+        "x": 3005,
         "y": 369,
         "w": 110,
         "h": 117
@@ -5173,7 +5173,7 @@
     {
       "filename": "torv 145.aseprite",
       "frame": {
-        "x": 3638,
+        "x": 3616,
         "y": 124,
         "w": 92,
         "h": 120
@@ -5195,7 +5195,7 @@
     {
       "filename": "torv 146.aseprite",
       "frame": {
-        "x": 2717,
+        "x": 2620,
         "y": 124,
         "w": 82,
         "h": 121
@@ -5217,7 +5217,7 @@
     {
       "filename": "torv 147.aseprite",
       "frame": {
-        "x": 2059,
+        "x": 1988,
         "y": 0,
         "w": 70,
         "h": 123
@@ -5239,7 +5239,7 @@
     {
       "filename": "torv 148.aseprite",
       "frame": {
-        "x": 2130,
+        "x": 2059,
         "y": 0,
         "w": 70,
         "h": 123
@@ -5261,18 +5261,18 @@
     {
       "filename": "torv 149.aseprite",
       "frame": {
-        "x": 3731,
+        "x": 2703,
         "y": 124,
-        "w": 81,
-        "h": 120
+        "w": 84,
+        "h": 121
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 43,
-        "y": 63,
-        "w": 81,
-        "h": 120
+        "x": 42,
+        "y": 62,
+        "w": 84,
+        "h": 121
       },
       "sourceSize": {
         "w": 230,
@@ -5283,18 +5283,18 @@
     {
       "filename": "torv 150.aseprite",
       "frame": {
-        "x": 3124,
-        "y": 369,
-        "w": 92,
-        "h": 117
+        "x": 3227,
+        "y": 248,
+        "w": 97,
+        "h": 119
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 44,
-        "y": 66,
-        "w": 92,
-        "h": 117
+        "x": 43,
+        "y": 64,
+        "w": 97,
+        "h": 119
       },
       "sourceSize": {
         "w": 230,
@@ -5305,18 +5305,18 @@
     {
       "filename": "torv 151.aseprite",
       "frame": {
-        "x": 515,
+        "x": 3116,
         "y": 369,
-        "w": 89,
-        "h": 118
+        "w": 110,
+        "h": 117
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 43,
-        "y": 65,
-        "w": 89,
-        "h": 118
+        "x": 44,
+        "y": 66,
+        "w": 110,
+        "h": 117
       },
       "sourceSize": {
         "w": 230,
@@ -5327,18 +5327,18 @@
     {
       "filename": "torv 152.aseprite",
       "frame": {
-        "x": 3813,
-        "y": 124,
-        "w": 79,
-        "h": 120
+        "x": 515,
+        "y": 369,
+        "w": 102,
+        "h": 118
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 43,
-        "y": 63,
-        "w": 79,
-        "h": 120
+        "x": 44,
+        "y": 65,
+        "w": 102,
+        "h": 118
       },
       "sourceSize": {
         "w": 230,
@@ -5348,6 +5348,72 @@
     },
     {
       "filename": "torv 153.aseprite",
+      "frame": {
+        "x": 3709,
+        "y": 124,
+        "w": 92,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 43,
+        "y": 63,
+        "w": 92,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "torv 154.aseprite",
+      "frame": {
+        "x": 2788,
+        "y": 124,
+        "w": 82,
+        "h": 121
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 42,
+        "y": 62,
+        "w": 82,
+        "h": 121
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "torv 155.aseprite",
+      "frame": {
+        "x": 2130,
+        "y": 0,
+        "w": 70,
+        "h": 123
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 42,
+        "y": 60,
+        "w": 70,
+        "h": 123
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "torv 156.aseprite",
       "frame": {
         "x": 2201,
         "y": 0,
@@ -5369,7 +5435,95 @@
       "duration": 100
     },
     {
-      "filename": "torv 154.aseprite",
+      "filename": "torv 157.aseprite",
+      "frame": {
+        "x": 3802,
+        "y": 124,
+        "w": 81,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 43,
+        "y": 63,
+        "w": 81,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "torv 158.aseprite",
+      "frame": {
+        "x": 3227,
+        "y": 369,
+        "w": 92,
+        "h": 117
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 44,
+        "y": 66,
+        "w": 92,
+        "h": 117
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "torv 159.aseprite",
+      "frame": {
+        "x": 618,
+        "y": 369,
+        "w": 89,
+        "h": 118
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 43,
+        "y": 65,
+        "w": 89,
+        "h": 118
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "torv 160.aseprite",
+      "frame": {
+        "x": 3884,
+        "y": 124,
+        "w": 79,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 43,
+        "y": 63,
+        "w": 79,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "torv 161.aseprite",
       "frame": {
         "x": 2272,
         "y": 0,
@@ -5391,95 +5545,7 @@
       "duration": 100
     },
     {
-      "filename": "torv 155.aseprite",
-      "frame": {
-        "x": 3893,
-        "y": 124,
-        "w": 84,
-        "h": 120
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 43,
-        "y": 63,
-        "w": 84,
-        "h": 120
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "torv 156.aseprite",
-      "frame": {
-        "x": 3217,
-        "y": 369,
-        "w": 99,
-        "h": 117
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 44,
-        "y": 66,
-        "w": 99,
-        "h": 117
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "torv 157.aseprite",
-      "frame": {
-        "x": 605,
-        "y": 369,
-        "w": 94,
-        "h": 118
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 43,
-        "y": 65,
-        "w": 94,
-        "h": 118
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "torv 158.aseprite",
-      "frame": {
-        "x": 3978,
-        "y": 124,
-        "w": 82,
-        "h": 120
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 43,
-        "y": 63,
-        "w": 82,
-        "h": 120
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "torv 159.aseprite",
+      "filename": "torv 162.aseprite",
       "frame": {
         "x": 2343,
         "y": 0,
@@ -5501,7 +5567,95 @@
       "duration": 100
     },
     {
-      "filename": "torv 160.aseprite",
+      "filename": "torv 163.aseprite",
+      "frame": {
+        "x": 3964,
+        "y": 124,
+        "w": 84,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 43,
+        "y": 63,
+        "w": 84,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "torv 164.aseprite",
+      "frame": {
+        "x": 3320,
+        "y": 369,
+        "w": 99,
+        "h": 117
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 44,
+        "y": 66,
+        "w": 99,
+        "h": 117
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "torv 165.aseprite",
+      "frame": {
+        "x": 708,
+        "y": 369,
+        "w": 94,
+        "h": 118
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 43,
+        "y": 65,
+        "w": 94,
+        "h": 118
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "torv 166.aseprite",
+      "frame": {
+        "x": 0,
+        "y": 248,
+        "w": 82,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 43,
+        "y": 63,
+        "w": 82,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "torv 167.aseprite",
       "frame": {
         "x": 2414,
         "y": 0,
@@ -5523,95 +5677,7 @@
       "duration": 100
     },
     {
-      "filename": "torv 161.aseprite",
-      "frame": {
-        "x": 0,
-        "y": 248,
-        "w": 84,
-        "h": 120
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 43,
-        "y": 63,
-        "w": 84,
-        "h": 120
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "torv 162.aseprite",
-      "frame": {
-        "x": 3317,
-        "y": 369,
-        "w": 99,
-        "h": 117
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 44,
-        "y": 66,
-        "w": 99,
-        "h": 117
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "torv 163.aseprite",
-      "frame": {
-        "x": 700,
-        "y": 369,
-        "w": 94,
-        "h": 118
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 43,
-        "y": 65,
-        "w": 94,
-        "h": 118
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "torv 164.aseprite",
-      "frame": {
-        "x": 85,
-        "y": 248,
-        "w": 82,
-        "h": 120
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 43,
-        "y": 63,
-        "w": 82,
-        "h": 120
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "torv 165.aseprite",
+      "filename": "torv 168.aseprite",
       "frame": {
         "x": 2485,
         "y": 0,
@@ -5633,7 +5699,95 @@
       "duration": 100
     },
     {
-      "filename": "torv 166.aseprite",
+      "filename": "torv 169.aseprite",
+      "frame": {
+        "x": 83,
+        "y": 248,
+        "w": 84,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 43,
+        "y": 63,
+        "w": 84,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "torv 170.aseprite",
+      "frame": {
+        "x": 3420,
+        "y": 369,
+        "w": 99,
+        "h": 117
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 44,
+        "y": 66,
+        "w": 99,
+        "h": 117
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "torv 171.aseprite",
+      "frame": {
+        "x": 803,
+        "y": 369,
+        "w": 94,
+        "h": 118
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 43,
+        "y": 65,
+        "w": 94,
+        "h": 118
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "torv 172.aseprite",
+      "frame": {
+        "x": 168,
+        "y": 248,
+        "w": 82,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 43,
+        "y": 63,
+        "w": 82,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "torv 173.aseprite",
       "frame": {
         "x": 2556,
         "y": 0,
@@ -5655,95 +5809,7 @@
       "duration": 100
     },
     {
-      "filename": "torv 167.aseprite",
-      "frame": {
-        "x": 168,
-        "y": 248,
-        "w": 84,
-        "h": 120
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 43,
-        "y": 63,
-        "w": 84,
-        "h": 120
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "torv 168.aseprite",
-      "frame": {
-        "x": 3417,
-        "y": 369,
-        "w": 99,
-        "h": 117
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 44,
-        "y": 66,
-        "w": 99,
-        "h": 117
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "torv 169.aseprite",
-      "frame": {
-        "x": 795,
-        "y": 369,
-        "w": 94,
-        "h": 118
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 43,
-        "y": 65,
-        "w": 94,
-        "h": 118
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "torv 170.aseprite",
-      "frame": {
-        "x": 253,
-        "y": 248,
-        "w": 82,
-        "h": 120
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 43,
-        "y": 63,
-        "w": 82,
-        "h": 120
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "torv 171.aseprite",
+      "filename": "torv 174.aseprite",
       "frame": {
         "x": 2627,
         "y": 0,
@@ -5765,7 +5831,95 @@
       "duration": 100
     },
     {
-      "filename": "torv 172.aseprite",
+      "filename": "torv 175.aseprite",
+      "frame": {
+        "x": 251,
+        "y": 248,
+        "w": 84,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 43,
+        "y": 63,
+        "w": 84,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "torv 176.aseprite",
+      "frame": {
+        "x": 3520,
+        "y": 369,
+        "w": 99,
+        "h": 117
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 44,
+        "y": 66,
+        "w": 99,
+        "h": 117
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "torv 177.aseprite",
+      "frame": {
+        "x": 898,
+        "y": 369,
+        "w": 94,
+        "h": 118
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 43,
+        "y": 65,
+        "w": 94,
+        "h": 118
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "torv 178.aseprite",
+      "frame": {
+        "x": 336,
+        "y": 248,
+        "w": 82,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 43,
+        "y": 63,
+        "w": 82,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "torv 179.aseprite",
       "frame": {
         "x": 2698,
         "y": 0,
@@ -5787,95 +5941,7 @@
       "duration": 100
     },
     {
-      "filename": "torv 173.aseprite",
-      "frame": {
-        "x": 336,
-        "y": 248,
-        "w": 84,
-        "h": 120
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 43,
-        "y": 63,
-        "w": 84,
-        "h": 120
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "torv 174.aseprite",
-      "frame": {
-        "x": 3517,
-        "y": 369,
-        "w": 99,
-        "h": 117
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 44,
-        "y": 66,
-        "w": 99,
-        "h": 117
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "torv 175.aseprite",
-      "frame": {
-        "x": 890,
-        "y": 369,
-        "w": 94,
-        "h": 118
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 43,
-        "y": 65,
-        "w": 94,
-        "h": 118
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "torv 176.aseprite",
-      "frame": {
-        "x": 421,
-        "y": 248,
-        "w": 82,
-        "h": 120
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 43,
-        "y": 63,
-        "w": 82,
-        "h": 120
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "torv 177.aseprite",
+      "filename": "torv 180.aseprite",
       "frame": {
         "x": 2769,
         "y": 0,
@@ -5897,7 +5963,95 @@
       "duration": 100
     },
     {
-      "filename": "torv 178.aseprite",
+      "filename": "torv 181.aseprite",
+      "frame": {
+        "x": 419,
+        "y": 248,
+        "w": 84,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 43,
+        "y": 63,
+        "w": 84,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "torv 182.aseprite",
+      "frame": {
+        "x": 3620,
+        "y": 369,
+        "w": 99,
+        "h": 117
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 44,
+        "y": 66,
+        "w": 99,
+        "h": 117
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "torv 183.aseprite",
+      "frame": {
+        "x": 993,
+        "y": 369,
+        "w": 94,
+        "h": 118
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 43,
+        "y": 65,
+        "w": 94,
+        "h": 118
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "torv 184.aseprite",
+      "frame": {
+        "x": 504,
+        "y": 248,
+        "w": 82,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 43,
+        "y": 63,
+        "w": 82,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "torv 185.aseprite",
       "frame": {
         "x": 2840,
         "y": 0,
@@ -5919,95 +6073,7 @@
       "duration": 100
     },
     {
-      "filename": "torv 179.aseprite",
-      "frame": {
-        "x": 504,
-        "y": 248,
-        "w": 84,
-        "h": 120
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 43,
-        "y": 63,
-        "w": 84,
-        "h": 120
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "torv 180.aseprite",
-      "frame": {
-        "x": 3617,
-        "y": 369,
-        "w": 99,
-        "h": 117
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 44,
-        "y": 66,
-        "w": 99,
-        "h": 117
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "torv 181.aseprite",
-      "frame": {
-        "x": 985,
-        "y": 369,
-        "w": 94,
-        "h": 118
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 43,
-        "y": 65,
-        "w": 94,
-        "h": 118
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "torv 182.aseprite",
-      "frame": {
-        "x": 589,
-        "y": 248,
-        "w": 82,
-        "h": 120
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 43,
-        "y": 63,
-        "w": 82,
-        "h": 120
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "torv 183.aseprite",
+      "filename": "torv 186.aseprite",
       "frame": {
         "x": 2911,
         "y": 0,
@@ -6029,7 +6095,95 @@
       "duration": 100
     },
     {
-      "filename": "torv 184.aseprite",
+      "filename": "torv 187.aseprite",
+      "frame": {
+        "x": 587,
+        "y": 248,
+        "w": 84,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 43,
+        "y": 63,
+        "w": 84,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "torv 188.aseprite",
+      "frame": {
+        "x": 3720,
+        "y": 369,
+        "w": 99,
+        "h": 117
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 44,
+        "y": 66,
+        "w": 99,
+        "h": 117
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "torv 189.aseprite",
+      "frame": {
+        "x": 1088,
+        "y": 369,
+        "w": 94,
+        "h": 118
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 43,
+        "y": 65,
+        "w": 94,
+        "h": 118
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "torv 190.aseprite",
+      "frame": {
+        "x": 672,
+        "y": 248,
+        "w": 82,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 43,
+        "y": 63,
+        "w": 82,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "torv 191.aseprite",
       "frame": {
         "x": 2982,
         "y": 0,
@@ -6051,95 +6205,7 @@
       "duration": 100
     },
     {
-      "filename": "torv 185.aseprite",
-      "frame": {
-        "x": 672,
-        "y": 248,
-        "w": 84,
-        "h": 120
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 43,
-        "y": 63,
-        "w": 84,
-        "h": 120
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "torv 186.aseprite",
-      "frame": {
-        "x": 3717,
-        "y": 369,
-        "w": 99,
-        "h": 117
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 44,
-        "y": 66,
-        "w": 99,
-        "h": 117
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "torv 187.aseprite",
-      "frame": {
-        "x": 1080,
-        "y": 369,
-        "w": 94,
-        "h": 118
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 43,
-        "y": 65,
-        "w": 94,
-        "h": 118
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "torv 188.aseprite",
-      "frame": {
-        "x": 757,
-        "y": 248,
-        "w": 82,
-        "h": 120
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 43,
-        "y": 63,
-        "w": 82,
-        "h": 120
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "torv 189.aseprite",
+      "filename": "torv 192.aseprite",
       "frame": {
         "x": 3053,
         "y": 0,
@@ -6161,7 +6227,95 @@
       "duration": 100
     },
     {
-      "filename": "torv 190.aseprite",
+      "filename": "torv 193.aseprite",
+      "frame": {
+        "x": 755,
+        "y": 248,
+        "w": 84,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 43,
+        "y": 63,
+        "w": 84,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "torv 194.aseprite",
+      "frame": {
+        "x": 3820,
+        "y": 369,
+        "w": 99,
+        "h": 117
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 44,
+        "y": 66,
+        "w": 99,
+        "h": 117
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "torv 195.aseprite",
+      "frame": {
+        "x": 1183,
+        "y": 369,
+        "w": 94,
+        "h": 118
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 43,
+        "y": 65,
+        "w": 94,
+        "h": 118
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "torv 196.aseprite",
+      "frame": {
+        "x": 840,
+        "y": 248,
+        "w": 82,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 43,
+        "y": 63,
+        "w": 82,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "torv 197.aseprite",
       "frame": {
         "x": 3124,
         "y": 0,
@@ -6183,95 +6337,7 @@
       "duration": 100
     },
     {
-      "filename": "torv 191.aseprite",
-      "frame": {
-        "x": 840,
-        "y": 248,
-        "w": 84,
-        "h": 120
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 43,
-        "y": 63,
-        "w": 84,
-        "h": 120
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "torv 192.aseprite",
-      "frame": {
-        "x": 3817,
-        "y": 369,
-        "w": 99,
-        "h": 117
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 44,
-        "y": 66,
-        "w": 99,
-        "h": 117
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "torv 193.aseprite",
-      "frame": {
-        "x": 1175,
-        "y": 369,
-        "w": 94,
-        "h": 118
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 43,
-        "y": 65,
-        "w": 94,
-        "h": 118
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "torv 194.aseprite",
-      "frame": {
-        "x": 925,
-        "y": 248,
-        "w": 82,
-        "h": 120
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 43,
-        "y": 63,
-        "w": 82,
-        "h": 120
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "torv 195.aseprite",
+      "filename": "torv 198.aseprite",
       "frame": {
         "x": 3195,
         "y": 0,
@@ -6293,7 +6359,95 @@
       "duration": 100
     },
     {
-      "filename": "torv 196.aseprite",
+      "filename": "torv 199.aseprite",
+      "frame": {
+        "x": 923,
+        "y": 248,
+        "w": 84,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 43,
+        "y": 63,
+        "w": 84,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "torv 200.aseprite",
+      "frame": {
+        "x": 3920,
+        "y": 369,
+        "w": 99,
+        "h": 117
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 44,
+        "y": 66,
+        "w": 99,
+        "h": 117
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "torv 201.aseprite",
+      "frame": {
+        "x": 1278,
+        "y": 369,
+        "w": 94,
+        "h": 118
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 43,
+        "y": 65,
+        "w": 94,
+        "h": 118
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "torv 202.aseprite",
+      "frame": {
+        "x": 1008,
+        "y": 248,
+        "w": 82,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 43,
+        "y": 63,
+        "w": 82,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "torv 203.aseprite",
       "frame": {
         "x": 3266,
         "y": 0,
@@ -6315,95 +6469,7 @@
       "duration": 100
     },
     {
-      "filename": "torv 197.aseprite",
-      "frame": {
-        "x": 1008,
-        "y": 248,
-        "w": 84,
-        "h": 120
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 43,
-        "y": 63,
-        "w": 84,
-        "h": 120
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "torv 198.aseprite",
-      "frame": {
-        "x": 3917,
-        "y": 369,
-        "w": 99,
-        "h": 117
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 44,
-        "y": 66,
-        "w": 99,
-        "h": 117
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "torv 199.aseprite",
-      "frame": {
-        "x": 1270,
-        "y": 369,
-        "w": 94,
-        "h": 118
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 43,
-        "y": 65,
-        "w": 94,
-        "h": 118
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "torv 200.aseprite",
-      "frame": {
-        "x": 1093,
-        "y": 248,
-        "w": 82,
-        "h": 120
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 43,
-        "y": 63,
-        "w": 82,
-        "h": 120
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "torv 201.aseprite",
+      "filename": "torv 204.aseprite",
       "frame": {
         "x": 3337,
         "y": 0,
@@ -6425,7 +6491,95 @@
       "duration": 100
     },
     {
-      "filename": "torv 202.aseprite",
+      "filename": "torv 205.aseprite",
+      "frame": {
+        "x": 1091,
+        "y": 248,
+        "w": 84,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 43,
+        "y": 63,
+        "w": 84,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "torv 206.aseprite",
+      "frame": {
+        "x": 0,
+        "y": 488,
+        "w": 99,
+        "h": 117
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 44,
+        "y": 66,
+        "w": 99,
+        "h": 117
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "torv 207.aseprite",
+      "frame": {
+        "x": 1373,
+        "y": 369,
+        "w": 94,
+        "h": 118
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 43,
+        "y": 65,
+        "w": 94,
+        "h": 118
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "torv 208.aseprite",
+      "frame": {
+        "x": 1176,
+        "y": 248,
+        "w": 82,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 43,
+        "y": 63,
+        "w": 82,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "torv 209.aseprite",
       "frame": {
         "x": 3408,
         "y": 0,
@@ -6447,95 +6601,7 @@
       "duration": 100
     },
     {
-      "filename": "torv 203.aseprite",
-      "frame": {
-        "x": 1176,
-        "y": 248,
-        "w": 84,
-        "h": 120
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 43,
-        "y": 63,
-        "w": 84,
-        "h": 120
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "torv 204.aseprite",
-      "frame": {
-        "x": 0,
-        "y": 488,
-        "w": 99,
-        "h": 117
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 44,
-        "y": 66,
-        "w": 99,
-        "h": 117
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "torv 205.aseprite",
-      "frame": {
-        "x": 1365,
-        "y": 369,
-        "w": 94,
-        "h": 118
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 43,
-        "y": 65,
-        "w": 94,
-        "h": 118
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "torv 206.aseprite",
-      "frame": {
-        "x": 1261,
-        "y": 248,
-        "w": 82,
-        "h": 120
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 43,
-        "y": 63,
-        "w": 82,
-        "h": 120
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "torv 207.aseprite",
+      "filename": "torv 210.aseprite",
       "frame": {
         "x": 3479,
         "y": 0,
@@ -6557,31 +6623,9 @@
       "duration": 100
     },
     {
-      "filename": "torv 208.aseprite",
+      "filename": "torv 211.aseprite",
       "frame": {
-        "x": 3550,
-        "y": 0,
-        "w": 70,
-        "h": 123
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 42,
-        "y": 60,
-        "w": 70,
-        "h": 123
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "torv 209.aseprite",
-      "frame": {
-        "x": 1344,
+        "x": 1259,
         "y": 248,
         "w": 84,
         "h": 120
@@ -6601,7 +6645,7 @@
       "duration": 100
     },
     {
-      "filename": "torv 210.aseprite",
+      "filename": "torv 212.aseprite",
       "frame": {
         "x": 100,
         "y": 488,
@@ -6623,9 +6667,9 @@
       "duration": 100
     },
     {
-      "filename": "torv 211.aseprite",
+      "filename": "torv 213.aseprite",
       "frame": {
-        "x": 1460,
+        "x": 1468,
         "y": 369,
         "w": 94,
         "h": 118
@@ -6645,9 +6689,9 @@
       "duration": 100
     },
     {
-      "filename": "torv 212.aseprite",
+      "filename": "torv 214.aseprite",
       "frame": {
-        "x": 1429,
+        "x": 1344,
         "y": 248,
         "w": 82,
         "h": 120
@@ -6667,7 +6711,29 @@
       "duration": 100
     },
     {
-      "filename": "torv 213.aseprite",
+      "filename": "torv 215.aseprite",
+      "frame": {
+        "x": 3550,
+        "y": 0,
+        "w": 70,
+        "h": 123
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 42,
+        "y": 60,
+        "w": 70,
+        "h": 123
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "torv 216.aseprite",
       "frame": {
         "x": 3621,
         "y": 0,
@@ -6689,31 +6755,9 @@
       "duration": 100
     },
     {
-      "filename": "torv 214.aseprite",
+      "filename": "torv 217.aseprite",
       "frame": {
-        "x": 3692,
-        "y": 0,
-        "w": 70,
-        "h": 123
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 42,
-        "y": 60,
-        "w": 70,
-        "h": 123
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "torv 215.aseprite",
-      "frame": {
-        "x": 1512,
+        "x": 1427,
         "y": 248,
         "w": 84,
         "h": 120
@@ -6733,7 +6777,7 @@
       "duration": 100
     },
     {
-      "filename": "torv 216.aseprite",
+      "filename": "torv 218.aseprite",
       "frame": {
         "x": 200,
         "y": 488,
@@ -6755,9 +6799,9 @@
       "duration": 100
     },
     {
-      "filename": "torv 217.aseprite",
+      "filename": "torv 219.aseprite",
       "frame": {
-        "x": 1555,
+        "x": 1563,
         "y": 369,
         "w": 94,
         "h": 118
@@ -6777,9 +6821,9 @@
       "duration": 100
     },
     {
-      "filename": "torv 218.aseprite",
+      "filename": "torv 220.aseprite",
       "frame": {
-        "x": 1597,
+        "x": 1512,
         "y": 248,
         "w": 82,
         "h": 120
@@ -6799,7 +6843,29 @@
       "duration": 100
     },
     {
-      "filename": "torv 219.aseprite",
+      "filename": "torv 221.aseprite",
+      "frame": {
+        "x": 3692,
+        "y": 0,
+        "w": 70,
+        "h": 123
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 42,
+        "y": 60,
+        "w": 70,
+        "h": 123
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "torv 222.aseprite",
       "frame": {
         "x": 3763,
         "y": 0,
@@ -6821,31 +6887,9 @@
       "duration": 100
     },
     {
-      "filename": "torv 220.aseprite",
+      "filename": "torv 223.aseprite",
       "frame": {
-        "x": 3834,
-        "y": 0,
-        "w": 70,
-        "h": 123
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 42,
-        "y": 60,
-        "w": 70,
-        "h": 123
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "torv 221.aseprite",
-      "frame": {
-        "x": 1680,
+        "x": 1595,
         "y": 248,
         "w": 84,
         "h": 120
@@ -6865,7 +6909,7 @@
       "duration": 100
     },
     {
-      "filename": "torv 222.aseprite",
+      "filename": "torv 224.aseprite",
       "frame": {
         "x": 300,
         "y": 488,
@@ -6887,9 +6931,9 @@
       "duration": 100
     },
     {
-      "filename": "torv 223.aseprite",
+      "filename": "torv 225.aseprite",
       "frame": {
-        "x": 1650,
+        "x": 1658,
         "y": 369,
         "w": 94,
         "h": 118
@@ -6909,9 +6953,9 @@
       "duration": 100
     },
     {
-      "filename": "torv 224.aseprite",
+      "filename": "torv 226.aseprite",
       "frame": {
-        "x": 1765,
+        "x": 1680,
         "y": 248,
         "w": 82,
         "h": 120
@@ -6931,7 +6975,29 @@
       "duration": 100
     },
     {
-      "filename": "torv 225.aseprite",
+      "filename": "torv 227.aseprite",
+      "frame": {
+        "x": 3834,
+        "y": 0,
+        "w": 70,
+        "h": 123
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 42,
+        "y": 60,
+        "w": 70,
+        "h": 123
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "torv 228.aseprite",
       "frame": {
         "x": 3905,
         "y": 0,
@@ -6953,295 +7019,9 @@
       "duration": 100
     },
     {
-      "filename": "torv 226.aseprite",
-      "frame": {
-        "x": 3976,
-        "y": 0,
-        "w": 70,
-        "h": 123
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 42,
-        "y": 60,
-        "w": 70,
-        "h": 123
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "torv 227.aseprite",
-      "frame": {
-        "x": 1745,
-        "y": 369,
-        "w": 91,
-        "h": 118
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 43,
-        "y": 65,
-        "w": 91,
-        "h": 118
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "torv 228.aseprite",
-      "frame": {
-        "x": 3242,
-        "y": 248,
-        "w": 87,
-        "h": 119
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 43,
-        "y": 64,
-        "w": 87,
-        "h": 119
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
       "filename": "torv 229.aseprite",
       "frame": {
-        "x": 0,
-        "y": 124,
-        "w": 70,
-        "h": 123
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 42,
-        "y": 60,
-        "w": 70,
-        "h": 123
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "torv 230.aseprite",
-      "frame": {
-        "x": 71,
-        "y": 124,
-        "w": 70,
-        "h": 123
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 42,
-        "y": 60,
-        "w": 70,
-        "h": 123
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "torv 231.aseprite",
-      "frame": {
-        "x": 1837,
-        "y": 369,
-        "w": 91,
-        "h": 118
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 43,
-        "y": 65,
-        "w": 91,
-        "h": 118
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "torv 232.aseprite",
-      "frame": {
-        "x": 3330,
-        "y": 248,
-        "w": 87,
-        "h": 119
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 43,
-        "y": 64,
-        "w": 87,
-        "h": 119
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "torv 233.aseprite",
-      "frame": {
-        "x": 142,
-        "y": 124,
-        "w": 70,
-        "h": 123
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 42,
-        "y": 60,
-        "w": 70,
-        "h": 123
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "torv 234.aseprite",
-      "frame": {
-        "x": 213,
-        "y": 124,
-        "w": 70,
-        "h": 123
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 42,
-        "y": 60,
-        "w": 70,
-        "h": 123
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "torv 235.aseprite",
-      "frame": {
-        "x": 1929,
-        "y": 369,
-        "w": 91,
-        "h": 118
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 43,
-        "y": 65,
-        "w": 91,
-        "h": 118
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "torv 236.aseprite",
-      "frame": {
-        "x": 3418,
-        "y": 248,
-        "w": 87,
-        "h": 119
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 43,
-        "y": 64,
-        "w": 87,
-        "h": 119
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "torv 237.aseprite",
-      "frame": {
-        "x": 284,
-        "y": 124,
-        "w": 70,
-        "h": 123
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 42,
-        "y": 60,
-        "w": 70,
-        "h": 123
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "torv 238.aseprite",
-      "frame": {
-        "x": 355,
-        "y": 124,
-        "w": 70,
-        "h": 123
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 42,
-        "y": 60,
-        "w": 70,
-        "h": 123
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "torv 239.aseprite",
-      "frame": {
-        "x": 1848,
+        "x": 1763,
         "y": 248,
         "w": 84,
         "h": 120
@@ -7261,7 +7041,7 @@
       "duration": 100
     },
     {
-      "filename": "torv 240.aseprite",
+      "filename": "torv 230.aseprite",
       "frame": {
         "x": 400,
         "y": 488,
@@ -7283,9 +7063,9 @@
       "duration": 100
     },
     {
-      "filename": "torv 241.aseprite",
+      "filename": "torv 231.aseprite",
       "frame": {
-        "x": 2021,
+        "x": 1753,
         "y": 369,
         "w": 94,
         "h": 118
@@ -7305,9 +7085,9 @@
       "duration": 100
     },
     {
-      "filename": "torv 242.aseprite",
+      "filename": "torv 232.aseprite",
       "frame": {
-        "x": 1933,
+        "x": 1848,
         "y": 248,
         "w": 82,
         "h": 120
@@ -7327,7 +7107,293 @@
       "duration": 100
     },
     {
+      "filename": "torv 233.aseprite",
+      "frame": {
+        "x": 3976,
+        "y": 0,
+        "w": 70,
+        "h": 123
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 42,
+        "y": 60,
+        "w": 70,
+        "h": 123
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "torv 234.aseprite",
+      "frame": {
+        "x": 0,
+        "y": 124,
+        "w": 70,
+        "h": 123
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 42,
+        "y": 60,
+        "w": 70,
+        "h": 123
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "torv 235.aseprite",
+      "frame": {
+        "x": 1848,
+        "y": 369,
+        "w": 91,
+        "h": 118
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 43,
+        "y": 65,
+        "w": 91,
+        "h": 118
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "torv 236.aseprite",
+      "frame": {
+        "x": 3325,
+        "y": 248,
+        "w": 87,
+        "h": 119
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 43,
+        "y": 64,
+        "w": 87,
+        "h": 119
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "torv 237.aseprite",
+      "frame": {
+        "x": 71,
+        "y": 124,
+        "w": 70,
+        "h": 123
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 42,
+        "y": 60,
+        "w": 70,
+        "h": 123
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "torv 238.aseprite",
+      "frame": {
+        "x": 142,
+        "y": 124,
+        "w": 70,
+        "h": 123
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 42,
+        "y": 60,
+        "w": 70,
+        "h": 123
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "torv 239.aseprite",
+      "frame": {
+        "x": 1940,
+        "y": 369,
+        "w": 91,
+        "h": 118
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 43,
+        "y": 65,
+        "w": 91,
+        "h": 118
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "torv 240.aseprite",
+      "frame": {
+        "x": 3413,
+        "y": 248,
+        "w": 87,
+        "h": 119
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 43,
+        "y": 64,
+        "w": 87,
+        "h": 119
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "torv 241.aseprite",
+      "frame": {
+        "x": 213,
+        "y": 124,
+        "w": 70,
+        "h": 123
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 42,
+        "y": 60,
+        "w": 70,
+        "h": 123
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "torv 242.aseprite",
+      "frame": {
+        "x": 284,
+        "y": 124,
+        "w": 70,
+        "h": 123
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 42,
+        "y": 60,
+        "w": 70,
+        "h": 123
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
       "filename": "torv 243.aseprite",
+      "frame": {
+        "x": 2032,
+        "y": 369,
+        "w": 91,
+        "h": 118
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 43,
+        "y": 65,
+        "w": 91,
+        "h": 118
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "torv 244.aseprite",
+      "frame": {
+        "x": 3501,
+        "y": 248,
+        "w": 87,
+        "h": 119
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 43,
+        "y": 64,
+        "w": 87,
+        "h": 119
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "torv 245.aseprite",
+      "frame": {
+        "x": 355,
+        "y": 124,
+        "w": 70,
+        "h": 123
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 42,
+        "y": 60,
+        "w": 70,
+        "h": 123
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "torv 246.aseprite",
       "frame": {
         "x": 426,
         "y": 124,
@@ -7349,86 +7415,20 @@
       "duration": 100
     },
     {
-      "filename": "torv 244.aseprite",
-      "frame": {
-        "x": 2645,
-        "y": 488,
-        "w": 69,
-        "h": 104
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 30,
-        "y": 69,
-        "w": 69,
-        "h": 104
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "torv 245.aseprite",
-      "frame": {
-        "x": 2715,
-        "y": 488,
-        "w": 70,
-        "h": 104
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 32,
-        "y": 71,
-        "w": 70,
-        "h": 104
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "torv 246.aseprite",
-      "frame": {
-        "x": 2786,
-        "y": 488,
-        "w": 70,
-        "h": 104
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 35,
-        "y": 74,
-        "w": 70,
-        "h": 104
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
       "filename": "torv 247.aseprite",
       "frame": {
-        "x": 2857,
-        "y": 488,
-        "w": 70,
-        "h": 104
+        "x": 1931,
+        "y": 248,
+        "w": 84,
+        "h": 120
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 37,
-        "y": 75,
-        "w": 70,
-        "h": 104
+        "x": 43,
+        "y": 63,
+        "w": 84,
+        "h": 120
       },
       "sourceSize": {
         "w": 230,
@@ -7439,18 +7439,18 @@
     {
       "filename": "torv 248.aseprite",
       "frame": {
-        "x": 2928,
+        "x": 500,
         "y": 488,
-        "w": 70,
-        "h": 104
+        "w": 99,
+        "h": 117
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 40,
-        "y": 77,
-        "w": 70,
-        "h": 104
+        "x": 44,
+        "y": 66,
+        "w": 99,
+        "h": 117
       },
       "sourceSize": {
         "w": 230,
@@ -7461,18 +7461,18 @@
     {
       "filename": "torv 249.aseprite",
       "frame": {
-        "x": 1865,
-        "y": 488,
-        "w": 70,
-        "h": 105
+        "x": 2124,
+        "y": 369,
+        "w": 94,
+        "h": 118
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 42,
-        "y": 78,
-        "w": 70,
-        "h": 105
+        "x": 43,
+        "y": 65,
+        "w": 94,
+        "h": 118
       },
       "sourceSize": {
         "w": 230,
@@ -7483,18 +7483,18 @@
     {
       "filename": "torv 250.aseprite",
       "frame": {
-        "x": 2999,
-        "y": 488,
-        "w": 69,
-        "h": 104
+        "x": 2016,
+        "y": 248,
+        "w": 82,
+        "h": 120
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 30,
-        "y": 69,
-        "w": 69,
-        "h": 104
+        "x": 43,
+        "y": 63,
+        "w": 82,
+        "h": 120
       },
       "sourceSize": {
         "w": 230,
@@ -7505,18 +7505,18 @@
     {
       "filename": "torv 251.aseprite",
       "frame": {
-        "x": 3069,
-        "y": 488,
+        "x": 497,
+        "y": 124,
         "w": 70,
-        "h": 104
+        "h": 123
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 32,
-        "y": 71,
+        "x": 42,
+        "y": 60,
         "w": 70,
-        "h": 104
+        "h": 123
       },
       "sourceSize": {
         "w": 230,
@@ -7527,17 +7527,17 @@
     {
       "filename": "torv 252.aseprite",
       "frame": {
-        "x": 3140,
+        "x": 2745,
         "y": 488,
-        "w": 70,
+        "w": 69,
         "h": 104
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 35,
-        "y": 74,
-        "w": 70,
+        "x": 30,
+        "y": 69,
+        "w": 69,
         "h": 104
       },
       "sourceSize": {
@@ -7549,7 +7549,7 @@
     {
       "filename": "torv 253.aseprite",
       "frame": {
-        "x": 3211,
+        "x": 2815,
         "y": 488,
         "w": 70,
         "h": 104
@@ -7557,8 +7557,8 @@
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 37,
-        "y": 75,
+        "x": 32,
+        "y": 71,
         "w": 70,
         "h": 104
       },
@@ -7571,7 +7571,7 @@
     {
       "filename": "torv 254.aseprite",
       "frame": {
-        "x": 3282,
+        "x": 2886,
         "y": 488,
         "w": 70,
         "h": 104
@@ -7579,8 +7579,8 @@
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 40,
-        "y": 77,
+        "x": 35,
+        "y": 74,
         "w": 70,
         "h": 104
       },
@@ -7593,7 +7593,51 @@
     {
       "filename": "torv 255.aseprite",
       "frame": {
-        "x": 1936,
+        "x": 2957,
+        "y": 488,
+        "w": 70,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 37,
+        "y": 75,
+        "w": 70,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "torv 256.aseprite",
+      "frame": {
+        "x": 3028,
+        "y": 488,
+        "w": 70,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 40,
+        "y": 77,
+        "w": 70,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "torv 257.aseprite",
+      "frame": {
+        "x": 1965,
         "y": 488,
         "w": 70,
         "h": 105
@@ -7613,9 +7657,9 @@
       "duration": 100
     },
     {
-      "filename": "torv 256.aseprite",
+      "filename": "torv 258.aseprite",
       "frame": {
-        "x": 3353,
+        "x": 3099,
         "y": 488,
         "w": 69,
         "h": 104
@@ -7635,9 +7679,9 @@
       "duration": 100
     },
     {
-      "filename": "torv 257.aseprite",
+      "filename": "torv 259.aseprite",
       "frame": {
-        "x": 3423,
+        "x": 3169,
         "y": 488,
         "w": 70,
         "h": 104
@@ -7647,50 +7691,6 @@
       "spriteSourceSize": {
         "x": 32,
         "y": 71,
-        "w": 70,
-        "h": 104
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "torv 258.aseprite",
-      "frame": {
-        "x": 3494,
-        "y": 488,
-        "w": 70,
-        "h": 104
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 35,
-        "y": 74,
-        "w": 70,
-        "h": 104
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "torv 259.aseprite",
-      "frame": {
-        "x": 3565,
-        "y": 488,
-        "w": 70,
-        "h": 104
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 37,
-        "y": 75,
         "w": 70,
         "h": 104
       },
@@ -7703,7 +7703,7 @@
     {
       "filename": "torv 260.aseprite",
       "frame": {
-        "x": 3636,
+        "x": 3240,
         "y": 488,
         "w": 70,
         "h": 104
@@ -7711,8 +7711,8 @@
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 40,
-        "y": 77,
+        "x": 35,
+        "y": 74,
         "w": 70,
         "h": 104
       },
@@ -7725,7 +7725,51 @@
     {
       "filename": "torv 261.aseprite",
       "frame": {
-        "x": 2007,
+        "x": 3311,
+        "y": 488,
+        "w": 70,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 37,
+        "y": 75,
+        "w": 70,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "torv 262.aseprite",
+      "frame": {
+        "x": 3382,
+        "y": 488,
+        "w": 70,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 40,
+        "y": 77,
+        "w": 70,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "torv 263.aseprite",
+      "frame": {
+        "x": 2036,
         "y": 488,
         "w": 70,
         "h": 105
@@ -7745,9 +7789,9 @@
       "duration": 100
     },
     {
-      "filename": "torv 262.aseprite",
+      "filename": "torv 264.aseprite",
       "frame": {
-        "x": 3707,
+        "x": 3453,
         "y": 488,
         "w": 69,
         "h": 104
@@ -7767,9 +7811,9 @@
       "duration": 100
     },
     {
-      "filename": "torv 263.aseprite",
+      "filename": "torv 265.aseprite",
       "frame": {
-        "x": 3777,
+        "x": 3523,
         "y": 488,
         "w": 70,
         "h": 104
@@ -7779,50 +7823,6 @@
       "spriteSourceSize": {
         "x": 32,
         "y": 71,
-        "w": 70,
-        "h": 104
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "torv 264.aseprite",
-      "frame": {
-        "x": 3848,
-        "y": 488,
-        "w": 70,
-        "h": 104
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 35,
-        "y": 74,
-        "w": 70,
-        "h": 104
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "torv 265.aseprite",
-      "frame": {
-        "x": 3919,
-        "y": 488,
-        "w": 70,
-        "h": 104
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 37,
-        "y": 75,
         "w": 70,
         "h": 104
       },
@@ -7835,7 +7835,7 @@
     {
       "filename": "torv 266.aseprite",
       "frame": {
-        "x": 3990,
+        "x": 3594,
         "y": 488,
         "w": 70,
         "h": 104
@@ -7843,8 +7843,8 @@
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 40,
-        "y": 77,
+        "x": 35,
+        "y": 74,
         "w": 70,
         "h": 104
       },
@@ -7857,7 +7857,51 @@
     {
       "filename": "torv 267.aseprite",
       "frame": {
-        "x": 2078,
+        "x": 3665,
+        "y": 488,
+        "w": 70,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 37,
+        "y": 75,
+        "w": 70,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "torv 268.aseprite",
+      "frame": {
+        "x": 3736,
+        "y": 488,
+        "w": 70,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 40,
+        "y": 77,
+        "w": 70,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "torv 269.aseprite",
+      "frame": {
+        "x": 2107,
         "y": 488,
         "w": 70,
         "h": 105
@@ -7877,10 +7921,10 @@
       "duration": 100
     },
     {
-      "filename": "torv 268.aseprite",
+      "filename": "torv 270.aseprite",
       "frame": {
-        "x": 0,
-        "y": 606,
+        "x": 3807,
+        "y": 488,
         "w": 69,
         "h": 104
       },
@@ -7899,10 +7943,10 @@
       "duration": 100
     },
     {
-      "filename": "torv 269.aseprite",
+      "filename": "torv 271.aseprite",
       "frame": {
-        "x": 70,
-        "y": 606,
+        "x": 3877,
+        "y": 488,
         "w": 70,
         "h": 104
       },
@@ -7911,50 +7955,6 @@
       "spriteSourceSize": {
         "x": 32,
         "y": 71,
-        "w": 70,
-        "h": 104
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "torv 270.aseprite",
-      "frame": {
-        "x": 141,
-        "y": 606,
-        "w": 70,
-        "h": 104
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 35,
-        "y": 74,
-        "w": 70,
-        "h": 104
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "torv 271.aseprite",
-      "frame": {
-        "x": 212,
-        "y": 606,
-        "w": 70,
-        "h": 104
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 37,
-        "y": 75,
         "w": 70,
         "h": 104
       },
@@ -7967,7 +7967,51 @@
     {
       "filename": "torv 272.aseprite",
       "frame": {
-        "x": 283,
+        "x": 3948,
+        "y": 488,
+        "w": 70,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 35,
+        "y": 74,
+        "w": 70,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "torv 273.aseprite",
+      "frame": {
+        "x": 4019,
+        "y": 488,
+        "w": 70,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 37,
+        "y": 75,
+        "w": 70,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "torv 274.aseprite",
+      "frame": {
+        "x": 0,
         "y": 606,
         "w": 70,
         "h": 104
@@ -7987,9 +8031,9 @@
       "duration": 100
     },
     {
-      "filename": "torv 273.aseprite",
+      "filename": "torv 275.aseprite",
       "frame": {
-        "x": 2149,
+        "x": 2178,
         "y": 488,
         "w": 70,
         "h": 105
@@ -8009,9 +8053,9 @@
       "duration": 100
     },
     {
-      "filename": "torv 274.aseprite",
+      "filename": "torv 276.aseprite",
       "frame": {
-        "x": 354,
+        "x": 71,
         "y": 606,
         "w": 69,
         "h": 104
@@ -8031,9 +8075,9 @@
       "duration": 100
     },
     {
-      "filename": "torv 275.aseprite",
+      "filename": "torv 277.aseprite",
       "frame": {
-        "x": 424,
+        "x": 141,
         "y": 606,
         "w": 70,
         "h": 104
@@ -8053,9 +8097,9 @@
       "duration": 100
     },
     {
-      "filename": "torv 276.aseprite",
+      "filename": "torv 278.aseprite",
       "frame": {
-        "x": 495,
+        "x": 212,
         "y": 606,
         "w": 70,
         "h": 104
@@ -8075,9 +8119,9 @@
       "duration": 100
     },
     {
-      "filename": "torv 277.aseprite",
+      "filename": "torv 279.aseprite",
       "frame": {
-        "x": 566,
+        "x": 283,
         "y": 606,
         "w": 70,
         "h": 104
@@ -8097,9 +8141,9 @@
       "duration": 100
     },
     {
-      "filename": "torv 278.aseprite",
+      "filename": "torv 280.aseprite",
       "frame": {
-        "x": 637,
+        "x": 354,
         "y": 606,
         "w": 70,
         "h": 104
@@ -8119,9 +8163,141 @@
       "duration": 100
     },
     {
-      "filename": "torv 279.aseprite",
+      "filename": "torv 281.aseprite",
       "frame": {
-        "x": 2220,
+        "x": 2249,
+        "y": 488,
+        "w": 70,
+        "h": 105
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 42,
+        "y": 78,
+        "w": 70,
+        "h": 105
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "torv 282.aseprite",
+      "frame": {
+        "x": 425,
+        "y": 606,
+        "w": 69,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 30,
+        "y": 69,
+        "w": 69,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "torv 283.aseprite",
+      "frame": {
+        "x": 495,
+        "y": 606,
+        "w": 70,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 32,
+        "y": 71,
+        "w": 70,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "torv 284.aseprite",
+      "frame": {
+        "x": 566,
+        "y": 606,
+        "w": 70,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 35,
+        "y": 74,
+        "w": 70,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "torv 285.aseprite",
+      "frame": {
+        "x": 637,
+        "y": 606,
+        "w": 70,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 37,
+        "y": 75,
+        "w": 70,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "torv 286.aseprite",
+      "frame": {
+        "x": 708,
+        "y": 606,
+        "w": 70,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 40,
+        "y": 77,
+        "w": 70,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "torv 287.aseprite",
+      "frame": {
+        "x": 2320,
         "y": 488,
         "w": 70,
         "h": 105
@@ -8147,7 +8323,7 @@
     "image": "torv.png",
     "format": "RGBA8888",
     "size": {
-      "w": 4060,
+      "w": 4089,
       "h": 710
     },
     "scale": "1",
@@ -8253,195 +8429,201 @@
         "direction": "forward"
       },
       {
-        "name": "236236K",
+        "name": "knockdown_floor",
         "from": 162,
-        "to": 173,
+        "to": 169,
         "direction": "forward"
       },
       {
-        "name": "63214EX",
-        "from": 174,
+        "name": "236236K",
+        "from": 170,
         "to": 181,
         "direction": "forward"
       },
       {
-        "name": "214EX",
+        "name": "63214EX",
         "from": 182,
         "to": 189,
         "direction": "forward"
       },
       {
-        "name": "63214LP",
+        "name": "214EX",
         "from": 190,
         "to": 197,
         "direction": "forward"
       },
       {
-        "name": "63214MP",
+        "name": "63214LP",
         "from": 198,
         "to": 205,
         "direction": "forward"
       },
       {
-        "name": "63214HP",
+        "name": "63214MP",
         "from": 206,
         "to": 213,
         "direction": "forward"
       },
       {
-        "name": "214LP",
+        "name": "63214HP",
         "from": 214,
         "to": 221,
         "direction": "forward"
       },
       {
-        "name": "214MP",
+        "name": "214LP",
         "from": 222,
         "to": 229,
         "direction": "forward"
       },
       {
-        "name": "214HP",
+        "name": "214MP",
         "from": 230,
         "to": 237,
         "direction": "forward"
       },
       {
-        "name": "LPLK",
+        "name": "214HP",
         "from": 238,
-        "to": 243,
+        "to": 245,
+        "direction": "forward"
+      },
+      {
+        "name": "LPLK",
+        "from": 246,
+        "to": 251,
         "direction": "forward"
       },
       {
         "name": "5LP",
-        "from": 244,
-        "to": 249,
+        "from": 252,
+        "to": 257,
         "direction": "forward"
       },
       {
         "name": "5MP",
-        "from": 250,
-        "to": 255,
+        "from": 258,
+        "to": 263,
         "direction": "forward"
       },
       {
         "name": "5HP",
-        "from": 256,
-        "to": 261,
+        "from": 264,
+        "to": 269,
         "direction": "forward"
       },
       {
         "name": "5LK",
-        "from": 262,
-        "to": 267,
+        "from": 270,
+        "to": 275,
         "direction": "forward"
       },
       {
         "name": "5MK",
-        "from": 268,
-        "to": 273,
+        "from": 276,
+        "to": 281,
         "direction": "forward"
       },
       {
         "name": "5HK",
-        "from": 274,
-        "to": 279,
+        "from": 282,
+        "to": 287,
         "direction": "forward"
       },
       {
         "name": "2LP",
-        "from": 280,
-        "to": 285,
+        "from": 288,
+        "to": 293,
         "direction": "forward"
       },
       {
         "name": "2LK",
-        "from": 286,
-        "to": 291,
+        "from": 294,
+        "to": 299,
         "direction": "forward"
       },
       {
         "name": "2MP",
-        "from": 292,
-        "to": 297,
+        "from": 300,
+        "to": 305,
         "direction": "forward"
       },
       {
         "name": "2HP",
-        "from": 298,
-        "to": 303,
+        "from": 306,
+        "to": 311,
         "direction": "forward"
       },
       {
         "name": "2MK",
-        "from": 304,
-        "to": 309,
+        "from": 312,
+        "to": 317,
         "direction": "forward"
       },
       {
         "name": "2HK",
-        "from": 310,
-        "to": 315,
-        "direction": "forward"
-      },
-      {
-        "name": "jLP",
-        "from": 316,
-        "to": 319,
-        "direction": "forward"
-      },
-      {
-        "name": "jHP",
-        "from": 320,
+        "from": 318,
         "to": 323,
         "direction": "forward"
       },
       {
-        "name": "jHK",
+        "name": "jLP",
         "from": 324,
         "to": 327,
         "direction": "forward"
       },
       {
-        "name": "5HP>5HP",
+        "name": "jHP",
         "from": 328,
-        "to": 333,
+        "to": 331,
+        "direction": "forward"
+      },
+      {
+        "name": "jHK",
+        "from": 332,
+        "to": 335,
+        "direction": "forward"
+      },
+      {
+        "name": "5HP>5HP",
+        "from": 336,
+        "to": 341,
         "direction": "forward"
       },
       {
         "name": "thrown_kai_LPLK",
-        "from": 334,
-        "to": 339,
+        "from": 342,
+        "to": 347,
         "direction": "forward"
       },
       {
         "name": "thrown_torv_63214EX",
-        "from": 340,
-        "to": 345,
+        "from": 348,
+        "to": 353,
         "direction": "forward"
       },
       {
         "name": "thrown_torv_63214LP",
-        "from": 346,
-        "to": 351,
+        "from": 354,
+        "to": 359,
         "direction": "forward"
       },
       {
         "name": "thrown_torv_63214MP",
-        "from": 352,
-        "to": 357,
+        "from": 360,
+        "to": 365,
         "direction": "forward"
       },
       {
         "name": "thrown_torv_63214HP",
-        "from": 358,
-        "to": 363,
+        "from": 366,
+        "to": 371,
         "direction": "forward"
       },
       {
         "name": "thrown_torv_LPLK",
-        "from": 364,
-        "to": 369,
+        "from": 372,
+        "to": 377,
         "direction": "forward"
       }
     ],
