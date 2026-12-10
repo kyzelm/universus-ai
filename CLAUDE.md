@@ -8,7 +8,7 @@ version that works. The design vault is the source of truth for *what* to build 
 ```
 /home/kyzelm/Obsidian/Universus/
   Universus.md                  home map, locked stack
-  00 Meta/Decision Log.md       D1–D131, every locked decision + reason
+  00 Meta/Decision Log.md       D1–D169, every locked decision + reason
   01 Thesis/Implementation Log.md  dated problems and fixes — chapter 5 is written from it
   06 Roadmap/Refactor Plan.md   the plan since 2026-11-13: cut, simplify, add, then the hand-port
   06 Roadmap/Task Board.md      what was built (M0–M3) and the checklist of what is left
@@ -154,7 +154,7 @@ results chapter and they are painful to retrofit.
 AI, bot-vs-bot harness, and the whole backend spine: auth, Postgres with embedded migrations, ranked
 and casual queues, match results, the ladder, disconnect handling, verification by re-simulation,
 all three anti-cheat checks, match history with replays, menus, character select, options and a
-result screen. Decision Log runs to **D142**.
+result screen. Decision Log runs to **D169**.
 
 What the refactor changed, so old notes and old habits do not bring it back:
 
@@ -186,6 +186,10 @@ Since the refactor:
   /api/profile` lists the last 20 reported online matches, `GET /api/replay/{id}` returns a stored
   input log to its two players only. Offline matches are not stored; a saved log file covers them.
   Vite proxies `/api` and `/ws` to `:8080` in dev.
+- **Kai has his designed moveset** (D161–D169, 2026-12-10): modelled on Ed from SF6, 32 of 32 slots, spec in
+  `docs/superpowers/specs/2026-12-10-kai-moveset-design.md`. The sim rules it needed are data fields any
+  character can use: `hold`, `blockPush`, projectile `rehit`, any-of buttons (`LP/LK`). His neurons are drawn
+  in code (`client/src/game/neurons.ts`). Only `236MK` is drawn; the rest is placeholder art.
 - **Projectiles clash** (D130): each has `durability` in data, every overlapping enemy pair costs
   both a hit per frame, resolved at the end of step 5 from all pairs at once. **They fly in two
   dimensions** (D131): `speedY` and `gravity` in data, gone at the floor, mirrored by the owner's

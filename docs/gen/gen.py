@@ -151,7 +151,7 @@ P('Przeglądarkowa bijatyka 2D z deterministyczną symulacją i rollback netcode
 story.append(Spacer(1, 30 * mm))
 P('Co robi każda część kodu, dlaczego istnieje, jak wygląda w bajtach, jak ją zmierzyć, przepisać i uruchomić.', small)
 story.append(Spacer(1, 4 * mm))
-P('Stan repozytorium: 9 grudnia 2026 (Decision Log do D146)', small)
+P('Stan repozytorium: 10 grudnia 2026 (Decision Log do D169)', small)
 
 story.append(PageBreak())
 P('Spis treści', ParagraphStyle('toch', parent=h1))
@@ -1854,7 +1854,16 @@ DEC = [('D6', 'Symulacja w Go, kompilowana do WASM dla przeglądarki.'), ('D15',
        ('D157', 'Rzut i rzucany generowani jako jedna animacja dwóch postaci (ofiara na zielono), rozdzielana kolorem na dwa eksporty (art/pair.py).'),
        ('D158', 'Trafienie odwraca obrońcę twarzą do atakującego, także w powietrzu i w hitstunie, gdzie sam się nie obraca.'),
        ('D159', 'Postaci w backdashu nie da się rzucić żadnym rzutem, także komendowym.'),
-       ('D160', 'Chybiony rzut ma własną animację &lt;id&gt;_whiff; RenderSnapshot niesie HasHit, widok gra ją, dopóki ruch nie trafił.')]
+       ('D160', 'Chybiony rzut ma własną animację &lt;id&gt;_whiff; RenderSnapshot niesie HasHit, widok gra ją, dopóki ruch nie trafił.'),
+       ('D161', 'Kai wzorowany na Edzie ze Street Fighter 6: bokser z neuronami z pięści, silny na średnim dystansie, słaby z bliska; 32 ruchy.'),
+       ('D162', 'Follow-up z hold wychodzi, jeśli przycisk jest trzymany w klatce okna; bez licznika ładowania w stanie.'),
+       ('D163', 'Ruch może mieć własny odrzut przy bloku (blockPush); ujemny przyciąga.'),
+       ('D164', 'Pocisk z rehit trafia co N klatek, aż skończy się durability; te trafienia nie liczą się do juggle.'),
+       ('D165', 'Follow-up specjala jest specjalem: chip, bonus meter, ciężki starter, bez wymogu postawy.'),
+       ('D166', 'Super nie daje meter atakującemu; obrońca dostaje swoją część.'),
+       ('D167', 'Neurony Kaia rysuje kod widoku ze snapshotu i zasięgu ruchu w arkuszu (moveReach); snapshot nie rośnie.'),
+       ('D168', 'AI wyprowadza drugi etap własnego pocisku i ucieka tylko niewrażliwym, opłaconym DP.'),
+       ('D169', 'Ćwierćkole z chodu daje ruch QCF, jeśli na tym przycisku nie ma DP.')]
 T([['Nr', 'Decyzja']] + [list(x) for x in DEC], [14, 156])
 P('Pełne uzasadnienia: vault, 00 Meta/Decision Log.md.')
 
