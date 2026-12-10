@@ -406,7 +406,7 @@ def check(rosters):
     assert len(names) == len(set(names)), "a tag is listed twice"
 
     # Every strength of a special draws from its own tag (D143).
-    assert {"236LK", "236MK", "236HK", "236K", "623P", "prejump", "landing"} <= set(names)
+    assert {"236LK", "236MK", "236HK", "236K", "214P", "prejump", "landing"} <= set(names)
 
     # Kai is thrown differently by each grab in the roster, his own included.
     assert {"thrown_kai_LPLK", "thrown_torv_LPLK", "thrown_torv_63214HP"} <= set(names)
@@ -414,7 +414,7 @@ def check(rosters):
     assert thrown[moves.index("LPLK")] == "thrown_kai_LPLK" and thrown[moves.index("5LP")] == ""
 
     reach = dict(zip(moves, map(reach_of, rosters["kai"]["moves"])))
-    assert reach["236MK"] == [18, 3, 12, 30, 58, 10] and reach["236P"] == [12, 3, 18, 18, 30, 24]
+    assert reach["236MK"] == [18, 3, 12, 30, 58, 10] and reach["236P"] == [12, 3, 18, 18, 10, 24]
     assert reach["236K>KK"] is None
     print("tag rules ok")
 

@@ -44,13 +44,24 @@ type move struct {
 	NeedsHit                *bool
 	Dir                     string
 	Invuln, Window          [2]int32
-	Launch, Knockback       [2]sim.Fix
+	Launch                  [2]sim.Fix
+	Knockback               knockbacks
 	Cancel, After           []string
 	Boxes                   []keyframe
 	Projectile              *struct {
 		sim.ProjectileSpec
 		Spawn [2]sim.Fix
 	}
+}
+
+// knockbacks reads [x, y], or a list of them for a move whose hits differ.
+type knockbacks [][2]sim.Fix
+
+func (k *knockbacks) UnmarshalJSON(raw []byte) error {
+	if !bytes.HasPrefix(raw, []byte("[[")) {
+		raw = fmt.Appendf(nil, "[%s]", raw)
+	}
+	return json.Unmarshal(raw, (*[][2]sim.Fix)(k))
 }
 
 type keyframe struct {
@@ -221,7 +232,10 @@ func (j *move) convert() (sim.Move, error) {
 	m.InvulnStart, m.InvulnEnd = j.Invuln[0], j.Invuln[1]
 	m.WindowStart, m.WindowEnd = j.Window[0], j.Window[1]
 	m.LaunchVX, m.LaunchVY = j.Launch[0], j.Launch[1]
-	m.KnockbackVX, m.KnockbackVY = j.Knockback[0], j.Knockback[1]
+	if len(j.Knockback) > len(m.Knockbacks) {
+		return m, fmt.Errorf("%d knockbacks, max %d", len(j.Knockback), len(m.Knockbacks))
+	}
+	m.NumKnockbacks = int32(copy(m.Knockbacks[:], j.Knockback))
 	if p := j.Projectile; p != nil {
 		m.Proj = p.ProjectileSpec
 		m.Proj.SpawnX, m.Proj.SpawnY = p.Spawn[0], p.Spawn[1]

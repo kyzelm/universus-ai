@@ -151,7 +151,7 @@ P('Przeglądarkowa bijatyka 2D z deterministyczną symulacją i rollback netcode
 story.append(Spacer(1, 30 * mm))
 P('Co robi każda część kodu, dlaczego istnieje, jak wygląda w bajtach, jak ją zmierzyć, przepisać i uruchomić.', small)
 story.append(Spacer(1, 4 * mm))
-P('Stan repozytorium: 10 grudnia 2026 (Decision Log do D172)', small)
+P('Stan repozytorium: 10 grudnia 2026 (Decision Log do D177)', small)
 
 story.append(PageBreak())
 P('Spis treści', ParagraphStyle('toch', parent=h1))
@@ -184,7 +184,7 @@ T([['Pojęcie', 'Znaczenie'],
    ['Rollback', 'Gra nie czeka na wejście przeciwnika: przewiduje je (powtarza ostatnie), a gdy prawdziwe wejście przychodzi i różni się, cofa stan i odgrywa klatki ponownie.'],
    ['Opóźnienie wejścia', 'Własne wejście jest stosowane 2 klatki później, niż zostało wciśnięte. Daje to pakietowi czas na dotarcie i zmniejsza liczbę rollbacków.'],
    ['Fixed-point 16.16', 'Liczby z przecinkiem zapisane jako int32: 16 bitów części całkowitej, 16 ułamkowej. 1.0 = 65536. Zastępują float, bo float może dawać różne wyniki na różnych platformach.'],
-   ['GameState', 'Jedna płaska struktura z całym stanem gry: 688 bajtów. Zapis i odczyt stanu to zwykła kopia bajtów (saved := s).'],
+   ['GameState', 'Jedna płaska struktura z całym stanem gry: 704 bajtów. Zapis i odczyt stanu to zwykła kopia bajtów (saved := s).'],
    ['RenderSnapshot', 'Binarny obraz stanu dla widoku (504 bajty), zapisywany w pamięci WASM i czytany przez jeden DataView.'],
    ['Checksum', 'Skrót FNV-1a liczony z bajtów stanu. Dwie maszyny porównują checksumy co 30 klatek i tak wykrywają rozjazd (desync).'],
    ['Desync', 'Dwie maszyny mają inny stan dla tej samej klatki. Zawsze błąd: stan poza GameState, float, kolejność albo nierówne wejścia.'],
@@ -194,7 +194,7 @@ T([['Pojęcie', 'Znaczenie'],
    ['Hitstop', 'Kilka klatek zamrożenia całego meczu po trafieniu, żeby uderzenie było czytelne.'],
    ['SOCD', 'Jednoczesne przeciwne kierunki (lewo+prawo, góra+dół). Lewo+prawo daje neutral, góra wygrywa z dołem. Rozwiązywane w kliencie przed spakowaniem.'],
    ['Cancel', 'Przerwanie ruchu, który trafił, innym ruchem (np. normal w special), zanim skończy się jego recovery.'],
-   ['Motion', 'Sekwencja kierunków przed przyciskiem w notacji numpad: 236 (QCF) dla fireballa, 623 (DP) dla uppercuta, 214 (QCB), 63214 (HCB), 236236 dla supera.'],
+   ['Motion', 'Sekwencja kierunków przed przyciskiem w notacji numpad: 236 (QCF) dla fireballa, 623 (DP) dla dragon puncha (dziś nikt w rosterze go nie ma), 214 (QCB), 63214 (HCB), 236236 dla supera.'],
    ['Super meter', 'Jedyny zasób postaci (D122): 3 paski po 1000 jednostek. EX kosztuje 1 pasek, super 3 (D139).'],
    ['EX', 'Mocniejsza wersja specjala: ten sam motion i dowolne dwa ciosy (PP) albo dwa kopnięcia (KK). Osobny ruch z własnymi frame data.'],
    ['Super freeze', 'Po starcie supera cały mecz staje na 40 klatek (superFreeze), licznik GameState.Freeze (D126).'],
@@ -326,7 +326,7 @@ T([['Plik', 'Co robi', 'Dlaczego jest potrzebny'],
    ['checksum.go', 'FNV-1a nad bajtami stanu.', 'Wykrywanie desync.'],
    ['rollback.go', 'Session: pierścień 12 stanów, pierścień 64 zdarzeń, Rewind do 8 klatek wstecz.', 'Mechanizm rollbacku po stronie symulacji, alokowany raz.'],
    ['snapshot.go', 'RenderSnapshot: 504 bajty little-endian.', 'GameState nigdy nie przechodzi przez granicę WASM.'],
-   ['ai.go', 'Jeden przeciwnik skryptowy (D124): reguły w kolejności priorytetu, plan co 4 klatki, opóźnienie reakcji 10 klatek, low blokowany w kucki, drugi etap własnego pocisku i ucieczka niewrażliwym DP (D168).', 'AI generuje tylko bitfield wejścia, dokładnie jak gracz.'],
+   ['ai.go', 'Jeden przeciwnik skryptowy (D124): reguły w kolejności priorytetu, plan co 4 klatki, opóźnienie reakcji 10 klatek, low blokowany w kucki, drugi etap własnego pocisku i ucieczka niewrażliwym EX-em na 214 (D168, D173).', 'AI generuje tylko bitfield wejścia, dokładnie jak gracz.'],
    ['dump.go', 'Wypisanie każdego pola stanu.', 'Diagnostyka: pokazuje, które pole się różni.'],
    ['replaylog/log.go', 'Format logu wejść: 16-bajtowy nagłówek UNIV, potem pary uint16.', 'Wspólny dla klienta, narzędzia replay, weryfikatora i powtórek.'],
    ['wasm/main.go', 'Punkt wejścia WASM: 17 funkcji dla JS, bufor snapshotu w pamięci liniowej.', 'Most między przeglądarką a symulacją.'],
@@ -344,9 +344,9 @@ B('Flagi zdarzeń są czyszczone <b>przed</b> sprawdzeniem hitstopu i freeze, wi
   'Krok 6 sprawdza P1 → P2, potem P2 → P1, ale <b>oba trafienia są rozstrzygane w kroku 7</b>, więc wymiana ciosów (trade) jest symetryczna.',
   'Pociski rozstrzygają zderzenia na końcu kroku 5, zanim mogą kogokolwiek trafić w kroku 6.')
 
-H2('4.2 GameState: cały stan w 688 bajtach')
-G(D.layout_bar('GameState (688 B, wszystkie pola 4-bajtowe, bez paddingu)',
-               [('nagłówek meczu', 64, D.GREY), ('Players[0]', 232, D.BLUE), ('Players[1]', 232, D.BLUE), ('Projectiles[4]', 160, D.AMBER)], 688))
+H2('4.2 GameState: cały stan w 704 bajtach')
+G(D.layout_bar('GameState (704 B, wszystkie pola 4-bajtowe, bez paddingu)',
+               [('nagłówek meczu', 64, D.GREY), ('Players[0]', 232, D.BLUE), ('Players[1]', 232, D.BLUE), ('Projectiles[4]', 176, D.AMBER)], 704))
 P('Struktura nie ma wskaźników, slice\'ów ani map, więc zapis to saved := s, a checksum to hash zakresu bajtów. Test '
   'TestGameStateIsFlatAndFixedSize pilnuje limitu 2 KB, a TestGameStateHasNoImplicitPadding braku dziur. Kolejność pól to układ '
   'bajtów, więc przy przepisywaniu <b>struktury trzeba przepisać w całości od razu</b> (rozdział 13).')
@@ -363,7 +363,7 @@ T([['Offset', 'Pole', 'Typ', 'Znaczenie'],
    ['52', 'Dealt[2]', '2×int32', 'Łączne zadane obrażenia (statystyka)'],
    ['60', 'CamX', 'Fix', 'Środek kamery (kamera też jest stanem)'],
    ['64', 'Players[2]', '2×232 B', 'Dwie postacie, patrz niżej'],
-   ['528', 'Projectiles[4]', '4×40 B', 'Active, Owner, Move, X, Y, VX, VY, Facing, Life, Hits'],
+   ['528', 'Projectiles[4]', '4×44 B', 'Active, Owner, Move, X, Y, VX, VY, Facing, Life, Hits, Wait'],
    ], [14, 38, 20, 98], mono_cols=(1,))
 H3('PlayerState (232 B)')
 T([['Offset', 'Pola', 'Znaczenie'],
@@ -469,8 +469,8 @@ B('Lot w dwóch wymiarach (D131): speed (do przodu), speedY (w górę przy wystr
   'Zderzenia (D130): każdy pocisk ma Hits z pola durability. Każda nakładająca się para wrogich pocisków kosztuje oba jedno trafienie na '
   'klatkę; pocisk z zerem znika. Wszystkie pary są wyznaczane przed odjęciem, więc kolejność slotów nie wybiera zwycięzcy. U Kaia '
   'Spark i Shoot mają po 1, EX 2, super 5. Zdarzenie EventClash daje sygnał dźwiękowy.',
-  'Wiele trafień (D164): pocisk z rehit trafia przy kontakcie, a potem co rehit klatek, aż skończy się durability. Odstęp liczy się z pola '
-  'Life, więc stan nie rośnie. Te trafienia nie zwiększają licznika juggle.',
+  'Wiele trafień (D164): pocisk z rehit trafia przy kontakcie, a potem przy każdym kontakcie, byle rehit klatek po poprzednim trafieniu, aż skończy się '
+  'durability. Odstęp odlicza pole Wait (D176). Te trafienia nie zwiększają licznika juggle.',
   'Pula 4 pocisków na cały mecz; spawn bierze pierwszy wolny slot. Snapshot pakuje żywe pociski od początku, nie po slotach.')
 H2('4.11 Zdarzenia')
 T([['Bit', 'Flaga', 'Na kim', 'Bit', 'Flaga', 'Na kim'],
@@ -579,8 +579,8 @@ T([['', chars[0]['name'], chars[1]['name']],
    ['Chód przód / tył', f"{chars[0]['walkForward']} / {chars[0]['walkBack']}", f"{chars[1]['walkForward']} / {chars[1]['walkBack']}"],
    ['Skok (prędkość) / grawitacja', f"{chars[0]['jumpVelocity']} / {chars[0]['gravity']}", f"{chars[1]['jumpVelocity']} / {chars[1]['gravity']}"],
    ['Ruchy', str(len(chars[0]['moves'])), str(len(chars[1]['moves']))],
-   ['Super', '236236P, wolna sieć neuronowa, do 5 trafień po 500 (rehit 24)', '236236K, 2100 obrażeń, pancerz 2'],
-   ['Specjale', '236K Flicker (trzymany przyciąga), 236P Spark > 6P Shoot, 623 uppercut', '63214 rzut komendowy, 214 atak z pancerzem'],
+   ['Super', '236236P, wolna sieć neuronowa: 2–4 trafienia po 600, do 5 (rehit 24), gdy gracz utrzyma rywala nad nią', '236236K, 2100 obrażeń, pancerz 2'],
+   ['Specjale', '236K Flicker (trzymany przyciąga), 236P Spark > 6P Shoot, 214P Blitz (trzy ciosy)', '63214 rzut komendowy, 214 atak z pancerzem'],
    ], [46, 62, 62])
 
 
@@ -642,7 +642,7 @@ T([['Pole', 'Znaczenie'],
    ['cancel', 'W co ruch może być anulowany po trafieniu: chain, special, super.'],
    ['boxes', 'Keyframe\'y {frame, hurt, hit, hitNum} z boxami [x, y, szer, wys] względem stóp, dla postaci patrzącej w prawo.'],
    ['meter, super, armor', 'Koszt w jednostkach meter (EX 1000, super 3000), flaga supera postaci, liczba pochłanianych trafień.'],
-   ['launch, knockback, juggleLimit', 'Prędkość nadana atakującemu [vx, vy], odrzut obrońcy [vx, vy], limit trafień w powietrzu.'],
+   ['launch, knockback, juggleLimit', 'Prędkość nadana atakującemu [vx, vy], odrzut obrońcy [vx, vy] albo lista po jednym na trafienie, ostatni się powtarza (D175), limit trafień w powietrzu.'],
    ['blockPush', 'Własny odrzut przy bloku zamiast knockbackBlock; ujemny przyciąga (D163).'],
    ['invuln, landing, knockdown, throw', 'Okno nietykalności [od, do), recovery po wylądowaniu, powalenie, rzut.'],
    ['projectile', 'Pocisk: speed, speedY, gravity, life, spawn [x, y], box, durability, rehit (odstęp między trafieniami, D164).'],
@@ -904,6 +904,8 @@ T([['Log w testdata/', 'Skąd', 'Co pokrywa'],
    ['m0-10k.inputs', 'replay gen 10000', '10 000 klatek szumu wejść'],
    ['botmatch.inputs', 'replay bot', 'Pełny mecz AI kontra AI: rundy, KO, koniec meczu'],
    ['playtest.inputs, playtest-m1.inputs', 'zapisane sesje', 'Prawdziwa gra człowieka'],
+   ['kai-combo.inputs', 'praktyczne combo Kaia', '11 trafień, 3660: flicker, super, Spark, kucany HP, Blitz'],
+   ['kai-combo-hard.inputs', 'trudne combo Kaia', '13 trafień, 4085: HK z wyskoku, kucany HP, super, dash, HP, HK, LP, Blitz'],
    ], [52, 36, 82], mono_cols=(0,))
 P('Zmiana czegokolwiek w data/ zmienia Version(), więc oba generowane logi trzeba wtedy wygenerować ponownie (rozdział 15).')
 
@@ -1230,7 +1232,7 @@ H2('13.4 Kontrakty, których nie wolno zmienić')
 P('Wszystko poniżej jest czytane przez więcej niż jedną stronę: drugi język, drugi proces, plik na dysku albo checksum. Zmiana któregoś '
   'kontraktu nie wywołuje błędu kompilacji. Wychodzi dopiero jako niezgodny checksum, śmieci w widoku albo odrzucony handshake.')
 T([['Kontrakt', 'Gdzie jest zdefiniowany', 'Kto go czyta', 'Co się psuje po zmianie'],
-   ['Kolejność, typy i liczba pól GameState, PlayerState, Projectile (same pola 4-bajtowe, 688 B)', 'sim/state.go, sim/projectile.go', 'Checksum, Dump, diff z referencją', 'każdy checksum, choć gra działa tak samo'],
+   ['Kolejność, typy i liczba pól GameState, PlayerState, Projectile (same pola 4-bajtowe, 704 B)', 'sim/state.go, sim/projectile.go', 'Checksum, Dump, diff z referencją', 'każdy checksum, choć gra działa tak samo'],
    ['data/*.json bajt w bajt; klucze JSON = nazwy pól struktur (D128); nieznany klucz odrzucany', 'data/', 'data.go, Version(), tools/sprites.py', 'handshake online, diff z referencją, tabela tagów'],
    ['Bitfield wejścia uint16: bit 0 góra, 1 dół, 2 lewo, 3 prawo, 4 LP, 5 MP, 6 HP, 8 LK, 9 MK, 10 HK (7 i 11 wolne)', 'sim/input.go, game/input.ts', 'sim, sieć, log, serwer', 'wszystko naraz'],
    ['RenderSnapshot: 504 B, little-endian (rozdział 5.1)', 'sim/snapshot.go', 'client/src/sim/wasm.ts', 'widok czyta śmieci; TestSnapshotLayout i wasm.test.ts'],
@@ -1274,7 +1276,7 @@ H3(f'Etap 1: fixed-point, stan, checksum (~{hours(stage_hours["1"])} h)')
 P('<b>Cel:</b> typ Fix, generator losowy, checksum i pełny kształt stanu, zanim cokolwiek go wypełni.')
 B('<b>Same pola 4-bajtowe</b> w GameState, PlayerState i Projectile: int32, uint32, Fix i tablice z nich. Bez uint64, bool, int, '
   'uint8. Pole innej szerokości wprowadza padding, a padding to niezainicjowane bajty w checksumie: oba komputery zgodne co do każdego '
-  'pola, a checksum inny. Referencja ma 688 B (rozdział 4.2), a unsafe.Sizeof(sim.GameState{}) w porcie musi dać to samo.',
+  'pola, a checksum inny. Referencja ma 704 B (rozdział 4.2), a unsafe.Sizeof(sim.GameState{}) w porcie musi dać to samo.',
   '<b>Kolejność pól jest formatem.</b> Checksum liczy się z surowej pamięci, więc zamiana dwóch pól zmienia każdy checksum, choć gra '
   'działa identycznie, i diff z referencją przestaje cokolwiek mówić. Przepisywać pola dokładnie w kolejności referencji, razem z '
   'polami, które wypełnią dopiero późniejsze etapy (AI, AIPlan, Freeze, zdarzenia, VY i Hits pocisku).',
@@ -1405,7 +1407,7 @@ H3(f'Etap 8: AI, trening, menu, opcje (~{hours(stage_hours["8"])} h)')
 P('<b>Cel:</b> pięć trybów z menu, jedno AI, tryb treningowy z manekinem, opcje z klawiszami.')
 B('Gałąź AI na górze Advance zastępuje wejście siedzenia sterowanego przez AI, zanim zostanie zapisane do historii. Dzięki temu '
   'wciśnięcia AI są buforowane i rozpoznawane jak ludzkie.',
-  'Odwrót (reversal) manekina zapętla skrót → ↓ →, bez przekątnej: pętla prawdziwego DP zawiera motion supera.',
+  'Odwrót (reversal) manekina zapętla ↓ ↙ ← z dwoma ciosami: to EX, gdy jest na niego pasek.',
   'Opcje i klawisze w localStorage (universus.options), rozwiązywane przed spakowaniem bitfieldu. Nic, co czyta sim, nie zależy od '
   'ustawienia lokalnego (D127).',
   'replay bot musi dać plik identyczny bajt w bajt z testdata/botmatch.inputs referencji. To sprawdza AI tak, jak diff sprawdza symulację.',
@@ -1787,7 +1789,7 @@ FUNCS = [
                       ('ProjectileSpec.Exists', 'Czy ruch wystrzeliwuje pocisk'), ('LoadCharacters, CharacterAt, NumCharacters', 'Roster globalny, ładowany raz')]),
     ('damage.go', [('counterClass', 'Rodzaj trafienia: zwykły, counter, punish'), ('starterScale, comboScale', 'Mnożniki startera i n-tego trafienia'),
                    ('scaledDamage', 'Pełny wzór obrażeń w stałej kolejności'), ('counterHitstun', 'Dodatkowy hitstun counter/punish')]),
-    ('knockback.go', [('Knockback, Launcher, JuggleLimitOf', 'Odrzut ruchu, czy wyrzuca w powietrze, limit juggle'),
+    ('knockback.go', [('Knockback, JuggleLimitOf', 'Odrzut danego trafienia ruchu, limit juggle'),
                       ('applyKnockback, pushedIntoWall', 'Odepchnięcie obrońcy; przy ścianie cofa się atakujący'), ('juggled, gravity', 'Odmowa trafienia po limicie; rosnąca grawitacja w juggle')]),
     ('projectile.go', [('advanceProjectiles', 'Krok 5: lot, wygaśnięcie, nowe pociski, zderzenia'), ('clashProjectiles', 'Wszystkie pary wrogich pocisków tracą po trafieniu (D130)'),
                        ('spawn, spec', 'Nowy pocisk w pierwszym wolnym slocie; dane ruchu, który go wystrzelił'), ('resolveProjectiles', 'Trafienia pocisków (kroki 6–7)'),
@@ -1797,7 +1799,7 @@ FUNCS = [
     ('round.go', [('updateRound, aheadOnHealth, endRound', 'KO i koniec czasu, zwycięzca rundy'), ('enterPhase, phaseLength, advancePhase', 'Fazy przejściowe'),
                   ('matchWinner, startRound', 'Koniec meczu; reset postaci na następną rundę')]),
     ('events.go', [('clearEvents, packEvents', 'Czyszczenie flag; obie postacie w jednym słowie')]),
-    ('ai.go', [('aiInput, aiStep, aiDecide', 'Wejście AI na klatkę (plan w stanie albo w urządzeniu); lista reguł w kolejności priorytetu'), ('aiPress, press', 'Plan → przyciski'), ('aiCanShoot, aiReversal', 'Czy otwarty jest drugi etap pocisku; który DP jest niewrażliwy i opłacony'),
+    ('ai.go', [('aiInput, aiStep, aiDecide', 'Wejście AI na klatkę (plan w stanie albo w urządzeniu); lista reguł w kolejności priorytetu'), ('aiPress, press', 'Plan → przyciski'), ('aiCanShoot, aiCanEscape', 'Czy otwarty jest drugi etap pocisku; czy stać go na niewrażliwy EX na 214'),
                ('aiSeen, aiIncoming, aiRecovering, aiDistance', 'Percepcja z opóźnieniem reakcji'), ('aiRoll, aiHasMotion, aiHasProjectile', 'Losowanie z RNG stanu, możliwości postaci'),
                ('NewAIDevice, Press, RandN', 'Urządzenie AI z własnym ziarnem dla bota i replay bot')]),
     ('rollback.go', [('NewSession, NewSessionOf', 'Sesja z pierścieniami'), ('Advance, Rewind, EventsAt', 'Klatka z zapisem, cofnięcie, zdarzenia'),
@@ -1866,7 +1868,12 @@ DEC = [('D6', 'Symulacja w Go, kompilowana do WASM dla przeglądarki.'), ('D15',
        ('D169', 'Ćwierćkole z chodu daje ruch QCF, jeśli na tym przycisku nie ma DP.'),
        ('D170', 'Kierunek follow-upu pomija dół: 4 przyjmuje też 1, a 6 też 3.'),
        ('D171', 'Dasha nic nie przerywa, nawet specjal; → ↓ ↘ po chodzie i krótkiej przerwie daje więc dash.'),
-       ('D172', 'High mija kucającego, który nie blokuje; overhead trafia; blok w kucki nie chroni przed żadnym.')]
+       ('D172', 'High mija kucającego, który nie blokuje; overhead trafia; blok w kucki nie chroni przed żadnym.'),
+       ('D173', 'Blitz (214P, trzy ciosy w biegu) zastępuje uppercut Kaia; EX jest niewrażliwy do pierwszego ciosu i to jego jedyna ucieczka.'),
+       ('D174', 'Super Kaia podbija rywala przy każdym dotknięciu kuli; więcej trafień gracz zdobywa, utrzymując go nad nią.'),
+       ('D175', 'knockback może być listą, po jednym na trafienie (Blitz: ostatni cios odpycha, w EX wyrzuca w górę).'),
+       ('D176', 'Pocisk z rehit trafia w klatce dotknięcia, gdy minął odstęp; odlicza go pole Wait pocisku, nie Life.'),
+       ('D177', 'Blitz nie ma limitu trafień w powietrzu (juggleLimit 99) i kończy combo; Spark sięga tylko z bliska.')]
 T([['Nr', 'Decyzja']] + [list(x) for x in DEC], [14, 156])
 P('Pełne uzasadnienia: vault, 00 Meta/Decision Log.md.')
 

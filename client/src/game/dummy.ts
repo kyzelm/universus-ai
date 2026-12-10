@@ -35,7 +35,6 @@ export function createDummy(): Dummy {
       const me = snap.players[1]
       const them = snap.players[0]
       // Facing is +1 for a player looking right, so away is the other way.
-      const fwd = me.facing > 0 ? IN_RIGHT : IN_LEFT
       const back = me.facing > 0 ? IN_LEFT : IN_RIGHT
 
       // Holding away only while the attacker is committed to something.
@@ -62,10 +61,10 @@ export function createDummy(): Dummy {
           }
           // Not actionable: knocked down, in hitstun, in blockstun.
           const step = beat++ % 3
-          if (step === 0) return fwd
-          if (step === 1) return IN_DOWN
+          if (step === 0) return IN_DOWN
+          if (step === 1) return IN_DOWN | back
           // The button lands on the frame that completes the motion; two punches are the EX when there is a bar.
-          return fwd | IN_LP | IN_MP
+          return back | IN_LP | IN_MP
         }
       }
     },

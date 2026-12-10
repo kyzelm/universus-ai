@@ -42,17 +42,28 @@ func (d *duel) step(n int, kai, foe uint16) {
 	}
 }
 
-// qcf and dp end on the frame of the button press.
+// qcf and qcb end on the frame of the button press.
 func (d *duel) qcf(button, foe uint16) {
 	d.step(1, down, foe)
 	d.step(1, down|fwd, foe)
 	d.step(1, fwd|button, foe)
 }
 
-func (d *duel) dp(button, foe uint16) {
-	d.step(1, fwd, foe)
+func (d *duel) qcb(button, foe uint16) {
 	d.step(1, down, foe)
-	d.step(1, down|fwd|button, foe)
+	d.step(1, down|back, foe)
+	d.step(1, back|button, foe)
+}
+
+// super fills the gauge and plays the double quarter-circle.
+func (d *duel) super(foe uint16) {
+	d.t.Helper()
+	d.s.Players[0].Super = 3 * sim.BarUnits
+	d.step(1, down, foe)
+	d.step(1, down|fwd, foe)
+	d.step(1, fwd, foe)
+	d.qcf(sim.InLP, foe)
+	d.want("236236P")
 }
 
 // doing reports the move Kai is in.
@@ -95,8 +106,8 @@ func TestKaiFillsHisSlots(t *testing.T) {
 	if c.NumMoves != sim.MaxMoves {
 		t.Errorf("%d moves, want %d", c.NumMoves, sim.MaxMoves)
 	}
-	if ex := c.Moves[moveNamed(t, "00-shoto.json", "623PP")]; ex.InvulnEnd != ex.Startup+ex.Active {
-		t.Errorf("the EX uppercut is invincible to frame %d, want its last active frame", ex.InvulnEnd)
+	if ex := c.Moves[moveNamed(t, "00-shoto.json", "214PP")]; ex.InvulnEnd != ex.Startup+1 {
+		t.Errorf("the EX Blitz is invincible to frame %d, want its first punch", ex.InvulnEnd)
 	}
 }
 
@@ -264,31 +275,10 @@ func TestThePullOffTheWall(t *testing.T) {
 	})
 }
 
-func TestTheSuperBallJuggles(t *testing.T) {
+// Blocked, the opponent gets out between two hits of the ball.
+func TestTheBlockedSuperHasGaps(t *testing.T) {
 	d := newDuel(t, 0, 50, 1)
-	d.s.Players[0].Super = 3 * sim.BarUnits
-	play := func(foe uint16) {
-		d.step(1, down, foe)
-		d.step(1, down|fwd, foe)
-		d.step(1, fwd, foe)
-		d.qcf(sim.InLP, foe)
-		d.want("236236P")
-	}
-	play(0)
-	combo, airborne := int32(0), false
-	for range 260 {
-		d.step(1, 0, 0)
-		combo = max(combo, d.s.Players[1].Combo)
-		airborne = airborne || combo == 1 && d.s.Players[1].Y > 0
-	}
-	if combo < 3 || !airborne {
-		t.Errorf("the ball comboed %d times, airborne after the first: %v", combo, airborne)
-	}
-
-	// Blocked, the opponent gets out between two hits.
-	d = newDuel(t, 0, 50, 1)
-	d.s.Players[0].Super = 3 * sim.BarUnits
-	play(guard)
+	d.super(guard)
 	blocks, free := 0, false
 	for range 260 {
 		before := d.s.Players[1].Health
@@ -303,18 +293,26 @@ func TestTheSuperBallJuggles(t *testing.T) {
 	}
 }
 
-// The super pays the same wherever it starts, point-blank included.
-func TestTheSuperLandsItsHitsAtEveryRange(t *testing.T) {
+// The ball bounces them two to four times by itself; a High Flicker from below earns more.
+func TestTheSuperPaysForAFollowUp(t *testing.T) {
 	for foe := range int32(2) {
-		for _, gap := range []int32{24, 36, 60, 96} {
+		for _, gap := range []int32{24, 60, 110} {
+			alone := newDuel(t, foe, gap, 1)
+			alone.super(0)
+			if n := alone.hits(300, 0); n < 2 || n > 4 {
+				t.Errorf("character %d from %d: the ball hit %d times by itself, want 2 to 4", foe, gap, n)
+			}
+			if gap == 110 {
+				continue
+			}
+
 			d := newDuel(t, foe, gap, 1)
-			d.s.Players[0].Super = 3 * sim.BarUnits
-			d.step(1, down, 0)
-			d.step(1, down|fwd, 0)
-			d.step(1, fwd, 0)
-			d.qcf(sim.InLP, 0)
-			if n := d.hits(300, 0); n < 4 {
-				t.Errorf("character %d from %d units: %d hits, want at least 4", foe, gap, n)
+			d.super(0)
+			d.step(70, fwd, 0) // the super freeze, his recovery, the walk in
+			d.qcf(sim.InHK, 0)
+			d.step(250, 0, 0)
+			if got, want := d.s.Dealt[0], alone.s.Dealt[0]+300; got < want {
+				t.Errorf("character %d from %d: %d damage with a follow-up, want at least %d", foe, gap, got, want)
 			}
 		}
 	}
@@ -323,11 +321,7 @@ func TestTheSuperLandsItsHitsAtEveryRange(t *testing.T) {
 // Kai walks on smoothly while the super's ball hits.
 func TestTheSuperDoesNotFreezeKai(t *testing.T) {
 	d := newDuel(t, 0, 60, 1)
-	d.s.Players[0].Super = 3 * sim.BarUnits
-	d.step(1, down, 0)
-	d.step(1, down|fwd, 0)
-	d.step(1, fwd, 0)
-	d.qcf(sim.InLP, 0)
+	d.super(0)
 	for range 300 {
 		d.step(1, 0, 0)
 		if d.s.Hitstop > 0 {
@@ -355,12 +349,89 @@ func TestNormalsHitACroucher(t *testing.T) {
 	}
 }
 
-func TestTheUppercutHitsACroucher(t *testing.T) {
-	d := newDuel(t, 0, 25, 1)
-	d.dp(sim.InHP, down)
-	d.want("623P")
-	if n := d.hits(30, down); n != 1 {
-		t.Errorf("%d hits on a croucher, want 1", n)
+// Blitz is three punches whatever the opponent does, and keeps them close.
+func TestBlitzLandsAllThreePunches(t *testing.T) {
+	for id, button := range map[string]uint16{"214P": sim.InHP, "214PP": sim.InMP | sim.InHP} {
+		for foe := range int32(2) {
+			for _, held := range []uint16{0, down, guard} { // standing, crouching, blocking
+				for _, gap := range []int32{26, 48} {
+					d := newDuel(t, foe, gap, 1)
+					d.s.Players[0].Super = sim.BarUnits
+					d.step(1, 0, held)
+					d.qcb(button, held)
+					d.want(id)
+					punches, before := 0, d.s.Players[1].Health
+					for d.doing(id) {
+						d.step(1, 0, held)
+						if d.s.Players[1].Health < before {
+							punches, before = punches+1, d.s.Players[1].Health
+						}
+						// Once blocked, the string has no gap to act in.
+						if held == guard && punches > 0 && punches < 3 && d.s.Players[1].State != sim.StateBlockstun {
+							t.Fatalf("%s from %d: character %d got out after punch %d", id, gap, foe, punches)
+						}
+					}
+					if punches != 3 {
+						t.Errorf("%s from %d, character %d holding %#x: %d punches, want 3", id, gap, foe, held, punches)
+					}
+					if g := d.gap(); id == "214P" && g > sim.FromInt(50) {
+						t.Errorf("Blitz from %d left character %d at %d units", gap, foe, g>>sim.FracBits)
+					}
+				}
+			}
+		}
+	}
+}
+
+func TestBlitzInCombos(t *testing.T) {
+	// The close combo: jab, hook, Blitz.
+	d := newDuel(t, 0, 28, 1)
+	d.step(1, sim.InLP, 0)
+	d.step(12, 0, 0)
+	d.step(1, sim.InMP, 0)
+	d.step(16, 0, 0)
+	d.qcb(sim.InHP, 0)
+	d.step(40, 0, 0)
+	d.want("214P")
+	if got := d.s.Players[1].Combo; got != 5 {
+		t.Errorf("jab, hook, Blitz comboed %d, want 5", got)
+	}
+
+	// The EX takes a pulled opponent out of the air.
+	d = newDuel(t, 0, 55, 1)
+	d.s.Players[0].Super = sim.BarUnits
+	d.qcf(sim.InMK, 0)
+	best := int32(0)
+	for d.s.Players[1].Combo == 0 {
+		d.step(1, sim.InMK, 0)
+	}
+	d.step(29, 0, 0) // the motion goes in as the Flicker recovers
+	d.qcb(sim.InMP|sim.InHP, 0)
+	for range 60 {
+		d.step(1, 0, 0)
+		best = max(best, d.s.Players[1].Combo)
+	}
+	if best != 4 {
+		t.Errorf("pull into EX Blitz comboed %d, want 4", best)
+	}
+}
+
+// The EX is the way out: it goes through an attack that is already coming.
+func TestTheEXBlitzIsAnEscape(t *testing.T) {
+	for _, tc := range []struct {
+		button uint16
+		meter  int32
+		wins   bool
+	}{{sim.InMP | sim.InHP, sim.BarUnits, true}, {sim.InHP, 0, false}} {
+		d := newDuel(t, 0, 28, 1)
+		d.s.Players[0].Super = tc.meter
+		d.step(1, down, sim.InHP)
+		d.step(1, down|back, 0)
+		d.step(1, back|tc.button, 0)
+		d.step(16, 0, 0)
+		if won := d.s.Dealt[0] > 0 && d.s.Dealt[1] == 0; won != tc.wins {
+			t.Errorf("meter %d: beat the punch %v, want %v", tc.meter, won, tc.wins)
+		}
 	}
 }
 
@@ -369,36 +440,13 @@ func TestNothingBreaksADash(t *testing.T) {
 	d := newDuel(t, 0, 150, 1)
 	d.step(2, fwd, 0)
 	d.step(2, 0, 0)
-	d.dp(sim.InHP, 0)
+	d.step(1, fwd, 0)
+	d.qcf(sim.InHP, 0)
 	for range 10 {
 		if s := d.s.Players[0].State; s != sim.StateDash {
 			t.Fatalf("the dash was broken: state %d", s)
 		}
 		d.step(1, 0, 0)
-	}
-}
-
-// An uppercut comes down inside its own recovery, on the side it started from.
-func TestTheUppercutLandsWhereItCanBePunished(t *testing.T) {
-	for id, button := range map[string]uint16{"623P": sim.InHP, "623PP": sim.InMP | sim.InHP} {
-		for foe := range int32(2) {
-			for _, held := range []uint16{0, guard} { // hit, then blocked
-				d := newDuel(t, foe, 26, 1)
-				d.s.Players[0].Super = sim.BarUnits
-				d.step(1, 0, held)
-				d.dp(button, held)
-				d.want(id)
-				for d.doing(id) {
-					d.step(1, 0, held)
-					if d.gap() < 0 {
-						t.Fatalf("%s flew over character %d, blocked %v", id, foe, held != 0)
-					}
-				}
-				if d.s.Players[0].Y > 0 {
-					t.Errorf("%s ended %d units up, free to attack on the way down", id, d.s.Players[0].Y>>sim.FracBits)
-				}
-			}
-		}
 	}
 }
 
@@ -426,5 +474,54 @@ func TestTheTargetCombos(t *testing.T) {
 	d.step(30, 0, 0)
 	if g := d.gap(); g < sim.FromInt(52) || g > sim.FromInt(80) {
 		t.Errorf("gap %d after the shove, want Flicker range", g>>sim.FracBits)
+	}
+}
+
+// The EX Blitz keeps them standing for two punches; the third throws them up.
+func TestTheEXBlitzLaunchesWithItsLastPunch(t *testing.T) {
+	for foe := range int32(2) {
+		d := newDuel(t, foe, 30, 1)
+		d.s.Players[0].Super = sim.BarUnits
+		d.qcb(sim.InMP|sim.InHP, 0)
+		top := [4]sim.Fix{}
+		for range 60 {
+			d.step(1, 0, 0)
+			p := &d.s.Players[1]
+			top[min(p.Combo, 3)] = max(top[min(p.Combo, 3)], p.Y)
+		}
+		if top[1] != 0 || top[2] != 0 || top[3] < sim.FromInt(20) {
+			t.Errorf("character %d rose %d, %d, %d after each punch, want 0, 0 and at least 20",
+				foe, top[1]>>sim.FracBits, top[2]>>sim.FracBits, top[3]>>sim.FracBits)
+		}
+	}
+}
+
+// Blitz keeps them close for two punches; the third shoves them away.
+func TestBlitzShovesWithItsLastPunch(t *testing.T) {
+	for foe := range int32(2) {
+		d := newDuel(t, foe, 30, 1)
+		d.qcb(sim.InHP, 0)
+		push := [4]sim.Fix{}
+		for range 80 {
+			d.step(1, 0, 0)
+			p := &d.s.Players[1]
+			push[min(p.Combo, 3)] = max(push[min(p.Combo, 3)], p.VX)
+		}
+		if push[1] != push[2] || push[3] < 2*push[2] {
+			t.Errorf("character %d pushed at %d, %d, %d, want the last at least double", foe, push[1], push[2], push[3])
+		}
+	}
+}
+
+// Blitz ends air combos: past the usual limit of air hits, all three punches still land.
+func TestBlitzHasNoAirLimit(t *testing.T) {
+	for _, juggle := range []int32{0, 4} {
+		d := newDuel(t, 0, 30, 1)
+		p := &d.s.Players[1]
+		p.State, p.Stun, p.Y, p.VY, p.Juggle = sim.StateHitstun, 60, sim.FromInt(45), sim.FromInt(2), juggle
+		d.qcb(sim.InHP, 0)
+		if n := d.hits(50, 0); n != 3 {
+			t.Errorf("after %d air hits: %d punches, want 3", juggle, n)
+		}
 	}
 }

@@ -116,7 +116,7 @@ func TestALauncherPutsTheDefenderInTheAir(t *testing.T) {
 		t.Fatalf("standing LK gave move %d, want the launcher %d", s.Players[0].MoveIndex, launcherIndex)
 	}
 
-	if got, want := s.Players[1].VY, char().Moves[launcherIndex].KnockbackVY; got != want {
+	if got, want := s.Players[1].VY, char().Moves[launcherIndex].Knockbacks[0][1]; got != want {
 		t.Fatalf("the defender's vertical velocity is %v, want the move's %v", got, want)
 	}
 
@@ -185,5 +185,24 @@ func TestABlockCanPull(t *testing.T) {
 	}
 	if got := pushStep(t, &s); got != -FromInt(2) {
 		t.Errorf("first frame moved %v, want 2 units toward the attacker", got)
+	}
+}
+
+// Every hit of a move has its own knockback, and the last one listed repeats.
+func TestKnockbackPerHit(t *testing.T) {
+	m := Move{Knockbacks: [MaxKeyframes][2]Fix{{One, 0}, {2 * One, 3 * One}}, NumKnockbacks: 2}
+	for _, tc := range []struct {
+		hit    int32
+		vx, vy Fix
+	}{{1, One, 0}, {2, 2 * One, 3 * One}, {3, 2 * One, 3 * One}} {
+		if vx, vy := m.Knockback(tc.hit, false); vx != tc.vx || vy != tc.vy {
+			t.Errorf("hit %d gives (%d, %d), want (%d, %d)", tc.hit, vx, vy, tc.vx, tc.vy)
+		}
+	}
+	if vx, vy := m.Knockback(2, true); vx != balance.KnockbackBlock || vy != 0 {
+		t.Errorf("blocked gives (%d, %d), want the balance default", vx, vy)
+	}
+	if vx, _ := new(Move).Knockback(1, false); vx != balance.KnockbackHit {
+		t.Errorf("a move that lists none gives %d, want the balance default", vx)
 	}
 }

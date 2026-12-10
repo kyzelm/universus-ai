@@ -21,6 +21,8 @@ type Projectile struct {
 	Life   int32
 	// Hits is the durability left: one is lost per enemy projectile met per frame.
 	Hits int32
+	// Wait is the frames until a projectile with Rehit may hit again.
+	Wait int32
 }
 
 // spec is the projectile data of the move that fired it.
@@ -61,6 +63,7 @@ func (s *GameState) advanceProjectiles() {
 		pr.X += pr.VX
 		pr.Y += pr.VY
 		pr.Life--
+		pr.Wait = max(pr.Wait-1, 0)
 
 		// Out of life, past either wall, or into the floor; a zoomed-out view shows past the camera (D141).
 		// ponytail: no ceiling; a shot that leaves the top is ended by its life.
@@ -172,16 +175,14 @@ func (s *GameState) resolveProjectiles(in [2]uint16) {
 			if s.juggled(defender, mv) {
 				break
 			}
-			n := mv.Proj.Rehit
-			if n > 0 && pr.Hits < mv.Proj.Durability && pr.Life%n != 0 {
+			if pr.Wait > 0 {
 				break // between hits
 			}
-			s.applyHit(int(pr.Owner), defender, mv, in[defender])
+			s.applyHit(int(pr.Owner), defender, mv, mv.Proj.Durability-pr.Hits+1, in[defender])
 			pr.Hits--
-			if n == 0 || pr.Hits <= 0 {
+			pr.Wait = mv.Proj.Rehit
+			if pr.Wait == 0 || pr.Hits <= 0 {
 				pr.Active = 0
-			} else {
-				pr.Life = max(pr.Life-pr.Life%n, 1) // the interval counts from this hit
 			}
 			break
 		}

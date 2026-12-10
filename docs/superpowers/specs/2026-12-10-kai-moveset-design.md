@@ -23,7 +23,7 @@ user chose Ed from Street Fighter 6 as the model. The loop taken from Ed:
   January 2027.
 
 ### Non-goals
-- Copying Ed. He has about 59 entries; Cobra Punch, Psycho Knuckle, Psycho Blitz, the neutral Kill
+- Copying Ed. He has about 59 entries; Cobra Punch, Psycho Knuckle, the neutral Kill
   Rush and most of his target combos are left out.
 - Torv. He gets his own session; his data does not change here, though rule 8 below reaches his super.
 - Release-at-will charging, hold-a-direction charge motions (D71), air specials, stances.
@@ -86,7 +86,7 @@ Both need the previous hit to have connected, blocked included, as today.
 - The charge is decided at one fixed frame, about 10: button still held goes to the charged move,
   released carries on as the poke. L and M share one charged move.
 - The charged and EX versions pull on hit and on block. Call: on hit they also launch a
-  little, as Ed's do. The launch leads into an uppercut; the charged one also cancels into the super.
+  little, as Ed's do. The launch leads into a hook or an EX Blitz; the charged one also cancels into the super.
 - "Airborne only" is data: the hitbox starts above every standing hurtbox (Torv's is 52 units tall).
 
 ### Steps out of the charge (3, user)
@@ -105,7 +105,7 @@ Both need the previous hit to have connected, blocked included, as today.
 
 | Move | Input | Job | Numbers (call) |
 |---|---|---|---|
-| Spark | 236P, any punch | close burst of neurons, cancels enemy fireballs | 12, about -5 on block, 500 |
+| Spark | 236P, any punch | point-blank burst of neurons (10 units wide), cancels enemy fireballs | 12, about -5 on block, 500 |
 | Shoot | 6P after Spark, hit or not | sends the network across the screen | 13, speed 3.5, about -8, 600 |
 | EX | 236PP, 1 bar | burst and shot in one press | 12, speed 4.5, 2 hits of 450 |
 
@@ -117,25 +117,31 @@ Both need the previous hit to have connected, blocked included, as today.
 - **Into the super:** normals, the step-in punch and the charged Flicker. No EX does: an EX costs one
   bar and the super all three, so the gauge can never hold both.
 
-### Uppercut (2, user)
+### Blitz (2, user, replaced the uppercut the same day)
 
 | Move | Input | Job |
 |---|---|---|
-| Uppercut | 623P, any punch | fast, tall, no invincibility: combo and juggle ender, catches jumps |
-| EX | 623PP, 1 bar | his real escape: invincible from its first frame to the end of its active frames, open in recovery. Otherwise today's `623EX` numbers |
+| Blitz | 214P, any punch | combo ender: three punches moving forward, 12 frames, 3 x 300, +1/-8, short reach, the last punch shoves; no limit of air hits, so it ends air combos |
+| EX | 214PP, 1 bar | his only escape: 8 frames, 3 x 400, invincible until its first punch is out, the last punch launches, -15 on block |
 
-Neither lists a super cancel. Today's do and it never works: he is airborne by the time it connects,
-and the super needs the ground.
+The uppercut was the most generic move he had, flew off the screen, and lost its input to the dash. Blitz
+is grounded and starts backwards. The EX kept the invincibility (user's pick over Ed's, which has none):
+without it he has no way out against Torv. A charged Flicker leads into a hook, or the EX for a bar; the
+plain Blitz is too slow for it. Anti-air is 2HP and the High Flicker.
 
 ### Super: the deep network (1, user)
 
-236236P, three bars. A large neural network rolls slowly across the screen, hits up to 5 times and
-launches, so Kai can knock the opponent back into it.
+236236P, three bars. A neural network floats slowly across the screen at waist height and bounces the
+opponent every time they touch it. Two to four hits come by themselves; Kai earns up to five by keeping
+them on it.
 
-- Ball: speed about 1.2, a hit every 24 frames, 500 damage a hit before scaling. About 2 000 alone and
-  2 800 with good follow-ups; Torv's super is 2 100.
+- Ball: 20 by 20 units at waist height, speed 0.8, at least 24 frames between hits, 600 damage a hit
+  before scaling. 1 680 to 2 100 alone; Torv's super is 2 100.
+- Launch: 4.6 up, 0.4 forward. Kai recovers in time to walk in. The best combo a person can time, charged
+  medium Flicker, super, Spark, crouching HP, Blitz, is 11 hits and 3 660 (`testdata/kai-combo.inputs`); the hardest found, from a jump-in, is
+  13 hits and 4 085 (`testdata/kai-combo-hard.inputs`).
 - Invincible until the ball appears. The ball stays if Kai is hit. An enemy fireball costs it one hit.
-- On block its hits leave small gaps (blockstun under the interval), so it is not a 100-frame lock.
+- On block its hits leave small gaps (blockstun under the interval), so it is not a lock.
 
 ### Throw (1)
 
@@ -172,7 +178,7 @@ launches, so Kai can knock the opponent back into it.
    and would score a shared light as a heavy.
 6. **AI.** Its fireball plan presses 236LP and would now only Spark at full screen. Plans last 4 frames
    and Shoot's window opens later, so it needs a new rule: while its own Spark is out, press 6P.
-   Its reversal uses the EX uppercut when it has a bar, since the plain one no longer escapes.
+   Its reversal is the EX Blitz, when it has a bar.
 7. **Follow-ups of specials count as specials** (user). The charged Flicker, Shoot and the step-in punch
    chip on block and pay the flat special bonus, which today needs a motion of their own. Target combos
    do not.

@@ -1,6 +1,9 @@
 package sim
 
-import "testing"
+import (
+	"slices"
+	"testing"
+)
 
 // fireball puts player 0 through QCF+LP and returns the state on the frame the projectile appears.
 func fireball(t *testing.T) GameState {
@@ -359,7 +362,7 @@ func TestAProjectileHitsAgainOnItsInterval(t *testing.T) {
 		defer func() { *c = saved }()
 		mv := &c.Moves[2]
 		mv.Proj.Speed, mv.Proj.Rehit, mv.Proj.Durability = One, n, 3
-		mv.KnockbackVY = FromInt(3)
+		mv.Knockbacks, mv.NumKnockbacks = [MaxKeyframes][2]Fix{{0, FromInt(3)}}, 1
 
 		s = fireball(t)
 		s.Players[1].X = s.Players[0].X + FromInt(60)
@@ -390,5 +393,59 @@ func TestAProjectileHitsAgainOnItsInterval(t *testing.T) {
 	every := uint32(rehit + char().Moves[2].Hitstop)
 	if got[1]-got[0] != every || got[2]-got[1] != every {
 		t.Errorf("hits on %v, want one every %d frames", got, every)
+	}
+}
+
+// Once its interval is over, the projectile hits on the frame it is touched, not on a fixed beat.
+func TestAProjectileHitsAsSoonAsItMay(t *testing.T) {
+	c := char()
+	saved := *c
+	t.Cleanup(func() { *c = saved })
+	mv := &c.Moves[2]
+	mv.Proj.Speed, mv.Proj.Rehit, mv.Proj.Durability, mv.Hitstop = 0, 10, 3, 0
+
+	for away := 11; away < 22; away++ {
+		s := fireball(t)
+		pr := &s.Projectiles[slotOf(&s, 0)]
+		inside, outside := pr.X, pr.X+FromInt(90)
+		step := func(x Fix) bool {
+			before := s.Players[1].Health
+			s.Players[1].X, s.Players[1].VX = x, 0
+			s.Advance([2]uint16{0, 0})
+			return s.Players[1].Health < before
+		}
+		if !step(inside) {
+			t.Fatal("no hit on contact")
+		}
+		for range away {
+			step(outside)
+		}
+		if !step(inside) {
+			t.Errorf("touched %d frames after the first hit and missed", away+1)
+		}
+	}
+}
+
+// The hits of one projectile walk through the move's knockbacks like the hits of a punch.
+func TestAProjectileLaunchesPerHit(t *testing.T) {
+	c := char()
+	saved := *c
+	t.Cleanup(func() { *c = saved })
+	mv := &c.Moves[2]
+	mv.Proj.Speed, mv.Proj.Rehit, mv.Proj.Durability, mv.Hitstop = 0, 5, 3, 0
+	mv.Knockbacks, mv.NumKnockbacks = [MaxKeyframes][2]Fix{{0, FromInt(2)}, {0, FromInt(3)}, {0, FromInt(5)}}, 3
+
+	s := fireball(t)
+	s.Players[1].X = s.Projectiles[slotOf(&s, 0)].X
+	var got []Fix
+	for range 40 {
+		before := s.Players[1].Health
+		s.Advance([2]uint16{0, 0})
+		if s.Players[1].Health < before {
+			got = append(got, s.Players[1].VY)
+		}
+	}
+	if want := []Fix{FromInt(2), FromInt(3), FromInt(5)}; !slices.Equal(got, want) {
+		t.Errorf("launched at %v, want %v", got, want)
 	}
 }

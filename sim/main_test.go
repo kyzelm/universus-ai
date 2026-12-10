@@ -303,8 +303,8 @@ func testCharacter() Character {
 		Startup: 4, Active: 3, Recovery: 8,
 		Damage: 200, Hitstun: 16, Blockstun: 12, Hitstop: 6,
 		Level: LevelMid, Stance: StanceStand, Button: InLK,
-		KnockbackVY: FromInt(6),
-		NumKeys:     3,
+		Knockbacks: [MaxKeyframes][2]Fix{{0, FromInt(6)}}, NumKnockbacks: 1,
+		NumKeys: 3,
 	}
 	c.Moves[12].Keys[0] = Keyframe{Frame: 0, NumHurt: 1}
 	c.Moves[12].Keys[0].Hurt[0] = c.StandHurt
@@ -352,7 +352,7 @@ func testCharacter() Character {
 
 	// Slot 15 is empty.
 
-	// A dragon punch: the invincible reversal, and the move the AI's anti-air rule reaches for.
+	// A dragon punch: invincible, airborne, and on the motion that must beat the quarter-circle.
 	c.Moves[17] = Move{
 		Startup: 4, Active: 8, Recovery: 30,
 		Damage: 200, Hitstun: 20, Blockstun: 14, Hitstop: 10,

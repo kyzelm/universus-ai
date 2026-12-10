@@ -14,16 +14,13 @@ const (
 	aiJab
 	aiPunish
 	aiSweep
-	aiDP
 	aiFireball
 	aiThrow
 	aiJump
 
-	// The plan for a character that does not own the Shoto's answers.
-	aiAntiAir // the anti-air normal, for a character with no invincible reversal
-
-	aiShoot // the second stage of its own fireball
-	aiEXDP  // the dragon punch on two punches
+	aiAntiAir // the anti-air normal
+	aiShoot   // the second stage of its own fireball
+	aiEscape  // an invincible EX: the quarter-circle back on two punches
 
 	aiPlanCount
 )
@@ -102,8 +99,6 @@ func aiPress(plan, age int32, facing int32) uint16 {
 	case aiThrow:
 		return press(age, InLP|InLK)
 	case aiAntiAir:
-		// Crouching heavy punch: a hitbox rather than an invincible move, which is the trade a
-		// character without a reversal makes everywhere else too.
 		return press(age, InDown|InHP)
 	case aiJump:
 		// Pressed, not held: holding up would jump again on every landing, which is a plan nobody
@@ -111,18 +106,14 @@ func aiPress(plan, age int32, facing int32) uint16 {
 		return press(age, InUp)
 	case aiShoot:
 		return press(age, fwd|InLP)
-	case aiDP, aiEXDP:
-		// The shortcut motion, → ↓ →, and deliberately not the real → ↓ ↘.
+	case aiEscape:
 		switch age {
 		case 0:
-			return fwd
-		case 1:
 			return InDown
+		case 1:
+			return InDown | back
 		case 2:
-			if plan == aiEXDP {
-				return fwd | InLP | InMP
-			}
-			return fwd | InLP
+			return back | InLP | InMP
 		}
 	case aiFireball:
 		switch age {
@@ -161,12 +152,9 @@ func aiDecide(s *GameState, i int, r aiRandom) int32 {
 	case aiCanShoot(p):
 		return aiShoot
 
-	// Anti-air. The window is generous on purpose: a dragon punch that comes out late loses to the
-	// jump-in it was meant to beat, and that is the mistake a human makes too.
+	// Anti-air. The window is generous on purpose: one that comes out late loses to the jump-in, and
+	// that is the mistake a human makes too.
 	case o.Airborne() && dist <= balance.AIAntiAirRange && aiSeen(o, react):
-		if aiHasMotion(p.Char, MotionDP) {
-			return aiDP
-		}
 		return aiAntiAir
 
 	// Punish. A move in its recovery cannot block, and the AI's heaviest button is the answer.
@@ -183,9 +171,8 @@ func aiDecide(s *GameState, i int, r aiRandom) int32 {
 		return aiBlock
 
 	// Reversal out of pressure.
-	case p.State == StateBlockstun && aiReversal(p) != aiNeutral &&
-		aiRoll(r, balance.AIReversalPercent):
-		return aiReversal(p)
+	case p.State == StateBlockstun && aiCanEscape(p) && aiRoll(r, balance.AIReversalPercent):
+		return aiEscape
 
 	// Fireball at range, and only with the screen clear of its own.
 	case dist > balance.AIMidRange && aiHasProjectile(p.Char) && !s.aiHasProjectile(i) &&
@@ -214,18 +201,7 @@ func aiDecide(s *GameState, i int, r aiRandom) int32 {
 	}
 }
 
-// aiHasMotion reports whether the character owns a move on this motion, and aiHasProjectile whether
-// any of its moves spawns one.
-func aiHasMotion(char int32, m Motion) bool {
-	c := CharacterAt(char)
-	for i := int32(0); i < c.NumMoves; i++ {
-		if c.Moves[i].Motion == m {
-			return true
-		}
-	}
-	return false
-}
-
+// aiHasProjectile reports whether any of the character's moves spawns one.
 func aiHasProjectile(char int32) bool {
 	c := CharacterAt(char)
 	for i := int32(0); i < c.NumMoves; i++ {
@@ -247,20 +223,15 @@ func aiCanShoot(p *PlayerState) bool {
 	return false
 }
 
-// aiReversal is the plan for an invincible dragon punch it can pay for, the EX first, or aiNeutral.
-func aiReversal(p *PlayerState) int32 {
-	c, plan := CharacterAt(p.Char), aiNeutral
+// aiCanEscape reports an invincible quarter-circle back that the player can pay for.
+func aiCanEscape(p *PlayerState) bool {
+	c := CharacterAt(p.Char)
 	for i := int32(0); i < c.NumMoves; i++ {
-		mv := &c.Moves[i]
-		if mv.Motion != MotionDP || mv.InvulnEnd == 0 || mv.Meter > p.Super {
-			continue
+		if mv := &c.Moves[i]; mv.Motion == MotionQCB && mv.InvulnEnd > 0 && mv.Meter <= p.Super {
+			return true
 		}
-		if mv.Meter > 0 {
-			return aiEXDP
-		}
-		plan = aiDP
 	}
-	return plan
+	return false
 }
 
 // aiRoll is a percentage chance.

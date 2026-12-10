@@ -155,8 +155,10 @@ type Move struct {
 	// ponytail: one impulse per move, not per keyframe.
 	LaunchVX, LaunchVY Fix
 
-	// KnockbackVX and KnockbackVY are the velocity the move gives the
-	KnockbackVX, KnockbackVY Fix
+	// Knockbacks is the velocity [x, y] each hit of the move gives the defender, forward-relative: one
+	// entry per hit, the last one repeating, none for the balance default.
+	Knockbacks    [MaxKeyframes][2]Fix
+	NumKnockbacks int32
 
 	// BlockPush replaces the balance block pushback when set; negative pulls the defender in.
 	BlockPush Fix

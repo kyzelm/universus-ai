@@ -389,7 +389,7 @@ func (s *GameState) resolveHit(attacker, defender int, mv *Move, hit int32, defe
 	}
 
 	ap.HasHit = hit
-	s.applyHit(attacker, defender, mv, defenderIn)
+	s.applyHit(attacker, defender, mv, hit, defenderIn)
 }
 
 // hitNum is the HitNum of the hitboxes the player's move has on this frame, or 0 when it has none.
@@ -403,8 +403,8 @@ func (s *GameState) hitNum(i int) int32 {
 	return 0
 }
 
-// applyHit is the half of a connect that lands on the defender.
-func (s *GameState) applyHit(attacker, defender int, mv *Move, defenderIn uint16) {
+// applyHit is the half of a connect that lands on the defender; hit is which hit of the move it is.
+func (s *GameState) applyHit(attacker, defender int, mv *Move, hit int32, defenderIn uint16) {
 	ap, dp := &s.Players[attacker], &s.Players[defender]
 
 	// Damage dealt is measured off the health bar at the end of this function rather than taken
@@ -416,9 +416,9 @@ func (s *GameState) applyHit(attacker, defender int, mv *Move, defenderIn uint16
 	case dp.absorbs():
 		s.absorbHit(ap, dp, mv)
 	case s.blocking(defender, defenderIn, mv.Level):
-		s.blockHit(attacker, defender, mv)
+		s.blockHit(attacker, defender, mv, hit)
 	default:
-		s.cleanHit(attacker, defender, mv)
+		s.cleanHit(attacker, defender, mv, hit)
 	}
 
 	// A special that connects pays a flat bonus whether it hit or was blocked.
@@ -448,14 +448,14 @@ func (s *GameState) absorbHit(ap, dp *PlayerState, mv *Move) {
 
 // blockHit is a blocked hit: it ends no combo and starts none, and the counter class of the last
 // real hit stands until the next one.
-func (s *GameState) blockHit(attacker, defender int, mv *Move) {
+func (s *GameState) blockHit(attacker, defender int, mv *Move, hit int32) {
 	dp := &s.Players[defender]
 	dp.enter(StateBlockstun)
 	dp.Stun = mv.Blockstun
 	dp.Events |= EventBlock
 
 	// Block pushback is its own number and it is the larger one.
-	s.applyKnockback(attacker, defender, mv, true)
+	s.applyKnockback(attacker, defender, mv, hit, true)
 
 	// Chip: a blocked special, EX or super still hurts, and it can kill.
 	if mv.IsSpecial() {
@@ -464,7 +464,7 @@ func (s *GameState) blockHit(attacker, defender int, mv *Move) {
 }
 
 // cleanHit is a hit that landed: stun, damage, meter, knockback, in that order.
-func (s *GameState) cleanHit(attacker, defender int, mv *Move) {
+func (s *GameState) cleanHit(attacker, defender int, mv *Move, hit int32) {
 	ap, dp := &s.Players[attacker], &s.Players[defender]
 
 	// Whether the defender was already off the ground, read before entering hitstun ends StateAir.
@@ -503,7 +503,7 @@ func (s *GameState) cleanHit(attacker, defender int, mv *Move) {
 	}
 
 	// Pushback, and the launcher with it: one field family, two behaviours.
-	s.applyKnockback(attacker, defender, mv, false)
+	s.applyKnockback(attacker, defender, mv, hit, false)
 }
 
 // separate pushes overlapping pushboxes apart, half the overlap each, or all of it onto the one in

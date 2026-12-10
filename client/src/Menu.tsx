@@ -276,7 +276,7 @@ const MOVES: Record<string, [string, string][]> = {
     ['flicker', '↓↘→ + K, hold to pull'],
     ['steps', 'KK or ← KK while held'],
     ['spark', '↓↘→ + P, then → + P'],
-    ['uppercut', '→↓↘ + P or →↓→'],
+    ['blitz', '↓↙← + P'],
     ['target', 'LP MP or MP HP'],
     ['super', '↓↘→↓↘→ + P'],
   ],

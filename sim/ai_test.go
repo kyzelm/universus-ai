@@ -98,8 +98,8 @@ func TestAIAntiAirsAJumpIn(t *testing.T) {
 	s.Players[0].Y = FromInt(30)
 	s.Players[0].StateFrame = 20 // long enough for the AI to have noticed
 
-	if got := aiDecide(&s, 1, &s); got != aiDP {
-		t.Errorf("decided plan %d against a jump-in, want the dragon punch (%d)", got, aiDP)
+	if got := aiDecide(&s, 1, &s); got != aiAntiAir {
+		t.Errorf("decided plan %d against a jump-in, want the anti-air (%d)", got, aiAntiAir)
 	}
 }
 
@@ -200,7 +200,7 @@ func TestAIFollowsItsFireball(t *testing.T) {
 	}
 }
 
-// The reversal is whichever dragon punch is invincible and paid for, and none if neither is.
+// The escape is an invincible EX on a quarter-circle back, taken only when it is paid for.
 func TestAIEscapesWithWhatIsInvincible(t *testing.T) {
 	certain(t)
 	b := BalanceOf()
@@ -210,38 +210,35 @@ func TestAIEscapesWithWhatIsInvincible(t *testing.T) {
 	saved := *c
 	t.Cleanup(func() { *c = saved })
 
+	ex := c.NumMoves
+	c.Moves[ex] = c.Moves[17]
+	c.Moves[ex].Motion, c.Moves[ex].Button, c.Moves[ex].Need = MotionQCB, InLP|InMP|InHP, 2
+	c.Moves[ex].Meter = 400
+	c.NumMoves++
+
 	decide := func(super int32) int32 {
 		s := facing(60)
 		s.Players[1].State, s.Players[1].Stun, s.Players[1].Super = StateBlockstun, 10, super
 		return aiDecide(&s, 1, &s)
 	}
-	if got := decide(0); got != aiDP {
-		t.Errorf("plan %d with an invincible dragon punch, want %d", got, aiDP)
+	if got := decide(400); got != aiEscape {
+		t.Errorf("plan %d with the meter for the EX, want %d", got, aiEscape)
 	}
-
-	c.Moves[17].InvulnEnd = 0
-	if got := decide(400); got == aiDP || got == aiEXDP {
-		t.Errorf("plan %d with nothing invincible, want no reversal", got)
-	}
-
-	ex := c.NumMoves
-	c.Moves[ex] = c.Moves[17]
-	c.Moves[ex].Button, c.Moves[ex].Need = InLP|InMP|InHP, 2
-	c.Moves[ex].Meter, c.Moves[ex].InvulnEnd = 400, 8
-	c.NumMoves++
-	if got := decide(400); got != aiEXDP {
-		t.Errorf("plan %d with the meter for the EX, want %d", got, aiEXDP)
-	}
-	if got := decide(399); got == aiDP || got == aiEXDP {
-		t.Errorf("plan %d a point short of the EX, want no reversal", got)
+	if got := decide(399); got == aiEscape {
+		t.Error("escaped a point short of the EX")
 	}
 
 	s := New()
 	s.Players[0].Super = 400
 	for age := range int32(3) {
-		s.Advance([2]uint16{aiPress(aiEXDP, age, 1), 0})
+		s.Advance([2]uint16{aiPress(aiEscape, age, 1), 0})
 	}
 	if got := s.Players[0].MoveIndex; got != ex {
 		t.Errorf("the plan's input gave move %d, want the EX %d", got, ex)
+	}
+
+	c.Moves[ex].InvulnEnd = 0
+	if got := decide(400); got == aiEscape {
+		t.Error("escaped with nothing invincible")
 	}
 }

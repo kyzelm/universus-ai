@@ -25,28 +25,28 @@
 
   "moves": [
     {
-      "_comment": "The super, the deep network: a slow ball that launches, so he can knock them back into it.",
+      "_comment": "The super, the deep network: it bounces them while they touch it; he earns more hits by keeping them on it.",
       "id": "236236P",
       "input": { "stance": "stand", "button": "P", "motion": "qcfx2" },
       "super": true,
       "meter": 3000,
       "startup": 8,
       "active": 3,
-      "recovery": 24,
-      "damage": 500,
+      "recovery": 16,
+      "damage": 600,
       "hitstun": 26,
       "blockstun": 18,
       "hitstop": 0,
       "attackLevel": "mid",
       "invuln": [0, 8],
-      "knockback": [1.0, 3.2],
+      "knockback": [0.4, 4.6],
       "juggleLimit": 12,
       "boxes": [
         { "frame": 0, "hurt": [[-12, 0, 24, 48]] },
         { "frame": 8, "hurt": [[-12, 0, 30, 48]] },
         { "frame": 11, "hurt": [[-12, 0, 24, 48]] }
       ],
-      "projectile": { "speed": 1.2, "life": 240, "spawn": [12, 0], "box": [0, 0, 40, 50], "durability": 5, "rehit": 24 }
+      "projectile": { "speed": 0.8, "life": 240, "spawn": [12, 10], "box": [0, 0, 20, 20], "durability": 5, "rehit": 24 }
     },
     {
       "_comment": "EX Spark and Shoot in one.",
@@ -90,27 +90,31 @@
       ]
     },
     {
-      "_comment": "EX uppercut, his invincible escape.",
-      "id": "623PP",
-      "input": { "stance": "stand", "button": "PP", "motion": "dp" },
+      "_comment": "EX Blitz, his invincible escape: the same three punches, the last one rising.",
+      "id": "214PP",
+      "input": { "stance": "stand", "button": "PP", "motion": "qcb" },
       "meter": 1000,
-      "startup": 3,
-      "active": 14,
-      "recovery": 40,
-      "damage": 1000,
-      "hitstun": 22,
-      "blockstun": 15,
-      "hitstop": 12,
+      "startup": 8,
+      "active": 12,
+      "recovery": 30,
+      "damage": 400,
+      "hitstun": 24,
+      "blockstun": 16,
+      "hitstop": 6,
       "attackLevel": "mid",
-      "knockdown": true,
-      "invuln": [0, 17],
-      "launch": [1.0, 5.6],
-      "knockback": [1.5, 5.0],
-      "juggleLimit": 4,
+      "invuln": [0, 9],
+      "launch": [1.0, 0],
+      "knockback": [[2.0, 0], [2.0, 0], [1.0, 4.8]],
+      "blockPush": 1.0,
+      "juggleLimit": 99,
       "boxes": [
         { "frame": 0, "hurt": [[-12, 0, 24, 48]] },
-        { "frame": 3, "hurt": [[-12, 4, 24, 40]], "hit": [[4, -4, 28, 76]] },
-        { "frame": 17, "hurt": [[-12, 4, 24, 40]] }
+        { "frame": 8, "hurt": [[-12, 0, 30, 48]], "hit": [[10, 24, 22, 16]] },
+        { "frame": 10, "hurt": [[-12, 0, 24, 48]] },
+        { "frame": 13, "hurt": [[-12, 0, 30, 48]], "hit": [[10, 24, 22, 16]], "hitNum": 2 },
+        { "frame": 15, "hurt": [[-12, 0, 24, 48]] },
+        { "frame": 18, "hurt": [[-12, 0, 30, 48]], "hit": [[10, 24, 22, 32]], "hitNum": 3 },
+        { "frame": 20, "hurt": [[-12, 0, 24, 48]] }
       ]
     },
     {
@@ -130,7 +134,7 @@
         { "frame": 12, "hurt": [[-12, 0, 30, 48]] },
         { "frame": 15, "hurt": [[-12, 0, 24, 48]] }
       ],
-      "projectile": { "speed": 0, "life": 10, "spawn": [18, 18], "box": [0, 0, 30, 24], "durability": 1 }
+      "projectile": { "speed": 0, "life": 10, "spawn": [18, 18], "box": [0, 0, 10, 24], "durability": 1 }
     },
     {
       "_comment": "Flicker, the short one. Held, it becomes 236K.",
@@ -188,24 +192,29 @@
       ]
     },
     {
-      "_comment": "Uppercut, the juggle ender.",
-      "id": "623P",
-      "input": { "stance": "stand", "button": "P", "motion": "dp" },
-      "startup": 5,
-      "active": 10,
-      "recovery": 30,
-      "damage": 900,
-      "hitstun": 20,
-      "blockstun": 14,
-      "hitstop": 10,
+      "_comment": "Blitz: three short punches on the move (hitNum, D120), the last one shoving.",
+      "id": "214P",
+      "input": { "stance": "stand", "button": "P", "motion": "qcb" },
+      "startup": 12,
+      "active": 14,
+      "recovery": 20,
+      "damage": 300,
+      "hitstun": 22,
+      "blockstun": 13,
+      "hitstop": 5,
       "attackLevel": "mid",
-      "launch": [1.0, 5.0],
-      "knockback": [1.5, 4.0],
-      "juggleLimit": 4,
+      "launch": [0.8, 0],
+      "knockback": [[1.0, 0], [1.0, 0], [6.0, 0]],
+      "blockPush": 2.0,
+      "juggleLimit": 99,
       "boxes": [
         { "frame": 0, "hurt": [[-12, 0, 24, 48]] },
-        { "frame": 5, "hurt": [[-12, 4, 24, 40]], "hit": [[4, -10, 26, 76]] },
-        { "frame": 15, "hurt": [[-12, 4, 24, 40]] }
+        { "frame": 12, "hurt": [[-12, 0, 30, 48]], "hit": [[10, 24, 22, 32]] },
+        { "frame": 14, "hurt": [[-12, 0, 24, 48]] },
+        { "frame": 18, "hurt": [[-12, 0, 30, 48]], "hit": [[10, 24, 22, 32]], "hitNum": 2 },
+        { "frame": 20, "hurt": [[-12, 0, 24, 48]] },
+        { "frame": 24, "hurt": [[-12, 0, 30, 48]], "hit": [[10, 24, 22, 32]], "hitNum": 3 },
+        { "frame": 26, "hurt": [[-12, 0, 24, 48]] }
       ]
     },
     {
