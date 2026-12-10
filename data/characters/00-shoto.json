@@ -39,14 +39,14 @@
       "hitstop": 3,
       "attackLevel": "mid",
       "invuln": [0, 8],
-      "knockback": [0.8, 3.2],
+      "knockback": [1.0, 3.2],
       "juggleLimit": 12,
       "boxes": [
         { "frame": 0, "hurt": [[-12, 0, 24, 48]] },
         { "frame": 8, "hurt": [[-12, 0, 30, 48]] },
         { "frame": 11, "hurt": [[-12, 0, 24, 48]] }
       ],
-      "projectile": { "speed": 1.2, "life": 240, "spawn": [22, 0], "box": [0, 0, 40, 50], "durability": 5, "rehit": 24 }
+      "projectile": { "speed": 1.2, "life": 240, "spawn": [12, 0], "box": [0, 0, 40, 50], "durability": 5, "rehit": 24 }
     },
     {
       "_comment": "EX Spark and Shoot in one.",
@@ -261,7 +261,7 @@
       "cancel": ["special", "super"],
       "boxes": [
         { "frame": 0, "hurt": [[-12, 0, 24, 48]] },
-        { "frame": 6, "hurt": [[-12, 0, 30, 48]], "hit": [[12, 32, 28, 10]] },
+        { "frame": 6, "hurt": [[-12, 0, 30, 48]], "hit": [[12, 30, 28, 10]] },
         { "frame": 9, "hurt": [[-12, 0, 24, 48]] }
       ]
     },

@@ -167,13 +167,16 @@ func TestTheStepsComeOutOfTheCharge(t *testing.T) {
 			t.Errorf("the step in moved %d units", moved>>sim.FracBits)
 		}
 
-		d = charge()
-		from = d.at(0)
-		d.step(1, back|sim.InLK|sim.InMK, 0)
-		d.want("236K>4KK")
-		d.step(20, 0, 0)
-		if moved := from - d.at(0); moved < sim.FromInt(35) {
-			t.Errorf("the step back moved %d units", moved>>sim.FracBits)
+		// Down-back is where a defensive thumb rests, and it is still back.
+		for _, stick := range []uint16{back, down | back} {
+			d = charge()
+			from = d.at(0)
+			d.step(1, stick|sim.InLK|sim.InMK, 0)
+			d.want("236K>4KK")
+			d.step(20, 0, 0)
+			if moved := from - d.at(0); moved < sim.FromInt(35) {
+				t.Errorf("the step back moved %d units", moved>>sim.FracBits)
+			}
 		}
 
 		d = charge()
@@ -213,13 +216,15 @@ func TestShootCrossesTheScreen(t *testing.T) {
 			t.Error("the Spark alone reached across the screen")
 		}
 
-		d = newDuel(t, 0, 130, side)
-		d.qcf(sim.InMP, 0)
-		d.step(18, 0, 0)
-		d.step(1, fwd|sim.InLP, 0)
-		d.want("236P>6P")
-		if n := d.hits(90, 0); n != 1 {
-			t.Errorf("the Shoot hit %d times, want 1", n)
+		for _, stick := range []uint16{fwd, down | fwd} {
+			d = newDuel(t, 0, 130, side)
+			d.qcf(sim.InMP, 0)
+			d.step(18, 0, 0)
+			d.step(1, stick|sim.InLP, 0)
+			d.want("236P>6P")
+			if n := d.hits(90, 0); n != 1 {
+				t.Errorf("the Shoot hit %d times, want 1", n)
+			}
 		}
 	})
 }
@@ -295,6 +300,39 @@ func TestTheSuperBallJuggles(t *testing.T) {
 	}
 	if blocks < 2 || !free {
 		t.Errorf("%d blocked hits, free between them: %v", blocks, free)
+	}
+}
+
+// The super pays the same wherever it starts, point-blank included.
+func TestTheSuperLandsItsHitsAtEveryRange(t *testing.T) {
+	for foe := range int32(2) {
+		for _, gap := range []int32{24, 36, 60, 96} {
+			d := newDuel(t, foe, gap, 1)
+			d.s.Players[0].Super = 3 * sim.BarUnits
+			d.step(1, down, 0)
+			d.step(1, down|fwd, 0)
+			d.step(1, fwd, 0)
+			d.qcf(sim.InLP, 0)
+			if n := d.hits(300, 0); n < 4 {
+				t.Errorf("character %d from %d units: %d hits, want at least 4", foe, gap, n)
+			}
+		}
+	}
+}
+
+// Every grounded normal reaches a crouching opponent.
+func TestNormalsHitACroucher(t *testing.T) {
+	for foe := range int32(2) {
+		for _, button := range []uint16{sim.InLP, sim.InMP, sim.InHP, sim.InLK, sim.InMK, sim.InHK} {
+			for _, stick := range []uint16{0, down} {
+				d := newDuel(t, foe, 28, 1)
+				d.step(1, down, down) // let them crouch first
+				d.step(1, stick|button, down)
+				if n := d.hits(30, down); n != 1 {
+					t.Errorf("button %#x, stick %#x: %d hits on a crouching character %d", button, stick, n, foe)
+				}
+			}
+		}
 	}
 }
 

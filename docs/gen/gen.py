@@ -151,7 +151,7 @@ P('Przeglądarkowa bijatyka 2D z deterministyczną symulacją i rollback netcode
 story.append(Spacer(1, 30 * mm))
 P('Co robi każda część kodu, dlaczego istnieje, jak wygląda w bajtach, jak ją zmierzyć, przepisać i uruchomić.', small)
 story.append(Spacer(1, 4 * mm))
-P('Stan repozytorium: 10 grudnia 2026 (Decision Log do D169)', small)
+P('Stan repozytorium: 10 grudnia 2026 (Decision Log do D170)', small)
 
 story.append(PageBreak())
 P('Spis treści', ParagraphStyle('toch', parent=h1))
@@ -646,7 +646,7 @@ T([['Pole', 'Znaczenie'],
    ['blockPush', 'Własny odrzut przy bloku zamiast knockbackBlock; ujemny przyciąga (D163).'],
    ['invuln, landing, knockdown, throw', 'Okno nietykalności [od, do), recovery po wylądowaniu, powalenie, rzut.'],
    ['projectile', 'Pocisk: speed, speedY, gravity, life, spawn [x, y], box, durability, rehit (odstęp między trafieniami, D164).'],
-   ['after, needsHit, dir, window, hold', 'Follow-upy: po jakich ruchach (zapisanych wcześniej w pliku), czy wymagają trafienia, wymagany kierunek, okno klatek, czy przycisk ma być trzymany (D162).'],
+   ['after, needsHit, dir, window, hold', 'Follow-upy: po jakich ruchach (zapisanych wcześniej w pliku), czy wymagają trafienia, wymagany kierunek (dół jest pomijany, więc skos też się liczy), okno klatek, czy przycisk ma być trzymany (D162).'],
    ['_comment', 'Komentarz dla człowieka, ignorowany przez loader.'],
    ], [48, 122])
 H2('6.5 balance.json')
@@ -1863,7 +1863,8 @@ DEC = [('D6', 'Symulacja w Go, kompilowana do WASM dla przeglądarki.'), ('D15',
        ('D166', 'Super nie daje meter atakującemu; obrońca dostaje swoją część.'),
        ('D167', 'Neurony Kaia rysuje kod widoku ze snapshotu i zasięgu ruchu w arkuszu (moveReach); snapshot nie rośnie.'),
        ('D168', 'AI wyprowadza drugi etap własnego pocisku i ucieka tylko niewrażliwym, opłaconym DP.'),
-       ('D169', 'Ćwierćkole z chodu daje ruch QCF, jeśli na tym przycisku nie ma DP.')]
+       ('D169', 'Ćwierćkole z chodu daje ruch QCF, jeśli na tym przycisku nie ma DP.'),
+       ('D170', 'Kierunek follow-upu pomija dół: 4 przyjmuje też 1, a 6 też 3.')]
 T([['Nr', 'Decyzja']] + [list(x) for x in DEC], [14, 156])
 P('Pełne uzasadnienia: vault, 00 Meta/Decision Log.md.')
 

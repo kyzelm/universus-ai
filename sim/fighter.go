@@ -338,7 +338,8 @@ func (s *GameState) moveFor(i int, stance int32, now uint32, cancel uint16) int3
 		if f < 0 {
 			continue
 		}
-		if mv.Dir != 0 && direction(p.at(now, now-uint32(f)), p.Facing) != mv.Dir {
+		// Down is ignored, so a thumb resting on a diagonal still counts as back or forward.
+		if mv.Dir != 0 && direction(p.at(now, now-uint32(f))&^InDown, p.Facing) != mv.Dir {
 			continue
 		}
 		// The motion is checked at the frame of the *press*, not at the frame the move finally
