@@ -74,7 +74,7 @@ interface PauseProps {
   scale: number
   info: string
   game: Game | null
-  /** The fighters in this run, for the controls page. */
+  /** Who the people at this keyboard play, for the controls page. */
   names: string[]
   onResume(): void
   onQuit?: () => void
@@ -298,7 +298,7 @@ export default function App() {
         lobby={lobby}
         scale={scale}
         game={game}
-        names={[...new Set((pair ?? setup.chars).map((c) => roster[c]?.name ?? '?'))]}
+        names={[...new Set(setup.chars.slice(0, setup.mode === 'local' ? 2 : 1).map((c) => roster[c]?.name ?? '?'))]}
         info={[
           ai && 'P2 is the AI',
           setup.replay && 'replay of a saved input log',

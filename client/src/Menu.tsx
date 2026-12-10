@@ -4,7 +4,7 @@ import {decodeLog} from './game/log'
 import {sheetMeta, type SheetMeta} from './game/sprites'
 import {gridNav, useScreenScale} from './arcade'
 import {account, matchHistory, replayLog, type PlayedMatch} from './net/account'
-import {keyName, options, type Action} from './options'
+import {options} from './options'
 import Options from './Options'
 import {MODES, type Mode, type RunSetup} from './setup'
 import {STAGES} from './stages'
@@ -294,13 +294,6 @@ const COMMON: [string, string][] = [
   ['throw', 'LP+LK or throw'],
 ]
 
-const KEY_ROWS: [string, Action[]][] = [
-  ['move', ['up', 'left', 'down', 'right']],
-  ['punch', ['lp', 'mp', 'hp']],
-  ['kick', ['lk', 'mk', 'hk']],
-  ['throw', ['throw']],
-]
-
 /** Diagonals drawn as turned arrows: the font has none. */
 const DIAGONALS: Record<string, string> = {'↘': '→', '↙': '↓'}
 
@@ -308,40 +301,29 @@ function motion(m: string) {
   return [...m].map((c, i) => (DIAGONALS[c] ? <i key={i} className="diag">{DIAGONALS[c]}</i> : c))
 }
 
-/** One fighter's moves and both seats' keys; left and right page through `names`. */
+/** One fighter's moves; with more than one name, left and right page through them. */
 export function Controls({names, onBack}: {names: string[]; onBack(): void}) {
-  const first = useRef<HTMLButtonElement>(null)
+  const root = useRef<HTMLDivElement>(null)
   const [shown, setShown] = useState(0)
-  useEffect(() => first.current?.focus(), [])
+  useEffect(() => root.current?.querySelector('button')?.focus(), [])
 
   return (
-    <div className="pane" onKeyDown={(e) => gridNav(e, onBack)}>
-      <h1 className="heading">controls</h1>
-      <div className="champs">
-        {names.map((n, i) => (
-          <button key={n} ref={i === 0 ? first : undefined} type="button" data-r={0} data-c={i} onFocus={() => setShown(i)}>
-            {n.toLowerCase()}
-          </button>
-        ))}
-      </div>
+    <div className="pane" ref={root} onKeyDown={(e) => gridNav(e, onBack)}>
+      <h1 className="heading">{names.length > 1 ? 'controls' : names[0].toLowerCase()}</h1>
+      {names.length > 1 && (
+        <div className="champs">
+          {names.map((n, i) => (
+            <button key={n} type="button" data-r={0} data-c={i} onFocus={() => setShown(i)}>
+              {n.toLowerCase()}
+            </button>
+          ))}
+        </div>
+      )}
       <div className="table">
         {[...(MOVES[names[shown]] ?? []), ...COMMON].map(([name, m]) => (
           <div key={name} className="tr">
             <span>{name}</span>
             <span className="wide">{motion(m)}</span>
-          </div>
-        ))}
-        <div className="tr head">
-          <span />
-          <span>1P</span>
-          <span>2P</span>
-        </div>
-        {KEY_ROWS.map(([name, actions]) => (
-          <div key={name} className="tr">
-            <span>{name}</span>
-            {[0, 1].map((seat) => (
-              <span key={seat}>{actions.map((a) => keyName(options.keys[seat][a])).join(' ')}</span>
-            ))}
           </div>
         ))}
       </div>
@@ -509,7 +491,7 @@ export default function Menu({roster, onStart, initial}: MenuProps) {
       ...MODES.map((m) => ({label: MODE_LABELS[m], hint: MODE_HINTS[m], go: open(() => setMode(m))})),
       {label: 'replay', hint: error || 'play back a saved input log', go: () => file.current?.click()},
       {label: 'history', hint: 'your online matches, replayable', go: open(() => setPage('history'))},
-      {label: 'controls', hint: 'the move list and the keys', go: open(() => setPage('controls'))},
+      {label: 'controls', hint: 'the move list', go: open(() => setPage('controls'))},
       {label: 'options', hint: 'volume and key bindings', go: open(() => setPage('options'))},
     ]
     screen = (

@@ -739,7 +739,7 @@ P('Klient to aplikacja Vite. src/main.tsx wybiera stronę: zwykle App, a dla ?sw
 T([['Plik', 'Co robi', 'Dlaczego'],
    ['main.tsx', 'Wybiera App albo stronę pomiarową Sweep.', 'Pomiar M-A sam steruje symulacją.'],
    ['App.tsx', 'Uruchamia przebieg gry według ustawień, zapisuje log wejść, nakładki nad meczem: menu Esc, lobby online, ekran wyniku, splash.', 'Spina menu, grę i sieć w jeden przebieg.'],
-   ['Menu.tsx', 'Strony ekranu arcade: tytuł (tryby, replay z pliku, historia, sterowanie, opcje), wybór postaci z przypisaniami obu miejsc (online tylko własne miejsce, przeciwnik jako ?), wybór sceny offline (D136), ekran VS, historia meczów, lista ruchów jednej postaci (w pauzie tylko postaci z meczu).', 'Tryb i para postaci to jedyne decyzje potrzebne do startu.'],
+   ['Menu.tsx', 'Strony ekranu arcade: tytuł (tryby, replay z pliku, historia, sterowanie, opcje), wybór postaci z przypisaniami obu miejsc (online tylko własne miejsce, przeciwnik jako ?), wybór sceny offline (D136), ekran VS, historia meczów, lista ruchów jednej postaci (w pauzie tylko tej, którą się gra; w local versus obu), bez klawiszy, bo te są w opcjach.', 'Tryb i para postaci to jedyne decyzje potrzebne do startu.'],
    ['Options.tsx, options.ts', 'Głośność efektów i muzyki oraz klawisze obu graczy (11 akcji), w localStorage pod kluczem universus.options, z walidacją pola po polu (D127).', 'Ustawienia rozwiązują się przed bitfieldem.'],
    ['flags.ts', 'Wszystkie parametry URL, czytane raz.', 'Jedno miejsce zamiast parsowania po całym kodzie.'],
    ['setup.ts', 'Tryby (local, ai, training, online) i ustawienia przebiegu z URL.', 'Każdy przebieg da się opisać linkiem.'],
