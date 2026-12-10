@@ -13,9 +13,9 @@ test('the chain shoots out before the hit and pulls back after it', () => {
 
 test('a chain that connected holds on before it pulls back', () => {
   const at = (f: number) => chainLength(f, 18, 3, true)
-  expect([20, 32, 39].map(at)).toEqual([1, 1, 0])
-  expect(at(35)).toBeGreaterThan(0)
-  expect(at(35)).toBeLessThan(1)
+  expect([20, 28, 35].map(at)).toEqual([1, 1, 0])
+  expect(at(31)).toBeGreaterThan(0)
+  expect(at(31)).toBeLessThan(1)
 })
 
 test('a network fills its box, and a bigger box holds more of it', () => {

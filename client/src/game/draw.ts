@@ -60,7 +60,7 @@ const CHAINS = new Set(['236LK', '236MK', '236HK', '236K', '236KK'])
 const BURST = '236P'
 const BURST_FRAMES = 10
 /** The fist of an extended punch, from the feet, in sim units. */
-const FIST = {x: 14, y: 36}
+const FIST = {x: 23, y: 36.5}
 
 /** How long a spark lives, in display frames. */
 const SPARK_FRAMES = 10

@@ -13,7 +13,7 @@ const REACH = 30
 /** Frames the chain takes to shoot out, to pull back, and how long it holds on to what it hit. */
 const GROW = 3
 const SHRINK = 6
-const HOLD = 12
+const HOLD = 8
 
 /** How much of the chain is out on this frame of its move, 0 to 1. */
 export function chainLength(stateFrame: number, startup: number, active: number, hit: boolean): number {
