@@ -428,6 +428,8 @@ B('Target combo (5LP &gt; 5LK &gt; 5MP u Kaia, 5HP &gt; 5HP u Torva): kolejny ci
   'cancel poprzednika, a poza nim ten sam przycisk daje zwykły normal (D119).',
   'Drugi etap specjala (u Kaia 236P, potem 6+LP rzuca drugi fireball): ruch z "after", "dir" (wymagany kierunek), "needsHit": false '
   '(może wyjść po chybieniu) i opcjonalnym "window" (zakres klatek poprzednika) (D121).',
+  'Przytrzymanie: follow-up z "hold" nie czeka na nowe naciśnięcie, tylko sprawdza, czy przycisk jest wciśnięty w klatkach okna. Okno jednej klatki '
+  'rozdziela więc krótkie i długie naciśnięcie (D162).',
   'Wiele trafień w jednym ruchu (np. 214HP Torva): keyframe z hitboxem ma "hitNum". Każdy numer trafia raz, a HasHit pamięta numer '
   'ostatniego trafienia (D120).')
 H2('4.8 Super, EX i super freeze')

@@ -509,3 +509,23 @@ func TestASpecialFollowUpIgnoresStance(t *testing.T) {
 		}
 	}
 }
+
+// A hold follow-up branches off its source only while the button is still down.
+func TestAHeldButtonBranchesTheMove(t *testing.T) {
+	f := withTargetCombo(t)
+	mv := &char().Moves[f]
+	mv.Hold, mv.Whiff, mv.WindowStart, mv.WindowEnd = 1, 1, 3, 4
+	for _, held := range []bool{false, true} {
+		s := facing(200)
+		for i := range 6 {
+			in := uint16(0)
+			if i == 0 || held {
+				in = InLP
+			}
+			s.Advance([2]uint16{in, 0})
+		}
+		if got := s.Players[0].MoveIndex == f; got != held {
+			t.Errorf("held %v: branched %v", held, got)
+		}
+	}
+}

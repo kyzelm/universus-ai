@@ -328,6 +328,13 @@ func (s *GameState) moveFor(i int, stance int32, now uint32, cancel uint16) int3
 		}
 
 		f := p.pressFrame(now, mv.Button, mv.presses())
+		if mv.Hold != 0 {
+			// Holding counts as a press on this frame, the original one being spent already.
+			f = -1
+			if held(mv.Button, mv.presses(), p.at(now, 0)) {
+				f = int32(now)
+			}
+		}
 		if f < 0 {
 			continue
 		}

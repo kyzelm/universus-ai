@@ -197,6 +197,9 @@ type Move struct {
 	// Whiff lets the follow-up come out whether or not the source connected.
 	Whiff int32
 
+	// Hold makes the follow-up ask for its buttons to be down rather than freshly pressed.
+	Hold int32
+
 	// WindowStart and WindowEnd bound the source frames the follow-up may come out on, half-open.
 	WindowStart, WindowEnd int32
 
