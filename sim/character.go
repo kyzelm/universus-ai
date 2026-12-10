@@ -153,6 +153,9 @@ type Move struct {
 	// KnockbackVX and KnockbackVY are the velocity the move gives the
 	KnockbackVX, KnockbackVY Fix
 
+	// BlockPush replaces the balance block pushback when set; negative pulls the defender in.
+	BlockPush Fix
+
 	// JuggleLimit is the juggle count at or above which this move refuses to connect with an
 	// airborne defender.
 	JuggleLimit int32

@@ -423,7 +423,7 @@ func (s *GameState) applyHit(attacker, defender int, mv *Move, defenderIn uint16
 
 	// A special that connects pays a flat bonus whether it hit or was blocked.
 	if mv.IsSpecial() {
-		ap.gainSuper(balance.SuperOnSpecial)
+		ap.earnSuper(mv, balance.SuperOnSpecial)
 	}
 
 	// Hitstop is one value for the match, not one per player.
@@ -442,7 +442,7 @@ func (s *GameState) absorbHit(ap, dp *PlayerState, mv *Move) {
 	dp.Events |= EventBlock
 
 	// Meter still moves: a hit that was absorbed is a hit that landed, and both sides felt it.
-	ap.gainSuper(mv.Damage * balance.SuperDealtPercent / 100)
+	ap.earnSuper(mv, mv.Damage*balance.SuperDealtPercent/100)
 	dp.gainSuper(mv.Damage * balance.SuperTakenPercent / 100)
 }
 
@@ -494,7 +494,7 @@ func (s *GameState) cleanHit(attacker, defender int, mv *Move) {
 	dp.hurt(scaledDamage(mv, dp.ComboStarter, dp.Combo, counter))
 
 	// Super is built from the move's base damage, not the scaled figure.
-	ap.gainSuper(mv.Damage * balance.SuperDealtPercent / 100)
+	ap.earnSuper(mv, mv.Damage*balance.SuperDealtPercent/100)
 	dp.gainSuper(mv.Damage * balance.SuperTakenPercent / 100)
 
 	// A hit taken in the air is a juggle hit.

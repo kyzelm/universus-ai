@@ -118,3 +118,10 @@ func (s *GameState) anyoneStunned() bool {
 func (p *PlayerState) gainSuper(n int32) {
 	p.Super = min(p.Super+n, balance.SuperMax)
 }
+
+// earnSuper is gainSuper for the attacker, who gets nothing back from a super.
+func (p *PlayerState) earnSuper(mv *Move, n int32) {
+	if mv.Super == 0 {
+		p.gainSuper(n)
+	}
+}

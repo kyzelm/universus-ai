@@ -62,7 +62,7 @@ func (s *GameState) applyThrow(attacker, defender int, mv *Move, now uint32) {
 	dp.hurt(scaledDamage(mv, dp.ComboStarter, dp.Combo, CounterNone))
 	s.Dealt[attacker] += before - dp.Health
 
-	ap.gainSuper(mv.Damage * balance.SuperDealtPercent / 100)
+	ap.earnSuper(mv, mv.Damage*balance.SuperDealtPercent/100)
 	dp.gainSuper(mv.Damage * balance.SuperTakenPercent / 100)
 
 	if mv.Hitstop > s.Hitstop {

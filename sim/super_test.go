@@ -206,3 +206,19 @@ func TestSuperFreezesTheMatch(t *testing.T) {
 		t.Errorf("the super did not resume after the freeze")
 	}
 }
+
+// A super gives its attacker no meter back; the defender still earns theirs.
+func TestASuperBuildsNoMeterForItsAttacker(t *testing.T) {
+	s := facing(30)
+	s.Players[0].Super = BarUnits
+	qcfx2(&s, InLP)
+	for range 120 {
+		s.Advance([2]uint16{0, 0})
+	}
+	if s.Players[1].Super == 0 {
+		t.Fatal("the super never hit, or the defender gained nothing")
+	}
+	if got := s.Players[0].Super; got != 0 {
+		t.Errorf("attacker meter = %d, want 0", got)
+	}
+}

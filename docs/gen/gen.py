@@ -460,7 +460,8 @@ C(f"trafienie 1: 600 × 90/100 = 540 × 100/100 = {ex[0]}\n"
   f"razem: {sum(ex)} z 10000 życia Kaia")
 P(f"Meter: atakujący dostaje damage × {balance['superDealtPercent']}/100, obrońca damage × {balance['superTakenPercent']}/100, a za "
   f"wykonanie specjala +{balance['superOnSpecial']}. Przykład: trafienie za 600 daje atakującemu 180 jednostek, obrońcy 90; EX "
-  f"(400) to więc około trzech średnich trafień plus specjal.")
+  f"(1000) to więc pięć do sześciu średnich trafień. Super nie daje atakującemu żadnego meter (earnSuper, D166); obrońca dostaje swoją część.")
+P('Odrzut przy bloku to knockbackBlock z balance.json, chyba że ruch ma własne blockPush. Wartość ujemna przyciąga obrońcę (D163).')
 H2('4.10 Pociski')
 B('Lot w dwóch wymiarach (D131): speed (do przodu), speedY (w górę przy wystrzale) i gravity (dodawana do prędkości pionowej co klatkę). '
   'Pocisk znika po czasie life albo przy podłodze. Kierunek właściciela zapisuje się w pocisku przy wystrzale.',
@@ -1783,7 +1784,7 @@ FUNCS = [
                        ('spawn, spec', 'Nowy pocisk w pierwszym wolnym slocie; dane ruchu, który go wystrzelił'), ('resolveProjectiles', 'Trafienia pocisków (kroki 6–7)'),
                        ('ProjectileBox', 'Hitbox pocisku w świecie')]),
     ('throw.go', [('throwable, techFrame', 'Czy obrońcę można rzucić; czy wcisnął tech w oknie'), ('throwOf, applyThrow, tech', 'Zwykły rzut postaci, skutek rzutu (ofiara ustawiona w throwDistance, D156), ucieczka: obaj odsuwają się płynnie (D152)')]),
-    ('resource.go', [('LoadBalance, BalanceOf', 'Instalacja i odczyt tunables'), ('updateResources, anyoneStunned, gainSuper', 'Krok 8: zasoby, trening, przyrost meter z limitem')]),
+    ('resource.go', [('LoadBalance, BalanceOf', 'Instalacja i odczyt tunables'), ('updateResources, anyoneStunned, gainSuper, earnSuper', 'Krok 8: zasoby, trening, przyrost meter z limitem; super nie daje meter atakującemu')]),
     ('round.go', [('updateRound, aheadOnHealth, endRound', 'KO i koniec czasu, zwycięzca rundy'), ('enterPhase, phaseLength, advancePhase', 'Fazy przejściowe'),
                   ('matchWinner, startRound', 'Koniec meczu; reset postaci na następną rundę')]),
     ('events.go', [('clearEvents, packEvents', 'Czyszczenie flag; obie postacie w jednym słowie')]),

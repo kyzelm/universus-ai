@@ -171,3 +171,19 @@ func TestAMoveRefusesToConnectAtTheJuggleLimit(t *testing.T) {
 		})
 	}
 }
+
+// A move can name its own block push, and a negative one pulls.
+func TestABlockCanPull(t *testing.T) {
+	c := char()
+	saved := *c
+	t.Cleanup(func() { *c = saved })
+	c.Moves[0].BlockPush = -FromInt(2)
+
+	s := strike(t, 40, InLP, InRight)
+	if s.Players[1].State != StateBlockstun {
+		t.Fatal("setup: the jab was not blocked")
+	}
+	if got := pushStep(t, &s); got != -FromInt(2) {
+		t.Errorf("first frame moved %v, want 2 units toward the attacker", got)
+	}
+}

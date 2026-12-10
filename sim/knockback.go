@@ -5,6 +5,9 @@ package sim
 
 // Knockback is the velocity the move gives the defender, forward-relative and unsigned.
 func (m *Move) Knockback(blocked bool) (Fix, Fix) {
+	if blocked && m.BlockPush != 0 {
+		return m.BlockPush, 0
+	}
 	if blocked {
 		return balance.KnockbackBlock, 0
 	}
