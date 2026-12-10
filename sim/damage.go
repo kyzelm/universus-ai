@@ -29,16 +29,13 @@ func (s *GameState) counterClass(defender int) int32 {
 
 // starterScale is the multiplier the move that *begins* a combo applies to the whole of it.
 func starterScale(m *Move) int32 {
-	if m.IsSpecial() {
+	switch {
+	case m.IsSpecial() || m.IsThrow() || m.Button&(InHP|InHK) != 0:
 		return balance.StarterHeavy
-	}
-	switch m.Button {
-	case InLP, InLK:
-		return balance.StarterLight
-	case InMP, InMK:
+	case m.Button&(InMP|InMK) != 0:
 		return balance.StarterMedium
 	default:
-		return balance.StarterHeavy
+		return balance.StarterLight
 	}
 }
 

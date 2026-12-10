@@ -630,7 +630,7 @@ G(D.bar_chart('Startup normali [klatki]', normals, [[k[n]['startup'] for n in no
 H2('6.4 Pola ruchu')
 T([['Pole', 'Znaczenie'],
    ['id', 'Nazwa ruchu w notacji numpad, np. 5LP, 236HP, 236EX, 236236P. Jest też nazwą tagu animacji (D113).'],
-   ['input', 'stance (stand, crouch, air), button (LP…HK; P lub K = dowolny jeden; PP lub KK = dowolne dwa; LP+LK = rzut), motion (qcf, qcb, dp, qcfx2, hcf).'],
+   ['input', 'stance (stand, crouch, air), button (LP…HK; P lub K = dowolny jeden; PP lub KK = dowolne dwa; LP/LK = jeden z wymienionych; LP+LK = oba naraz, rzut), motion (qcf, qcb, dp, qcfx2, hcf).'],
    ['startup, active, recovery', 'Klatki do pierwszego trafienia, klatki z hitboxem, klatki powrotu.'],
    ['damage, hitstun, blockstun, hitstop', 'Obrażenia i czasy ogłuszenia oraz zamrożenia po trafieniu.'],
    ['attackLevel', 'mid, high, low, overhead (overhead to high z dłuższym startupem). Low trzeba blokować w kucki, high na stojąco.'],
@@ -638,9 +638,10 @@ T([['Pole', 'Znaczenie'],
    ['boxes', 'Keyframe\'y {frame, hurt, hit, hitNum} z boxami [x, y, szer, wys] względem stóp, dla postaci patrzącej w prawo.'],
    ['meter, super, armor', 'Koszt w jednostkach meter (EX 1000, super 3000), flaga supera postaci, liczba pochłanianych trafień.'],
    ['launch, knockback, juggleLimit', 'Prędkość nadana atakującemu [vx, vy], odrzut obrońcy [vx, vy], limit trafień w powietrzu.'],
+   ['blockPush', 'Własny odrzut przy bloku zamiast knockbackBlock; ujemny przyciąga (D163).'],
    ['invuln, landing, knockdown, throw', 'Okno nietykalności [od, do), recovery po wylądowaniu, powalenie, rzut.'],
-   ['projectile', 'Pocisk: speed, speedY, gravity, life, spawn [x, y], box, durability.'],
-   ['after, needsHit, dir, window', 'Follow-upy: po jakich ruchach, czy wymagają trafienia, wymagany kierunek, okno klatek.'],
+   ['projectile', 'Pocisk: speed, speedY, gravity, life, spawn [x, y], box, durability, rehit (odstęp między trafieniami, D164).'],
+   ['after, needsHit, dir, window, hold', 'Follow-upy: po jakich ruchach (zapisanych wcześniej w pliku), czy wymagają trafienia, wymagany kierunek, okno klatek, czy przycisk ma być trzymany (D162).'],
    ['_comment', 'Komentarz dla człowieka, ignorowany przez loader.'],
    ], [48, 122])
 H2('6.5 balance.json')

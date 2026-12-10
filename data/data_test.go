@@ -232,3 +232,54 @@ func TestEveryPairingCanJumpOver(t *testing.T) {
 		}
 	}
 }
+
+// moveNamed is the index of a move in a character file, by its id.
+func moveNamed(t *testing.T, file, id string) int32 {
+	t.Helper()
+	var j character
+	if err := decode("characters/"+file, &j); err != nil {
+		t.Fatal(err)
+	}
+	for i := range j.Moves {
+		if j.Moves[i].ID == id {
+			return int32(i)
+		}
+	}
+	t.Fatalf("%s has no move %q", file, id)
+	return -1
+}
+
+func TestAnyOfButtons(t *testing.T) {
+	mask, need, err := parseButtons("LP/LK")
+	if err != nil || mask != sim.InLP|sim.InLK || need != 1 {
+		t.Errorf("LP/LK = %#x need %d, %v", mask, need, err)
+	}
+}
+
+// A follow-up of a special is a special; a target combo is not.
+func TestFollowUpsOfSpecialsAreSpecial(t *testing.T) {
+	cs := loadRoster(t)
+	if got := cs[0].Moves[moveNamed(t, "00-shoto.json", "236P>6P")].Special; got != 1 {
+		t.Errorf("236P>6P: Special = %d, want 1", got)
+	}
+	if got := cs[1].Moves[moveNamed(t, "01-grappler.json", "5HP>5HP")].Special; got != 0 {
+		t.Errorf("5HP>5HP: Special = %d, want 0", got)
+	}
+}
+
+// A follow-up listed before its source would miss what it inherits, so it does not load.
+func TestAFollowUpComesAfterItsSource(t *testing.T) {
+	var j character
+	if err := decode("characters/00-shoto.json", &j); err != nil {
+		t.Fatal(err)
+	}
+	for i := range j.Moves {
+		if len(j.Moves[i].After) > 0 {
+			j.Moves[0], j.Moves[i] = j.Moves[i], j.Moves[0]
+			break
+		}
+	}
+	if _, err := j.convert(); err == nil {
+		t.Error("a follow-up listed first loaded")
+	}
+}

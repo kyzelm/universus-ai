@@ -40,6 +40,7 @@ type move struct {
 	Input                   struct{ Stance, Button, Motion string }
 	AttackLevel             string
 	Super, Knockdown, Throw bool
+	Hold                    bool
 	NeedsHit                *bool
 	Dir                     string
 	Invuln, Window          [2]int32
@@ -173,11 +174,14 @@ func (j *character) convert() (sim.Character, error) {
 	for i := range j.Moves {
 		for _, after := range j.Moves[i].After {
 			src, ok := index[after]
-			if !ok {
-				return c, fmt.Errorf("move %q: after %q is not a move", j.Moves[i].ID, after)
+			if !ok || src >= int32(i) {
+				return c, fmt.Errorf("move %q: after %q is not an earlier move", j.Moves[i].ID, after)
 			}
 			c.Moves[i].After |= 1 << uint32(src)
 			c.Moves[src].CancelInto |= sim.CancelTarget
+			if c.Moves[src].IsSpecial() {
+				c.Moves[i].Special = 1
+			}
 		}
 	}
 	return c, nil
@@ -204,7 +208,7 @@ func (j *move) convert() (sim.Move, error) {
 		m.CancelInto |= bit
 	}
 
-	m.Super, m.Knockdown, m.Throw = flag(j.Super), flag(j.Knockdown), flag(j.Throw)
+	m.Super, m.Knockdown, m.Throw, m.Hold = flag(j.Super), flag(j.Knockdown), flag(j.Throw), flag(j.Hold)
 	if j.Throw && m.ThrowDistance <= 0 {
 		return m, fmt.Errorf("a throw needs a throwDistance, where it holds its victim (D156)")
 	}
@@ -260,19 +264,23 @@ var kinds = map[string]struct {
 	"K": {sim.InLK | sim.InMK | sim.InHK, 1}, "KK": {sim.InLK | sim.InMK | sim.InHK, 2},
 }
 
-// parseButtons reads "LP", "LP+LK", or a kind; need 0 means every named button.
+// parseButtons reads "LP", "LP+LK", "LP/LK" for either, or a kind; need 0 means every named button.
 func parseButtons(spec string) (mask uint16, need int32, err error) {
 	if k, ok := kinds[spec]; ok {
 		return k.mask, k.need, nil
 	}
-	for _, name := range strings.Split(spec, "+") {
+	sep := "+"
+	if strings.Contains(spec, "/") {
+		sep, need = "/", 1
+	}
+	for _, name := range strings.Split(spec, sep) {
 		bit, ok := buttons[strings.TrimSpace(name)]
 		if !ok {
 			return 0, 0, fmt.Errorf("unknown button %q", name)
 		}
 		mask |= bit
 	}
-	return mask, 0, nil
+	return mask, need, nil
 }
 
 // An overhead is a high; the difference is startup, already in the frame data.
