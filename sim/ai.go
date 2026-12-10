@@ -22,6 +22,9 @@ const (
 	// The plan for a character that does not own the Shoto's answers.
 	aiAntiAir // the anti-air normal, for a character with no invincible reversal
 
+	aiShoot // the second stage of its own fireball
+	aiEXDP  // the dragon punch on two punches
+
 	aiPlanCount
 )
 
@@ -106,7 +109,9 @@ func aiPress(plan, age int32, facing int32) uint16 {
 		// Pressed, not held: holding up would jump again on every landing, which is a plan nobody
 		// chose.
 		return press(age, InUp)
-	case aiDP:
+	case aiShoot:
+		return press(age, fwd|InLP)
+	case aiDP, aiEXDP:
 		// The shortcut motion, → ↓ →, and deliberately not the real → ↓ ↘.
 		switch age {
 		case 0:
@@ -114,6 +119,9 @@ func aiPress(plan, age int32, facing int32) uint16 {
 		case 1:
 			return InDown
 		case 2:
+			if plan == aiEXDP {
+				return fwd | InLP | InMP
+			}
 			return fwd | InLP
 		}
 	case aiFireball:
@@ -149,6 +157,10 @@ func aiDecide(s *GameState, i int, r aiRandom) int32 {
 	}
 
 	switch {
+	// Its own fireball's second stage, the moment it opens.
+	case aiCanShoot(p):
+		return aiShoot
+
 	// Anti-air. The window is generous on purpose: a dragon punch that comes out late loses to the
 	// jump-in it was meant to beat, and that is the mistake a human makes too.
 	case o.Airborne() && dist <= balance.AIAntiAirRange && aiSeen(o, react):
@@ -171,9 +183,9 @@ func aiDecide(s *GameState, i int, r aiRandom) int32 {
 		return aiBlock
 
 	// Reversal out of pressure.
-	case p.State == StateBlockstun && aiHasMotion(p.Char, MotionDP) &&
+	case p.State == StateBlockstun && aiReversal(p) != aiNeutral &&
 		aiRoll(r, balance.AIReversalPercent):
-		return aiDP
+		return aiReversal(p)
 
 	// Fireball at range, and only with the screen clear of its own.
 	case dist > balance.AIMidRange && aiHasProjectile(p.Char) && !s.aiHasProjectile(i) &&
@@ -222,6 +234,33 @@ func aiHasProjectile(char int32) bool {
 		}
 	}
 	return false
+}
+
+// aiCanShoot reports an open follow-up that fires a projectile, hit or not.
+func aiCanShoot(p *PlayerState) bool {
+	c := CharacterAt(p.Char)
+	for i := int32(0); i < c.NumMoves; i++ {
+		if mv := &c.Moves[i]; mv.Whiff != 0 && mv.Proj.Exists() && p.followOpen(mv) {
+			return true
+		}
+	}
+	return false
+}
+
+// aiReversal is the plan for an invincible dragon punch it can pay for, the EX first, or aiNeutral.
+func aiReversal(p *PlayerState) int32 {
+	c, plan := CharacterAt(p.Char), aiNeutral
+	for i := int32(0); i < c.NumMoves; i++ {
+		mv := &c.Moves[i]
+		if mv.Motion != MotionDP || mv.InvulnEnd == 0 || mv.Meter > p.Super {
+			continue
+		}
+		if mv.Meter > 0 {
+			return aiEXDP
+		}
+		plan = aiDP
+	}
+	return plan
 }
 
 // aiRoll is a percentage chance.

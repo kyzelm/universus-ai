@@ -184,3 +184,64 @@ func TestAIBlocksALowCrouching(t *testing.T) {
 		t.Errorf("decided plan %d against a low, want the crouching block (%d)", got, aiBlockLow)
 	}
 }
+
+// A fireball's second stage is thrown as soon as its window opens.
+func TestAIFollowsItsFireball(t *testing.T) {
+	certain(t)
+	f := withSecondStage(t)
+
+	s := fireballRecovery(t)
+	if got := aiDecide(&s, 0, &s); got != aiShoot {
+		t.Fatalf("decided plan %d with the second stage open, want %d", got, aiShoot)
+	}
+	s.Advance([2]uint16{aiPress(aiShoot, 0, s.Players[0].Facing), 0})
+	if got := s.Players[0].MoveIndex; got != f {
+		t.Errorf("the plan's input gave move %d, want the second stage %d", got, f)
+	}
+}
+
+// The reversal is whichever dragon punch is invincible and paid for, and none if neither is.
+func TestAIEscapesWithWhatIsInvincible(t *testing.T) {
+	certain(t)
+	b := BalanceOf()
+	b.AIReversalPercent = 100
+	LoadBalance(b)
+	c := char()
+	saved := *c
+	t.Cleanup(func() { *c = saved })
+
+	decide := func(super int32) int32 {
+		s := facing(60)
+		s.Players[1].State, s.Players[1].Stun, s.Players[1].Super = StateBlockstun, 10, super
+		return aiDecide(&s, 1, &s)
+	}
+	if got := decide(0); got != aiDP {
+		t.Errorf("plan %d with an invincible dragon punch, want %d", got, aiDP)
+	}
+
+	c.Moves[17].InvulnEnd = 0
+	if got := decide(400); got == aiDP || got == aiEXDP {
+		t.Errorf("plan %d with nothing invincible, want no reversal", got)
+	}
+
+	ex := c.NumMoves
+	c.Moves[ex] = c.Moves[17]
+	c.Moves[ex].Button, c.Moves[ex].Need = InLP|InMP|InHP, 2
+	c.Moves[ex].Meter, c.Moves[ex].InvulnEnd = 400, 8
+	c.NumMoves++
+	if got := decide(400); got != aiEXDP {
+		t.Errorf("plan %d with the meter for the EX, want %d", got, aiEXDP)
+	}
+	if got := decide(399); got == aiDP || got == aiEXDP {
+		t.Errorf("plan %d a point short of the EX, want no reversal", got)
+	}
+
+	s := New()
+	s.Players[0].Super = 400
+	for age := range int32(3) {
+		s.Advance([2]uint16{aiPress(aiEXDP, age, 1), 0})
+	}
+	if got := s.Players[0].MoveIndex; got != ex {
+		t.Errorf("the plan's input gave move %d, want the EX %d", got, ex)
+	}
+}
