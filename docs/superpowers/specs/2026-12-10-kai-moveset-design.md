@@ -57,7 +57,7 @@ refuses nothing here, but `data_test.go` caps block advantage at +3.
 | 2HK | sweep | low knockdown | 10, 52, KD/-12 |
 | jLP (LP or LK) | air jab | air to air | 5, 34 |
 | jHP (MP or HP) | downward hook | main jump-in | 8, 40 |
-| jHK (MK or HK) | knee | hits behind him when jumping over | 9, 30 each way |
+| jHK (MK or HK) | knee | hits behind him when jumping over | 9, 22 front, 17 behind |
 
 - User: boxer on top, kicks down low. Standing buttons are all punches; the three crouching kicks are
   real kicks and are his lows, so a kick means "block low". One jumping attack is a knee.

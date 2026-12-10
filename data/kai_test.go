@@ -334,6 +334,38 @@ func TestTheSuperDoesNotFreezeKai(t *testing.T) {
 }
 
 // Every grounded normal reaches a crouching opponent.
+func TestTheKneeHitsAroundHisBody(t *testing.T) {
+	bothSides(t, func(t *testing.T, side int32) {
+		front, behind := sim.Fix(0), sim.Fix(0)
+		for start := int32(20); start <= 120; start += 4 {
+			for press := 1; press <= 38; press++ {
+				d := newDuel(t, 0, start, side)
+				d.step(5, uint16(sim.InUp)|fwd, 0)
+				d.step(press, 0, 0)
+				d.step(1, uint16(sim.InHK), 0)
+				for range 25 {
+					gap := d.gap()
+					if d.hits(1, 0) > 0 {
+						front, behind = max(front, gap), min(behind, gap)
+						break
+					}
+				}
+			}
+		}
+		// The drawn knee reaches 20 units; the opponent's half width is 12, and one frame of the jump moves him about 2.
+		if front > sim.FromInt(36) {
+			t.Errorf("hits %.1f units ahead, further than his knee", float64(front)/float64(sim.One))
+		}
+		if behind < sim.FromInt(-31) {
+			t.Errorf("hits %.1f units behind him, further than his back leg", float64(-behind)/float64(sim.One))
+		}
+		if behind > sim.FromInt(-25) {
+			t.Errorf("reaches only %.1f units behind him, so it misses when he jumps over", float64(-behind)/float64(sim.One))
+		}
+		t.Logf("front %.1f behind %.1f", float64(front)/float64(sim.One), float64(-behind)/float64(sim.One))
+	})
+}
+
 func TestNormalsHitACroucher(t *testing.T) {
 	for foe := range int32(2) {
 		for _, button := range []uint16{sim.InLP, sim.InMP, sim.InHP, sim.InLK, sim.InMK, sim.InHK} {
