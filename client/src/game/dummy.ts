@@ -1,5 +1,5 @@
 import type {Snapshot} from '../sim/wasm'
-import {IN_DOWN, IN_LEFT, IN_LP, IN_RIGHT, IN_UP} from './input'
+import {IN_DOWN, IN_LEFT, IN_LP, IN_MP, IN_RIGHT, IN_UP} from './input'
 
 /**
  * The training dummy: the second half of the lab overlay (03 Game Design/Game Modes.md), and what
@@ -64,8 +64,8 @@ export function createDummy(): Dummy {
           const step = beat++ % 3
           if (step === 0) return fwd
           if (step === 1) return IN_DOWN
-          // The button lands on the frame that completes the motion.
-          return fwd | IN_LP
+          // The button lands on the frame that completes the motion; two punches are the EX when there is a bar.
+          return fwd | IN_LP | IN_MP
         }
       }
     },

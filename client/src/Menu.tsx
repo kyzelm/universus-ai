@@ -273,9 +273,11 @@ function Select({mode, roster, scale, onStart, onBack}: SelectProps) {
 /** Each fighter's specials by roster name: display text, kept out of the hashed data (D113). */
 const MOVES: Record<string, [string, string][]> = {
   Kai: [
-    ['fireball', '↓↘→ + P, then → + LP'],
+    ['flicker', '↓↘→ + K, hold to pull'],
+    ['steps', 'KK or ← KK while held'],
+    ['spark', '↓↘→ + P, then → + P'],
     ['uppercut', '→↓↘ + P or →↓→'],
-    ['target', 'LP LK MP'],
+    ['target', 'LP MP or MP HP'],
     ['super', '↓↘→↓↘→ + P'],
   ],
   Torv: [
@@ -288,7 +290,7 @@ const MOVES: Record<string, [string, string][]> = {
 
 /** What every fighter has. */
 const COMMON: [string, string][] = [
-  ['ex', 'special + PP'],
+  ['ex', 'special + PP or KK'],
   ['throw', 'LP+LK or throw'],
 ]
 

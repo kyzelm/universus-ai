@@ -60,12 +60,12 @@ func TestEmbeddedRosterLoads(t *testing.T) {
 	// The strength variants are the data-driven claim in miniature.
 	strengths := map[uint16]bool{}
 	for m := int32(0); m < cs[0].NumMoves; m++ {
-		if mv := &cs[0].Moves[m]; mv.Motion == sim.MotionQCF && mv.Meter == 0 {
+		if mv := &cs[0].Moves[m]; mv.Motion == sim.MotionQCF && mv.Meter == 0 && mv.Need == 0 {
 			strengths[mv.Button] = true
 		}
 	}
 	if len(strengths) != 3 {
-		t.Errorf("the fireball has %d strength variants, want 3", len(strengths))
+		t.Errorf("the Flicker has %d strength variants, want 3", len(strengths))
 	}
 }
 

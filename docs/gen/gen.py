@@ -424,12 +424,12 @@ P('Wciśnięcie ruchu to zbiór przycisków i liczba wymaganych (Button, Need): 
 P('Ruch, który trafił (albo został zablokowany), otwiera okno cancel od pierwszej aktywnej klatki. W tym oknie może wyjść tylko '
   'ruch z kategorii wymienionej w polu cancel (chain, special, super). Ruch, który chybił, nie daje cancela (D74).')
 H2('4.7 Combosy, ruchy wieloetapowe i wielokrotne trafienia')
-B('Target combo (5LP &gt; 5LK &gt; 5MP u Kaia, 5HP &gt; 5HP u Torva): kolejny cios to osobny ruch z polem "after". Wychodzi tylko w oknie '
+B('Target combo (5LP &gt; 5MP i 5MP &gt; 5HP u Kaia, 5HP &gt; 5HP u Torva): kolejny cios to osobny ruch z polem "after". Wychodzi tylko w oknie '
   'cancel poprzednika, a poza nim ten sam przycisk daje zwykły normal (D119).',
-  'Drugi etap specjala (u Kaia 236P, potem 6+LP rzuca drugi fireball): ruch z "after", "dir" (wymagany kierunek), "needsHit": false '
+  'Drugi etap specjala (u Kaia 236P wypala iskrę przy pięści, a 6+P posyła ją przez ekran): ruch z "after", "dir" (wymagany kierunek), "needsHit": false '
   '(może wyjść po chybieniu) i opcjonalnym "window" (zakres klatek poprzednika) (D121).',
   'Przytrzymanie: follow-up z "hold" nie czeka na nowe naciśnięcie, tylko sprawdza, czy przycisk jest wciśnięty w klatkach okna. Okno jednej klatki '
-  'rozdziela więc krótkie i długie naciśnięcie (D162).',
+  'rozdziela więc krótkie i długie naciśnięcie (D162). U Kaia: 236LK puszczone to szybki cios, trzymane przechodzi w 236K, który przyciąga.',
   'Wiele trafień w jednym ruchu (np. 214HP Torva): keyframe z hitboxem ma "hitNum". Każdy numer trafia raz, a HasHit pamięta numer '
   'ostatniego trafienia (D120).')
 H2('4.8 Super, EX i super freeze')
@@ -447,16 +447,16 @@ G(D.bar_chart('comboScale: mnożnik n-tego trafienia w combo [%]', [str(i) for i
 P(f"Starter (ruch rozpoczynający combo) mnoży całe combo: lekki {balance['starterLight']}%, średni {balance['starterMedium']}%, "
   f"ciężki {balance['starterHeavy']}%. Counter hit to ×{balance['counterHitPercent']}% po podłodze i +{balance['counterHitstun']} klatki "
   f"hitstunu; punish daje +{balance['punishHitstun']} klatek hitstunu.")
-P('<b>Przykład</b>: Kai, combo 5MP (600) → 5MP (600) → 236HP (600), starter średni (90%):')
+P('<b>Przykład</b>: Kai, combo 5LP (300) → 5LP&gt;5MP (500) → 236MK (800), starter lekki (80%):')
 ex = []
-for n, base in enumerate([600, 600, 600], 1):
-    v = base * balance['starterMedium'] // 100
+for n, base in enumerate([300, 500, 800], 1):
+    v = base * balance['starterLight'] // 100
     v = v * cs[n - 1] // 100
     v = max(v, base * balance['minDamagePercent'] // 100)
     ex.append(v)
-C(f"trafienie 1: 600 × 90/100 = 540 × 100/100 = {ex[0]}\n"
-  f"trafienie 2: 600 × 90/100 = 540 × 100/100 = {ex[1]}\n"
-  f"trafienie 3: 600 × 90/100 = 540 ×  80/100 = {ex[2]}      max(432, 600×15/100=90) = {ex[2]}\n"
+C(f"trafienie 1: 300 × 80/100 = 240 × 100/100 = {ex[0]}\n"
+  f"trafienie 2: 500 × 80/100 = 400 × 100/100 = {ex[1]}\n"
+  f"trafienie 3: 800 × 80/100 = 640 ×  80/100 = {ex[2]}      max(512, 800×15/100=120) = {ex[2]}\n"
   f"razem: {sum(ex)} z 10000 życia Kaia")
 P(f"Meter: atakujący dostaje damage × {balance['superDealtPercent']}/100, obrońca damage × {balance['superTakenPercent']}/100, a za "
   f"wykonanie specjala +{balance['superOnSpecial']}. Przykład: trafienie za 600 daje atakującemu 180 jednostek, obrońcy 90; EX "
@@ -467,7 +467,7 @@ B('Lot w dwóch wymiarach (D131): speed (do przodu), speedY (w górę przy wystr
   'Pocisk znika po czasie life albo przy podłodze. Kierunek właściciela zapisuje się w pocisku przy wystrzale.',
   'Zderzenia (D130): każdy pocisk ma Hits z pola durability. Każda nakładająca się para wrogich pocisków kosztuje oba jedno trafienie na '
   'klatkę; pocisk z zerem znika. Wszystkie pary są wyznaczane przed odjęciem, więc kolejność slotów nie wybiera zwycięzcy. U Kaia '
-  'fireball ma 1, EX 2, super 5. Zdarzenie EventClash daje sygnał dźwiękowy.',
+  'Spark i Shoot mają po 1, EX 2, super 5. Zdarzenie EventClash daje sygnał dźwiękowy.',
   'Wiele trafień (D164): pocisk z rehit trafia przy kontakcie, a potem co rehit klatek, aż skończy się durability. Odstęp liczy się z pola '
   'Life, więc stan nie rośnie. Te trafienia nie zwiększają licznika juggle.',
   'Pula 4 pocisków na cały mecz; spawn bierze pierwszy wolny slot. Snapshot pakuje żywe pociski od początku, nie po slotach.')
@@ -573,13 +573,13 @@ P('Pliki są wbudowane w binarkę przez go:embed. Version() liczy FNV-1a nazw i 
 H2('6.1 Postacie')
 T([['', chars[0]['name'], chars[1]['name']],
    ['Plik', '00-shoto.json', '01-grappler.json'],
-   ['Styl', 'wszechstronny: fireball, uppercut', 'grappler: rzuty komendowe, pancerz'],
+   ['Styl', 'bokser ze średniego dystansu, słaby z bliska (D161)', 'grappler: rzuty komendowe, pancerz'],
    ['Życie', str(chars[0]['health']), str(chars[1]['health'])],
    ['Chód przód / tył', f"{chars[0]['walkForward']} / {chars[0]['walkBack']}", f"{chars[1]['walkForward']} / {chars[1]['walkBack']}"],
    ['Skok (prędkość) / grawitacja', f"{chars[0]['jumpVelocity']} / {chars[0]['gravity']}", f"{chars[1]['jumpVelocity']} / {chars[1]['gravity']}"],
    ['Ruchy', str(len(chars[0]['moves'])), str(len(chars[1]['moves']))],
-   ['Super', '236236P, 1400 obrażeń, pocisk (durability 5)', '236236K, 2100 obrażeń, pancerz 2'],
-   ['Specjale', '236 fireball, 623 uppercut, 236P > 6P drugi fireball', '63214 rzut komendowy, 214 atak z pancerzem'],
+   ['Super', '236236P, wolna sieć neuronowa, do 5 trafień po 500 (rehit 24)', '236236K, 2100 obrażeń, pancerz 2'],
+   ['Specjale', '236K Flicker (trzymany przyciąga), 236P Spark > 6P Shoot, 623 uppercut', '63214 rzut komendowy, 214 atak z pancerzem'],
    ], [46, 62, 62])
 
 
@@ -605,6 +605,10 @@ def frame_table(c):
         if m.get('after'):
             a = m['after'] if isinstance(m['after'], list) else [m['after']]
             notes.append('po ' + ', '.join(a))
+        if m.get('hold'):
+            notes.append('trzymany')
+        if m.get('blockPush', 0) < 0:
+            notes.append('przyciąga')
         thr = m.get('throw')
         rows.append([m['id'], f"{st}{motion}{inp.get('button', '')}", m['startup'], m['active'], m['recovery'], m['damage'],
                      signed(adv(m, 'hitstun')), '—' if thr else signed(adv(m, 'blockstun')), m.get('attackLevel', ''), ', '.join(notes)])
@@ -623,13 +627,13 @@ def byid(c):
 k, t = byid(chars[0]), byid(chars[1])
 G(D.bar_chart('Przewaga na bloku normali [klatki]', normals, [[adv(k[n], 'blockstun') for n in normals], [adv(t[n], 'blockstun') for n in normals]],
               [chars[0]['name'], chars[1]['name']], -12, 6, 2, height=170, hline=0, hlabel='0 = równo'),
-  'Rys. 7. Lekkie ciosy są bezpieczne (dodatnie), ciężkie dają się ukarać. Torv jest wolniejszy, ale bije mocniej.')
+  'Rys. 7. Kai nie ma normala z przewagą na bloku, więc z bliska nie utrzyma presji. Torv jest wolniejszy, ale bije mocniej.')
 G(D.bar_chart('Startup normali [klatki]', normals, [[k[n]['startup'] for n in normals], [t[n]['startup'] for n in normals]],
-              [chars[0]['name'], chars[1]['name']], 0, 14, 2, height=150),
+              [chars[0]['name'], chars[1]['name']], 0, 22, 2, height=150),
   'Rys. 8. Startup: im mniej, tym szybciej cios trafia. Najszybsze ciosy (4 klatki Kaia) to narzędzia do przerywania presji.')
 H2('6.4 Pola ruchu')
 T([['Pole', 'Znaczenie'],
-   ['id', 'Nazwa ruchu w notacji numpad, np. 5LP, 236HP, 236EX, 236236P. Jest też nazwą tagu animacji (D113).'],
+   ['id', 'Nazwa ruchu w notacji numpad, np. 5LP, 236MK, 236PP, 236236P, a follow-up dopisuje swój przycisk: 236K>KK. Jest też nazwą tagu animacji (D113).'],
    ['input', 'stance (stand, crouch, air), button (LP…HK; P lub K = dowolny jeden; PP lub KK = dowolne dwa; LP/LK = jeden z wymienionych; LP+LK = oba naraz, rzut), motion (qcf, qcb, dp, qcfx2, hcf).'],
    ['startup, active, recovery', 'Klatki do pierwszego trafienia, klatki z hitboxem, klatki powrotu.'],
    ['damage, hitstun, blockstun, hitstop', 'Obrażenia i czasy ogłuszenia oraz zamrożenia po trafieniu.'],
@@ -1287,7 +1291,7 @@ B('InputHistory = 32 klatki w pierścieniu w stanie. Od tej liczby zależy kaden
   '<b>Tabela motionów jest w kolejności priorytetu i skanuje się wstecz</b>: 236236 przed 623 przed 236. Super idzie przed DP, bo '
   '↓↘→↓↘→ czytane wstecz zawiera DP. DP idzie przed QCF, bo inaczej każdy DP to fireball.',
   'Motion ocenia się w klatce wciśnięcia, nie w klatce, w której ruch wychodzi. Podwójny motion spełnia też pojedynczy w nim zawarty, '
-  'więc 236236 z pustym paskiem daje fireball, a nie nic.',
+  'więc 236236 z pustym paskiem daje zwykły specjal, a nie nic.',
   'Krawędź wciśnięcia to <b>dowolny nowo wciśnięty przycisk zbioru</b>, a nie „zbiór przeszedł z puszczonego w wciśnięty”. Inaczej '
   'trzymana pięść blokuje supera.',
   'Dash: oba stuknięcia to czysty kierunek poziomy, przerwa to neutral, wszystko inne kończy sekwencję. Każde poluzowanie tej zasady '
@@ -1677,7 +1681,7 @@ B('W pętli: idle, walk_f, walk_b. Ostatnia klatka powinna przechodzić w pierws
   'klatka to poza, którą da się trzymać.',
   'Rysunek dłuższy od stanu zostaje ucięty. Nic się nie psuje.',
   'Atak ma trzy fazy zgodne z frame data z rozdziału 6: zamach (startup, kończyna jeszcze schowana), wyprost (active, to jest hitbox), '
-  'powrót (recovery). Każda siła ma własny tag (236LP, 236MP, 236HP), więc każdą rysuje się pod jej frame data (D143).')
+  'powrót (recovery). Każda siła ma własny tag (236LK, 236MK, 236HK), więc każdą rysuje się pod jej frame data (D143).')
 H3('Tagi (D113)')
 P('Zaznacz klatki na osi czasu, prawy przycisk → New Tag, nazwa dokładnie jak w tabeli, kierunek Forward. Tag stanu to nazwa stanu, '
   'tag ataku to id ruchu. Rzucany gra osobny tag dla każdego chwytu w rosterze, thrown_&lt;rzucający&gt;_&lt;id chwytu&gt; (np. '

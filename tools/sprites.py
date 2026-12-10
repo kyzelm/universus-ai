@@ -396,7 +396,7 @@ def check(rosters):
     assert len(names) == len(set(names)), "a tag is listed twice"
 
     # Every strength of a special draws from its own tag (D143).
-    assert {"236LP", "236MP", "236HP", "623LP", "623HP", "prejump", "landing"} <= set(names)
+    assert {"236LK", "236MK", "236HK", "236K", "623P", "prejump", "landing"} <= set(names)
 
     # Kai is thrown differently by each grab in the roster, his own included.
     assert {"thrown_kai_LPLK", "thrown_torv_LPLK", "thrown_torv_63214HP"} <= set(names)
