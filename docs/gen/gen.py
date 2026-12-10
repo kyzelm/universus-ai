@@ -409,6 +409,7 @@ T([['Stała', 'Wartość', 'Gdzie', 'Znaczenie'],
 P('Rozpoznawanie motion skanuje historię <b>wstecz</b> i zwraca motion o najwyższym priorytecie: <b>236236 (podwójne QCF) → '
   '63214 (HCB) → 623 (DP) → 236 (QCF) → 214 (QCB)</b>. DP musi wygrywać z QCF, bo ruch 6-2-3 zawiera w sobie 2-3, i bez tego '
   'każdy DP byłby fireballem (test TestDPBeatsQCF). Prostszy motion może być spełniony przez bardziej złożony (satisfies). '
+  'Wejście w ćwierćkole z chodu (→ ↓ ↘ →) czyta się jako DP, ale jeśli na danym przycisku nie ma DP, wychodzi ruch z QCF (D169). '
   'Kierunki są względne do strony, w którą patrzy postać (notacja numpad: 6 = do przodu).')
 
 H2('4.6 Jak działa wybór ruchu')

@@ -343,11 +343,18 @@ func (s *GameState) moveFor(i int, stance int32, now uint32, cancel uint16) int3
 		}
 		// The motion is checked at the frame of the *press*, not at the frame the move finally
 		// comes out.
-		if mv.Motion != MotionNone && !s.MotionAt(i, uint32(f)).satisfies(mv.Motion) {
-			continue
+		rank := f*tiers + 2*tierOf(mv)
+		if mv.Motion != MotionNone {
+			switch got := s.MotionAt(i, uint32(f)); {
+			case got.satisfies(mv.Motion):
+				rank++
+			case got == MotionDP && mv.Motion == MotionQCF && p.scan(uint32(f), quarterCircle, 13, false):
+				// Walked into: the dragon punch on this button wins if there is one (D169).
+			default:
+				continue
+			}
 		}
 
-		rank := f*tiers + tierOf(mv)
 		if rank > bestRank {
 			best, bestRank = m, rank
 		}
@@ -355,8 +362,8 @@ func (s *GameState) moveFor(i int, stance int32, now uint32, cancel uint16) int3
 	return best
 }
 
-// The selection tiers.
-const tiers = 5
+// The selection tiers, two ranks each: a motion the priority rule chose beats one it passed over.
+const tiers = 10
 
 func tierOf(m *Move) int32 {
 	switch {

@@ -54,6 +54,8 @@ func (m Motion) satisfies(want Motion) bool {
 	return false
 }
 
+var quarterCircle = []uint8{DirDown, DirDownFwd, DirFwd}
+
 // The motion table, in priority order — the first match wins.
 var motions = []struct {
 	motion Motion
@@ -66,7 +68,7 @@ var motions = []struct {
 	{MotionDP, []uint8{DirFwd, DirDown, DirFwd}, 13, true}, // the shortcut: no diagonal
 	{MotionHCF, []uint8{DirBack, DirDownBack, DirDown, DirDownFwd, DirFwd}, 20, false},
 	{MotionQCB, []uint8{DirDown, DirDownBack, DirBack}, 13, false},
-	{MotionQCF, []uint8{DirDown, DirDownFwd, DirFwd}, 13, false},
+	{MotionQCF, quarterCircle, 13, false},
 }
 
 // direction converts a bitfield to facing-relative numpad.

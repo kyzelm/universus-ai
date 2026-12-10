@@ -529,3 +529,34 @@ func TestAHeldButtonBranchesTheMove(t *testing.T) {
 		}
 	}
 }
+
+// Walking into a quarter-circle reads as a dragon punch, but a button with no dragon punch on it
+// still gives the quarter-circle move, and a low pressed out of a walk is still the low (D169).
+func TestWalkingIntoAQuarterCircleOnAnotherButton(t *testing.T) {
+	c := char()
+	saved := *c
+	t.Cleanup(func() { *c = saved })
+	kick := c.NumMoves
+	c.Moves[kick] = c.Moves[2]
+	c.Moves[kick].Button = InLK
+	c.NumMoves++
+
+	for _, tc := range []struct {
+		name   string
+		dirs   []uint8
+		last   uint8
+		button uint16
+		want   int32
+	}{
+		{"kick", []uint8{6, 2, 3}, 6, InLK, kick},
+		{"punch", []uint8{6, 2, 3}, 6, InLP, 17},
+		{"crouching kick", []uint8{6, 2}, 3, InLK, 1},
+	} {
+		s := New()
+		feed(&s, tc.dirs...)
+		s.Advance([2]uint16{pad[tc.last] | tc.button, 0})
+		if got := s.Players[0].MoveIndex; got != tc.want {
+			t.Errorf("%s: move %d came out, want %d", tc.name, got, tc.want)
+		}
+	}
+}
