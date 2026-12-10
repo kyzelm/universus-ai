@@ -301,7 +301,6 @@ func (s *GameState) moveFor(i int, stance int32, now uint32, cancel uint16) int3
 
 	for m := int32(0); m < c.NumMoves; m++ {
 		mv := &c.Moves[m]
-		special := mv.Motion != MotionNone
 
 		// A cancel takes only what the move being cancelled named.
 		if cancel != 0 && cancel&mv.Category() == 0 {
@@ -324,7 +323,7 @@ func (s *GameState) moveFor(i int, stance int32, now uint32, cancel uint16) int3
 		}
 
 		// Beyond that, stance gates normals only.
-		if !special && mv.Stance != stance {
+		if !mv.IsSpecial() && mv.Stance != stance {
 			continue
 		}
 
@@ -337,7 +336,7 @@ func (s *GameState) moveFor(i int, stance int32, now uint32, cancel uint16) int3
 		}
 		// The motion is checked at the frame of the *press*, not at the frame the move finally
 		// comes out.
-		if special && !s.MotionAt(i, uint32(f)).satisfies(mv.Motion) {
+		if mv.Motion != MotionNone && !s.MotionAt(i, uint32(f)).satisfies(mv.Motion) {
 			continue
 		}
 

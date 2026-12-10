@@ -435,7 +435,7 @@ B('Jeden super meter z 3 pasków, 3000 jednostek (superMax, D139). Drive i Burno
   'EX: motion i dwa ciosy albo dwa kopnięcia, koszt 1000, czyli 1 pasek. Każdy EX to osobny ruch z własnymi frame data i tagiem sprite\'a.',
   'Jeden super na postać, 236236 i dowolny przycisk swojego rodzaju: Kai 236236P, Torv 236236K, koszt 3000, czyli pełny meter (D123, D139).',
   'Start supera ustawia EventSuper; krok 8 ustawia Freeze = superFreeze (40). Widok błyska na tej samej fladze, tylko na potwierdzonych klatkach (D126).',
-  'Chip (chipPercent = 12%) dotyczy zablokowanych specjali, EX i superów i może zabić, tak samo jak zmniejszone obrażenia przez pancerz (armorDamagePercent = 40%).')
+  'Chip (chipPercent = 12%) dotyczy zablokowanych specjali, ich follow-upów, EX i superów (Move.IsSpecial, D165) i może zabić, tak samo jak zmniejszone obrażenia przez pancerz (armorDamagePercent = 40%).')
 
 H2('4.9 Obrażenia i meter')
 cs = balance['comboScale']

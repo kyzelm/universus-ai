@@ -67,6 +67,7 @@ func TestStarterScaleIsDerived(t *testing.T) {
 		// A special is a heavy starter whatever button carries it, and a super is one whatever else
 		// it is.
 		{"a light-button special", Move{Button: InLP, Motion: MotionQCF}, b.StarterHeavy},
+		{"a special's follow-up", Move{Button: InLP, Special: 1}, b.StarterHeavy},
 		{"a light-button super", Move{Button: InLP, Motion: MotionQCFx2, Super: 1}, b.StarterHeavy},
 	} {
 		t.Run(tc.name, func(t *testing.T) {

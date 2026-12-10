@@ -97,3 +97,21 @@ func TestSuperIsCapped(t *testing.T) {
 		t.Errorf("Super = %d, want it capped at %d", p.Super, BalanceOf().SuperMax)
 	}
 }
+
+// A special's second stage chips and pays the flat meter bonus like the special it came out of.
+func TestASpecialFollowUpChips(t *testing.T) {
+	c := char()
+	saved := *c
+	t.Cleanup(func() { *c = saved })
+	c.Moves[0].Special = 1
+
+	s := facing(30)
+	full := s.Players[1].Health
+	blocked(t, &s)
+	if got := full - s.Players[1].Health; got != 10 {
+		t.Errorf("chip = %d, want 10%% of 100", got)
+	}
+	if got, want := s.Players[0].Super, BalanceOf().SuperOnSpecial; got != want {
+		t.Errorf("meter = %d, want the special bonus %d", got, want)
+	}
+}

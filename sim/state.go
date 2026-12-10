@@ -422,7 +422,7 @@ func (s *GameState) applyHit(attacker, defender int, mv *Move, defenderIn uint16
 	}
 
 	// A special that connects pays a flat bonus whether it hit or was blocked.
-	if mv.Motion != MotionNone {
+	if mv.IsSpecial() {
 		ap.gainSuper(balance.SuperOnSpecial)
 	}
 
@@ -458,7 +458,7 @@ func (s *GameState) blockHit(attacker, defender int, mv *Move) {
 	s.applyKnockback(attacker, defender, mv, true)
 
 	// Chip: a blocked special, EX or super still hurts, and it can kill.
-	if mv.Motion != MotionNone {
+	if mv.IsSpecial() {
 		dp.hurt(mv.Damage * balance.ChipPercent / 100)
 	}
 }

@@ -495,3 +495,17 @@ func TestAMultiHitMoveHitsOncePerNumber(t *testing.T) {
 		}
 	}
 }
+
+// A special's second stage ignores stance like any special; a plain follow-up does not.
+func TestASpecialFollowUpIgnoresStance(t *testing.T) {
+	for _, special := range []int32{0, 1} {
+		f := withSecondStage(t)
+		char().Moves[f].Dir, char().Moves[f].Special = 0, special
+
+		s := fireballRecovery(t)
+		s.Advance([2]uint16{InDown | InLP, 0})
+		if got := s.Players[0].MoveIndex == f; got != (special == 1) {
+			t.Errorf("special %d: the crouching follow-up came out = %v", special, got)
+		}
+	}
+}

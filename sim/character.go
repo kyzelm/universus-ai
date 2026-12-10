@@ -188,6 +188,9 @@ type Move struct {
 	// zero for the moves that do not cancel, which is the default and the majority.
 	CancelInto uint16
 
+	// Special marks a follow-up of a special, which counts as one though it has no motion.
+	Special int32
+
 	// After makes the move a follow-up.
 	After uint32
 
@@ -208,6 +211,9 @@ type Move struct {
 	// Proj is the projectile this move fires, if any.
 	Proj ProjectileSpec
 }
+
+// IsSpecial reports a special, EX or super, or a follow-up of one.
+func (m *Move) IsSpecial() bool { return m.Motion != MotionNone || m.Special != 0 }
 
 // IsThrow reports a throw.
 func (m *Move) IsThrow() bool { return m.Throw != 0 }
