@@ -104,7 +104,7 @@
       "attackLevel": "mid",
       "knockdown": true,
       "invuln": [0, 17],
-      "launch": [2.0, 9.5],
+      "launch": [1.0, 5.6],
       "knockback": [1.5, 5.0],
       "juggleLimit": 4,
       "boxes": [
@@ -199,7 +199,7 @@
       "blockstun": 14,
       "hitstop": 10,
       "attackLevel": "mid",
-      "launch": [2.0, 8.0],
+      "launch": [1.0, 5.0],
       "knockback": [1.5, 4.0],
       "juggleLimit": 4,
       "boxes": [

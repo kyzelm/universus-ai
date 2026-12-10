@@ -151,7 +151,7 @@ P('Przeglądarkowa bijatyka 2D z deterministyczną symulacją i rollback netcode
 story.append(Spacer(1, 30 * mm))
 P('Co robi każda część kodu, dlaczego istnieje, jak wygląda w bajtach, jak ją zmierzyć, przepisać i uruchomić.', small)
 story.append(Spacer(1, 4 * mm))
-P('Stan repozytorium: 10 grudnia 2026 (Decision Log do D170)', small)
+P('Stan repozytorium: 10 grudnia 2026 (Decision Log do D172)', small)
 
 story.append(PageBreak())
 P('Spis treści', ParagraphStyle('toch', parent=h1))
@@ -638,7 +638,7 @@ T([['Pole', 'Znaczenie'],
    ['input', 'stance (stand, crouch, air), button (LP…HK; P lub K = dowolny jeden; PP lub KK = dowolne dwa; LP/LK = jeden z wymienionych; LP+LK = oba naraz, rzut), motion (qcf, qcb, dp, qcfx2, hcf).'],
    ['startup, active, recovery', 'Klatki do pierwszego trafienia, klatki z hitboxem, klatki powrotu.'],
    ['damage, hitstun, blockstun, hitstop', 'Obrażenia i czasy ogłuszenia oraz zamrożenia po trafieniu.'],
-   ['attackLevel', 'mid, high, low, overhead (overhead to high z dłuższym startupem). Low trzeba blokować w kucki, high na stojąco.'],
+   ['attackLevel', 'mid, high, low, overhead. Low trzeba blokować w kucki, high i overhead na stojąco. High mija kucającego, który nie blokuje; overhead trafia każdego (D172).'],
    ['cancel', 'W co ruch może być anulowany po trafieniu: chain, special, super.'],
    ['boxes', 'Keyframe\'y {frame, hurt, hit, hitNum} z boxami [x, y, szer, wys] względem stóp, dla postaci patrzącej w prawo.'],
    ['meter, super, armor', 'Koszt w jednostkach meter (EX 1000, super 3000), flaga supera postaci, liczba pochłanianych trafień.'],
@@ -1864,7 +1864,9 @@ DEC = [('D6', 'Symulacja w Go, kompilowana do WASM dla przeglądarki.'), ('D15',
        ('D167', 'Neurony Kaia rysuje kod widoku ze snapshotu i zasięgu ruchu w arkuszu (moveReach); snapshot nie rośnie.'),
        ('D168', 'AI wyprowadza drugi etap własnego pocisku i ucieka tylko niewrażliwym, opłaconym DP.'),
        ('D169', 'Ćwierćkole z chodu daje ruch QCF, jeśli na tym przycisku nie ma DP.'),
-       ('D170', 'Kierunek follow-upu pomija dół: 4 przyjmuje też 1, a 6 też 3.')]
+       ('D170', 'Kierunek follow-upu pomija dół: 4 przyjmuje też 1, a 6 też 3.'),
+       ('D171', 'Specjal albo super może przerwać początek dasha w przód, bo → ↓ ↘ po krótkiej przerwie go zaczyna.'),
+       ('D172', 'High mija kucającego, który nie blokuje; overhead trafia; blok w kucki nie chroni przed żadnym.')]
 T([['Nr', 'Decyzja']] + [list(x) for x in DEC], [14, 156])
 P('Pełne uzasadnienia: vault, 00 Meta/Decision Log.md.')
 

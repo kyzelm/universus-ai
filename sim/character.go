@@ -21,6 +21,7 @@ const (
 	LevelMid = iota
 	LevelHigh
 	LevelLow
+	LevelOverhead
 )
 
 // Cancel categories — the bitmask a move carries saying what it may be cancelled into once it has

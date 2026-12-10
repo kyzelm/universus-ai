@@ -283,9 +283,9 @@ func parseButtons(spec string) (mask uint16, need int32, err error) {
 	return mask, need, nil
 }
 
-// An overhead is a high; the difference is startup, already in the frame data.
+// High and overhead both need a standing block, but only a high goes over a croucher.
 var levels = map[string]int32{
-	"mid": sim.LevelMid, "high": sim.LevelHigh, "low": sim.LevelLow, "overhead": sim.LevelHigh,
+	"mid": sim.LevelMid, "high": sim.LevelHigh, "low": sim.LevelLow, "overhead": sim.LevelOverhead,
 }
 
 var cancels = map[string]uint16{

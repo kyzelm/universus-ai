@@ -353,8 +353,8 @@ func (s *GameState) connects(attacker, defender int) bool {
 		return false
 	}
 
-	// The juggle limit refuses the connect rather than softening it.
-	if s.juggled(defender, s.Players[attacker].move()) {
+	// The juggle limit refuses the connect rather than softening it, and so does ducking a high.
+	if mv := s.Players[attacker].move(); s.juggled(defender, mv) || s.ducks(defender, mv) {
 		return false
 	}
 

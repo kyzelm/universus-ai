@@ -138,6 +138,11 @@ func (s *GameState) resolveInputs(i int, in uint16) {
 	// A move that has connected stops being a commitment if its data says so.
 	cancel := s.cancelMask(i)
 
+	// Forward, neutral, then a dragon punch reads as a dash first, so a special or super may break it.
+	if p.State == StateDash && p.StateFrame < c.DashFrames-InputBuffer {
+		cancel = CancelSpecial | CancelSuper
+	}
+
 	dir := direction(in, p.Facing)
 	crouching := dir == DirDown || dir == DirDownBack || dir == DirDownFwd
 
@@ -172,7 +177,7 @@ func (s *GameState) resolveInputs(i int, in uint16) {
 	}
 
 	// A cancel window is not an actionable state.
-	if p.State == StateAttack {
+	if cancel != 0 {
 		return
 	}
 
@@ -573,6 +578,14 @@ func (s *GameState) Pushbox(i int) Box {
 	return c.Pushbox.World(p.X, p.Y, p.Facing)
 }
 
+// ducks reports that mv is a high going over a crouching player; holding a crouch block gives that up.
+func (s *GameState) ducks(i int, mv *Move) bool {
+	p := &s.Players[i]
+	own := p.move()
+	crouched := p.State == StateCrouch || own != nil && own.Stance == StanceCrouch
+	return mv != nil && mv.Level == LevelHigh && crouched && !s.blocking(i, p.at(s.Frame, 0), LevelLow)
+}
+
 // Blocking reports whether the player is holding away from the opponent and is therefore blocking,
 // given the attack level.
 func (s *GameState) blocking(i int, in uint16, level int32) bool {
@@ -591,7 +604,7 @@ func (s *GameState) blocking(i int, in uint16, level int32) bool {
 	crouching := d == DirDownBack
 
 	switch level {
-	case LevelHigh:
+	case LevelHigh, LevelOverhead:
 		return !crouching // standing blocks highs
 	case LevelLow:
 		return crouching // crouching blocks lows

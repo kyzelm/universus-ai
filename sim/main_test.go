@@ -221,7 +221,7 @@ func testCharacter() Character {
 	c.Moves[6] = Move{
 		Startup: 3, Active: 4, Recovery: 8,
 		Damage: 200, Hitstun: 16, Blockstun: 12, Hitstop: 8,
-		Level: LevelHigh, Stance: StanceAir, Button: InLP,
+		Level: LevelOverhead, Stance: StanceAir, Button: InLP,
 		Landing: 4,
 		NumKeys: 2,
 	}

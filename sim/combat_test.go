@@ -123,6 +123,58 @@ func TestOneActiveWindowHitsOnce(t *testing.T) {
 	}
 }
 
+// A high goes over a croucher who is not blocking; an overhead does not. Both beat a crouch block.
+func TestHighsAndOverheads(t *testing.T) {
+	c := char()
+	saved := *c
+	t.Cleanup(func() { *c = saved })
+
+	const miss, hit, block = "miss", "hit", "block"
+	for _, tc := range []struct {
+		name           string
+		defend         uint16
+		high, overhead string
+	}{
+		{"standing", 0, hit, hit},
+		{"standing block", InRight, block, block},
+		{"crouching", InDown, miss, hit},
+		{"crouch block", InDown | InRight, hit, hit},
+	} {
+		for level, want := range map[int32]string{LevelHigh: tc.high, LevelOverhead: tc.overhead} {
+			c.Moves[0].Level = level
+			s := facing(30)
+			s.Advance([2]uint16{0, tc.defend})
+			s.Advance([2]uint16{InLP, tc.defend})
+			got := miss
+			for range c.Moves[0].Total() {
+				s.Advance([2]uint16{0, tc.defend})
+				switch s.Players[1].State {
+				case StateHitstun:
+					got = hit
+				case StateBlockstun:
+					got = block
+				}
+			}
+			if got != want {
+				t.Errorf("%s against level %d: %s, want %s", tc.name, level, got, want)
+			}
+		}
+	}
+
+	// Their own crouching attack ducks it too.
+	c.Moves[0].Level = LevelHigh
+	s := facing(30)
+	s.Advance([2]uint16{0, InDown})
+	s.Advance([2]uint16{InLP, 0})
+	s.Advance([2]uint16{0, InDown | InLK})
+	for range c.Moves[0].Total() {
+		s.Advance([2]uint16{0, 0})
+	}
+	if s.Players[0].HasHit != 0 {
+		t.Error("a high hit someone in a crouching attack")
+	}
+}
+
 // Standing blocks mids and highs; a low must be blocked crouching.
 func TestBlockLevels(t *testing.T) {
 	low := &char().Moves[1] // crouching low, must be blocked crouching
