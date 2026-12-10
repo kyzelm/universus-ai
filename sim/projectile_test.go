@@ -348,3 +348,47 @@ func TestAVerticalShotMirrorsByItsOwner(t *testing.T) {
 		}
 	}
 }
+
+// A projectile with rehit hits on contact, then once per interval until its hits run out, and none
+// of those hits uses up the juggle.
+func TestAProjectileHitsAgainOnItsInterval(t *testing.T) {
+	const rehit = 10
+	hits := func(n int32) (frames []uint32, s GameState) {
+		c := char()
+		saved := *c
+		defer func() { *c = saved }()
+		mv := &c.Moves[2]
+		mv.Proj.Speed, mv.Proj.Rehit, mv.Proj.Durability = One, n, 3
+		mv.KnockbackVY = FromInt(3)
+
+		s = fireball(t)
+		s.Players[1].X = s.Players[0].X + FromInt(60)
+		for range 200 {
+			before := s.Players[1].Health
+			s.Advance([2]uint16{0, 0})
+			if s.Players[1].Health < before {
+				frames = append(frames, s.Frame)
+			}
+			if len(frames) == 3 && s.Players[1].Juggle != 0 {
+				t.Fatalf("juggle = %d after three hits of one projectile", s.Players[1].Juggle)
+			}
+		}
+		return frames, s
+	}
+
+	once, _ := hits(0)
+	if len(once) != 1 {
+		t.Fatalf("without rehit: %d hits, want 1", len(once))
+	}
+	got, s := hits(rehit)
+	if len(got) != 3 || live(&s) != 0 {
+		t.Fatalf("hits on %v with %d projectiles left, want 3 hits and none", got, live(&s))
+	}
+	if got[0] != once[0] {
+		t.Errorf("first hit on frame %d, want contact on %d", got[0], once[0])
+	}
+	every := uint32(rehit + char().Moves[2].Hitstop)
+	if got[1]-got[0] != every || got[2]-got[1] != every {
+		t.Errorf("hits on %v, want one every %d frames", got, every)
+	}
+}

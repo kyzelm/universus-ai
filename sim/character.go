@@ -118,6 +118,10 @@ type ProjectileSpec struct {
 
 	// Durability is how many enemy projectiles it can meet before it is gone.
 	Durability int32
+
+	// Rehit is the frames between hits of a projectile that hits until its durability runs out, or
+	// 0 for one that hits once.
+	Rehit int32
 }
 
 // Exists reports whether the move fires a projectile at all.

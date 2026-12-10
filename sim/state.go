@@ -497,8 +497,8 @@ func (s *GameState) cleanHit(attacker, defender int, mv *Move) {
 	ap.earnSuper(mv, mv.Damage*balance.SuperDealtPercent/100)
 	dp.gainSuper(mv.Damage * balance.SuperTakenPercent / 100)
 
-	// A hit taken in the air is a juggle hit.
-	if airborne {
+	// A hit taken in the air is a juggle hit, except from a projectile that hits on an interval.
+	if airborne && mv.Proj.Rehit == 0 {
 		dp.Juggle++
 	}
 

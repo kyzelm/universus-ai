@@ -172,8 +172,17 @@ func (s *GameState) resolveProjectiles(in [2]uint16) {
 			if s.juggled(defender, mv) {
 				break
 			}
+			n := mv.Proj.Rehit
+			if n > 0 && pr.Hits < mv.Proj.Durability && pr.Life%n != 0 {
+				break // between hits
+			}
 			s.applyHit(int(pr.Owner), defender, mv, in[defender])
-			pr.Active = 0
+			pr.Hits--
+			if n == 0 || pr.Hits <= 0 {
+				pr.Active = 0
+			} else {
+				pr.Life = max(pr.Life-pr.Life%n, 1) // the interval counts from this hit
+			}
 			break
 		}
 	}

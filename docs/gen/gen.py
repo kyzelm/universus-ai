@@ -468,6 +468,8 @@ B('Lot w dwóch wymiarach (D131): speed (do przodu), speedY (w górę przy wystr
   'Zderzenia (D130): każdy pocisk ma Hits z pola durability. Każda nakładająca się para wrogich pocisków kosztuje oba jedno trafienie na '
   'klatkę; pocisk z zerem znika. Wszystkie pary są wyznaczane przed odjęciem, więc kolejność slotów nie wybiera zwycięzcy. U Kaia '
   'fireball ma 1, EX 2, super 5. Zdarzenie EventClash daje sygnał dźwiękowy.',
+  'Wiele trafień (D164): pocisk z rehit trafia przy kontakcie, a potem co rehit klatek, aż skończy się durability. Odstęp liczy się z pola '
+  'Life, więc stan nie rośnie. Te trafienia nie zwiększają licznika juggle.',
   'Pula 4 pocisków na cały mecz; spawn bierze pierwszy wolny slot. Snapshot pakuje żywe pociski od początku, nie po slotach.')
 H2('4.11 Zdarzenia')
 T([['Bit', 'Flaga', 'Na kim', 'Bit', 'Flaga', 'Na kim'],
