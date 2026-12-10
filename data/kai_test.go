@@ -364,36 +364,17 @@ func TestTheUppercutHitsACroucher(t *testing.T) {
 	}
 }
 
-// Forward, a moment of neutral, then the motion reads as a dash first, and the move still comes out.
-func TestADashDoesNotSwallowASpecial(t *testing.T) {
-	for neutral := 1; neutral <= 8; neutral++ {
-		for pace := 1; pace <= 4; pace++ { // frames spent on each direction
-			d := newDuel(t, 0, 150, 1)
-			d.step(20, fwd, 0)
-			d.step(neutral, 0, 0)
-			d.step(pace, fwd, 0)
-			d.step(pace, down, 0)
-			d.step(pace, down|fwd, 0)
-			d.step(1, down|fwd|sim.InHP, 0)
-			for range 8 {
-				if !d.doing("623P") {
-					d.step(1, 0, 0)
-				}
-			}
-			if !d.doing("623P") {
-				t.Errorf("%d frames of neutral, %d per direction: no uppercut", neutral, pace)
-			}
-		}
-	}
-
-	// A normal still waits for the dash to end.
+// A dash is a commitment: not even a special breaks it.
+func TestNothingBreaksADash(t *testing.T) {
 	d := newDuel(t, 0, 150, 1)
 	d.step(2, fwd, 0)
 	d.step(2, 0, 0)
-	d.step(3, fwd, 0)
-	d.step(1, sim.InLP, 0)
-	if s := d.s.Players[0].State; s != sim.StateDash {
-		t.Errorf("a jab broke the dash: state %d", s)
+	d.dp(sim.InHP, 0)
+	for range 10 {
+		if s := d.s.Players[0].State; s != sim.StateDash {
+			t.Fatalf("the dash was broken: state %d", s)
+		}
+		d.step(1, 0, 0)
 	}
 }
 

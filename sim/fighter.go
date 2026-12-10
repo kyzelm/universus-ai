@@ -138,11 +138,6 @@ func (s *GameState) resolveInputs(i int, in uint16) {
 	// A move that has connected stops being a commitment if its data says so.
 	cancel := s.cancelMask(i)
 
-	// Forward, neutral, then a dragon punch reads as a dash first, so a special or super may break it.
-	if p.State == StateDash && p.StateFrame < c.DashFrames-InputBuffer {
-		cancel = CancelSpecial | CancelSuper
-	}
-
 	dir := direction(in, p.Facing)
 	crouching := dir == DirDown || dir == DirDownBack || dir == DirDownFwd
 
@@ -177,7 +172,7 @@ func (s *GameState) resolveInputs(i int, in uint16) {
 	}
 
 	// A cancel window is not an actionable state.
-	if cancel != 0 {
+	if p.State == StateAttack {
 		return
 	}
 

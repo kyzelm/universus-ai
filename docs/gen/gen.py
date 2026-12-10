@@ -1865,7 +1865,7 @@ DEC = [('D6', 'Symulacja w Go, kompilowana do WASM dla przeglądarki.'), ('D15',
        ('D168', 'AI wyprowadza drugi etap własnego pocisku i ucieka tylko niewrażliwym, opłaconym DP.'),
        ('D169', 'Ćwierćkole z chodu daje ruch QCF, jeśli na tym przycisku nie ma DP.'),
        ('D170', 'Kierunek follow-upu pomija dół: 4 przyjmuje też 1, a 6 też 3.'),
-       ('D171', 'Specjal albo super może przerwać początek dasha w przód, bo → ↓ ↘ po krótkiej przerwie go zaczyna.'),
+       ('D171', 'Dasha nic nie przerywa, nawet specjal; → ↓ ↘ po chodzie i krótkiej przerwie daje więc dash.'),
        ('D172', 'High mija kucającego, który nie blokuje; overhead trafia; blok w kucki nie chroni przed żadnym.')]
 T([['Nr', 'Decyzja']] + [list(x) for x in DEC], [14, 156])
 P('Pełne uzasadnienia: vault, 00 Meta/Decision Log.md.')
