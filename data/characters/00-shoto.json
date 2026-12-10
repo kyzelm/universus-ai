@@ -36,7 +36,7 @@
       "damage": 500,
       "hitstun": 26,
       "blockstun": 18,
-      "hitstop": 3,
+      "hitstop": 0,
       "attackLevel": "mid",
       "invuln": [0, 8],
       "knockback": [1.0, 3.2],

@@ -320,6 +320,25 @@ func TestTheSuperLandsItsHitsAtEveryRange(t *testing.T) {
 	}
 }
 
+// Kai walks on smoothly while the super's ball hits.
+func TestTheSuperDoesNotFreezeKai(t *testing.T) {
+	d := newDuel(t, 0, 60, 1)
+	d.s.Players[0].Super = 3 * sim.BarUnits
+	d.step(1, down, 0)
+	d.step(1, down|fwd, 0)
+	d.step(1, fwd, 0)
+	d.qcf(sim.InLP, 0)
+	for range 300 {
+		d.step(1, 0, 0)
+		if d.s.Hitstop > 0 {
+			t.Fatalf("a hit of the super froze the match for %d frames", d.s.Hitstop)
+		}
+	}
+	if d.s.Dealt[0] == 0 {
+		t.Error("the super never hit, so this proves nothing")
+	}
+}
+
 // Every grounded normal reaches a crouching opponent.
 func TestNormalsHitACroucher(t *testing.T) {
 	for foe := range int32(2) {
