@@ -96,6 +96,14 @@ def tags_for(key, rosters):
     return tags, [mv["id"] for mv in moves], [thrown_tag(key, mv) for mv in moves]
 
 
+def reach_of(mv):
+    """[startup, active, x, y, w, h] of the move's first hitbox, or of its projectile as it appears; None for neither."""
+    box = next((k["hit"][0] for k in mv["boxes"] if k.get("hit")), None)
+    if p := mv.get("projectile"):
+        box = [p["spawn"][0] + p["box"][0], p["spawn"][1] + p["box"][1], *p["box"][2:]]
+    return box and [mv["startup"], mv["active"], *box]
+
+
 def pose(cat, f, n):
     """Pose parameters for frame f of n."""
     t = f / max(n - 1, 1)
@@ -333,6 +341,8 @@ def build(key, rosters, art=None, out=None):
             "moveTags": move_tags,
             # Move index to the tag the other fighter plays while this move throws them, or "".
             "thrownTags": thrown_tags,
+            # Move index to its frames and where it reaches, in sim units, for effects drawn in code (D167).
+            "moveReach": [reach_of(mv) for mv in rosters[key]["moves"]],
         },
     }, indent=2) + "\n")
     return len(tags), total, len(have), img.size
@@ -402,6 +412,10 @@ def check(rosters):
     assert {"thrown_kai_LPLK", "thrown_torv_LPLK", "thrown_torv_63214HP"} <= set(names)
     assert "LPLK_whiff" in names and "5LP_whiff" not in names
     assert thrown[moves.index("LPLK")] == "thrown_kai_LPLK" and thrown[moves.index("5LP")] == ""
+
+    reach = dict(zip(moves, map(reach_of, rosters["kai"]["moves"])))
+    assert reach["236MK"] == [18, 3, 12, 30, 58, 10] and reach["236P"] == [12, 3, 18, 18, 30, 24]
+    assert reach["236K>KK"] is None
     print("tag rules ok")
 
 
