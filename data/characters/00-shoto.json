@@ -330,7 +330,7 @@
       ]
     },
     {
-      "_comment": "The high: it goes over a crouch, and a crouch block does not stop it.",
+      "_comment": "The high: it goes over a crouch, and any block stops it.",
       "id": "5HK",
       "input": { "stance": "stand", "button": "HK" },
       "startup": 20,

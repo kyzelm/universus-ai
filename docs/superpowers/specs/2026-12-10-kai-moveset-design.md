@@ -44,11 +44,11 @@ refuses nothing here, but `data_test.go` caps block advantage at +3.
 | Button | What it is | Job | Numbers |
 |---|---|---|---|
 | 5LP | jab | fastest button, stops pressure | 4, 34, +4/-1 |
-| 5LK | flicker jab with a small neural web | light poke | 6, 40, +3/-3 |
+| 5LK | quick hook, a nerve-fibre arc in front of it | light poke | 6, 40, +3/-3 |
 | 5MP | hook | combo starter | 7, 36, +6/-1 |
-| 5MK | low lunge, a neural web at their feet | far low, cancels into Flicker | 9, 48, +1/-5 |
+| 5MK | standing hook thrown diagonally at the floor, the arc ending at their feet | far low, cancels into Flicker | 9, 48, +1/-5 |
 | 5HP | heavy body blow | big punish | 10, 44, +4/-4 |
-| 5HK | straight with a neural web at head height | slow high | 20, 42, +2/-6 |
+| 5HK | lunging power hook, the arc at head height | slow high | 20, 42, +2/-6 |
 | 2LP | crouching body jab | fast check | 4, 34, +3/-2 |
 | 2MP | short uppercut | close combo filler | 7, 38, +3/-4 |
 | 2HP | rising uppercut | close anti-air | 8, 36, -3/-8 |
@@ -56,7 +56,7 @@ refuses nothing here, but `data_test.go` caps block advantage at +3.
 | 2MK | shin kick | low poke, cancels into Flicker | 8, 44, 0/-5 |
 | 2HK | sweep | low knockdown | 10, 52, KD/-12 |
 | jLP (LP or MP) | air jab | air to air | 5, 22 |
-| jHP (HP) | downward chop with a neural web | main jump-in | 8, 40 |
+| jHP (HP) | downward hook with the arc | main jump-in | 8, 40 |
 | jHK (any kick) | knee | hits behind him when jumping over | 9, 22 front, 17 behind |
 
 - User: boxer on top, kicks down low. Standing buttons are all punches; the three crouching kicks are
@@ -150,7 +150,7 @@ them on it.
 ## Look
 
 - User: neurons come from his fist, flat grey and white like a diagram. No glow.
-- User (2026-12-11), replacing the line above: violet and white energy like Ed's, shaped as a web of nerve cells no bigger than the hitbox,
+- User (2026-12-11), replacing the line above: violet and white energy like Ed's, shaped as an arc of nerve fibres no bigger than the hitbox, like the trail of Ed's flickers,
   painted into the sprites. The standing kick buttons and the heavy air punch reach with it, not with a long arm.
   The specials are still drawn in code, in the same violet, until their own clips are made.
 - The sprite throws an ordinary punch. The chain, Spark, Shoot and the super's network are drawn in

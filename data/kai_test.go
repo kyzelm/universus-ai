@@ -398,17 +398,24 @@ func TestTheAirButtons(t *testing.T) {
 func TestTheStandingKicksMixLowAndHigh(t *testing.T) {
 	for _, c := range []struct {
 		button, hold uint16
-		hits         int
+		hits, blocks int
 	}{
-		{sim.InMK, fwd, 1}, {sim.InMK, guard, 0}, {sim.InMK, down, 1},
-		{sim.InHK, fwd, 0}, {sim.InHK, guard, 1}, {sim.InHK, down, 0},
+		{sim.InMK, fwd, 1, 0}, {sim.InMK, guard, 0, 1}, {sim.InMK, down, 1, 0},
+		{sim.InHK, fwd, 0, 0}, {sim.InHK, guard, 0, 1}, {sim.InHK, down, 0, 0}, // the first walks out of reach
 	} {
 		bothSides(t, func(t *testing.T, side int32) {
 			d := newDuel(t, 0, 50, side)
 			d.step(5, 0, c.hold&down)
 			d.step(1, c.button, c.hold&down)
-			if n := d.hits(40, c.hold); n != c.hits {
-				t.Errorf("button %#x against %#x held: %d hits, want %d", c.button, c.hold, n, c.hits)
+			hits, blocks := 0, 0
+			for range 40 {
+				hits += d.hits(1, c.hold)
+				if d.s.Players[1].State == sim.StateBlockstun {
+					blocks = 1
+				}
+			}
+			if hits != c.hits || blocks != c.blocks {
+				t.Errorf("button %#x against %#x held: %d hits, %d blocks, want %d and %d", c.button, c.hold, hits, blocks, c.hits, c.blocks)
 			}
 		})
 	}

@@ -123,7 +123,7 @@ func TestOneActiveWindowHitsOnce(t *testing.T) {
 	}
 }
 
-// A high goes over a croucher who is not blocking; an overhead does not. Both beat a crouch block.
+// A high goes over a croucher who is not blocking and any block stops it; an overhead hits every croucher.
 func TestHighsAndOverheads(t *testing.T) {
 	c := char()
 	saved := *c
@@ -138,7 +138,7 @@ func TestHighsAndOverheads(t *testing.T) {
 		{"standing", 0, hit, hit},
 		{"standing block", InRight, block, block},
 		{"crouching", InDown, miss, hit},
-		{"crouch block", InDown | InRight, hit, hit},
+		{"crouch block", InDown | InRight, block, hit},
 	} {
 		for level, want := range map[int32]string{LevelHigh: tc.high, LevelOverhead: tc.overhead} {
 			c.Moves[0].Level = level

@@ -337,7 +337,7 @@
       ]
     },
     {
-      "_comment": "A high, so it must be blocked standing.",
+      "_comment": "A high: it goes over a crouch, and any block stops it.",
       "id": "5HK",
       "input": { "stance": "stand", "button": "HK" },
       "startup": 13,

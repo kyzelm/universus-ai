@@ -573,7 +573,7 @@ func (s *GameState) Pushbox(i int) Box {
 	return c.Pushbox.World(p.X, p.Y, p.Facing)
 }
 
-// ducks reports that mv is a high going over a crouching player; holding a crouch block gives that up.
+// ducks reports that mv is a high going over a crouching player; one who holds a crouch block blocks it instead.
 func (s *GameState) ducks(i int, mv *Move) bool {
 	p := &s.Players[i]
 	own := p.move()
@@ -599,11 +599,11 @@ func (s *GameState) blocking(i int, in uint16, level int32) bool {
 	crouching := d == DirDownBack
 
 	switch level {
-	case LevelHigh, LevelOverhead:
-		return !crouching // standing blocks highs
+	case LevelOverhead:
+		return !crouching // only standing blocks overheads
 	case LevelLow:
 		return crouching // crouching blocks lows
 	default:
-		return true // mids are blocked either way
+		return true // mids and highs are blocked either way
 	}
 }

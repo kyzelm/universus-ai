@@ -297,7 +297,7 @@ func parseButtons(spec string) (mask uint16, need int32, err error) {
 	return mask, need, nil
 }
 
-// High and overhead both need a standing block, but only a high goes over a croucher.
+// Only an overhead beats a crouch block; a high is a mid that goes over a croucher who is not blocking.
 var levels = map[string]int32{
 	"mid": sim.LevelMid, "high": sim.LevelHigh, "low": sim.LevelLow, "overhead": sim.LevelOverhead,
 }
