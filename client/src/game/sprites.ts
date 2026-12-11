@@ -28,13 +28,15 @@ export interface Sheet {
   readonly anchor: {x: number; y: number}
   /**
    * The texture a fighter in this state is on; `thrownBy` is the other fighter's `thrownTag`, `from`
-   * the state it was in before this one, `airborne` whether it is above the floor, `hit` whether its
+   * the `tag` it was in before this one, `airborne` whether it is above the floor, `hit` whether its
    * move has connected.
    */
   texture(
-    state: number, stateFrame: number, moveIndex: number, thrownBy: string, from: number, airborne: boolean,
+    state: number, stateFrame: number, moveIndex: number, thrownBy: string, from: string, airborne: boolean,
     hit: boolean,
   ): Texture
+  /** The tag of this state or move, before anything that depends on the other fighter. */
+  tag(state: number, moveIndex: number): string
   /** The tag this fighter's current move puts the other fighter in, or '' if it is not throwing. */
   thrownTag(state: number, moveIndex: number): string
   /**
@@ -141,10 +143,10 @@ export function buildSheet(meta: SheetMeta, base: Texture): Sheet {
       // A move that has not connected plays its `<tag>_whiff` run, if the sheet has one (D160).
       if (state === ATTACK && !hit && runs.has(`${tag}_whiff`)) tag = `${tag}_whiff`
       // A knockdown after a throw starts on the floor, because the throw drew the fall (D155).
-      if (tag === 'knockdown' && from === THROWN && runs.has('knockdown_floor')) tag = 'knockdown_floor'
-      // Idle opens with the `<tag>_end` run of the state it came from, if the sheet has one (D151).
-      const end = tag === 'idle' ? runs.get(`${STATE_TAG[STATE_NAMES[from]]}_end`) : undefined
-      if (end && stateFrame < end.run.length) return end.run[Math.max(stateFrame, 0)]
+      if (tag === 'knockdown' && from === 'thrown' && runs.has('knockdown_floor')) tag = 'knockdown_floor'
+      // Idle opens with the `<from>_end` run of what it came from (D151), a move with its `<from>_to_<move>` run (D187).
+      const open = textures.get(tag === 'idle' ? `${from}_end` : `${from}_to_${tag}`)
+      if (open && stateFrame < open.length) return open[Math.max(stateFrame, 0)]
       const {run, loopFrom} = runs.get(tag) ?? idle
       return run[frameOf(stateFrame, run.length, loopFrom)]
     },
@@ -153,6 +155,7 @@ export function buildSheet(meta: SheetMeta, base: Texture): Sheet {
       const run = textures.get(`${tag}_shot`) ?? (left ? textures.get(`${tag}_left`) : undefined)
       return run ? run[frame % run.length] : null
     },
+    tag: (state, moveIndex) => tagFor(meta, state, moveIndex),
     thrownTag(state, moveIndex) {
       return state === ATTACK ? (meta.meta.thrownTags[moveIndex] ?? '') : ''
     },

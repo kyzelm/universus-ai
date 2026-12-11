@@ -121,8 +121,8 @@ export function createScene(
   const bodies = new Container({sortableChildren: true, children: fighters})
   // The state each fighter is in and the one before it: the only thing the view remembers, for a
   // stand-up that plays over the start of idle (D151).
-  const inState = [-1, -1]
-  const cameFrom = [-1, -1]
+  const inTag = ['', '']
+  const cameFrom = ['', '']
   world.addChild(bodies)
   // Each seat's sheet, set again on every reset because an online match is seated on connect().
   let seats: Sheet[] = []
@@ -200,8 +200,8 @@ export function createScene(
     },
 
     reset(pair) {
-      inState.fill(-1)
-      cameFrom.fill(-1)
+      inTag.fill('')
+      cameFrom.fill('')
       sparks.length = 0
       flashLife = 0
       zoomAt = 0
@@ -246,7 +246,8 @@ export function createScene(
       for (let i = 0; i < fighters.length; i++) {
         const p = snap.players[i]
         const f = fighters[i]
-        if (p.state !== inState[i]) [cameFrom[i], inState[i]] = [inState[i], p.state]
+        const tag = seats[i].tag(p.state, p.moveIndex)
+        if (tag !== inTag[i]) [cameFrom[i], inTag[i]] = [inTag[i], tag]
         // A thrown fighter plays the victim half of whichever grab the other fighter is in (D143).
         const o = snap.players[1 - i]
         const thrownBy = seats[1 - i].thrownTag(o.state, o.moveIndex)

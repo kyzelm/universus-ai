@@ -77,7 +77,7 @@ Both need the previous hit to have connected, blocked included, as today.
 
 | Move | Input | Job | Numbers (call) |
 |---|---|---|---|
-| L | 236LK | short, quicker poke | 14, 52, +1/-5, 600 damage |
+| L | 236LK | short, quicker poke | 12 (D186), 52, +1/-5, 600 damage |
 | M | 236MK | longest poke | 18, 70, +1/-6, 800 |
 | H | 236HK | hits airborne opponents only | 14, 56, KD, 700 |
 | Charged | hold LK or MK | slow, pulls them in | about 32 in total, 75, KD/+3, 900 |
@@ -154,6 +154,7 @@ them on it.
   painted into the sprites. The standing kick buttons and the heavy air punch reach with it, not with a long arm.
 - The specials have the same look (D184): three hooks with arcs for Blitz, stepping forward between them, and neuron webs for the rest:
   thrown from the fist on a bundle of fibres for the Flickers, free for Spark, Shoot, their EX and the super's ball. `art/arc.py` and `art/web.py` paint both; the view draws sprites only.
+- User (2026-12-11): the light Flicker winds up differently from the medium one, so the opponent can tell them apart: upright, the glowing rear fist cocked beside his ear, the same arm the charged one uses. Held, he sinks from there into the coil of the charged one (D187).
 - A projectile is its own sprite, `<move>_shot`, as big as its box. The snapshot carries each projectile's owner, move and
   facing for it. Spark's web is in Kai's own clip, because a Spark that hits at once never shows a box; its
   `<move>_left` sprite takes over when he goes into Shoot before the burst is gone.

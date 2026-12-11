@@ -139,6 +139,20 @@ func TestFlickerTapPokesHoldPulls(t *testing.T) {
 	})
 }
 
+func TestLightFlickerHitsOnItsTwelfthFrame(t *testing.T) {
+	bothSides(t, func(t *testing.T, side int32) {
+		d := newDuel(t, 0, 60, side)
+		d.qcf(sim.InLK, 0)
+		// The press is the first frame.
+		if n := d.hits(10, 0); n != 0 {
+			t.Error("it hit early")
+		}
+		if n := d.hits(1, 0); n != 1 {
+			t.Error("it did not hit on frame 12")
+		}
+	})
+}
+
 func TestHoldingThroughTheChargeGivesNothingElse(t *testing.T) {
 	d := newDuel(t, 0, 130, 1)
 	d.qcf(sim.InLK, 0)

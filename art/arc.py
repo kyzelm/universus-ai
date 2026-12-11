@@ -21,9 +21,11 @@ POWER = "d66beb68-62e0-4008-adb9-d107a01afc68"
 SWING = "b92104d9-87b0-411c-a5fc-361efc770693"  # drawn from the coil of POWER to its lunge
 LUNGE = "a5a7877c-218b-42c2-b439-d4a6bff54dac"
 AIR = "bdec6963-089f-4f91-bdb9-88d602ee35d5"
-WHIP = "a2546f9d-8e80-4553-9dba-1fb3d0ca0876"  # its drawing 2 is the coil every Flicker starts from
+WHIP = "a2546f9d-8e80-4553-9dba-1fb3d0ca0876"  # its drawing 2 is the coil the medium and charged Flickers start from
 UNCOIL = "57872761-9307-467c-9cff-a936c1676d67"
-FLICK = "27076894-f359-4792-9f44-3e4b23d36b51"
+COCK = "5ae3fe5c-873e-4c54-a081-bea0de4a8976"  # the light Flicker's own wind-up: the rear fist beside the ear
+FLICK = "236bd9f7-ed59-478d-978b-48c6da7109ef"  # the same fist thrown from there
+SINK = "62085830-2740-4260-9fd2-851f9b9d76c5"  # or lowered to the coil of the charged one
 RISE = "13b661d0-8f67-4e72-ad88-b6397781bba2"
 RISING = "2a2c0fe5-fd52-430d-80d1-7be1d0c392e3"  # drawn from the crouch of RISE to its punch
 PULL = "fbf871d8-5384-48e5-9198-89806d6ed71a"
@@ -91,6 +93,7 @@ class Lash(NamedTuple):
     rx: int
     ry: int
     reel: tuple = ()  # where the hand is on each frame after the active ones, for a web pulled back in
+    throw: tuple = ()  # where it is on the last startup frame, if not there yet
 
 
 class Held(NamedTuple):
@@ -140,9 +143,9 @@ MOVES = {
         "w1 w1 w2 w2 w2 w2 w2 s6|s6 s6 s7 s7 s8|s8 s9 s9 s10 s10 s11 s11 s12 s12 s12 s12 s12",
     ),
     "236LK": (
-        [Lash((120, 46), 186, 61, 24, 15)],
-        {"c": Clip(WHIP), "m": Clip(UNCOIL), "f": Clip(FLICK)},
-        "c1 c1 c2*9 m4 m8 f2|f2*2 f3|f3*2 f4*3 f5*3 f7*3 f9*3 f11*4 f12*2",
+        [Web(65, 35, 12, 11, 4, 10), Lash((133, 57), 186, 61, 24, 15, throw=(146, 54))],
+        {"c": Clip(COCK), "f": Clip(FLICK), "w": Clip(WHIP)},
+        "c1*2 c2*2 c3*2 c4 c5 c6 c7 c8 f3|f7*3|f7*4 f8*4 c11*4 c12*4 w12*4",
     ),
     "236MK": (
         [Lash((135, 57), 226, 61, 27, 16)],
@@ -239,6 +242,12 @@ GREYED = {WHIP: (1, 2), RISE: (2,), RISING: range(3, 10), STEP: range(1, 9), LIF
 HAIR = (63, 42, 35, 255)
 # Hands PixelLab left without a glow where the energy has to be gathering: centre and radius.
 HANDS = {
+    (COCK, 1): (68, 52, 9),
+    **{(COCK, n): (65, 35, 9) for n in range(2, 9)},
+    (FLICK, 3): (146, 54, 9),
+    (SINK, 1): (52, 47, 9),
+    (SINK, 2): (44, 61, 9),
+    **{(SINK, n): (40, 70, 9) for n in range(3, 8)},
     (RISE, 1): (74, 95, 10),
     (RISE, 2): (55, 115, 11),
     (RISING, 3): (88, 109, 10),
@@ -270,6 +279,8 @@ HANDS = {
     (PUSH, 3): (45, 72, 13),
     (PUSH, 4): (48, 70, 13),
 }
+# How a move opens when it comes out of another one whose pose is not its first: those first frames (D187).
+OPENINGS = {("236LK", "236K"): ({"b": Clip(SINK)}, "b1*2 b2*2 b3 b4 b5 b6")}
 # The projectiles: the half axes of the web and the length of its wake. Spark's is in his own clip, so it is
 # only drawn as a projectile once he has left the move.
 SHOTS = {
@@ -510,7 +521,7 @@ def effect(f, e, i, startup, active):
         return f
     if isinstance(e, Lash):
         age, after = i - startup, i - startup - active
-        (hx, hy), out = e.hand, 0.55 if age < 0 else 1
+        (hx, hy), out = e.throw if age < 0 and e.throw else e.hand, 0.55 if age < 0 else 1
         if after >= 0 and e.reel:
             if after >= len(e.reel):
                 return f
@@ -547,6 +558,8 @@ if __name__ == "__main__":
         parts, mv = drawn(drawings), moves[tag]
         assert [len(p) for p in parts] == [mv["startup"], mv["active"], mv["recovery"]], (tag, [len(p) for p in parts])
         for source in mv.get("after", []) if mv.get("hold") else []:
+            if (source, tag) in OPENINGS:
+                continue
             into = sum(drawn(MOVES[source][2]), [])[mv["window"][0]]
             assert into == parts[0][0], f"{source} jumps from {into} to {parts[0][0]} as it turns into {tag}"
         out = []
@@ -556,6 +569,14 @@ if __name__ == "__main__":
                 f = effect(f, e, i, mv["startup"], mv["active"])
             out.append(f)
         P.export(out, "kai", tag, 1, (ORIGIN[0], ORIGIN[1] + ROOM[1]))
+    for (source, tag), (clips, drawings) in OPENINGS.items():
+        out = []
+        for i, d in enumerate(drawn(drawings)[0]):
+            f = body(clips[d[0]], int(d[1:]))
+            for e in MOVES[tag][0] if i > 3 else []:  # its fist is back by then
+                f = effect(f, e, i, moves[tag]["startup"], moves[tag]["active"])
+            out.append(f)
+        P.export(out, "kai", f"{source}_to_{tag}", 1, (ORIGIN[0], ORIGIN[1] + ROOM[1]))
     for tag, (rx, ry, tail) in SHOTS.items():
         at = rx * 3 // 2 + tail, ry * 3 // 2
         out = [Image.new("RGBA", (at[0] + rx * 3 // 2, 2 * at[1])) for _ in range(TURN)]

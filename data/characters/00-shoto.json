@@ -140,7 +140,7 @@
       "_comment": "Flicker, the short one. Held, it becomes 236K.",
       "id": "236LK",
       "input": { "stance": "stand", "button": "LK", "motion": "qcf" },
-      "startup": 14,
+      "startup": 12,
       "active": 3,
       "recovery": 20,
       "damage": 600,
@@ -150,8 +150,8 @@
       "attackLevel": "mid",
       "boxes": [
         { "frame": 0, "hurt": [[-12, 0, 24, 48]] },
-        { "frame": 14, "hurt": [[-12, 0, 30, 48]], "hit": [[12, 30, 40, 10]] },
-        { "frame": 17, "hurt": [[-12, 0, 24, 48]] }
+        { "frame": 12, "hurt": [[-12, 0, 30, 48]], "hit": [[12, 30, 40, 10]] },
+        { "frame": 15, "hurt": [[-12, 0, 24, 48]] }
       ]
     },
     {

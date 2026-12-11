@@ -269,7 +269,9 @@ def build(key, rosters, art=None, out=None):
 
     # A projectile's `<move>_shot` or `<move>_left` has no placeholder: an undrawn one is simply not there (D184).
     shots = [f"{mv['id']}_{kind}" for mv in rosters[key]["moves"] if mv.get("projectile") for kind in ("shot", "left")]
-    tags += [(name, "special") for name in shots if name in have]
+    # Nor has `<from>_to_<move>`, how a follow-up opens when it comes out of that move (D187).
+    opens = [f"{src}_to_{mv['id']}" for mv in rosters[key]["moves"] for src in mv.get("after", [])]
+    tags += [(name, "special") for name in shots + opens if name in have]
 
     # A drawn tag the roster never asks for is almost always a typo, and a
     # typo'd tag is silently a placeholder forever.
