@@ -1,17 +1,20 @@
-"""A 30 s chiptune for the trailer: A minor, 150 BPM, i-VI-III-VII. usage: music.py out.wav drop_s end_s"""
+"""A 30 s fighting-game theme: A harmonic minor, 160 BPM, Am-F-G-E. usage: music.py out.wav drop_s end_s"""
 import sys
 import wave
 
 import numpy as np
 
 SR = 44100
-BPM = 150
+BPM = 160
 BEAT = 60 / BPM
 BAR = 4 * BEAT
 LENGTH = 30.0
 out, DROP, END = sys.argv[1], float(sys.argv[2]), float(sys.argv[3])
 
-mix = np.zeros(int(SR * (LENGTH + 1)))
+mix = np.zeros(int(SR * (LENGTH + 2)))
+# Guitar and bass go through their own lowpass, applied once at the end.
+gtr = np.zeros_like(mix)
+low = np.zeros_like(mix)
 rng = np.random.default_rng(7)
 
 
@@ -19,40 +22,62 @@ def hz(n):
     return 440 * 2 ** ((n - 69) / 12)
 
 
-def env(n, a=0.005, r=0.08):
-    t = np.arange(n) / SR
-    e = np.minimum(1, t / a)
-    tail = int(r * SR)
-    if n > tail:
-        e[-tail:] *= np.linspace(1, 0, tail)
+def env(n, a=0.004, r=0.05):
+    e = np.minimum(1, np.arange(n) / SR / a)
+    tail = min(n, int(r * SR))
+    e[n - tail :] *= np.linspace(1, 0, tail)
     return e
 
 
-def add(at, wave_, gain):
+def lowpass(x, k):
+    """One-pole lowpass; k near 1 is darker."""
+    y = np.empty_like(x)
+    acc = 0.0
+    for i, v in enumerate(x):
+        acc += (1 - k) * (v - acc)
+        y[i] = acc
+    return y
+
+
+def add(at, w, gain, bus=None):
+    bus = mix if bus is None else bus
     i = int(at * SR)
-    if i >= len(mix):
-        return
-    w = wave_[: len(mix) - i]
-    mix[i : i + len(w)] += w * gain
+    if 0 <= i < len(bus):
+        w = w[: len(bus) - i]
+        bus[i : i + len(w)] += w * gain
 
 
-def pulse(note, dur, duty=0.25):
+def saw(note, dur, detune=0.0):
     n = int(dur * SR)
-    ph = (np.arange(n) * hz(note) / SR) % 1
-    return np.where(ph < duty, 1.0, -1.0) * env(n)
+    t = np.arange(n)
+    return 2 * ((t * hz(note) * (1 + detune) / SR) % 1) - 1
 
 
-def tri(note, dur):
+def pulse(note, dur, duty=0.5, vib=0.0):
     n = int(dur * SR)
-    ph = (np.arange(n) * hz(note) / SR) % 1
-    return (4 * np.abs(ph - 0.5) - 1) * env(n, r=0.03)
-
-
-def kick():
-    n = int(0.18 * SR)
     t = np.arange(n) / SR
-    f = 150 * np.exp(-t * 30) + 45
-    return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 18)
+    # Vibrato that comes in after the attack, like a held brass note.
+    f = hz(note) * (1 + vib * np.minimum(1, t / 0.25) * np.sin(2 * np.pi * 5.5 * t))
+    ph = np.cumsum(f) / SR % 1
+    return np.where(ph < duty, 1.0, -1.0) * env(n, a=0.01, r=0.04)
+
+
+def power(note, dur):
+    """A distorted root-fifth-octave chord, the guitar of the track."""
+    w = sum(saw(note + i, dur, d) for i, d in ((0, 0), (0, 0.004), (7, -0.003), (12, 0.002)))
+    return np.tanh(2.5 * w) * env(len(w), r=0.02)
+
+
+def bass(note, dur):
+    w = saw(note, dur) + saw(note, dur, 0.006)
+    return np.tanh(1.8 * w) * env(len(w), r=0.015)
+
+
+def thump(f0, dur, decay):
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    f = f0 * (1 + 2 * np.exp(-t * 40))
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * decay)
 
 
 def noise(dur, decay):
@@ -60,64 +85,90 @@ def noise(dur, decay):
     return rng.uniform(-1, 1, n) * np.exp(-np.arange(n) / SR * decay)
 
 
-# Am, F, C, G as (root, chord tones).
-CHORDS = [(45, [57, 60, 64]), (41, [53, 57, 60]), (48, [55, 60, 64]), (43, [55, 59, 62])]
-# Two-bar phrases, (beat offset, midi, beats), over the four chords.
+kick = thump(50, 0.25, 14)
+snare = noise(0.22, 16) * 0.8 + thump(190, 0.22, 30) * 0.6
+hat = np.diff(noise(0.035, 140), prepend=0)
+crash = np.diff(noise(1.8, 2.2), prepend=0)
+taiko = thump(70, 0.6, 7) + noise(0.6, 60) * 0.3
+
+# Am, F, G, E: the E major is the harmonic minor's pull back home.
+CHORDS = [45, 41, 43, 40]
+GALLOP = [0, 0, 12, 0, 0, 12, 0, 12, 0, 0, 12, 0, 7, 12, 7, 12]
+# Per bar, (beat, midi, beats): a call that climbs, an answer that falls back to the E.
 LEAD = [
-    [(0, 69, 1.5), (1.5, 72, 0.5), (2, 71, 1), (3, 69, 0.5), (3.5, 67, 0.5)],
-    [(0, 65, 1.5), (1.5, 69, 0.5), (2, 72, 2)],
-    [(0, 67, 1), (1, 72, 1), (2, 76, 1.5), (3.5, 74, 0.5)],
-    [(0, 74, 2), (2, 71, 1), (3, 67, 1)],
+    [(0, 69, 1), (1, 72, 0.5), (1.5, 76, 0.5), (2, 81, 1.5), (3.5, 80, 0.5)],
+    [(0, 77, 1.5), (1.5, 76, 0.5), (2, 74, 1), (3, 72, 1)],
+    [(0, 71, 1), (1, 74, 0.5), (1.5, 79, 0.5), (2, 77, 1), (3, 76, 1)],
+    [(0, 76, 1.5), (1.5, 74, 0.5), (2, 72, 0.5), (2.5, 71, 0.5), (3, 68, 1)],
 ]
 
-bars = int(END / BAR) + 1
-for b in range(bars):
-    t0 = b * BAR
-    root, tones = CHORDS[b % 4]
-    loud = t0 >= DROP - 1e-6
-    # Arpeggio in 16ths, from the start.
-    for s in range(16):
-        t = t0 + s * BEAT / 4
-        if t >= END:
-            break
-        add(t, pulse(tones[s % 3] + 12, BEAT / 4 * 0.9, 0.125), 0.05 if loud else 0.07)
-    if not loud:
-        # Before the drop: a held bass note and a rising noise sweep into it.
-        add(t0, tri(root, BAR), 0.25)
-        continue
+# The intro: taiko hits that speed up, a swelling chord and a riser into the drop.
+beats_in = int(round(DROP / BEAT))
+for b in range(beats_in):
+    add(b * BEAT, taiko, 0.55)
+    if b >= beats_in - 4:
+        add(b * BEAT + BEAT / 2, taiko, 0.45)
+    if b >= beats_in - 2:
+        for q in (0.25, 0.75):
+            add(b * BEAT + q * BEAT, taiko, 0.4)
+n = int(DROP * SR)
+swell = power(45, DROP) * np.linspace(0, 1, n) ** 2
+add(0, swell, 0.35, gtr)
+add(DROP - BAR, rng.uniform(-1, 1, int(BAR * SR)) * np.linspace(0, 1, int(BAR * SR)) ** 3, 0.25)
+
+bar = 0
+t0 = DROP
+while t0 < END - 1e-6:
+    root = CHORDS[bar % 4]
+    phrase = bar // 4
+    # Gallop bass in 16ths.
+    for s, off in enumerate(GALLOP):
+        add(t0 + s * BEAT / 4, bass(root - 12 + off, BEAT / 4 * 0.85), 0.2, low)
+    # Guitar chugs: accents on 1, the and of 2, and 4, muted eighths between.
     for e in range(8):
-        t = t0 + e * BEAT / 2
-        if t >= END:
-            break
-        add(t, tri(root + (12 if e % 2 else 0), BEAT / 2 * 0.95), 0.32)
-        add(t, noise(0.04, 120), 0.05)  # hat
-    for k in (0, 1.5, 2):
-        if t0 + k * BEAT < END:
-            add(t0 + k * BEAT, kick(), 0.6)
-    for sn in (1, 3):
-        if t0 + sn * BEAT < END:
-            add(t0 + sn * BEAT, noise(0.15, 25), 0.18)
-    # The lead, an octave up in the second half.
-    up = 12 if t0 >= DROP + 4 * BAR else 0
-    for off, note, beats in LEAD[b % 4]:
-        t = t0 + off * BEAT
-        if t < END:
-            add(t, pulse(note + up, beats * BEAT * 0.95, 0.25), 0.07)
+        accent = e in (0, 3, 6)
+        dur = BEAT * (0.9 if accent else 0.22)
+        add(t0 + e * BEAT / 2, power(root + 12, dur), 0.16 if accent else 0.08, gtr)
+    # Drums: four on the floor, backbeat, sixteenth hats, crash on each phrase.
+    for b in range(4):
+        add(t0 + b * BEAT, kick, 0.75)
+        for q in range(4):
+            add(t0 + (b + q / 4) * BEAT, hat, 0.03 if q % 2 else 0.05)
+    for b in (1, 3):
+        add(t0 + b * BEAT, snare, 0.32)
+    if bar % 4 == 0:
+        add(t0, crash, 0.18)
+    if bar % 4 == 3:
+        # Snare roll into the next phrase.
+        for q in range(8):
+            add(t0 + 3 * BEAT + q * BEAT / 8, snare, 0.1 + q * 0.025)
+    # The lead, an octave up and doubled from the third phrase on.
+    up = 12 if phrase >= 2 else 0
+    for off, note, beats in LEAD[bar % 4]:
+        d = beats * BEAT * 0.95
+        add(t0 + off * BEAT, pulse(note + up - 12, d, 0.5, 0.008), 0.1)
+        if phrase >= 1:
+            add(t0 + off * BEAT, pulse(note + up - 24, d, 0.25, 0.008), 0.05)
+    bar += 1
+    t0 += BAR
 
-# Build into the drop.
-n = int(BAR * SR)
-add(DROP - BAR, rng.uniform(-1, 1, n) * np.linspace(0, 1, n) ** 2, 0.12)
+# The end card: one big hit on A minor, held and dying away.
+hold = LENGTH - END
+add(END, kick, 0.9)
+add(END, crash, 0.3)
+add(END, taiko, 0.6)
+for note, g in ((33, 0.2), (45, 0.18), (57, 0.12)):
+    w = power(note, hold)
+    add(END, w * np.exp(-np.arange(len(w)) / SR * 1.1), g, gtr)
+for note in (69, 72, 76):
+    w = pulse(note, hold, 0.5, 0.01)
+    add(END, w * np.exp(-np.arange(len(w)) / SR * 1.3), 0.035)
 
-# The end card: crash and a held Am that fades out.
-add(END, noise(2.5, 2), 0.15)
-add(END, kick(), 0.7)
-for note in (45, 57, 60, 64, 69):
-    w = pulse(note, LENGTH - END, 0.5) if note > 50 else tri(note, LENGTH - END)
-    add(END, w * np.linspace(1, 0, len(w)) ** 1.5, 0.06 if note > 50 else 0.3)
-
+# About 2.5 kHz for the guitar and 1 kHz for the bass.
+mix += lowpass(lowpass(gtr, 0.7), 0.7) + lowpass(lowpass(low, 0.87), 0.87)
 mix = mix[: int(SR * LENGTH)]
-mix /= np.abs(mix).max() * 1.1
-pcm = (mix * 32767).astype(np.int16)
+mix = np.tanh(1.2 * mix / np.abs(mix).max()) / np.tanh(1.2)
+pcm = (mix * 0.95 * 32767).astype(np.int16)
 with wave.open(out, "wb") as w:
     w.setnchannels(1)
     w.setsampwidth(2)
