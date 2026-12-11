@@ -1879,7 +1879,8 @@ DEC = [('D6', 'Symulacja w Go, kompilowana do WASM dla przeglądarki.'), ('D15',
        ('D181', '5MK Kaia to low z daleka, w stopy, a 5HK to high na wysokości głowy; stojącego overheada już nie ma.'),
        ('D182', 'Te cztery ciosy to sierpowe ze zgiętą ręką, a trafia osobny łuk włókien nerwowych przed Kaiem, jak u Eda (art/arc.py).'),
        ('D183', 'High da się zablokować także w kucki; blok w kucki przełamuje tylko overhead. Kucający bez bloku nadal unika higha.'),
-       ('D184', 'Flickery Kaia rzucają sieć neuronów z pięści, Blitz to trzy sierpowe w kroku, a pociski to namalowane sieci neuronów (art/web.py) jako sprite’y; snapshot niesie właściciela, ruch i zwrot pocisku.')]
+       ('D184', 'Flickery Kaia rzucają sieć neuronów z pięści, Blitz to trzy sierpowe w kroku, a pociski to namalowane sieci neuronów (art/web.py) jako sprite’y; snapshot niesie właściciela, ruch i zwrot pocisku.'),
+       ('D185', 'Wybór postaci pokazuje narysowaną twarz 48×48 (client/public/portraits/&lt;imię&gt;.png); postać bez pliku dostaje głowę ze sprite’a.')]
 T([['Nr', 'Decyzja']] + [list(x) for x in DEC], [14, 156])
 P('Pełne uzasadnienia: vault, 00 Meta/Decision Log.md.')
 

@@ -31,6 +31,8 @@ YANK = "ef0dfb4f-e2fa-4073-861c-eb769fd5dfc1"  # between the lash of PULL and it
 PULL_EX = "3b12c224-914a-41c2-8f0c-e46a73d91601"
 SHOVE_EX = "5025142d-65b9-4dd8-9dc1-842fd4556e73"  # from the wind-up of PULL_EX to its push
 YANK_EX = "39e1b01b-af9d-4e1c-9ecb-44b451dd93c7"  # and from there to its end behind him
+SUPER = "5ba3a3f1-3ed2-4d1b-a7eb-ec98773c448a"
+HURL = "2967ffd4-541d-4a85-aa6f-ec536f5c1215"  # from its arms overhead to its push
 PALM = "8cbf7d4a-92f2-4d79-8ed9-94043974c2fb"
 RAISE = "1dbf863a-2eec-4e8c-9b80-284a99894e11"  # between the wind-up and the braced palm of PALM
 PUSH = "cff50bbf-68a0-4223-86e7-d645459d4ee8"
@@ -89,6 +91,12 @@ class Lash(NamedTuple):
     rx: int
     ry: int
     reel: tuple = ()  # where the hand is on each frame after the active ones, for a web pulled back in
+
+
+class Held(NamedTuple):
+    """The super's ball in his hands: where its middle is on each frame until the projectile takes over."""
+
+    path: tuple
 
 
 class Clip(NamedTuple):
@@ -189,6 +197,11 @@ MOVES = {
         {"w": Clip(SLING), "s": Clip(SLING, True)},
         "w1*3 w2*3 w3*3 w4*2 w5|w5 s6*2|s6*2 s7*3 s8*4 s9*4 s10*4 s11*5 s12*2",
     ),
+    "236236P": (
+        [Held(((71, 8), (71, 8), (73, 11), (80, 16), (95, 36), (113, 61), (127, 81), (135, 92)))],
+        {"p": Clip(SUPER), "m": Clip(HURL), "s": Clip(SUPER, True)},
+        "p2*2 m1 m2 m3 m4 m5 m6|m7 s8*2|s9*2 s10*2 s12*4 s14*3 s15*3 s16*2",
+    ),
     "214P": (
         [Trail(125, 58, 40, 10, 0.1), Trail(125, 52, 40, 10, -0.1, delay=6), Trail(124, 46, 41, 15, 0.1, delay=12)],
         {
@@ -217,6 +230,8 @@ MOVES = {
         "w10*3 d1*2 d2*3 d3*3 d4*3 d5*3 d6*3 d7*3 d8*2 d9*2 d10*2 d11",
     ),
 }
+# The streaks behind his coat that PixelLab drew: the top and bottom end of the edge they start from.
+STREAKS = {(HURL, 5): (50, 67, 38, 87), (HURL, 6): (60, 75, 48, 98), (HURL, 7): (66, 80, 58, 108)}
 # Gritted teeth and lit glasses that are white but no energy: a box round them.
 FACE = {(PULL, 11): (50, 60, 54, 63), (YANK, 6): (125, 63, 132, 70), (YANK, 7): (82, 61, 89, 69)}
 # The drawings with grey in the hair.
@@ -397,9 +412,14 @@ def body(clip, n):
             for x in range(84, 105):
                 if p[x, y][3] and p[x, y][0] > 30 and max(p[x, y][:3]) - min(p[x, y][:3]) < 8:
                     p[x, y] = HAIR
+    if (clip.job, n) in STREAKS:
+        x0, y0, x1, y1 = STREAKS[clip.job, n]
+        for y in range(y0 - 14, y1 + 1):
+            for x in range(round(x0 + (x1 - x0) * (y - y0) / (y1 - y0))):
+                p[x, y] = (0, 0, 0, 0)
     if n in GREYED.get(clip.job, ()):
         brown(f)
-    if clip.struck or clip.clear:
+    if clip.struck or clip.clear or (clip.job, n) in STREAKS:
         f = P.cleaned(f)
     if (clip.job, n) in HANDS:
         glowing(f, *HANDS[clip.job, n])
@@ -484,6 +504,10 @@ def effect(f, e, i, startup, active):
         behind.alpha_composite(f)
         behind.alpha_composite(front)
         return behind
+    if isinstance(e, Held):
+        if i < len(e.path):
+            web(f, (e.path[i][0], ROOM[1] + e.path[i][1]), SHOTS["236236P_shot"][:2], i)
+        return f
     if isinstance(e, Lash):
         age, after = i - startup, i - startup - active
         (hx, hy), out = e.hand, 0.55 if age < 0 else 1

@@ -79,9 +79,10 @@ export function Portrait({name, flip = false}: {name: string; flip?: boolean}) {
   )
 }
 
-/** A grid cell's face: the first idle frame at half size, feet at (12, 52) so the head shows; the cell clips it. */
+/** A grid cell's face: the drawn portrait, or the head of the first idle frame for a fighter without one. */
 function Icon({name}: {name: string}) {
   const el = useRef<HTMLDivElement>(null)
+  const [drawn, setDrawn] = useState(true)
 
   useEffect(() => {
     void sheetMeta(name)
@@ -90,14 +91,14 @@ function Icon({name}: {name: string}) {
         const div = el.current
         if (!idle || !div) return
         div.style.backgroundImage = `url(/sprites/${name}.png)`
-        placeFrame(div, s, idle.from, 1 / 2)
+        placeFrame(div, s, idle.from, 1)
       })
       .catch(() => {})
-  }, [name])
+  }, [name, drawn])
 
   return (
     <div className="icon">
-      <div ref={el} />
+      {drawn ? <img src={`/portraits/${name}.png`} alt="" onError={() => setDrawn(false)} /> : <div ref={el} />}
     </div>
   )
 }
