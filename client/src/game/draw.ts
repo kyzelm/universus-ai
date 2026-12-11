@@ -15,8 +15,8 @@ import {
   stageGeometry,
 } from '../sim/wasm'
 import {seconds} from './hud'
-import {chainLength, drawChain, drawNetwork} from './neurons'
-import type {Sheet} from './sprites'
+import {CHAINS, chainEnd, chainLength, drawChain, drawKnot, drawNetwork, FIST} from './neurons'
+import {ATTACK, type Sheet} from './sprites'
 
 /** Everything Pixi draws: the scene, built once, and one draw per displayed frame. */
 
@@ -55,12 +55,9 @@ const EVENT_COLORS: readonly (readonly [number, number])[] = [
   [EVENT_SUPER, 0xd08aff],
 ]
 
-/** Moves that shoot a chain of neurons from the fist, and the one that bursts a network at it (D167). */
-const CHAINS = new Set(['236LK', '236MK', '236HK', '236K', '236KK'])
+/** The move that bursts a network of neurons at the fist (D167). */
 const BURST = '236P'
 const BURST_FRAMES = 10
-/** The fist of an extended punch, from the feet, in sim units. */
-const FIST = {x: 23, y: 36.5}
 
 /** How long a spark lives, in display frames. */
 const SPARK_FRAMES = 10
@@ -126,11 +123,12 @@ export function createScene(
 
   // Fighters go under the overlay: boxes are a thing drawn *on* a character.
   const fighters = [new Sprite(), new Sprite()]
+  const bodies = new Container({sortableChildren: true, children: fighters})
   // The state each fighter is in and the one before it: the only thing the view remembers, for a
   // stand-up that plays over the start of idle (D151).
   const inState = [-1, -1]
   const cameFrom = [-1, -1]
-  fighters.forEach((f) => world.addChild(f))
+  world.addChild(bodies)
   // Each seat's sheet, set again on every reset because an online match is seated on connect().
   let seats: Sheet[] = []
   const cast = (pair: readonly [number, number]) => {
@@ -260,11 +258,13 @@ export function createScene(
         f.position.set(Math.round(p.x * SCALE), Math.round(GROUND_PX - p.y * SCALE))
         // Facing is the sim's, and it flips the sprite rather than the data.
         f.scale.set(p.facing, 1)
+        // The attacker is in front, so the energy off his fist lands on the opponent and not behind them.
+        f.zIndex = p.state === ATTACK ? 1 : 0
       }
 
       neurons.clear()
-      for (const b of snap.projectiles) drawNetwork(neurons, ...toScreen(b))
-      snap.players.forEach((p, i) => drawNeurons(neurons, p, snap.players[1 - i], seats[i]))
+      for (const b of snap.projectiles) drawNetwork(neurons, snap.frame, ...toScreen(b))
+      snap.players.forEach((p, i) => drawNeurons(neurons, snap.frame, p, snap.players[1 - i], seats[i]))
 
       boxes.clear()
       if (boxes.visible) {
@@ -360,14 +360,14 @@ function drawBoxes(g: Graphics, p: PlayerSnapshot): void {
 }
 
 /** The neurons of the move a fighter is in, worked out from the snapshot alone. */
-function drawNeurons(g: Graphics, p: PlayerSnapshot, foe: PlayerSnapshot, sheet: Sheet): void {
+function drawNeurons(g: Graphics, frame: number, p: PlayerSnapshot, foe: PlayerSnapshot, sheet: Sheet): void {
   const tag = sheet.moveTag(p.moveIndex)
   const reach = sheet.reach(p.moveIndex)
   if (!reach) return
   const [startup, active, x, y, w, h] = reach
 
   if (tag === BURST && p.stateFrame >= startup && p.stateFrame < startup + BURST_FRAMES) {
-    drawNetwork(g, ...toScreen({x: p.x + (p.facing > 0 ? x : -x - w), y: p.y + y, w, h}))
+    drawNetwork(g, frame, ...toScreen({x: p.x + (p.facing > 0 ? x : -x - w), y: p.y + y, w, h}))
   }
   if (!CHAINS.has(tag)) return
 
@@ -375,10 +375,10 @@ function drawNeurons(g: Graphics, p: PlayerSnapshot, foe: PlayerSnapshot, sheet:
   const out = chainLength(p.stateFrame, startup, active, hit)
   if (out === 0) return
   const from = {x: p.x + p.facing * FIST.x, y: p.y + FIST.y}
-  // A chain that connected ends on the opponent, wherever the hit sends them.
-  const end = hit ? {x: foe.x, y: foe.y + 24} : {x: p.x + p.facing * (x + w), y: p.y + y + h / 2}
+  const end = hit ? chainEnd(from, foe, p.facing) : {x: p.x + p.facing * (x + w), y: p.y + y + h / 2}
   const px = (q: {x: number; y: number}) => ({x: q.x * SCALE, y: GROUND_PX - q.y * SCALE})
-  drawChain(g, px(from), px({x: from.x + (end.x - from.x) * out, y: from.y + (end.y - from.y) * out}))
+  drawChain(g, px(from), px({x: from.x + (end.x - from.x) * out, y: from.y + (end.y - from.y) * out}), frame, out)
+  drawKnot(g, px(from), frame)
 }
 
 function drawHitbox(g: Graphics, b: Box): void {

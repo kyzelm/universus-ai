@@ -46,7 +46,7 @@ export interface Sheet {
   reach(moveIndex: number): Reach | null
 }
 
-const ATTACK = STATE_NAMES.indexOf('attack')
+export const ATTACK = STATE_NAMES.indexOf('attack')
 const THROWN = STATE_NAMES.indexOf('thrown')
 
 /** State to tag. */

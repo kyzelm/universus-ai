@@ -752,7 +752,7 @@ T([['Plik', 'Co robi', 'Dlaczego'],
    ['game/sound.ts', 'Mapa flaga zdarzenia → dźwięk.', 'Dźwięki meczu tylko z potwierdzonych klatek.'],
    ['game/clock.ts', 'Akumulator stałego kroku.', 'Gra działa w 60 Hz niezależnie od monitora.'],
    ['game/input.ts', 'Klawiatura i gamepad → bitfield, rozwiązanie SOCD, przypisania z opcji.', 'Ustawienia gracza rozwiązują się tutaj.'],
-   ['game/neurons.ts', 'Neurony Kaia rysowane w kodzie (D167): łańcuch od pięści do hitboxa albo trafionego przeciwnika i sieć wypełniająca box pocisku.', 'Liczone ze snapshotu i z moveReach w arkuszu; snapshot nie rośnie.'],
+   ['game/neurons.ts', 'Neurony Kaia rysowane w kodzie (D167): łańcuch od pięści do hitboxa albo trafionego przeciwnika (Flicker), gałązki wokół pięści i sieć wypełniająca box pocisku; całe piksele, fala i impulsy liczone z numeru klatki.', 'Liczone ze snapshotu i z moveReach w arkuszu; snapshot nie rośnie.'],
    ['game/sprites.ts', 'Czyta eksport Aseprite i wybiera klatkę animacji na podstawie snapshotu.', 'Animacja wynika ze stanu.'],
    ['game/events.ts', 'Odpala efekty tylko dla zdarzeń z potwierdzonych klatek.', 'Brak wielokrotnych dźwięków przy rollbacku.'],
    ['game/lab.ts, dummy.ts', 'Trening: frame advantage, wyświetlanie wejść, manekin z pięcioma zachowaniami (klawisze 0–5). Bez nagrywania (D125).', 'Nauka i testowanie frame data.'],
@@ -1873,7 +1873,11 @@ DEC = [('D6', 'Symulacja w Go, kompilowana do WASM dla przeglądarki.'), ('D15',
        ('D174', 'Super Kaia podbija rywala przy każdym dotknięciu kuli; więcej trafień gracz zdobywa, utrzymując go nad nią.'),
        ('D175', 'knockback może być listą, po jednym na trafienie (Blitz: ostatni cios odpycha, w EX wyrzuca w górę).'),
        ('D176', 'Pocisk z rehit trafia w klatce dotknięcia, gdy minął odstęp; odlicza go pole Wait pocisku, nie Life.'),
-       ('D177', 'Blitz nie ma limitu trafień w powietrzu (juggleLimit 99) i kończy combo; Spark sięga tylko z bliska.')]
+       ('D177', 'Blitz nie ma limitu trafień w powietrzu (juggleLimit 99) i kończy combo; Spark sięga tylko z bliska.'),
+       ('D178', 'Stojące kopnięcia i ciężki cios z wyskoku Kaia sięgają energią z pięści, nie długą ręką; jLP jest krótki (22).'),
+       ('D179', 'Energia Kaia to fioletowa sieć neuronów wielkości hitboxa, namalowana w sprite’ach (na razie 5LK, 5MK, 5HK, jHP; art/web.py), a nie rysowana w grze; atakujący jest rysowany z przodu.'),
+       ('D180', 'W powietrzu Kai ma krótki cios na LP i MP, mocny cios energią tylko na HP i kolano na każdym kopnięciu.'),
+       ('D181', '5MK Kaia to low z daleka, w stopy, a 5HK to high na wysokości głowy; stojącego overheada już nie ma.')]
 T([['Nr', 'Decyzja']] + [list(x) for x in DEC], [14, 156])
 P('Pełne uzasadnienia: vault, 00 Meta/Decision Log.md.')
 

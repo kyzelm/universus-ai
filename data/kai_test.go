@@ -333,25 +333,30 @@ func TestTheSuperDoesNotFreezeKai(t *testing.T) {
 	}
 }
 
-// Every grounded normal reaches a crouching opponent.
-func TestTheKneeHitsAroundHisBody(t *testing.T) {
-	bothSides(t, func(t *testing.T, side int32) {
-		front, behind := sim.Fix(0), sim.Fix(0)
-		for start := int32(20); start <= 120; start += 4 {
-			for press := 1; press <= 38; press++ {
-				d := newDuel(t, 0, start, side)
-				d.step(5, uint16(sim.InUp)|fwd, 0)
-				d.step(press, 0, 0)
-				d.step(1, uint16(sim.InHK), 0)
-				for range 25 {
-					gap := d.gap()
-					if d.hits(1, 0) > 0 {
-						front, behind = max(front, gap), min(behind, gap)
-						break
-					}
+// airReach jumps at and over the opponent from every distance and returns how far ahead of and behind Kai the button hit.
+func airReach(t *testing.T, side int32, button uint16) (front, behind sim.Fix) {
+	for start := int32(20); start <= 120; start += 4 {
+		for press := 1; press <= 38; press++ {
+			d := newDuel(t, 0, start, side)
+			d.step(5, uint16(sim.InUp)|fwd, 0)
+			d.step(press, 0, 0)
+			d.step(1, button, 0)
+			for range 25 {
+				gap := d.gap()
+				if d.hits(1, 0) > 0 {
+					front, behind = max(front, gap), min(behind, gap)
+					break
 				}
 			}
 		}
+	}
+	t.Logf("front %.1f behind %.1f", float64(front)/float64(sim.One), float64(-behind)/float64(sim.One))
+	return front, behind
+}
+
+func TestTheKneeHitsAroundHisBody(t *testing.T) {
+	bothSides(t, func(t *testing.T, side int32) {
+		front, behind := airReach(t, side, uint16(sim.InHK))
 		// The drawn knee reaches 20 units; the opponent's half width is 12, and one frame of the jump moves him about 2.
 		if front > sim.FromInt(36) {
 			t.Errorf("hits %.1f units ahead, further than his knee", float64(front)/float64(sim.One))
@@ -362,10 +367,54 @@ func TestTheKneeHitsAroundHisBody(t *testing.T) {
 		if behind > sim.FromInt(-25) {
 			t.Errorf("reaches only %.1f units behind him, so it misses when he jumps over", float64(-behind)/float64(sim.One))
 		}
-		t.Logf("front %.1f behind %.1f", float64(front)/float64(sim.One), float64(-behind)/float64(sim.One))
 	})
 }
 
+func TestTheAirJabIsAShortPunch(t *testing.T) {
+	bothSides(t, func(t *testing.T, side int32) {
+		front, _ := airReach(t, side, uint16(sim.InLP))
+		if front < sim.FromInt(28) || front > sim.FromInt(36) {
+			t.Errorf("hits up to %.1f units ahead, want about 34: the bent arm ends 20 units out", float64(front)/float64(sim.One))
+		}
+	})
+}
+
+// The air buttons are three moves: a short punch, the neuron chop on HP alone, and the knee on any kick.
+func TestTheAirButtons(t *testing.T) {
+	for button, want := range map[uint16]string{
+		sim.InLP: "jLP", sim.InMP: "jLP", sim.InHP: "jHP", sim.InLK: "jHK", sim.InMK: "jHK", sim.InHK: "jHK",
+	} {
+		d := newDuel(t, 0, 120, 1)
+		d.step(1, uint16(sim.InUp), 0)
+		d.step(10, 0, 0)
+		d.step(1, button, 0)
+		if !d.doing(want) {
+			t.Errorf("button %#x in the air gives move %d, want %s", button, d.s.Players[0].MoveIndex, want)
+		}
+	}
+}
+
+// The medium kick's web runs along the floor and the heavy kick's at head height, so each asks for the other block.
+func TestTheStandingKicksMixLowAndHigh(t *testing.T) {
+	for _, c := range []struct {
+		button, hold uint16
+		hits         int
+	}{
+		{sim.InMK, fwd, 1}, {sim.InMK, guard, 0}, {sim.InMK, down, 1},
+		{sim.InHK, fwd, 0}, {sim.InHK, guard, 1}, {sim.InHK, down, 0},
+	} {
+		bothSides(t, func(t *testing.T, side int32) {
+			d := newDuel(t, 0, 50, side)
+			d.step(5, 0, c.hold&down)
+			d.step(1, c.button, c.hold&down)
+			if n := d.hits(40, c.hold); n != c.hits {
+				t.Errorf("button %#x against %#x held: %d hits, want %d", c.button, c.hold, n, c.hits)
+			}
+		})
+	}
+}
+
+// Every grounded normal but the high reaches a crouching opponent.
 func TestNormalsHitACroucher(t *testing.T) {
 	for foe := range int32(2) {
 		for _, button := range []uint16{sim.InLP, sim.InMP, sim.InHP, sim.InLK, sim.InMK, sim.InHK} {
@@ -373,8 +422,12 @@ func TestNormalsHitACroucher(t *testing.T) {
 				d := newDuel(t, foe, 28, 1)
 				d.step(1, down, down) // let them crouch first
 				d.step(1, stick|button, down)
-				if n := d.hits(30, down); n != 1 {
-					t.Errorf("button %#x, stick %#x: %d hits on a crouching character %d", button, stick, n, foe)
+				want := 1
+				if button == sim.InHK && stick == 0 {
+					want = 0
+				}
+				if n := d.hits(30, down); n != want {
+					t.Errorf("button %#x, stick %#x: %d hits on a crouching character %d, want %d", button, stick, n, foe, want)
 				}
 			}
 		}

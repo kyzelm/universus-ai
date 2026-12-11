@@ -293,6 +293,7 @@
       ]
     },
     {
+      "_comment": "The low from a distance: it asks for a crouch block.",
       "id": "5MK",
       "input": { "stance": "stand", "button": "MK" },
       "startup": 9,
@@ -302,11 +303,11 @@
       "hitstun": 18,
       "blockstun": 12,
       "hitstop": 8,
-      "attackLevel": "mid",
+      "attackLevel": "low",
       "cancel": ["special", "super"],
       "boxes": [
         { "frame": 0, "hurt": [[-12, 0, 24, 48]] },
-        { "frame": 9, "hurt": [[-12, 0, 30, 48]], "hit": [[12, 30, 36, 10]] },
+        { "frame": 9, "hurt": [[-12, 0, 30, 48]], "hit": [[16, 0, 32, 14]] },
         { "frame": 12, "hurt": [[-12, 0, 24, 48]] }
       ]
     },
@@ -329,7 +330,7 @@
       ]
     },
     {
-      "_comment": "The overhead: an overhand punch, slow enough to see.",
+      "_comment": "The high: it goes over a crouch, and a crouch block does not stop it.",
       "id": "5HK",
       "input": { "stance": "stand", "button": "HK" },
       "startup": 20,
@@ -339,11 +340,11 @@
       "hitstun": 21,
       "blockstun": 13,
       "hitstop": 10,
-      "attackLevel": "overhead",
+      "attackLevel": "high",
       "cancel": ["super"],
       "boxes": [
         { "frame": 0, "hurt": [[-12, 0, 24, 48]] },
-        { "frame": 20, "hurt": [[-12, 0, 30, 48]], "hit": [[12, 26, 30, 22]] },
+        { "frame": 20, "hurt": [[-12, 0, 30, 48]], "hit": [[12, 30, 30, 18]] },
         { "frame": 23, "hurt": [[-12, 0, 24, 48]] }
       ]
     },
@@ -460,7 +461,7 @@
     },
     {
       "id": "jLP",
-      "input": { "stance": "air", "button": "LP/LK" },
+      "input": { "stance": "air", "button": "LP/MP" },
       "startup": 5,
       "active": 4,
       "recovery": 8,
@@ -472,13 +473,13 @@
       "landing": 3,
       "boxes": [
         { "frame": 0, "hurt": [[-12, 4, 24, 40]] },
-        { "frame": 5, "hurt": [[-12, 4, 30, 40]], "hit": [[10, 20, 24, 16]] },
+        { "frame": 5, "hurt": [[-12, 4, 30, 40]], "hit": [[4, 20, 18, 14]] },
         { "frame": 9, "hurt": [[-12, 4, 24, 40]] }
       ]
     },
     {
       "id": "jHP",
-      "input": { "stance": "air", "button": "MP/HP" },
+      "input": { "stance": "air", "button": "HP" },
       "startup": 8,
       "active": 5,
       "recovery": 12,
@@ -497,7 +498,7 @@
     {
       "_comment": "A knee that also hits behind him.",
       "id": "jHK",
-      "input": { "stance": "air", "button": "MK/HK" },
+      "input": { "stance": "air", "button": "K" },
       "startup": 9,
       "active": 6,
       "recovery": 14,
