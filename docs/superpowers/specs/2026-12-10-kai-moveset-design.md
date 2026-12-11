@@ -152,17 +152,11 @@ them on it.
 - User: neurons come from his fist, flat grey and white like a diagram. No glow.
 - User (2026-12-11), replacing the line above: violet and white energy like Ed's, shaped as an arc of nerve fibres no bigger than the hitbox, like the trail of Ed's flickers,
   painted into the sprites. The standing kick buttons and the heavy air punch reach with it, not with a long arm.
-  The specials are still drawn in code, in the same violet, until their own clips are made.
-- The sprite throws an ordinary punch. The chain, Spark, Shoot and the super's network are drawn in
-  code by `client/src/game/draw.ts`, so their length and size match the hitbox exactly.
-- The snapshot does not grow (call). It drops a hitbox the frame it connects and sends projectiles as
-  bare boxes, so the view works from what is there:
-  - **Chain:** drawn from the move and its frame. On a connect (`hasHit`) it ends on the opponent, which
-    is also the picture wanted: connected, then pulled. On a whiff it ends at the hitbox's far edge.
-  - **Spark:** the burst is drawn from the move and its frame too, since a Spark that hits at once never
-    shows a box.
-  - **Shoot, EX and the super's ball:** one drawing, a network that fills the projectile's box. A bigger
-    box gets more nodes, so the view never needs to know which move it was.
+- The specials have the same look (D184): three hooks with arcs for Blitz, stepping forward between them, and neuron webs for the rest:
+  thrown from the fist on a bundle of fibres for the Flickers, free for Spark, Shoot, their EX and the super's ball. `art/arc.py` and `art/web.py` paint both; the view draws sprites only.
+- A projectile is its own sprite, `<move>_shot`, as big as its box. The snapshot carries each projectile's owner, move and
+  facing for it. Spark's web is in Kai's own clip, because a Spark that hits at once never shows a box; its
+  `<move>_left` sprite takes over when he goes into Shoot before the burst is gone.
 - All of it only reads the snapshot and never feeds anything back.
 
 ## Sim and data changes
@@ -189,7 +183,7 @@ them on it.
    rule is for every super, Torv's included; the defender still gains from being hit.
 
 None of these may name a character: each is a data field or a rule for every fighter, so Torv or a third
-character gets them from JSON alone. Only the neuron look is Kai's, and it lives in the view.
+character gets them from JSON alone. Only the neuron look is Kai's, and it lives in his sprites.
 
 Works already, data only: pull on hit, KK and 4KK (the one with a direction listed first), the punch out
 of a step, the step's movement.

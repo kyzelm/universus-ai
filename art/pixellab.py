@@ -90,19 +90,20 @@ def export(frames, name, tag, hold, origin):
     ox, oy = origin
     out = ART / name
     out.mkdir(exist_ok=True)
-    sheet.save(out / f"{tag}.png")
-    (out / f"{tag}.json").write_text(json.dumps({
+    file = tag.replace(">", "-")
+    sheet.save(out / f"{file}.png")
+    (out / f"{file}.json").write_text(json.dumps({
         "frames": [{"frame": {"x": i * w, "y": 0, "w": w, "h": h}, "duration": round(hold * FRAME_MS)}
                    for i in range(len(frames))],
         "meta": {
-            "image": f"{tag}.png",
+            "image": f"{file}.png",
             "frameTags": [{"name": tag, "from": 0, "to": len(frames) - 1, "direction": "forward"}],
             # The pivot is the feet; bounds are one pixel so the pivot is the point itself.
             "slices": [{"name": "origin", "keys": [{"frame": 0, "bounds": {"x": ox, "y": oy - 1, "w": 1, "h": 1},
                                                     "pivot": {"x": 0, "y": 1}}]}],
         },
     }, indent=1) + "\n")
-    return out / f"{tag}.json", (ox, oy)
+    return out / f"{file}.json", (ox, oy)
 
 
 def main():

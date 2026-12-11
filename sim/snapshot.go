@@ -7,7 +7,9 @@ const (
 	headerSize         = 9 * 4
 	PlayerSnapshotSize = 12*4 + boxSize + 2*(4+MaxBoxes*boxSize)
 	projOffset         = headerSize + 2*PlayerSnapshotSize
-	SnapshotSize       = projOffset + 4 + MaxProjectiles*boxSize
+	// A projectile is its box, its owner, the owner's move that fired it, and which way it faces.
+	projSize     = boxSize + 3*4
+	SnapshotSize = projOffset + 4 + MaxProjectiles*projSize
 )
 
 // ponytail: hand-rolled little-endian stores.
@@ -98,7 +100,11 @@ func (s *GameState) WriteSnapshot(b []byte) {
 		if pb.Empty() {
 			continue
 		}
-		putBox(b[projOffset+4+live*boxSize:], pb)
+		o := b[projOffset+4+live*projSize:]
+		putBox(o, pb)
+		putI32(o[boxSize:], s.Projectiles[i].Owner)
+		putI32(o[boxSize+4:], s.Projectiles[i].Move)
+		putI32(o[boxSize+8:], s.Projectiles[i].Facing)
 		live++
 	}
 	putU32(b[projOffset:], uint32(live))

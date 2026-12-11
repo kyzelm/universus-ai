@@ -35,12 +35,12 @@ const ONE = 65536
 
 /** Snapshot layout — the contract with sim/snapshot.go, which cannot check it from its side. */
 const MAX_BOXES = 4
-const MAX_PROJECTILES = 4
 const BOX = 4 * 4
 const HIT_OFF = 68 + MAX_BOXES * BOX
 const PLAYER_SIZE = 12 * 4 + BOX + 2 * (4 + MAX_BOXES * BOX)
 const HEADER = 9 * 4
 const PROJ_OFF = HEADER + 2 * PLAYER_SIZE
+const PROJ_SIZE = BOX + 3 * 4
 
 /** Mirrors the state constants in sim/fighter.go, for the debug readout. */
 export const STATE_NAMES = [
@@ -122,6 +122,14 @@ export interface PlayerSnapshot {
   hitboxes: Box[]
 }
 
+export interface ProjectileSnapshot {
+  box: Box
+  /** The seat that fired it, and the move in that fighter's list. */
+  owner: number
+  move: number
+  facing: number
+}
+
 export interface Snapshot {
   frame: number
   camX: number
@@ -138,7 +146,7 @@ export interface Snapshot {
   winner: number
   players: PlayerSnapshot[]
   /** Live projectiles, packed from the front. */
-  projectiles: Box[]
+  projectiles: ProjectileSnapshot[]
 }
 
 let mem: WebAssembly.Memory
@@ -233,10 +241,10 @@ function readBox(v: DataView, o: number): Box {
   }
 }
 
-function readBoxList(v: DataView, countOffset: number, cap = MAX_BOXES): Box[] {
+function readBoxList(v: DataView, countOffset: number): Box[] {
   const n = v.getUint32(countOffset, true)
   const out: Box[] = []
-  for (let i = 0; i < n && i < cap; i++) {
+  for (let i = 0; i < n && i < MAX_BOXES; i++) {
     out.push(readBox(v, countOffset + 4 + i * BOX))
   }
   return out
@@ -274,6 +282,14 @@ export function readSnapshot(): Snapshot {
         hitboxes: readBoxList(v, o + HIT_OFF),
       }
     }),
-    projectiles: readBoxList(v, PROJ_OFF, MAX_PROJECTILES),
+    projectiles: Array.from({length: v.getUint32(PROJ_OFF, true)}, (_, i) => {
+      const o = PROJ_OFF + 4 + i * PROJ_SIZE
+      return {
+        box: readBox(v, o),
+        owner: v.getInt32(o + BOX, true),
+        move: v.getInt32(o + BOX + 4, true),
+        facing: v.getInt32(o + BOX + 8, true),
+      }
+    }),
   }
 }

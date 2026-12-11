@@ -15,7 +15,6 @@ import {
   stageGeometry,
 } from '../sim/wasm'
 import {seconds} from './hud'
-import {CHAINS, chainEnd, chainLength, drawChain, drawKnot, drawNetwork, FIST} from './neurons'
 import {ATTACK, type Sheet} from './sprites'
 
 /** Everything Pixi draws: the scene, built once, and one draw per displayed frame. */
@@ -54,10 +53,6 @@ const EVENT_COLORS: readonly (readonly [number, number])[] = [
   [EVENT_KNOCKDOWN, 0xff7a4a],
   [EVENT_SUPER, 0xd08aff],
 ]
-
-/** The move that bursts a network of neurons at the fist (D167). */
-const BURST = '236P'
-const BURST_FRAMES = 10
 
 /** How long a spark lives, in display frames. */
 const SPARK_FRAMES = 10
@@ -137,8 +132,9 @@ export function createScene(
   }
   cast(chars)
 
-  const neurons = new Graphics()
-  world.addChild(neurons)
+  // Projectiles fly in front of both fighters; the pool grows to the most that were ever up at once.
+  const shots = new Container<Sprite>()
+  world.addChild(shots)
 
   const boxes = new Graphics()
   boxes.visible = showBoxes
@@ -262,14 +258,22 @@ export function createScene(
         f.zIndex = p.state === ATTACK ? 1 : 0
       }
 
-      neurons.clear()
-      for (const b of snap.projectiles) drawNetwork(neurons, snap.frame, ...toScreen(b))
-      snap.players.forEach((p, i) => drawNeurons(neurons, snap.frame, p, snap.players[1 - i], seats[i]))
+      for (const s of shots.children) s.visible = false
+      snap.projectiles.forEach(({box, owner, move, facing}, i) => {
+        const s = shots.children[i] ?? shots.addChild(new Sprite())
+        const texture = seats[owner].shot(move, snap.frame, snap.players[owner].moveIndex !== move)
+        if (!texture) return
+        s.visible = true
+        s.texture = texture
+        s.anchor.set(seats[owner].anchor.x, seats[owner].anchor.y)
+        s.position.set(Math.round((box.x + box.w / 2) * SCALE), Math.round(GROUND_PX - (box.y + box.h / 2) * SCALE))
+        s.scale.set(facing, 1)
+      })
 
       boxes.clear()
       if (boxes.visible) {
         for (const p of snap.players) drawBoxes(boxes, p)
-        for (const b of snap.projectiles) drawHitbox(boxes, b)
+        for (const {box} of snap.projectiles) drawHitbox(boxes, box)
       }
       setText(timer, `${seconds(snap.timer)}`)
       setText(announce, banner)
@@ -357,28 +361,6 @@ function drawBoxes(g: Graphics, p: PlayerSnapshot): void {
     g.rect(...toScreen(b)).fill({color: HURT_COLOR, alpha: 0.2}).stroke({color: HURT_COLOR, width: 1})
   }
   for (const b of p.hitboxes) drawHitbox(g, b)
-}
-
-/** The neurons of the move a fighter is in, worked out from the snapshot alone. */
-function drawNeurons(g: Graphics, frame: number, p: PlayerSnapshot, foe: PlayerSnapshot, sheet: Sheet): void {
-  const tag = sheet.moveTag(p.moveIndex)
-  const reach = sheet.reach(p.moveIndex)
-  if (!reach) return
-  const [startup, active, x, y, w, h] = reach
-
-  if (tag === BURST && p.stateFrame >= startup && p.stateFrame < startup + BURST_FRAMES) {
-    drawNetwork(g, frame, ...toScreen({x: p.x + (p.facing > 0 ? x : -x - w), y: p.y + y, w, h}))
-  }
-  if (!CHAINS.has(tag)) return
-
-  const hit = p.hasHit > 0
-  const out = chainLength(p.stateFrame, startup, active, hit)
-  if (out === 0) return
-  const from = {x: p.x + p.facing * FIST.x, y: p.y + FIST.y}
-  const end = hit ? chainEnd(from, foe, p.facing) : {x: p.x + p.facing * (x + w), y: p.y + y + h / 2}
-  const px = (q: {x: number; y: number}) => ({x: q.x * SCALE, y: GROUND_PX - q.y * SCALE})
-  drawChain(g, px(from), px({x: from.x + (end.x - from.x) * out, y: from.y + (end.y - from.y) * out}), frame, out)
-  drawKnot(g, px(from), frame)
 }
 
 function drawHitbox(g: Graphics, b: Box): void {

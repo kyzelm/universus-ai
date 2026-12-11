@@ -6,8 +6,6 @@ import {STATE_NAMES} from '../sim/wasm'
 
 interface Rect {x: number; y: number; w: number; h: number}
 
-type Reach = [startup: number, active: number, x: number, y: number, w: number, h: number]
-
 /** Aseprite's JSON export, trimmed, plus the move table the generator adds (D113). */
 export interface SheetMeta {
   /** `frame` is the drawing's pixels on the sheet, `spriteSourceSize` where they sit in the cell. */
@@ -19,8 +17,6 @@ export interface SheetMeta {
     moveTags: string[]
     /** Move index to the tag the other fighter plays while this move throws them, or ''. */
     thrownTags: string[]
-    /** Move index to [startup, active, x, y, w, h] of where it first hits, in sim units, or null. */
-    moveReach: (Reach | null)[]
   }
 }
 
@@ -41,9 +37,11 @@ export interface Sheet {
   ): Texture
   /** The tag this fighter's current move puts the other fighter in, or '' if it is not throwing. */
   thrownTag(state: number, moveIndex: number): string
-  /** The move's id, and where it reaches. */
-  moveTag(moveIndex: number): string
-  reach(moveIndex: number): Reach | null
+  /**
+   * This move's projectile on a match frame, from its `<tag>_shot` run (D184). One the fighter's own
+   * drawing shows has a `<tag>_left` run instead, for when its owner has `left` the move.
+   */
+  shot(moveIndex: number, frame: number, left: boolean): Texture | null
 }
 
 export const ATTACK = STATE_NAMES.indexOf('attack')
@@ -150,8 +148,11 @@ export function buildSheet(meta: SheetMeta, base: Texture): Sheet {
       const {run, loopFrom} = runs.get(tag) ?? idle
       return run[frameOf(stateFrame, run.length, loopFrom)]
     },
-    moveTag: (moveIndex) => meta.meta.moveTags[moveIndex] ?? '',
-    reach: (moveIndex) => meta.meta.moveReach[moveIndex] ?? null,
+    shot(moveIndex, frame, left) {
+      const tag = meta.meta.moveTags[moveIndex]
+      const run = textures.get(`${tag}_shot`) ?? (left ? textures.get(`${tag}_left`) : undefined)
+      return run ? run[frame % run.length] : null
+    },
     thrownTag(state, moveIndex) {
       return state === ATTACK ? (meta.meta.thrownTags[moveIndex] ?? '') : ''
     },

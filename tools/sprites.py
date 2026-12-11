@@ -96,14 +96,6 @@ def tags_for(key, rosters):
     return tags, [mv["id"] for mv in moves], [thrown_tag(key, mv) for mv in moves]
 
 
-def reach_of(mv):
-    """[startup, active, x, y, w, h] of the move's first hitbox, or of its projectile as it appears; None for neither."""
-    box = next((k["hit"][0] for k in mv["boxes"] if k.get("hit")), None)
-    if p := mv.get("projectile"):
-        box = [p["spawn"][0] + p["box"][0], p["spawn"][1] + p["box"][1], *p["box"][2:]]
-    return box and [mv["startup"], mv["active"], *box]
-
-
 def pose(cat, f, n):
     """Pose parameters for frame f of n."""
     t = f / max(n - 1, 1)
@@ -275,6 +267,10 @@ def build(key, rosters, art=None, out=None):
     # two kinds of cell share one size and one anchor.
     have, (cw, ch), origin = drawn(key, art)
 
+    # A projectile's `<move>_shot` or `<move>_left` has no placeholder: an undrawn one is simply not there (D184).
+    shots = [f"{mv['id']}_{kind}" for mv in rosters[key]["moves"] if mv.get("projectile") for kind in ("shot", "left")]
+    tags += [(name, "special") for name in shots if name in have]
+
     # A drawn tag the roster never asks for is almost always a typo, and a
     # typo'd tag is silently a placeholder forever.
     for name in sorted(set(have) - {n for n, _ in tags}):
@@ -299,9 +295,14 @@ def build(key, rosters, art=None, out=None):
 
     # Shelf packing, tallest first, a pixel apart so no drawing samples its neighbour.
     # ponytail: one page; a second texture page if a character outgrows 4096x4096.
-    at, x, y, shelf = {}, 0, 0, 0
+    at, x, y, shelf, same = {}, 0, 0, 0, {}
     for i in sorted(range(len(drawings)), key=lambda i: -drawings[i][0].height):
         w, h = drawings[i][0].size
+        # A drawing that comes back, in this tag or another, is on the sheet once.
+        first = same.setdefault((w, h, drawings[i][0].tobytes()), i)
+        if first != i:
+            at[i] = at[first]
+            continue
         if x + w > MAX_TEXTURE:
             x, y, shelf = 0, y + shelf + 1, 0
         at[i] = (x, y)
@@ -341,8 +342,6 @@ def build(key, rosters, art=None, out=None):
             "moveTags": move_tags,
             # Move index to the tag the other fighter plays while this move throws them, or "".
             "thrownTags": thrown_tags,
-            # Move index to its frames and where it reaches, in sim units, for effects drawn in code (D167).
-            "moveReach": [reach_of(mv) for mv in rosters[key]["moves"]],
         },
     }, indent=2) + "\n")
     return len(tags), total, len(have), img.size
@@ -413,9 +412,6 @@ def check(rosters):
     assert "LPLK_whiff" in names and "5LP_whiff" not in names
     assert thrown[moves.index("LPLK")] == "thrown_kai_LPLK" and thrown[moves.index("5LP")] == ""
 
-    reach = dict(zip(moves, map(reach_of, rosters["kai"]["moves"])))
-    assert reach["236MK"] == [18, 3, 12, 30, 58, 10] and reach["236P"] == [12, 3, 18, 18, 10, 24]
-    assert reach["236K>KK"] is None
     print("tag rules ok")
 
 

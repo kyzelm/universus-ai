@@ -138,4 +138,14 @@ func TestSnapshotCarriesProjectiles(t *testing.T) {
 	if got, want := i32(b[projOffset+4:]), int32(s.ProjectileBox(0).X); got != want {
 		t.Errorf("box X = %d, want %d", got, want)
 	}
+
+	// The view picks the sprite by whose move it is and mirrors it, so those cross as well.
+	pr := &s.Projectiles[0]
+	pr.Owner, pr.Facing = 1, -1
+	s.WriteSnapshot(b)
+	for i, want := range []int32{1, pr.Move, -1} {
+		if got := i32(b[projOffset+4+boxSize+i*4:]); got != want {
+			t.Errorf("owner, move, facing: field %d = %d, want %d", i, got, want)
+		}
+	}
 }
