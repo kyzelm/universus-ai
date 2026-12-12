@@ -1,4 +1,4 @@
-import {useEffect, useRef, useState} from 'react'
+import {Fragment, useEffect, useRef, useState} from 'react'
 import {play} from './audio'
 import {decodeLog} from './game/log'
 import {sheetMeta, type SheetMeta} from './game/sprites'
@@ -271,28 +271,44 @@ function Select({mode, roster, scale, onStart, onBack}: SelectProps) {
   )
 }
 
-/** Each fighter's specials by roster name: display text, kept out of the hashed data (D113). */
-const MOVES: Record<string, [string, string][]> = {
-  Kai: [
-    ['flicker', '↓↘→ + K, hold to pull'],
-    ['steps', 'KK or ← KK while held'],
-    ['spark', '↓↘→ + P, then → + P'],
-    ['blitz', '↓↙← + P'],
-    ['target', 'LP MP or MP HP'],
-    ['super', '↓↘→↓↘→ + P'],
-  ],
-  Torv: [
-    ['grab', '→↘↓↙← + P'],
-    ['advance', '↓↙← + P'],
-    ['target', 'HP HP'],
-    ['super', '↓↘→↓↘→ + K'],
-  ],
+/** A move on the controls page: name, input, what it does, and how deep it sits under the move it follows. */
+type Move = [name: string, input: string, text: string, depth?: number]
+
+/** Each fighter's moves by category and roster name: display text, kept out of the hashed data (D113). */
+const MOVES: Record<string, Record<string, Move[]>> = {
+  Kai: {
+    special: [
+      ['activation', '↓↘→ + K', 'A web of neurons thrown from his fist. The kick sets its reach.'],
+      ['backprop', 'hold K', 'Keep the kick down: the web pulls them in.', 1],
+      ['gradient step', 'K K, or ← K K', 'Out of backprop: a step in, or back out of reach.', 2],
+      ['boost', 'P', 'After the step in: a punch that launches them.', 3],
+      ['dropout', '↓↘→ + P', 'A burst at his fist that cancels fireballs. Short reach.'],
+      ['forward pass', '→ + P', 'Out of dropout: the network sent across the screen.', 1],
+      ['epoch', '↓↙← + P', 'Three punches on the move. EX is invincible until the first punch.'],
+    ],
+    super: [
+      ['attention is all you need', '↓↘→↓↘→ + P', 'Three bars. A ball of neurons that bounces them while they touch it.'],
+    ],
+    'target combo': [
+      ['input layer', 'LP, MP', 'Light punch into medium punch.'],
+      ['output layer', 'MP, HP', 'Medium punch into a shove that puts them back at activation range.'],
+    ],
+  },
+  Torv: {
+    special: [
+      ['grab', '→↘↓↙← + P', 'Command throw: it cannot be blocked.'],
+      ['advance', '↓↙← + P', 'An armoured step forward that takes a hit and keeps going. HP hits twice.'],
+    ],
+    super: [['super', '↓↘→↓↘→ + K', 'Three bars. The armoured advance at full power.']],
+    'target combo': [['double heavy', 'HP, HP', 'Heavy punch into a second heavy punch.']],
+  },
 }
 
 /** What every fighter has. */
-const COMMON: [string, string][] = [
-  ['ex', 'special + PP or KK'],
-  ['throw', 'LP+LK or throw'],
+const UNIVERSAL: Move[] = [
+  ['dash', '→ →, or ← ←', 'Two quick taps: a dash in, or a backdash out.'],
+  ['throw', 'LP + LK, or throw', 'Close up, beats block. Press it back in time to tech.'],
+  ['ex', 'special + PP or KK', 'Any special with two punches or two kicks: one bar for a stronger version.'],
 ]
 
 /** Diagonals drawn as turned arrows: the font has none. */
@@ -302,33 +318,60 @@ function motion(m: string) {
   return [...m].map((c, i) => (DIAGONALS[c] ? <i key={i} className="diag">{DIAGONALS[c]}</i> : c))
 }
 
-/** One fighter's moves; with more than one name, left and right page through them. */
+/** One fighter's moves by category, the focused one explained beside them; with more than one name, left and right page through them. */
 export function Controls({names, onBack}: {names: string[]; onBack(): void}) {
   const root = useRef<HTMLDivElement>(null)
   const [shown, setShown] = useState(0)
+  const [picked, setPicked] = useState(0)
   useEffect(() => root.current?.querySelector('button')?.focus(), [])
 
+  const groups = [...Object.entries(MOVES[names[shown]] ?? {}), ['universal', UNIVERSAL] as const]
+  const moves = groups.flatMap(([, m]) => m)
+  const [name, input, text] = moves[Math.min(picked, moves.length - 1)]
+  let row = names.length > 1 ? 1 : 0
   return (
     <div className="pane" ref={root} onKeyDown={(e) => gridNav(e, onBack)}>
       <h1 className="heading">{names.length > 1 ? 'controls' : names[0].toLowerCase()}</h1>
       {names.length > 1 && (
         <div className="champs">
           {names.map((n, i) => (
-            <button key={n} type="button" data-r={0} data-c={i} onFocus={() => setShown(i)}>
+            <button key={n} type="button" data-r={0} data-c={i} onFocus={() => (setShown(i), setPicked(0))}>
               {n.toLowerCase()}
             </button>
           ))}
         </div>
       )}
-      <div className="table">
-        {[...(MOVES[names[shown]] ?? []), ...COMMON].map(([name, m]) => (
-          <div key={name} className="tr">
-            <span>{name}</span>
-            <span className="wide">{motion(m)}</span>
-          </div>
-        ))}
+      <div className="movelist">
+        <div className="moves">
+          {groups.map(([group, list]) => (
+            <Fragment key={group}>
+              <p className="group">{group}</p>
+              {list.map(([n, , , depth = 0]) => {
+                const r = row++
+                const i = r - (names.length > 1 ? 1 : 0)
+                return (
+                  <button
+                    key={n}
+                    type="button"
+                    data-r={r}
+                    className={depth ? 'sub' : undefined}
+                    style={{marginLeft: depth * 8}}
+                    onFocus={() => setPicked(i)}
+                  >
+                    {n}
+                  </button>
+                )
+              })}
+            </Fragment>
+          ))}
+        </div>
+        <div className="about">
+          <p className="name">{name}</p>
+          <p className="input">{motion(input)}</p>
+          <p>{text}</p>
+        </div>
       </div>
-      <button type="button" data-r={1} onClick={onBack}>
+      <button type="button" data-r={row} onClick={onBack}>
         back
       </button>
     </div>

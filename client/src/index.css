@@ -618,6 +618,57 @@ body:has(.cabinet) {
   justify-self: start;
 }
 
+/* Controls: the move list on the left, scrolled by focus, and the focused move explained on the right. */
+.arcade .movelist {
+  display: grid;
+  grid-template-columns: 184px 168px;
+  grid-template-rows: 100%;
+  gap: 14px;
+  height: 140px;
+}
+
+.arcade .moves {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  line-height: 11px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.arcade .moves .group {
+  margin: 7px 0 0;
+  color: #8a94a6;
+}
+
+.arcade .moves .group:first-child {
+  margin-top: 0;
+}
+
+/* A move that does not come out of the one above it starts a new family, set apart. */
+.arcade .moves button + button:not(.sub) {
+  margin-top: 3px;
+}
+
+.arcade .about {
+  overflow: hidden;
+  padding-left: 10px;
+  border-left: 1px solid #8a94a6;
+  line-height: 11px;
+}
+
+.arcade .about p {
+  margin: 0 0 6px;
+}
+
+.arcade .about .name {
+  color: #ffe14a;
+}
+
+.arcade .about .input {
+  color: #8fd3ff;
+}
+
 .arcade .champs {
   display: flex;
   gap: 16px;
