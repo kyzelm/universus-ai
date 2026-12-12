@@ -1,5 +1,6 @@
 import {useEffect, useState} from 'react'
 import {play} from './audio'
+import {options} from './options'
 
 /** The menu's resolution, the match canvas's too: 398x224, as near 16:9 as whole pixels get at the CPS3 board's height (D138, D142). */
 const SCREEN_W = 398
@@ -64,33 +65,53 @@ export function gridNav(e: React.KeyboardEvent<HTMLElement>, onBack?: () => void
   }
 }
 
-/** Hides the mouse pointer while it is idle, and gives the menu back its focus at the first key. */
-export function watchPointer() {
-  const root = document.documentElement
-  const hide = () => root.classList.add('idle')
-  let timer = setTimeout(hide, 2000)
-  addEventListener('mousemove', () => {
-    root.classList.remove('idle')
-    clearTimeout(timer)
-    timer = setTimeout(hide, 2000)
-  })
+/** A key in a menu, from either seat's bindings (D127): its stick moves, a punch picks, a kick backs out. */
+export function menuKey(code: string): string | null {
+  for (const b of options.keys) {
+    if (code === b.up) return 'ArrowUp'
+    if (code === b.down) return 'ArrowDown'
+    if (code === b.left) return 'ArrowLeft'
+    if (code === b.right) return 'ArrowRight'
+    if ([b.lp, b.mp, b.hp].includes(code)) return 'Enter'
+    if ([b.lk, b.mk, b.hk].includes(code)) return 'Escape'
+  }
+  return null
+}
 
-  // The cursor stays drawn on the last focused cell when the window or a backdrop click takes focus away.
+/** Plays every menu from the seats' bindings alone, like a cabinet, and keeps a cell focused for them. */
+export function arcadeKeys() {
+  // The cursor stays drawn on the last focused cell when the window takes focus away.
   addEventListener('focusin', (e) => {
     if (!(e.target instanceof HTMLElement)) return
     document.querySelector<HTMLElement>('[data-sel]')?.removeAttribute('data-sel')
     e.target.dataset.sel = ''
   })
-  addEventListener('keydown', (e) => {
-    hide()
-    // Focus falls to <body> when the window loses it or the backdrop is clicked, and gridNav sits on the menu.
-    if (document.activeElement !== document.body || !(e.key in DIRS || e.key === 'Enter')) return
-    const last = document.querySelector<HTMLElement>('[data-sel]')
-    const cell = last?.checkVisibility()
-      ? last
-      : [...document.querySelectorAll<HTMLElement>('[data-r]')].find((x) => x.checkVisibility())
-    if (!cell) return
-    e.preventDefault()
-    cell.focus()
-  })
+  // On the document, so a rebind in Options, listening on the window, takes its key first. Esc stays the
+  // start button that opens the match's menu; character select reads the bindings itself; text fields type.
+  document.addEventListener(
+    'keydown',
+    (e) => {
+      // The keys this sends on carry no code but Esc's, which it never handles, so they pass through to the menu.
+      if (!e.code || e.code === 'Escape' || e.target instanceof HTMLInputElement) return
+      if (document.querySelector('.arcade.select')) return
+      const cells = [...document.querySelectorAll<HTMLElement>('[data-r]')].filter((x) => x.checkVisibility())
+      if (!cells.length) return // a match without its menu: the keys are the fighters'
+      const key = menuKey(e.code)
+      if (!key && !(e.key in DIRS || e.key === 'Enter' || e.key === ' ')) return
+      e.preventDefault()
+      e.stopPropagation()
+      if (!key) return
+      const at = document.activeElement as HTMLElement
+      if (!cells.includes(at)) {
+        const last = document.querySelector<HTMLElement>('[data-sel]')
+        return (last && cells.includes(last) ? last : cells[0]).focus()
+      }
+      if (key === 'Enter') {
+        if (!e.repeat) at.click()
+      } else if (key !== 'Escape' || !e.repeat) {
+        at.dispatchEvent(new KeyboardEvent('keydown', {key, code: key === 'Escape' ? key : '', bubbles: true}))
+      }
+    },
+    {capture: true},
+  )
 }

@@ -3,6 +3,7 @@ import {play} from './audio'
 import {decodeLog} from './game/log'
 import {sheetMeta, type SheetMeta} from './game/sprites'
 import {gridNav, useScreenScale} from './arcade'
+import Legend from './Legend'
 import {account, matchHistory, replayLog, type PlayedMatch} from './net/account'
 import {options} from './options'
 import Options from './Options'
@@ -193,23 +194,10 @@ function Select({mode, roster, scale, onStart, onBack}: SelectProps) {
           return act(seat, a)
         }
       }
-      const a = e.code === 'Enter' || e.code === 'Space' ? 'ok' : e.code === 'Escape' ? 'back' : null
-      if (!a) return
-      e.preventDefault()
-      act(locked[0] ? 1 : 0, a)
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   })
-
-  /** A click picks for whichever seat is still choosing. */
-  function pick(i: number) {
-    if (done) return
-    const seat = locked[0] ? 1 : 0
-    setCursors((c) => (seat === 0 ? [i, c[1]] : [c[0], i]))
-    setLocked((l) => (seat === 0 ? [true, l[1]] : [l[0], true]))
-    play('confirm')
-  }
 
   // A lone player's second cursor waits until the first seat is decided; online it never comes.
   const shown = [true, !online && (!solo || locked[0])]
@@ -236,14 +224,14 @@ function Select({mode, roster, scale, onStart, onBack}: SelectProps) {
       ))}
 
       {seated && !online ? (
-        <button type="button" className={`stagepick ${stageLocked ? 'locked' : ''}`} onClick={() => act(0, 'ok')}>
+        <button type="button" className={`stagepick ${stageLocked ? 'locked' : ''}`}>
           <img src={`/stages/${STAGES[stageAt]}.png`} alt="" />
           <b>‹ {STAGES[stageAt]} ›</b>
         </button>
       ) : (
         <div className="grid">
           {roster.map((c, i) => (
-            <button key={c.index} type="button" aria-label={c.name} onClick={() => pick(i)}>
+            <button key={c.index} type="button" aria-label={c.name}>
               <Icon name={c.name.toLowerCase()} />
               {[0, 1].map(
                 (seat) =>
@@ -263,10 +251,7 @@ function Select({mode, roster, scale, onStart, onBack}: SelectProps) {
 
       {done && <p className="vs">VS</p>}
 
-      <button type="button" className="back" onClick={() => act(locked[1] ? 1 : 0, 'back')}>
-        back
-      </button>
-      <p className="blurb">{picking ? '←→ stage · punch select · kick back' : 'punch select · kick back'}</p>
+      <Legend move={picking ? 'stage' : 'pick'} back="back" />
     </div>
   )
 }
@@ -374,6 +359,7 @@ export function Controls({names, onBack}: {names: string[]; onBack(): void}) {
       <button type="button" data-r={row} onClick={onBack}>
         back
       </button>
+      <Legend back="back" />
     </div>
   )
 }
@@ -428,7 +414,6 @@ function History({roster, onBack, onWatch}: HistoryProps) {
   if (!note && !signedIn) note = 'sign in under online first'
   else if (!note && rows === null) note = 'loading'
   else if (!note && rows?.length === 0) note = 'no online matches yet'
-  else if (!note) note = 'enter watches the replay'
 
   return (
     <div className="pane" ref={root} onKeyDown={(e) => gridNav(e, onBack)}>
@@ -451,7 +436,8 @@ function History({roster, onBack, onWatch}: HistoryProps) {
       <button type="button" data-r={rows?.length ?? 0} onClick={onBack}>
         back
       </button>
-      <p className="blurb">{note}</p>
+      {note && <p className="blurb">{note}</p>}
+      <Legend select="watch" back="back" />
     </div>
   )
 }
@@ -539,7 +525,7 @@ export default function Menu({roster, onStart, initial}: MenuProps) {
       {label: 'options', hint: 'volume and key bindings', go: open(() => setPage('options'))},
     ]
     screen = (
-      <div className="arcade" key="title" style={{zoom: scale}} onClick={started ? undefined : start}>
+      <div className="arcade" key="title" style={{zoom: scale}}>
         <h1 className="logo" aria-label={TITLE}>
           {[...TITLE].map((c, i) => (
             <span key={i} style={{'--i': i} as React.CSSProperties}>
@@ -559,7 +545,6 @@ export default function Menu({roster, onStart, initial}: MenuProps) {
                 data-r={i}
                 style={{'--i': i} as React.CSSProperties}
                 onFocus={() => setCursor(i)}
-                onMouseEnter={(e) => e.currentTarget.focus()}
                 onClick={item.go}
               >
                 {item.label}
@@ -573,6 +558,7 @@ export default function Menu({roster, onStart, initial}: MenuProps) {
 
         <p className="blurb">{started && items[cursor].hint}</p>
         <p className="credit">free play</p>
+        {started && <Legend />}
         {flash && <i className="flash" onAnimationEnd={() => setFlash(false)} />}
       </div>
     )

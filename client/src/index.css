@@ -60,24 +60,21 @@ input {
   font-size: 0.8rem;
 }
 
-/* The pointer hides after two idle seconds or a key; arcade.ts sets the class. */
-.idle,
-.idle * {
-  cursor: none !important;
+/* A full arcade: no pointer, and a click does nothing; the keyboard plays every screen. */
+html {
+  cursor: none;
+}
+
+body {
+  pointer-events: none;
 }
 
 button {
   padding: 3px 10px;
-  cursor: pointer;
-}
-
-button:hover:not(:disabled) {
-  border-color: var(--dim);
 }
 
 button:disabled {
   color: var(--dim);
-  cursor: default;
 }
 
 /*
@@ -290,7 +287,6 @@ body:has(.cabinet) {
   font: inherit;
   text-align: left;
   text-transform: inherit;
-  cursor: pointer;
   outline: none;
   animation: appear 1ms calc(var(--i) * 60ms) backwards;
 }
@@ -426,7 +422,6 @@ body:has(.cabinet) {
   border-radius: 0;
   background: #10141c;
   box-shadow: inset 0 0 0 1px #3a4250;
-  cursor: pointer;
 }
 
 .arcade .icon {
@@ -487,7 +482,6 @@ body:has(.cabinet) {
   color: #fff;
   font: inherit;
   text-transform: inherit;
-  cursor: pointer;
 }
 
 .arcade .stagepick img {
@@ -519,29 +513,6 @@ body:has(.cabinet) {
   filter: drop-shadow(1px 0 0 #000) drop-shadow(-1px 0 0 #000) drop-shadow(0 1px 0 #000)
     drop-shadow(0 -1px 0 #000) drop-shadow(2px 2px 0 #6a0f12);
   animation: vsSlam 0.2s steps(4) backwards;
-}
-
-.arcade .back {
-  position: absolute;
-  left: 8px;
-  bottom: 8px;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: #8a94a6;
-  font: inherit;
-  text-transform: inherit;
-  outline: none;
-}
-
-.arcade .back:hover,
-.arcade .back:focus-visible {
-  color: #ffe14a;
-}
-
-.arcade.select .blurb {
-  right: 8px;
-  bottom: 8px;
 }
 
 @keyframes lockFlash {
@@ -648,6 +619,23 @@ body:has(.cabinet) {
 /* A move that does not come out of the one above it starts a new family, set apart. */
 .arcade .moves button + button:not(.sub) {
   margin-top: 3px;
+}
+
+/* The keys a menu takes, both ends of the bottom edge, clear of the credit in the middle. */
+.arcade .legend {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 4px;
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  color: #8a94a6;
+}
+
+/* On the title it shares the credit's line. */
+.arcade:not(.page) > .legend {
+  bottom: 8px;
 }
 
 .arcade .about {
@@ -787,13 +775,8 @@ body:has(.cabinet) {
   width: 40px;
 }
 
-.arcade label {
-  cursor: pointer;
-}
-
 .arcade .pane button:disabled {
   color: #4a5262;
-  cursor: default;
 }
 
 .arcade .pane button.on {

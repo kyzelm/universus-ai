@@ -6,6 +6,7 @@ import {loadSim, roster as loadRoster} from './sim/wasm'
 import {startGame, type Game, type MatchResult} from './game/game'
 import {gridNav, saveFile, useScreenScale} from './arcade'
 import Menu, {Controls, Portrait} from './Menu'
+import Legend from './Legend'
 import {flags} from './flags'
 import {setupFromURL, type Mode, type RunSetup} from './setup'
 import NetPanel from './net/NetPanel'
@@ -55,7 +56,6 @@ function Choices({items, focus}: {items: Item[]; focus: boolean}) {
           type="button"
           data-r={i}
           disabled={it.disabled}
-          onMouseEnter={(e) => e.currentTarget.focus()}
           onClick={() => {
             play('select')
             it.go()
@@ -108,7 +108,8 @@ function Pause({open, lobby, scale, info, game, names, onResume, onQuit, childre
           <h1 className="heading">{lobby ? 'online' : 'menu'}</h1>
           {children}
           <Choices items={items} focus={open && page === null} />
-          <p className="blurb">{info || 'esc closes'}</p>
+          {info && <p className="blurb">{info}</p>}
+          <Legend back={lobby ? undefined : 'close'} />
         </div>
         {page === 'controls' && <Controls names={names} onBack={back} />}
         {page === 'options' && <Options onBack={back} />}
@@ -145,6 +146,7 @@ function Result({result, chars, roster, scale, items}: ResultProps) {
         })}
         {result.standing && <p className="lp">{standingText(result.standing)}</p>}
         <Choices items={items} focus />
+        <Legend />
       </div>
     </div>
   )
@@ -373,9 +375,11 @@ export default function App() {
           ]}
         />
       )}
-      <span className="hint">
-        <b>Esc</b> {panel ? 'close' : 'menu'}
-      </span>
+      {!(panel || lobby) && (
+        <span className="hint">
+          <b>Esc</b> menu
+        </span>
+      )}
     </>
   )
 }

@@ -1,6 +1,7 @@
 import {useEffect, useRef, useState} from 'react'
 import {play, refreshVolume} from './audio'
 import {gridNav} from './arcade'
+import Legend from './Legend'
 import {ACTIONS, DEFAULTS, SCANLINES, keyName, options, rebind, setOptions, type Action} from './options'
 
 const LABELS: Record<Action, string> = {
@@ -120,7 +121,11 @@ export default function Options({onBack}: {onBack?: () => void}) {
         </div>
       </div>
 
-      <p className="blurb">{waiting ? 'press a key · esc cancels' : '←→ volume · enter rebinds'}</p>
+      {waiting ? (
+        <p className="blurb">press a key · esc cancels</p>
+      ) : (
+        <Legend select="rebind" back="back" />
+      )}
     </div>
   )
 }

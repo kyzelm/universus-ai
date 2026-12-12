@@ -1,21 +1,53 @@
 import {expect, test} from 'vitest'
-import {watchPointer} from './arcade'
+import {arcadeKeys} from './arcade'
+import {DEFAULTS, options, rebind, setOptions} from './options'
 
-test('a key puts lost focus back on the menu and hides the pointer', () => {
-  HTMLElement.prototype.checkVisibility ??= () => true // jsdom lacks it
-  watchPointer()
+HTMLElement.prototype.checkVisibility ??= () => true // jsdom lacks it
+arcadeKeys()
+
+const press = (code: string, key = code) =>
+  document.activeElement!.dispatchEvent(new KeyboardEvent('keydown', {code, key, bubbles: true, cancelable: true}))
+
+/** Two cells; what each one hears: the keys that reach it and its clicks. */
+function menu() {
   document.body.innerHTML = '<button data-r="0">a</button><button data-r="1">b</button>'
+  const heard: string[] = []
+  for (const b of document.querySelectorAll('button')) {
+    b.addEventListener('keydown', (e) => heard.push(`${b.textContent} ${e.key}`))
+    b.addEventListener('click', () => heard.push(`${b.textContent} click`))
+  }
+  return heard
+}
+
+test("a seat's stick moves, a punch picks and a kick backs out; Enter and unbound keys do nothing", () => {
+  setOptions(DEFAULTS)
+  const heard = menu()
+  document.querySelector('button')!.focus()
+  press('KeyS', 's')
+  press('Numpad7', '7')
+  press('KeyJ', 'j')
+  press('Enter')
+  expect(heard).toEqual(['a ArrowDown', 'a click', 'a Escape'])
+})
+
+test('a rebound key works and the old one stops', () => {
+  setOptions(rebind(DEFAULTS, 0, 'lp', 'KeyZ'))
+  const heard = menu()
+  document.querySelector('button')!.focus()
+  press('KeyU', 'u')
+  expect(heard).toEqual(['a u']) // passed by, unread: no menu action
+  press('KeyZ', 'z')
+  expect(heard).toEqual(['a u', 'a click'])
+  expect(options.keys[0].lp).toBe('KeyZ')
+  setOptions(DEFAULTS)
+})
+
+test('a key puts lost focus back on the last cell', () => {
+  menu()
   const b = document.querySelectorAll('button')[1]
   b.focus()
   b.blur()
-  expect(document.activeElement).toBe(document.body)
-  expect(b.dataset.sel).toBe('') // still drawn as selected
-
-  window.dispatchEvent(new KeyboardEvent('keydown', {key: 'ArrowDown'}))
-  expect(document.activeElement).toBe(b) // the last cell, not the first
-  expect(document.querySelectorAll('[data-sel]').length).toBe(1)
-  expect(document.documentElement.classList.contains('idle')).toBe(true)
-
-  window.dispatchEvent(new MouseEvent('mousemove'))
-  expect(document.documentElement.classList.contains('idle')).toBe(false)
+  expect(b.dataset.sel).toBe('')
+  press('KeyW', 'w')
+  expect(document.activeElement).toBe(b)
 })

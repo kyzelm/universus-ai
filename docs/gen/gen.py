@@ -1886,7 +1886,8 @@ DEC = [('D6', 'Symulacja w Go, kompilowana do WASM dla przeglądarki.'), ('D15',
        ('D187', 'Lekki Flicker ma własny zamach, żeby przeciwnik odróżnił go od średniego; ruch może zaczynać się od &lt;skąd&gt;_to_&lt;ruch&gt;, gdy wychodzi z innego ruchu; widok pamięta poprzedni tag.'),
        ('D188', '5MK Kaia to mid na wysokości brzucha: sierpowy na korpus z łukiem energii; blokuje się go stojąc i w kucki.'),
        ('D189', '5HK Kaia można anulować w specjale, nie tylko w supera.'),
-       ('D190', 'Strona sterowania dzieli ruchy na kategorie (special, super, target combo, universal) z opisem wybranego ruchu obok; Kai ma nazwy z sieci neuronowych (activation, backprop, gradient step, boost, dropout, forward pass, epoch, input/output layer, attention is all you need), tylko w Menu.tsx.')]
+       ('D190', 'Strona sterowania dzieli ruchy na kategorie (special, super, target combo, universal) z opisem wybranego ruchu obok; Kai ma nazwy z sieci neuronowych (activation, backprop, gradient step, boost, dropout, forward pass, epoch, input/output layer, attention is all you need), tylko w Menu.tsx.'),
+       ('D191', 'Menu obsługuje się jak automat: tylko klawiszami graczy z ustawień (drążek, cios wybiera, kopnięcie cofa), bez myszy, Enter i spacji; Esc otwiera menu w meczu; legenda klawiszy na dole każdego ekranu.')]
 T([['Nr', 'Decyzja']] + [list(x) for x in DEC], [14, 156])
 P('Pełne uzasadnienia: vault, 00 Meta/Decision Log.md.')
 

@@ -154,7 +154,7 @@ results chapter and they are painful to retrofit.
 AI, bot-vs-bot harness, and the whole backend spine: auth, Postgres with embedded migrations, ranked
 and casual queues, match results, the ladder, disconnect handling, verification by re-simulation,
 all three anti-cheat checks, match history with replays, menus, character select, options and a
-result screen. Decision Log runs to **D190**.
+result screen. Decision Log runs to **D191**.
 
 What the refactor changed, so old notes and old habits do not bring it back:
 
@@ -171,7 +171,7 @@ What the refactor changed, so old notes and old habits do not bring it back:
   (loop), `draw.ts` (Pixi scene), `hud.ts` (HUD text), `sound.ts` (match event sounds).
 - **The shell is React, styled as one arcade screen; Pixi draws only the match.** Every menu and
   overlay is a 398×224 `.arcade` screen, the match's own size (D138, D142), zoomed to fit the window by
-  `client/src/arcade.ts` (which also holds the arrow-key grid navigation), in Press Start 2P with
+  `client/src/arcade.ts` (which also turns either seat's bound keys into menu moves: stick, punch picks, kick backs out, no mouse, D191), in Press Start 2P with
   `steps()` motion. The title, character select, history, controls and options are pages of it
   (`Menu.tsx`, `Options.tsx`); the Esc menu, online lobby, result screen and splash sit over the
   match (`App.tsx`). Character select reads each seat's bindings. Esc toggles the panel only in a
