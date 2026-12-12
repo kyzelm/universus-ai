@@ -408,13 +408,13 @@ func TestTheAirButtons(t *testing.T) {
 	}
 }
 
-// The medium kick's web runs along the floor and the heavy kick's at head height, so each asks for the other block.
-func TestTheStandingKicksMixLowAndHigh(t *testing.T) {
+// The medium kick is a mid at belly height, blocked either way; the heavy kick's at head height goes over a croucher.
+func TestTheStandingKicksAreMidAndHigh(t *testing.T) {
 	for _, c := range []struct {
 		button, hold uint16
 		hits, blocks int
 	}{
-		{sim.InMK, fwd, 1, 0}, {sim.InMK, guard, 0, 1}, {sim.InMK, down, 1, 0},
+		{sim.InMK, fwd, 0, 1}, {sim.InMK, guard, 0, 1}, {sim.InMK, down, 1, 0},
 		{sim.InHK, fwd, 0, 0}, {sim.InHK, guard, 0, 1}, {sim.InHK, down, 0, 0}, // the first walks out of reach
 	} {
 		bothSides(t, func(t *testing.T, side int32) {

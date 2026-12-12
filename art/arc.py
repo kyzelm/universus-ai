@@ -16,7 +16,7 @@ from web import CORE, DARK, HOT, LINE, TURN, lash, web
 KAI = Path(__file__).parent.parent / "data/characters/00-shoto.json"
 
 HOOK = "126d40ab-f95f-4322-8c9f-a5df9ded9339"
-LOW = "912fe00f-c1ba-4554-8839-579ee8823b74"
+BODY = "51cf712b-e8e9-4003-9dc4-6cebaf6baf11"  # the body hook of 5MK (D188)
 POWER = "d66beb68-62e0-4008-adb9-d107a01afc68"
 SWING = "b92104d9-87b0-411c-a5fc-361efc770693"  # drawn from the coil of POWER to its lunge
 LUNGE = "a5a7877c-218b-42c2-b439-d4a6bff54dac"
@@ -120,9 +120,9 @@ MOVES = {
         "w1 w1 w2 w3 w3 s4|s4 s4 s5|s5 s6 s6 s7 s7 s8 s8 s10 s11 s11 s12",
     ),
     "5MK": (
-        [Trail(152, 101, 50, 11, 0.74)],
-        {"w": Clip(LOW), "s": Clip(LOW, True, fill=9)},
-        "w1 w1 w2 w2 w2 w2 w3 w3 s4|s4 s4 s5|s5 s6 s6 s7 s7 s8 s8 s9 s9 s10 s10 s11 s11 s11 s12",
+        [Trail(152, 78, 50, 12, 0.2)],
+        {"w": Clip(BODY), "s": Clip(BODY, True, fill=8)},
+        "w1 w1 w2 w2 w2 w3 w3 s4 s7|s7 s7 s7|s8 s8 s9 s9 s10 s10 s10 s11 s11 s11 s11 s12 s12 s12 s12",
     ),
     "5HK": (
         [Trail(137, 51, 52, 19, 0.06, 2)],
@@ -418,11 +418,6 @@ def body(clip, n):
                 p[x, y] = streaks(x, y, c) if (clip.job, n) == (HOOK, 3) else violet(c)
             else:
                 p[x, y] = under[x, y] if under and not energy(under[x, y]) else (0, 0, 0, 0)
-    if (clip.job, n) == (LOW, 3):  # PixelLab turned the hair grey in this drawing
-        for y in range(38, 47):
-            for x in range(84, 105):
-                if p[x, y][3] and p[x, y][0] > 30 and max(p[x, y][:3]) - min(p[x, y][:3]) < 8:
-                    p[x, y] = HAIR
     if (clip.job, n) in STREAKS:
         x0, y0, x1, y1 = STREAKS[clip.job, n]
         for y in range(y0 - 14, y1 + 1):

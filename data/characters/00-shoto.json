@@ -293,7 +293,7 @@
       ]
     },
     {
-      "_comment": "The low from a distance: it asks for a crouch block.",
+      "_comment": "The mid from a distance, at belly height.",
       "id": "5MK",
       "input": { "stance": "stand", "button": "MK" },
       "startup": 9,
@@ -303,11 +303,11 @@
       "hitstun": 18,
       "blockstun": 12,
       "hitstop": 8,
-      "attackLevel": "low",
+      "attackLevel": "mid",
       "cancel": ["special", "super"],
       "boxes": [
         { "frame": 0, "hurt": [[-12, 0, 24, 48]] },
-        { "frame": 9, "hurt": [[-12, 0, 30, 48]], "hit": [[16, 0, 32, 14]] },
+        { "frame": 9, "hurt": [[-12, 0, 30, 48]], "hit": [[16, 16, 32, 14]] },
         { "frame": 12, "hurt": [[-12, 0, 24, 48]] }
       ]
     },
@@ -341,7 +341,7 @@
       "blockstun": 13,
       "hitstop": 10,
       "attackLevel": "high",
-      "cancel": ["super"],
+      "cancel": ["special", "super"],
       "boxes": [
         { "frame": 0, "hurt": [[-12, 0, 24, 48]] },
         { "frame": 20, "hurt": [[-12, 0, 30, 48]], "hit": [[12, 30, 30, 18]] },

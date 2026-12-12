@@ -46,9 +46,9 @@ refuses nothing here, but `data_test.go` caps block advantage at +3.
 | 5LP | jab | fastest button, stops pressure | 4, 34, +4/-1 |
 | 5LK | quick hook, a nerve-fibre arc in front of it | light poke | 6, 40, +3/-3 |
 | 5MP | hook | combo starter | 7, 36, +6/-1 |
-| 5MK | standing hook thrown diagonally at the floor, the arc ending at their feet | far low, cancels into Flicker | 9, 48, +1/-5 |
+| 5MK | standing body hook at belly height, the arc level with their stomach (D188) | far mid, cancels into Flicker | 9, 48, +1/-5 |
 | 5HP | heavy body blow | big punish | 10, 44, +4/-4 |
-| 5HK | lunging power hook, the arc at head height | slow high | 20, 42, +2/-6 |
+| 5HK | lunging power hook, the arc at head height | slow high, cancels into specials (D189) | 20, 42, +2/-6 |
 | 2LP | crouching body jab | fast check | 4, 34, +3/-2 |
 | 2MP | short uppercut | close combo filler | 7, 38, +3/-4 |
 | 2HP | rising uppercut | close anti-air | 8, 36, -3/-8 |
