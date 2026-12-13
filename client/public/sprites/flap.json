@@ -3,7 +3,7 @@
     {
       "filename": "flap 0.aseprite",
       "frame": {
-        "x": 3655,
+        "x": 3384,
         "y": 0,
         "w": 106,
         "h": 126
@@ -25,7 +25,7 @@
     {
       "filename": "flap 0.aseprite",
       "frame": {
-        "x": 3655,
+        "x": 3384,
         "y": 0,
         "w": 106,
         "h": 126
@@ -47,7 +47,7 @@
     {
       "filename": "flap 0.aseprite",
       "frame": {
-        "x": 3655,
+        "x": 3384,
         "y": 0,
         "w": 106,
         "h": 126
@@ -69,7 +69,7 @@
     {
       "filename": "flap 0.aseprite",
       "frame": {
-        "x": 3655,
+        "x": 3384,
         "y": 0,
         "w": 106,
         "h": 126
@@ -91,7 +91,7 @@
     {
       "filename": "flap 0.aseprite",
       "frame": {
-        "x": 3655,
+        "x": 3384,
         "y": 0,
         "w": 106,
         "h": 126
@@ -113,7 +113,7 @@
     {
       "filename": "flap 0.aseprite",
       "frame": {
-        "x": 3655,
+        "x": 3384,
         "y": 0,
         "w": 106,
         "h": 126
@@ -135,7 +135,7 @@
     {
       "filename": "flap 0.aseprite",
       "frame": {
-        "x": 3655,
+        "x": 3384,
         "y": 0,
         "w": 106,
         "h": 126
@@ -157,7 +157,7 @@
     {
       "filename": "flap 0.aseprite",
       "frame": {
-        "x": 3655,
+        "x": 3384,
         "y": 0,
         "w": 106,
         "h": 126
@@ -179,7 +179,7 @@
     {
       "filename": "flap 1.aseprite",
       "frame": {
-        "x": 3130,
+        "x": 2859,
         "y": 0,
         "w": 105,
         "h": 127
@@ -201,7 +201,7 @@
     {
       "filename": "flap 1.aseprite",
       "frame": {
-        "x": 3130,
+        "x": 2859,
         "y": 0,
         "w": 105,
         "h": 127
@@ -223,7 +223,7 @@
     {
       "filename": "flap 1.aseprite",
       "frame": {
-        "x": 3130,
+        "x": 2859,
         "y": 0,
         "w": 105,
         "h": 127
@@ -245,7 +245,7 @@
     {
       "filename": "flap 1.aseprite",
       "frame": {
-        "x": 3130,
+        "x": 2859,
         "y": 0,
         "w": 105,
         "h": 127
@@ -267,7 +267,7 @@
     {
       "filename": "flap 1.aseprite",
       "frame": {
-        "x": 3130,
+        "x": 2859,
         "y": 0,
         "w": 105,
         "h": 127
@@ -289,7 +289,7 @@
     {
       "filename": "flap 1.aseprite",
       "frame": {
-        "x": 3130,
+        "x": 2859,
         "y": 0,
         "w": 105,
         "h": 127
@@ -311,7 +311,7 @@
     {
       "filename": "flap 1.aseprite",
       "frame": {
-        "x": 3130,
+        "x": 2859,
         "y": 0,
         "w": 105,
         "h": 127
@@ -333,7 +333,7 @@
     {
       "filename": "flap 1.aseprite",
       "frame": {
-        "x": 3130,
+        "x": 2859,
         "y": 0,
         "w": 105,
         "h": 127
@@ -355,7 +355,7 @@
     {
       "filename": "flap 2.aseprite",
       "frame": {
-        "x": 2194,
+        "x": 1824,
         "y": 0,
         "w": 105,
         "h": 129
@@ -377,7 +377,7 @@
     {
       "filename": "flap 2.aseprite",
       "frame": {
-        "x": 2194,
+        "x": 1824,
         "y": 0,
         "w": 105,
         "h": 129
@@ -399,7 +399,7 @@
     {
       "filename": "flap 2.aseprite",
       "frame": {
-        "x": 2194,
+        "x": 1824,
         "y": 0,
         "w": 105,
         "h": 129
@@ -421,7 +421,7 @@
     {
       "filename": "flap 2.aseprite",
       "frame": {
-        "x": 2194,
+        "x": 1824,
         "y": 0,
         "w": 105,
         "h": 129
@@ -443,7 +443,7 @@
     {
       "filename": "flap 2.aseprite",
       "frame": {
-        "x": 2194,
+        "x": 1824,
         "y": 0,
         "w": 105,
         "h": 129
@@ -465,7 +465,7 @@
     {
       "filename": "flap 2.aseprite",
       "frame": {
-        "x": 2194,
+        "x": 1824,
         "y": 0,
         "w": 105,
         "h": 129
@@ -487,7 +487,7 @@
     {
       "filename": "flap 2.aseprite",
       "frame": {
-        "x": 2194,
+        "x": 1824,
         "y": 0,
         "w": 105,
         "h": 129
@@ -509,7 +509,7 @@
     {
       "filename": "flap 2.aseprite",
       "frame": {
-        "x": 2194,
+        "x": 1824,
         "y": 0,
         "w": 105,
         "h": 129
@@ -531,7 +531,7 @@
     {
       "filename": "flap 3.aseprite",
       "frame": {
-        "x": 1604,
+        "x": 1326,
         "y": 0,
         "w": 108,
         "h": 130
@@ -553,7 +553,7 @@
     {
       "filename": "flap 3.aseprite",
       "frame": {
-        "x": 1604,
+        "x": 1326,
         "y": 0,
         "w": 108,
         "h": 130
@@ -575,7 +575,7 @@
     {
       "filename": "flap 3.aseprite",
       "frame": {
-        "x": 1604,
+        "x": 1326,
         "y": 0,
         "w": 108,
         "h": 130
@@ -597,7 +597,7 @@
     {
       "filename": "flap 3.aseprite",
       "frame": {
-        "x": 1604,
+        "x": 1326,
         "y": 0,
         "w": 108,
         "h": 130
@@ -619,7 +619,7 @@
     {
       "filename": "flap 3.aseprite",
       "frame": {
-        "x": 1604,
+        "x": 1326,
         "y": 0,
         "w": 108,
         "h": 130
@@ -641,7 +641,7 @@
     {
       "filename": "flap 3.aseprite",
       "frame": {
-        "x": 1604,
+        "x": 1326,
         "y": 0,
         "w": 108,
         "h": 130
@@ -663,7 +663,7 @@
     {
       "filename": "flap 3.aseprite",
       "frame": {
-        "x": 1604,
+        "x": 1326,
         "y": 0,
         "w": 108,
         "h": 130
@@ -685,7 +685,7 @@
     {
       "filename": "flap 3.aseprite",
       "frame": {
-        "x": 1604,
+        "x": 1326,
         "y": 0,
         "w": 108,
         "h": 130
@@ -707,7 +707,7 @@
     {
       "filename": "flap 4.aseprite",
       "frame": {
-        "x": 2300,
+        "x": 1930,
         "y": 0,
         "w": 109,
         "h": 129
@@ -729,7 +729,7 @@
     {
       "filename": "flap 4.aseprite",
       "frame": {
-        "x": 2300,
+        "x": 1930,
         "y": 0,
         "w": 109,
         "h": 129
@@ -751,7 +751,7 @@
     {
       "filename": "flap 4.aseprite",
       "frame": {
-        "x": 2300,
+        "x": 1930,
         "y": 0,
         "w": 109,
         "h": 129
@@ -773,7 +773,7 @@
     {
       "filename": "flap 4.aseprite",
       "frame": {
-        "x": 2300,
+        "x": 1930,
         "y": 0,
         "w": 109,
         "h": 129
@@ -795,7 +795,7 @@
     {
       "filename": "flap 4.aseprite",
       "frame": {
-        "x": 2300,
+        "x": 1930,
         "y": 0,
         "w": 109,
         "h": 129
@@ -817,7 +817,7 @@
     {
       "filename": "flap 4.aseprite",
       "frame": {
-        "x": 2300,
+        "x": 1930,
         "y": 0,
         "w": 109,
         "h": 129
@@ -839,7 +839,7 @@
     {
       "filename": "flap 4.aseprite",
       "frame": {
-        "x": 2300,
+        "x": 1930,
         "y": 0,
         "w": 109,
         "h": 129
@@ -861,7 +861,7 @@
     {
       "filename": "flap 4.aseprite",
       "frame": {
-        "x": 2300,
+        "x": 1930,
         "y": 0,
         "w": 109,
         "h": 129
@@ -883,7 +883,7 @@
     {
       "filename": "flap 5.aseprite",
       "frame": {
-        "x": 3236,
+        "x": 2965,
         "y": 0,
         "w": 109,
         "h": 127
@@ -905,7 +905,7 @@
     {
       "filename": "flap 5.aseprite",
       "frame": {
-        "x": 3236,
+        "x": 2965,
         "y": 0,
         "w": 109,
         "h": 127
@@ -927,7 +927,7 @@
     {
       "filename": "flap 5.aseprite",
       "frame": {
-        "x": 3236,
+        "x": 2965,
         "y": 0,
         "w": 109,
         "h": 127
@@ -949,7 +949,7 @@
     {
       "filename": "flap 5.aseprite",
       "frame": {
-        "x": 3236,
+        "x": 2965,
         "y": 0,
         "w": 109,
         "h": 127
@@ -971,7 +971,7 @@
     {
       "filename": "flap 5.aseprite",
       "frame": {
-        "x": 3236,
+        "x": 2965,
         "y": 0,
         "w": 109,
         "h": 127
@@ -993,7 +993,7 @@
     {
       "filename": "flap 5.aseprite",
       "frame": {
-        "x": 3236,
+        "x": 2965,
         "y": 0,
         "w": 109,
         "h": 127
@@ -1015,7 +1015,7 @@
     {
       "filename": "flap 5.aseprite",
       "frame": {
-        "x": 3236,
+        "x": 2965,
         "y": 0,
         "w": 109,
         "h": 127
@@ -1037,7 +1037,7 @@
     {
       "filename": "flap 5.aseprite",
       "frame": {
-        "x": 3236,
+        "x": 2965,
         "y": 0,
         "w": 109,
         "h": 127
@@ -1059,7 +1059,7 @@
     {
       "filename": "flap 6.aseprite",
       "frame": {
-        "x": 3762,
+        "x": 3491,
         "y": 0,
         "w": 109,
         "h": 126
@@ -1081,7 +1081,7 @@
     {
       "filename": "flap 6.aseprite",
       "frame": {
-        "x": 3762,
+        "x": 3491,
         "y": 0,
         "w": 109,
         "h": 126
@@ -1103,7 +1103,7 @@
     {
       "filename": "flap 6.aseprite",
       "frame": {
-        "x": 3762,
+        "x": 3491,
         "y": 0,
         "w": 109,
         "h": 126
@@ -1125,7 +1125,7 @@
     {
       "filename": "flap 6.aseprite",
       "frame": {
-        "x": 3762,
+        "x": 3491,
         "y": 0,
         "w": 109,
         "h": 126
@@ -1147,7 +1147,7 @@
     {
       "filename": "flap 6.aseprite",
       "frame": {
-        "x": 3762,
+        "x": 3491,
         "y": 0,
         "w": 109,
         "h": 126
@@ -1169,7 +1169,7 @@
     {
       "filename": "flap 6.aseprite",
       "frame": {
-        "x": 3762,
+        "x": 3491,
         "y": 0,
         "w": 109,
         "h": 126
@@ -1191,7 +1191,7 @@
     {
       "filename": "flap 6.aseprite",
       "frame": {
-        "x": 3762,
+        "x": 3491,
         "y": 0,
         "w": 109,
         "h": 126
@@ -1213,7 +1213,7 @@
     {
       "filename": "flap 6.aseprite",
       "frame": {
-        "x": 3762,
+        "x": 3491,
         "y": 0,
         "w": 109,
         "h": 126
@@ -1235,8 +1235,8 @@
     {
       "filename": "flap 7.aseprite",
       "frame": {
-        "x": 105,
-        "y": 136,
+        "x": 3987,
+        "y": 0,
         "w": 107,
         "h": 125
       },
@@ -1257,8 +1257,8 @@
     {
       "filename": "flap 7.aseprite",
       "frame": {
-        "x": 105,
-        "y": 136,
+        "x": 3987,
+        "y": 0,
         "w": 107,
         "h": 125
       },
@@ -1279,8 +1279,8 @@
     {
       "filename": "flap 7.aseprite",
       "frame": {
-        "x": 105,
-        "y": 136,
+        "x": 3987,
+        "y": 0,
         "w": 107,
         "h": 125
       },
@@ -1301,8 +1301,8 @@
     {
       "filename": "flap 7.aseprite",
       "frame": {
-        "x": 105,
-        "y": 136,
+        "x": 3987,
+        "y": 0,
         "w": 107,
         "h": 125
       },
@@ -1323,8 +1323,8 @@
     {
       "filename": "flap 7.aseprite",
       "frame": {
-        "x": 105,
-        "y": 136,
+        "x": 3987,
+        "y": 0,
         "w": 107,
         "h": 125
       },
@@ -1345,8 +1345,8 @@
     {
       "filename": "flap 7.aseprite",
       "frame": {
-        "x": 105,
-        "y": 136,
+        "x": 3987,
+        "y": 0,
         "w": 107,
         "h": 125
       },
@@ -1367,8 +1367,8 @@
     {
       "filename": "flap 7.aseprite",
       "frame": {
-        "x": 105,
-        "y": 136,
+        "x": 3987,
+        "y": 0,
         "w": 107,
         "h": 125
       },
@@ -1389,8 +1389,8 @@
     {
       "filename": "flap 7.aseprite",
       "frame": {
-        "x": 105,
-        "y": 136,
+        "x": 3987,
+        "y": 0,
         "w": 107,
         "h": 125
       },
@@ -1411,7 +1411,7 @@
     {
       "filename": "flap 8.aseprite",
       "frame": {
-        "x": 213,
+        "x": 0,
         "y": 136,
         "w": 104,
         "h": 125
@@ -1433,7 +1433,7 @@
     {
       "filename": "flap 8.aseprite",
       "frame": {
-        "x": 213,
+        "x": 0,
         "y": 136,
         "w": 104,
         "h": 125
@@ -1455,7 +1455,7 @@
     {
       "filename": "flap 8.aseprite",
       "frame": {
-        "x": 213,
+        "x": 0,
         "y": 136,
         "w": 104,
         "h": 125
@@ -1477,7 +1477,7 @@
     {
       "filename": "flap 8.aseprite",
       "frame": {
-        "x": 213,
+        "x": 0,
         "y": 136,
         "w": 104,
         "h": 125
@@ -1499,7 +1499,7 @@
     {
       "filename": "flap 9.aseprite",
       "frame": {
-        "x": 3346,
+        "x": 3075,
         "y": 0,
         "w": 96,
         "h": 127
@@ -1521,7 +1521,7 @@
     {
       "filename": "flap 9.aseprite",
       "frame": {
-        "x": 3346,
+        "x": 3075,
         "y": 0,
         "w": 96,
         "h": 127
@@ -1543,7 +1543,7 @@
     {
       "filename": "flap 9.aseprite",
       "frame": {
-        "x": 3346,
+        "x": 3075,
         "y": 0,
         "w": 96,
         "h": 127
@@ -1565,7 +1565,7 @@
     {
       "filename": "flap 9.aseprite",
       "frame": {
-        "x": 3346,
+        "x": 3075,
         "y": 0,
         "w": 96,
         "h": 127
@@ -1587,7 +1587,7 @@
     {
       "filename": "flap 10.aseprite",
       "frame": {
-        "x": 1080,
+        "x": 802,
         "y": 0,
         "w": 98,
         "h": 131
@@ -1609,7 +1609,7 @@
     {
       "filename": "flap 10.aseprite",
       "frame": {
-        "x": 1080,
+        "x": 802,
         "y": 0,
         "w": 98,
         "h": 131
@@ -1631,7 +1631,7 @@
     {
       "filename": "flap 10.aseprite",
       "frame": {
-        "x": 1080,
+        "x": 802,
         "y": 0,
         "w": 98,
         "h": 131
@@ -1653,7 +1653,7 @@
     {
       "filename": "flap 10.aseprite",
       "frame": {
-        "x": 1080,
+        "x": 802,
         "y": 0,
         "w": 98,
         "h": 131
@@ -1675,7 +1675,7 @@
     {
       "filename": "flap 11.aseprite",
       "frame": {
-        "x": 684,
+        "x": 499,
         "y": 0,
         "w": 99,
         "h": 132
@@ -1697,7 +1697,7 @@
     {
       "filename": "flap 11.aseprite",
       "frame": {
-        "x": 684,
+        "x": 499,
         "y": 0,
         "w": 99,
         "h": 132
@@ -1719,7 +1719,7 @@
     {
       "filename": "flap 11.aseprite",
       "frame": {
-        "x": 684,
+        "x": 499,
         "y": 0,
         "w": 99,
         "h": 132
@@ -1741,7 +1741,7 @@
     {
       "filename": "flap 11.aseprite",
       "frame": {
-        "x": 684,
+        "x": 499,
         "y": 0,
         "w": 99,
         "h": 132
@@ -1763,7 +1763,7 @@
     {
       "filename": "flap 12.aseprite",
       "frame": {
-        "x": 2410,
+        "x": 2040,
         "y": 0,
         "w": 100,
         "h": 129
@@ -1785,7 +1785,7 @@
     {
       "filename": "flap 12.aseprite",
       "frame": {
-        "x": 2410,
+        "x": 2040,
         "y": 0,
         "w": 100,
         "h": 129
@@ -1807,7 +1807,7 @@
     {
       "filename": "flap 12.aseprite",
       "frame": {
-        "x": 2410,
+        "x": 2040,
         "y": 0,
         "w": 100,
         "h": 129
@@ -1829,7 +1829,7 @@
     {
       "filename": "flap 12.aseprite",
       "frame": {
-        "x": 2410,
+        "x": 2040,
         "y": 0,
         "w": 100,
         "h": 129
@@ -1851,7 +1851,7 @@
     {
       "filename": "flap 13.aseprite",
       "frame": {
-        "x": 1713,
+        "x": 1435,
         "y": 0,
         "w": 97,
         "h": 130
@@ -1873,7 +1873,7 @@
     {
       "filename": "flap 13.aseprite",
       "frame": {
-        "x": 1713,
+        "x": 1435,
         "y": 0,
         "w": 97,
         "h": 130
@@ -1895,7 +1895,7 @@
     {
       "filename": "flap 13.aseprite",
       "frame": {
-        "x": 1713,
+        "x": 1435,
         "y": 0,
         "w": 97,
         "h": 130
@@ -1917,7 +1917,7 @@
     {
       "filename": "flap 13.aseprite",
       "frame": {
-        "x": 1713,
+        "x": 1435,
         "y": 0,
         "w": 97,
         "h": 130
@@ -1939,7 +1939,7 @@
     {
       "filename": "flap 14.aseprite",
       "frame": {
-        "x": 1179,
+        "x": 901,
         "y": 0,
         "w": 94,
         "h": 131
@@ -1961,7 +1961,7 @@
     {
       "filename": "flap 14.aseprite",
       "frame": {
-        "x": 1179,
+        "x": 901,
         "y": 0,
         "w": 94,
         "h": 131
@@ -1983,7 +1983,7 @@
     {
       "filename": "flap 14.aseprite",
       "frame": {
-        "x": 1179,
+        "x": 901,
         "y": 0,
         "w": 94,
         "h": 131
@@ -2005,7 +2005,7 @@
     {
       "filename": "flap 14.aseprite",
       "frame": {
-        "x": 1179,
+        "x": 901,
         "y": 0,
         "w": 94,
         "h": 131
@@ -2027,7 +2027,7 @@
     {
       "filename": "flap 15.aseprite",
       "frame": {
-        "x": 2511,
+        "x": 2141,
         "y": 0,
         "w": 100,
         "h": 129
@@ -2049,7 +2049,7 @@
     {
       "filename": "flap 15.aseprite",
       "frame": {
-        "x": 2511,
+        "x": 2141,
         "y": 0,
         "w": 100,
         "h": 129
@@ -2071,7 +2071,7 @@
     {
       "filename": "flap 15.aseprite",
       "frame": {
-        "x": 2511,
+        "x": 2141,
         "y": 0,
         "w": 100,
         "h": 129
@@ -2093,7 +2093,7 @@
     {
       "filename": "flap 15.aseprite",
       "frame": {
-        "x": 2511,
+        "x": 2141,
         "y": 0,
         "w": 100,
         "h": 129
@@ -2115,7 +2115,7 @@
     {
       "filename": "flap 16.aseprite",
       "frame": {
-        "x": 318,
+        "x": 105,
         "y": 136,
         "w": 107,
         "h": 125
@@ -2137,7 +2137,7 @@
     {
       "filename": "flap 16.aseprite",
       "frame": {
-        "x": 318,
+        "x": 105,
         "y": 136,
         "w": 107,
         "h": 125
@@ -2159,7 +2159,7 @@
     {
       "filename": "flap 16.aseprite",
       "frame": {
-        "x": 318,
+        "x": 105,
         "y": 136,
         "w": 107,
         "h": 125
@@ -2181,7 +2181,7 @@
     {
       "filename": "flap 16.aseprite",
       "frame": {
-        "x": 318,
+        "x": 105,
         "y": 136,
         "w": 107,
         "h": 125
@@ -2203,7 +2203,7 @@
     {
       "filename": "flap 17.aseprite",
       "frame": {
-        "x": 2612,
+        "x": 2242,
         "y": 0,
         "w": 95,
         "h": 129
@@ -2225,7 +2225,7 @@
     {
       "filename": "flap 17.aseprite",
       "frame": {
-        "x": 2612,
+        "x": 2242,
         "y": 0,
         "w": 95,
         "h": 129
@@ -2247,7 +2247,7 @@
     {
       "filename": "flap 17.aseprite",
       "frame": {
-        "x": 2612,
+        "x": 2242,
         "y": 0,
         "w": 95,
         "h": 129
@@ -2269,7 +2269,7 @@
     {
       "filename": "flap 17.aseprite",
       "frame": {
-        "x": 2612,
+        "x": 2242,
         "y": 0,
         "w": 95,
         "h": 129
@@ -2555,7 +2555,7 @@
     {
       "filename": "flap 21.aseprite",
       "frame": {
-        "x": 1274,
+        "x": 996,
         "y": 0,
         "w": 91,
         "h": 131
@@ -2577,7 +2577,7 @@
     {
       "filename": "flap 21.aseprite",
       "frame": {
-        "x": 1274,
+        "x": 996,
         "y": 0,
         "w": 91,
         "h": 131
@@ -2599,7 +2599,7 @@
     {
       "filename": "flap 21.aseprite",
       "frame": {
-        "x": 1274,
+        "x": 996,
         "y": 0,
         "w": 91,
         "h": 131
@@ -2621,7 +2621,7 @@
     {
       "filename": "flap 21.aseprite",
       "frame": {
-        "x": 1274,
+        "x": 996,
         "y": 0,
         "w": 91,
         "h": 131
@@ -2643,7 +2643,7 @@
     {
       "filename": "flap 22.aseprite",
       "frame": {
-        "x": 3443,
+        "x": 3172,
         "y": 0,
         "w": 92,
         "h": 127
@@ -2665,7 +2665,7 @@
     {
       "filename": "flap 22.aseprite",
       "frame": {
-        "x": 3443,
+        "x": 3172,
         "y": 0,
         "w": 92,
         "h": 127
@@ -2687,7 +2687,7 @@
     {
       "filename": "flap 22.aseprite",
       "frame": {
-        "x": 3443,
+        "x": 3172,
         "y": 0,
         "w": 92,
         "h": 127
@@ -2709,7 +2709,7 @@
     {
       "filename": "flap 22.aseprite",
       "frame": {
-        "x": 3443,
+        "x": 3172,
         "y": 0,
         "w": 92,
         "h": 127
@@ -2731,7 +2731,7 @@
     {
       "filename": "flap 23.aseprite",
       "frame": {
-        "x": 426,
+        "x": 213,
         "y": 136,
         "w": 102,
         "h": 125
@@ -2753,7 +2753,7 @@
     {
       "filename": "flap 23.aseprite",
       "frame": {
-        "x": 426,
+        "x": 213,
         "y": 136,
         "w": 102,
         "h": 125
@@ -2775,7 +2775,7 @@
     {
       "filename": "flap 23.aseprite",
       "frame": {
-        "x": 426,
+        "x": 213,
         "y": 136,
         "w": 102,
         "h": 125
@@ -2797,7 +2797,7 @@
     {
       "filename": "flap 23.aseprite",
       "frame": {
-        "x": 426,
+        "x": 213,
         "y": 136,
         "w": 102,
         "h": 125
@@ -2820,7 +2820,7 @@
       "filename": "flap 24.aseprite",
       "frame": {
         "x": 846,
-        "y": 263,
+        "y": 262,
         "w": 107,
         "h": 111
       },
@@ -2842,7 +2842,7 @@
       "filename": "flap 24.aseprite",
       "frame": {
         "x": 846,
-        "y": 263,
+        "y": 262,
         "w": 107,
         "h": 111
       },
@@ -2864,7 +2864,7 @@
       "filename": "flap 25.aseprite",
       "frame": {
         "x": 2003,
-        "y": 263,
+        "y": 262,
         "w": 108,
         "h": 92
       },
@@ -2886,7 +2886,7 @@
       "filename": "flap 25.aseprite",
       "frame": {
         "x": 2003,
-        "y": 263,
+        "y": 262,
         "w": 108,
         "h": 92
       },
@@ -2908,7 +2908,7 @@
       "filename": "flap 26.aseprite",
       "frame": {
         "x": 2996,
-        "y": 263,
+        "y": 262,
         "w": 110,
         "h": 87
       },
@@ -2930,7 +2930,7 @@
       "filename": "flap 26.aseprite",
       "frame": {
         "x": 2996,
-        "y": 263,
+        "y": 262,
         "w": 110,
         "h": 87
       },
@@ -2952,7 +2952,7 @@
       "filename": "flap 27.aseprite",
       "frame": {
         "x": 3107,
-        "y": 263,
+        "y": 262,
         "w": 110,
         "h": 87
       },
@@ -2974,7 +2974,7 @@
       "filename": "flap 27.aseprite",
       "frame": {
         "x": 3107,
-        "y": 263,
+        "y": 262,
         "w": 110,
         "h": 87
       },
@@ -2996,7 +2996,7 @@
       "filename": "flap 27.aseprite",
       "frame": {
         "x": 3107,
-        "y": 263,
+        "y": 262,
         "w": 110,
         "h": 87
       },
@@ -3018,7 +3018,7 @@
       "filename": "flap 27.aseprite",
       "frame": {
         "x": 3107,
-        "y": 263,
+        "y": 262,
         "w": 110,
         "h": 87
       },
@@ -3040,7 +3040,7 @@
       "filename": "flap 27.aseprite",
       "frame": {
         "x": 3107,
-        "y": 263,
+        "y": 262,
         "w": 110,
         "h": 87
       },
@@ -3062,7 +3062,7 @@
       "filename": "flap 27.aseprite",
       "frame": {
         "x": 3107,
-        "y": 263,
+        "y": 262,
         "w": 110,
         "h": 87
       },
@@ -3084,7 +3084,7 @@
       "filename": "flap 28.aseprite",
       "frame": {
         "x": 2776,
-        "y": 263,
+        "y": 262,
         "w": 109,
         "h": 89
       },
@@ -3106,7 +3106,7 @@
       "filename": "flap 28.aseprite",
       "frame": {
         "x": 2776,
-        "y": 263,
+        "y": 262,
         "w": 109,
         "h": 89
       },
@@ -3128,7 +3128,7 @@
       "filename": "flap 28.aseprite",
       "frame": {
         "x": 2776,
-        "y": 263,
+        "y": 262,
         "w": 109,
         "h": 89
       },
@@ -3150,7 +3150,7 @@
       "filename": "flap 28.aseprite",
       "frame": {
         "x": 2776,
-        "y": 263,
+        "y": 262,
         "w": 109,
         "h": 89
       },
@@ -3172,7 +3172,7 @@
       "filename": "flap 28.aseprite",
       "frame": {
         "x": 2776,
-        "y": 263,
+        "y": 262,
         "w": 109,
         "h": 89
       },
@@ -3194,7 +3194,7 @@
       "filename": "flap 28.aseprite",
       "frame": {
         "x": 2776,
-        "y": 263,
+        "y": 262,
         "w": 109,
         "h": 89
       },
@@ -3216,7 +3216,7 @@
       "filename": "flap 29.aseprite",
       "frame": {
         "x": 2666,
-        "y": 263,
+        "y": 262,
         "w": 109,
         "h": 91
       },
@@ -3238,7 +3238,7 @@
       "filename": "flap 29.aseprite",
       "frame": {
         "x": 2666,
-        "y": 263,
+        "y": 262,
         "w": 109,
         "h": 91
       },
@@ -3260,7 +3260,7 @@
       "filename": "flap 29.aseprite",
       "frame": {
         "x": 2666,
-        "y": 263,
+        "y": 262,
         "w": 109,
         "h": 91
       },
@@ -3282,7 +3282,7 @@
       "filename": "flap 29.aseprite",
       "frame": {
         "x": 2666,
-        "y": 263,
+        "y": 262,
         "w": 109,
         "h": 91
       },
@@ -3304,7 +3304,7 @@
       "filename": "flap 29.aseprite",
       "frame": {
         "x": 2666,
-        "y": 263,
+        "y": 262,
         "w": 109,
         "h": 91
       },
@@ -3326,7 +3326,7 @@
       "filename": "flap 29.aseprite",
       "frame": {
         "x": 2666,
-        "y": 263,
+        "y": 262,
         "w": 109,
         "h": 91
       },
@@ -3348,7 +3348,7 @@
       "filename": "flap 30.aseprite",
       "frame": {
         "x": 2112,
-        "y": 263,
+        "y": 262,
         "w": 108,
         "h": 92
       },
@@ -3370,7 +3370,7 @@
       "filename": "flap 30.aseprite",
       "frame": {
         "x": 2112,
-        "y": 263,
+        "y": 262,
         "w": 108,
         "h": 92
       },
@@ -3392,7 +3392,7 @@
       "filename": "flap 30.aseprite",
       "frame": {
         "x": 2112,
-        "y": 263,
+        "y": 262,
         "w": 108,
         "h": 92
       },
@@ -3414,7 +3414,7 @@
       "filename": "flap 30.aseprite",
       "frame": {
         "x": 2112,
-        "y": 263,
+        "y": 262,
         "w": 108,
         "h": 92
       },
@@ -3436,7 +3436,7 @@
       "filename": "flap 30.aseprite",
       "frame": {
         "x": 2112,
-        "y": 263,
+        "y": 262,
         "w": 108,
         "h": 92
       },
@@ -3458,7 +3458,7 @@
       "filename": "flap 30.aseprite",
       "frame": {
         "x": 2112,
-        "y": 263,
+        "y": 262,
         "w": 108,
         "h": 92
       },
@@ -3480,7 +3480,7 @@
       "filename": "flap 31.aseprite",
       "frame": {
         "x": 1895,
-        "y": 263,
+        "y": 262,
         "w": 107,
         "h": 94
       },
@@ -3502,7 +3502,7 @@
       "filename": "flap 31.aseprite",
       "frame": {
         "x": 1895,
-        "y": 263,
+        "y": 262,
         "w": 107,
         "h": 94
       },
@@ -3524,7 +3524,7 @@
       "filename": "flap 31.aseprite",
       "frame": {
         "x": 1895,
-        "y": 263,
+        "y": 262,
         "w": 107,
         "h": 94
       },
@@ -3546,7 +3546,7 @@
       "filename": "flap 31.aseprite",
       "frame": {
         "x": 1895,
-        "y": 263,
+        "y": 262,
         "w": 107,
         "h": 94
       },
@@ -3568,7 +3568,7 @@
       "filename": "flap 31.aseprite",
       "frame": {
         "x": 1895,
-        "y": 263,
+        "y": 262,
         "w": 107,
         "h": 94
       },
@@ -3590,7 +3590,7 @@
       "filename": "flap 31.aseprite",
       "frame": {
         "x": 1895,
-        "y": 263,
+        "y": 262,
         "w": 107,
         "h": 94
       },
@@ -3612,7 +3612,7 @@
       "filename": "flap 32.aseprite",
       "frame": {
         "x": 2221,
-        "y": 263,
+        "y": 262,
         "w": 108,
         "h": 92
       },
@@ -3634,7 +3634,7 @@
       "filename": "flap 32.aseprite",
       "frame": {
         "x": 2221,
-        "y": 263,
+        "y": 262,
         "w": 108,
         "h": 92
       },
@@ -3656,7 +3656,7 @@
       "filename": "flap 32.aseprite",
       "frame": {
         "x": 2221,
-        "y": 263,
+        "y": 262,
         "w": 108,
         "h": 92
       },
@@ -3678,7 +3678,7 @@
       "filename": "flap 32.aseprite",
       "frame": {
         "x": 2221,
-        "y": 263,
+        "y": 262,
         "w": 108,
         "h": 92
       },
@@ -3700,7 +3700,7 @@
       "filename": "flap 32.aseprite",
       "frame": {
         "x": 2221,
-        "y": 263,
+        "y": 262,
         "w": 108,
         "h": 92
       },
@@ -3722,7 +3722,7 @@
       "filename": "flap 32.aseprite",
       "frame": {
         "x": 2221,
-        "y": 263,
+        "y": 262,
         "w": 108,
         "h": 92
       },
@@ -3744,7 +3744,7 @@
       "filename": "flap 33.aseprite",
       "frame": {
         "x": 2886,
-        "y": 263,
+        "y": 262,
         "w": 109,
         "h": 89
       },
@@ -3766,7 +3766,7 @@
       "filename": "flap 33.aseprite",
       "frame": {
         "x": 2886,
-        "y": 263,
+        "y": 262,
         "w": 109,
         "h": 89
       },
@@ -3788,7 +3788,7 @@
       "filename": "flap 33.aseprite",
       "frame": {
         "x": 2886,
-        "y": 263,
+        "y": 262,
         "w": 109,
         "h": 89
       },
@@ -3810,7 +3810,7 @@
       "filename": "flap 33.aseprite",
       "frame": {
         "x": 2886,
-        "y": 263,
+        "y": 262,
         "w": 109,
         "h": 89
       },
@@ -3832,7 +3832,7 @@
       "filename": "flap 33.aseprite",
       "frame": {
         "x": 2886,
-        "y": 263,
+        "y": 262,
         "w": 109,
         "h": 89
       },
@@ -3854,7 +3854,7 @@
       "filename": "flap 33.aseprite",
       "frame": {
         "x": 2886,
-        "y": 263,
+        "y": 262,
         "w": 109,
         "h": 89
       },
@@ -3876,7 +3876,7 @@
       "filename": "flap 34.aseprite",
       "frame": {
         "x": 3218,
-        "y": 263,
+        "y": 262,
         "w": 110,
         "h": 87
       },
@@ -3898,7 +3898,7 @@
       "filename": "flap 34.aseprite",
       "frame": {
         "x": 3218,
-        "y": 263,
+        "y": 262,
         "w": 110,
         "h": 87
       },
@@ -3920,7 +3920,7 @@
       "filename": "flap 34.aseprite",
       "frame": {
         "x": 3218,
-        "y": 263,
+        "y": 262,
         "w": 110,
         "h": 87
       },
@@ -3942,7 +3942,7 @@
       "filename": "flap 34.aseprite",
       "frame": {
         "x": 3218,
-        "y": 263,
+        "y": 262,
         "w": 110,
         "h": 87
       },
@@ -3964,7 +3964,7 @@
       "filename": "flap 34.aseprite",
       "frame": {
         "x": 3218,
-        "y": 263,
+        "y": 262,
         "w": 110,
         "h": 87
       },
@@ -3986,7 +3986,7 @@
       "filename": "flap 34.aseprite",
       "frame": {
         "x": 3218,
-        "y": 263,
+        "y": 262,
         "w": 110,
         "h": 87
       },
@@ -4008,7 +4008,7 @@
       "filename": "flap 35.aseprite",
       "frame": {
         "x": 2996,
-        "y": 263,
+        "y": 262,
         "w": 110,
         "h": 87
       },
@@ -4030,7 +4030,7 @@
       "filename": "flap 35.aseprite",
       "frame": {
         "x": 2996,
-        "y": 263,
+        "y": 262,
         "w": 110,
         "h": 87
       },
@@ -4052,7 +4052,7 @@
       "filename": "flap 36.aseprite",
       "frame": {
         "x": 2003,
-        "y": 263,
+        "y": 262,
         "w": 108,
         "h": 92
       },
@@ -4074,7 +4074,7 @@
       "filename": "flap 36.aseprite",
       "frame": {
         "x": 2003,
-        "y": 263,
+        "y": 262,
         "w": 108,
         "h": 92
       },
@@ -4096,7 +4096,7 @@
       "filename": "flap 37.aseprite",
       "frame": {
         "x": 846,
-        "y": 263,
+        "y": 262,
         "w": 107,
         "h": 111
       },
@@ -4118,7 +4118,7 @@
       "filename": "flap 37.aseprite",
       "frame": {
         "x": 846,
-        "y": 263,
+        "y": 262,
         "w": 107,
         "h": 111
       },
@@ -4139,7 +4139,7 @@
     {
       "filename": "flap 38.aseprite",
       "frame": {
-        "x": 1250,
+        "x": 1145,
         "y": 136,
         "w": 103,
         "h": 123
@@ -4161,7 +4161,7 @@
     {
       "filename": "flap 38.aseprite",
       "frame": {
-        "x": 1250,
+        "x": 1145,
         "y": 136,
         "w": 103,
         "h": 123
@@ -4183,7 +4183,7 @@
     {
       "filename": "flap 39.aseprite",
       "frame": {
-        "x": 1609,
+        "x": 1584,
         "y": 136,
         "w": 89,
         "h": 121
@@ -4205,7 +4205,7 @@
     {
       "filename": "flap 39.aseprite",
       "frame": {
-        "x": 1609,
+        "x": 1584,
         "y": 136,
         "w": 89,
         "h": 121
@@ -4227,7 +4227,7 @@
     {
       "filename": "flap 40.aseprite",
       "frame": {
-        "x": 2708,
+        "x": 2338,
         "y": 0,
         "w": 104,
         "h": 129
@@ -4249,7 +4249,7 @@
     {
       "filename": "flap 40.aseprite",
       "frame": {
-        "x": 2708,
+        "x": 2338,
         "y": 0,
         "w": 104,
         "h": 129
@@ -4271,7 +4271,7 @@
     {
       "filename": "flap 41.aseprite",
       "frame": {
-        "x": 2708,
+        "x": 2338,
         "y": 0,
         "w": 104,
         "h": 129
@@ -4293,7 +4293,7 @@
     {
       "filename": "flap 41.aseprite",
       "frame": {
-        "x": 2708,
+        "x": 2338,
         "y": 0,
         "w": 104,
         "h": 129
@@ -4315,7 +4315,7 @@
     {
       "filename": "flap 42.aseprite",
       "frame": {
-        "x": 3872,
+        "x": 3601,
         "y": 0,
         "w": 94,
         "h": 126
@@ -4337,7 +4337,7 @@
     {
       "filename": "flap 42.aseprite",
       "frame": {
-        "x": 3872,
+        "x": 3601,
         "y": 0,
         "w": 94,
         "h": 126
@@ -4359,7 +4359,7 @@
     {
       "filename": "flap 43.aseprite",
       "frame": {
-        "x": 1067,
+        "x": 962,
         "y": 136,
         "w": 77,
         "h": 124
@@ -4381,7 +4381,7 @@
     {
       "filename": "flap 43.aseprite",
       "frame": {
-        "x": 1067,
+        "x": 962,
         "y": 136,
         "w": 77,
         "h": 124
@@ -4403,7 +4403,7 @@
     {
       "filename": "flap 44.aseprite",
       "frame": {
-        "x": 1811,
+        "x": 1533,
         "y": 0,
         "w": 90,
         "h": 130
@@ -4425,7 +4425,7 @@
     {
       "filename": "flap 44.aseprite",
       "frame": {
-        "x": 1811,
+        "x": 1533,
         "y": 0,
         "w": 90,
         "h": 130
@@ -4447,7 +4447,7 @@
     {
       "filename": "flap 45.aseprite",
       "frame": {
-        "x": 529,
+        "x": 316,
         "y": 136,
         "w": 107,
         "h": 125
@@ -4469,7 +4469,7 @@
     {
       "filename": "flap 45.aseprite",
       "frame": {
-        "x": 529,
+        "x": 316,
         "y": 136,
         "w": 107,
         "h": 125
@@ -4491,18 +4491,18 @@
     {
       "filename": "flap 46.aseprite",
       "frame": {
-        "x": 1354,
-        "y": 136,
-        "w": 103,
-        "h": 123
+        "x": 2542,
+        "y": 0,
+        "w": 100,
+        "h": 128
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 127,
-        "y": 58,
-        "w": 103,
-        "h": 123
+        "x": 129,
+        "y": 54,
+        "w": 100,
+        "h": 128
       },
       "sourceSize": {
         "w": 323,
@@ -4513,18 +4513,18 @@
     {
       "filename": "flap 46.aseprite",
       "frame": {
-        "x": 1354,
-        "y": 136,
-        "w": 103,
-        "h": 123
+        "x": 2542,
+        "y": 0,
+        "w": 100,
+        "h": 128
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 127,
-        "y": 58,
-        "w": 103,
-        "h": 123
+        "x": 129,
+        "y": 54,
+        "w": 100,
+        "h": 128
       },
       "sourceSize": {
         "w": 323,
@@ -4535,348 +4535,370 @@
     {
       "filename": "flap 46.aseprite",
       "frame": {
-        "x": 1354,
+        "x": 2542,
+        "y": 0,
+        "w": 100,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 129,
+        "y": 54,
+        "w": 100,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 323,
+        "h": 197
+      },
+      "duration": 17
+    },
+    {
+      "filename": "flap 47.aseprite",
+      "frame": {
+        "x": 3696,
+        "y": 0,
+        "w": 92,
+        "h": 126
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 139,
+        "y": 52,
+        "w": 92,
+        "h": 126
+      },
+      "sourceSize": {
+        "w": 323,
+        "h": 197
+      },
+      "duration": 17
+    },
+    {
+      "filename": "flap 47.aseprite",
+      "frame": {
+        "x": 3696,
+        "y": 0,
+        "w": 92,
+        "h": 126
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 139,
+        "y": 52,
+        "w": 92,
+        "h": 126
+      },
+      "sourceSize": {
+        "w": 323,
+        "h": 197
+      },
+      "duration": 17
+    },
+    {
+      "filename": "flap 47.aseprite",
+      "frame": {
+        "x": 3696,
+        "y": 0,
+        "w": 92,
+        "h": 126
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 139,
+        "y": 52,
+        "w": 92,
+        "h": 126
+      },
+      "sourceSize": {
+        "w": 323,
+        "h": 197
+      },
+      "duration": 17
+    },
+    {
+      "filename": "flap 48.aseprite",
+      "frame": {
+        "x": 1249,
         "y": 136,
-        "w": 103,
+        "w": 91,
         "h": 123
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 127,
+        "x": 141,
+        "y": 50,
+        "w": 91,
+        "h": 123
+      },
+      "sourceSize": {
+        "w": 323,
+        "h": 197
+      },
+      "duration": 17
+    },
+    {
+      "filename": "flap 48.aseprite",
+      "frame": {
+        "x": 1249,
+        "y": 136,
+        "w": 91,
+        "h": 123
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 141,
+        "y": 50,
+        "w": 91,
+        "h": 123
+      },
+      "sourceSize": {
+        "w": 323,
+        "h": 197
+      },
+      "duration": 17
+    },
+    {
+      "filename": "flap 48.aseprite",
+      "frame": {
+        "x": 1249,
+        "y": 136,
+        "w": 91,
+        "h": 123
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 141,
+        "y": 50,
+        "w": 91,
+        "h": 123
+      },
+      "sourceSize": {
+        "w": 323,
+        "h": 197
+      },
+      "duration": 17
+    },
+    {
+      "filename": "flap 49.aseprite",
+      "frame": {
+        "x": 1341,
+        "y": 136,
+        "w": 91,
+        "h": 123
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 141,
+        "y": 50,
+        "w": 91,
+        "h": 123
+      },
+      "sourceSize": {
+        "w": 323,
+        "h": 197
+      },
+      "duration": 17
+    },
+    {
+      "filename": "flap 49.aseprite",
+      "frame": {
+        "x": 1341,
+        "y": 136,
+        "w": 91,
+        "h": 123
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 141,
+        "y": 50,
+        "w": 91,
+        "h": 123
+      },
+      "sourceSize": {
+        "w": 323,
+        "h": 197
+      },
+      "duration": 17
+    },
+    {
+      "filename": "flap 49.aseprite",
+      "frame": {
+        "x": 1341,
+        "y": 136,
+        "w": 91,
+        "h": 123
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 141,
+        "y": 50,
+        "w": 91,
+        "h": 123
+      },
+      "sourceSize": {
+        "w": 323,
+        "h": 197
+      },
+      "duration": 17
+    },
+    {
+      "filename": "flap 50.aseprite",
+      "frame": {
+        "x": 3789,
+        "y": 0,
+        "w": 92,
+        "h": 126
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 139,
+        "y": 52,
+        "w": 92,
+        "h": 126
+      },
+      "sourceSize": {
+        "w": 323,
+        "h": 197
+      },
+      "duration": 17
+    },
+    {
+      "filename": "flap 50.aseprite",
+      "frame": {
+        "x": 3789,
+        "y": 0,
+        "w": 92,
+        "h": 126
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 139,
+        "y": 52,
+        "w": 92,
+        "h": 126
+      },
+      "sourceSize": {
+        "w": 323,
+        "h": 197
+      },
+      "duration": 17
+    },
+    {
+      "filename": "flap 50.aseprite",
+      "frame": {
+        "x": 3789,
+        "y": 0,
+        "w": 92,
+        "h": 126
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 139,
+        "y": 52,
+        "w": 92,
+        "h": 126
+      },
+      "sourceSize": {
+        "w": 323,
+        "h": 197
+      },
+      "duration": 17
+    },
+    {
+      "filename": "flap 51.aseprite",
+      "frame": {
+        "x": 2643,
+        "y": 0,
+        "w": 100,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 129,
+        "y": 54,
+        "w": 100,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 323,
+        "h": 197
+      },
+      "duration": 17
+    },
+    {
+      "filename": "flap 51.aseprite",
+      "frame": {
+        "x": 2643,
+        "y": 0,
+        "w": 100,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 129,
+        "y": 54,
+        "w": 100,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 323,
+        "h": 197
+      },
+      "duration": 17
+    },
+    {
+      "filename": "flap 51.aseprite",
+      "frame": {
+        "x": 2643,
+        "y": 0,
+        "w": 100,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 129,
+        "y": 54,
+        "w": 100,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 323,
+        "h": 197
+      },
+      "duration": 17
+    },
+    {
+      "filename": "flap 52.aseprite",
+      "frame": {
+        "x": 424,
+        "y": 136,
+        "w": 107,
+        "h": 125
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 119,
         "y": 58,
-        "w": 103,
-        "h": 123
-      },
-      "sourceSize": {
-        "w": 323,
-        "h": 197
-      },
-      "duration": 17
-    },
-    {
-      "filename": "flap 47.aseprite",
-      "frame": {
-        "x": 3967,
-        "y": 0,
-        "w": 94,
-        "h": 126
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 139,
-        "y": 55,
-        "w": 94,
-        "h": 126
-      },
-      "sourceSize": {
-        "w": 323,
-        "h": 197
-      },
-      "duration": 17
-    },
-    {
-      "filename": "flap 47.aseprite",
-      "frame": {
-        "x": 3967,
-        "y": 0,
-        "w": 94,
-        "h": 126
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 139,
-        "y": 55,
-        "w": 94,
-        "h": 126
-      },
-      "sourceSize": {
-        "w": 323,
-        "h": 197
-      },
-      "duration": 17
-    },
-    {
-      "filename": "flap 47.aseprite",
-      "frame": {
-        "x": 3967,
-        "y": 0,
-        "w": 94,
-        "h": 126
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 139,
-        "y": 55,
-        "w": 94,
-        "h": 126
-      },
-      "sourceSize": {
-        "w": 323,
-        "h": 197
-      },
-      "duration": 17
-    },
-    {
-      "filename": "flap 48.aseprite",
-      "frame": {
-        "x": 1902,
-        "y": 0,
-        "w": 91,
-        "h": 130
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 142,
-        "y": 51,
-        "w": 91,
-        "h": 130
-      },
-      "sourceSize": {
-        "w": 323,
-        "h": 197
-      },
-      "duration": 17
-    },
-    {
-      "filename": "flap 48.aseprite",
-      "frame": {
-        "x": 1902,
-        "y": 0,
-        "w": 91,
-        "h": 130
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 142,
-        "y": 51,
-        "w": 91,
-        "h": 130
-      },
-      "sourceSize": {
-        "w": 323,
-        "h": 197
-      },
-      "duration": 17
-    },
-    {
-      "filename": "flap 48.aseprite",
-      "frame": {
-        "x": 1902,
-        "y": 0,
-        "w": 91,
-        "h": 130
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 142,
-        "y": 51,
-        "w": 91,
-        "h": 130
-      },
-      "sourceSize": {
-        "w": 323,
-        "h": 197
-      },
-      "duration": 17
-    },
-    {
-      "filename": "flap 49.aseprite",
-      "frame": {
-        "x": 391,
-        "y": 0,
-        "w": 91,
-        "h": 133
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 140,
-        "y": 48,
-        "w": 91,
-        "h": 133
-      },
-      "sourceSize": {
-        "w": 323,
-        "h": 197
-      },
-      "duration": 17
-    },
-    {
-      "filename": "flap 49.aseprite",
-      "frame": {
-        "x": 391,
-        "y": 0,
-        "w": 91,
-        "h": 133
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 140,
-        "y": 48,
-        "w": 91,
-        "h": 133
-      },
-      "sourceSize": {
-        "w": 323,
-        "h": 197
-      },
-      "duration": 17
-    },
-    {
-      "filename": "flap 49.aseprite",
-      "frame": {
-        "x": 391,
-        "y": 0,
-        "w": 91,
-        "h": 133
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 140,
-        "y": 48,
-        "w": 91,
-        "h": 133
-      },
-      "sourceSize": {
-        "w": 323,
-        "h": 197
-      },
-      "duration": 17
-    },
-    {
-      "filename": "flap 50.aseprite",
-      "frame": {
-        "x": 483,
-        "y": 0,
-        "w": 92,
-        "h": 133
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 136,
-        "y": 48,
-        "w": 92,
-        "h": 133
-      },
-      "sourceSize": {
-        "w": 323,
-        "h": 197
-      },
-      "duration": 17
-    },
-    {
-      "filename": "flap 50.aseprite",
-      "frame": {
-        "x": 483,
-        "y": 0,
-        "w": 92,
-        "h": 133
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 136,
-        "y": 48,
-        "w": 92,
-        "h": 133
-      },
-      "sourceSize": {
-        "w": 323,
-        "h": 197
-      },
-      "duration": 17
-    },
-    {
-      "filename": "flap 50.aseprite",
-      "frame": {
-        "x": 483,
-        "y": 0,
-        "w": 92,
-        "h": 133
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 136,
-        "y": 48,
-        "w": 92,
-        "h": 133
-      },
-      "sourceSize": {
-        "w": 323,
-        "h": 197
-      },
-      "duration": 17
-    },
-    {
-      "filename": "flap 51.aseprite",
-      "frame": {
-        "x": 784,
-        "y": 0,
-        "w": 92,
-        "h": 132
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 132,
-        "y": 51,
-        "w": 92,
-        "h": 132
-      },
-      "sourceSize": {
-        "w": 323,
-        "h": 197
-      },
-      "duration": 17
-    },
-    {
-      "filename": "flap 51.aseprite",
-      "frame": {
-        "x": 784,
-        "y": 0,
-        "w": 92,
-        "h": 132
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 132,
-        "y": 51,
-        "w": 92,
-        "h": 132
-      },
-      "sourceSize": {
-        "w": 323,
-        "h": 197
-      },
-      "duration": 17
-    },
-    {
-      "filename": "flap 51.aseprite",
-      "frame": {
-        "x": 784,
-        "y": 0,
-        "w": 92,
-        "h": 132
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 132,
-        "y": 51,
-        "w": 92,
-        "h": 132
+        "w": 107,
+        "h": 125
       },
       "sourceSize": {
         "w": 323,
@@ -4887,18 +4909,18 @@
     {
       "filename": "flap 52.aseprite",
       "frame": {
-        "x": 2912,
-        "y": 0,
-        "w": 102,
-        "h": 128
+        "x": 424,
+        "y": 136,
+        "w": 107,
+        "h": 125
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 121,
-        "y": 55,
-        "w": 102,
-        "h": 128
+        "x": 119,
+        "y": 58,
+        "w": 107,
+        "h": 125
       },
       "sourceSize": {
         "w": 323,
@@ -4909,51 +4931,7 @@
     {
       "filename": "flap 52.aseprite",
       "frame": {
-        "x": 2912,
-        "y": 0,
-        "w": 102,
-        "h": 128
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 121,
-        "y": 55,
-        "w": 102,
-        "h": 128
-      },
-      "sourceSize": {
-        "w": 323,
-        "h": 197
-      },
-      "duration": 17
-    },
-    {
-      "filename": "flap 52.aseprite",
-      "frame": {
-        "x": 2912,
-        "y": 0,
-        "w": 102,
-        "h": 128
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 121,
-        "y": 55,
-        "w": 102,
-        "h": 128
-      },
-      "sourceSize": {
-        "w": 323,
-        "h": 197
-      },
-      "duration": 17
-    },
-    {
-      "filename": "flap 53.aseprite",
-      "frame": {
-        "x": 637,
+        "x": 424,
         "y": 136,
         "w": 107,
         "h": 125
@@ -4975,7 +4953,7 @@
     {
       "filename": "flap 53.aseprite",
       "frame": {
-        "x": 637,
+        "x": 532,
         "y": 136,
         "w": 107,
         "h": 125
@@ -4997,7 +4975,29 @@
     {
       "filename": "flap 53.aseprite",
       "frame": {
-        "x": 637,
+        "x": 532,
+        "y": 136,
+        "w": 107,
+        "h": 125
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 119,
+        "y": 58,
+        "w": 107,
+        "h": 125
+      },
+      "sourceSize": {
+        "w": 323,
+        "h": 197
+      },
+      "duration": 17
+    },
+    {
+      "filename": "flap 53.aseprite",
+      "frame": {
+        "x": 532,
         "y": 136,
         "w": 107,
         "h": 125
@@ -5019,7 +5019,7 @@
     {
       "filename": "flap 54.aseprite",
       "frame": {
-        "x": 3131,
+        "x": 3106,
         "y": 136,
         "w": 104,
         "h": 118
@@ -5042,7 +5042,7 @@
       "filename": "flap 55.aseprite",
       "frame": {
         "x": 437,
-        "y": 263,
+        "y": 262,
         "w": 105,
         "h": 114
       },
@@ -5064,7 +5064,7 @@
       "filename": "flap 56.aseprite",
       "frame": {
         "x": 543,
-        "y": 263,
+        "y": 262,
         "w": 105,
         "h": 112
       },
@@ -5086,7 +5086,7 @@
       "filename": "flap 57.aseprite",
       "frame": {
         "x": 649,
-        "y": 263,
+        "y": 262,
         "w": 105,
         "h": 112
       },
@@ -5108,7 +5108,7 @@
       "filename": "flap 58.aseprite",
       "frame": {
         "x": 755,
-        "y": 263,
+        "y": 262,
         "w": 90,
         "h": 112
       },
@@ -5130,7 +5130,7 @@
       "filename": "flap 58.aseprite",
       "frame": {
         "x": 755,
-        "y": 263,
+        "y": 262,
         "w": 90,
         "h": 112
       },
@@ -5152,7 +5152,7 @@
       "filename": "flap 58.aseprite",
       "frame": {
         "x": 755,
-        "y": 263,
+        "y": 262,
         "w": 90,
         "h": 112
       },
@@ -5174,7 +5174,7 @@
       "filename": "flap 58.aseprite",
       "frame": {
         "x": 755,
-        "y": 263,
+        "y": 262,
         "w": 90,
         "h": 112
       },
@@ -5196,7 +5196,7 @@
       "filename": "flap 58.aseprite",
       "frame": {
         "x": 755,
-        "y": 263,
+        "y": 262,
         "w": 90,
         "h": 112
       },
@@ -5218,7 +5218,7 @@
       "filename": "flap 58.aseprite",
       "frame": {
         "x": 755,
-        "y": 263,
+        "y": 262,
         "w": 90,
         "h": 112
       },
@@ -5240,7 +5240,7 @@
       "filename": "flap 59.aseprite",
       "frame": {
         "x": 1025,
-        "y": 263,
+        "y": 262,
         "w": 90,
         "h": 104
       },
@@ -5262,7 +5262,7 @@
       "filename": "flap 59.aseprite",
       "frame": {
         "x": 1025,
-        "y": 263,
+        "y": 262,
         "w": 90,
         "h": 104
       },
@@ -5284,7 +5284,7 @@
       "filename": "flap 59.aseprite",
       "frame": {
         "x": 1025,
-        "y": 263,
+        "y": 262,
         "w": 90,
         "h": 104
       },
@@ -5306,7 +5306,7 @@
       "filename": "flap 59.aseprite",
       "frame": {
         "x": 1025,
-        "y": 263,
+        "y": 262,
         "w": 90,
         "h": 104
       },
@@ -5328,7 +5328,7 @@
       "filename": "flap 59.aseprite",
       "frame": {
         "x": 1025,
-        "y": 263,
+        "y": 262,
         "w": 90,
         "h": 104
       },
@@ -5350,7 +5350,7 @@
       "filename": "flap 59.aseprite",
       "frame": {
         "x": 1025,
-        "y": 263,
+        "y": 262,
         "w": 90,
         "h": 104
       },
@@ -5372,7 +5372,7 @@
       "filename": "flap 60.aseprite",
       "frame": {
         "x": 1560,
-        "y": 263,
+        "y": 262,
         "w": 90,
         "h": 101
       },
@@ -5394,7 +5394,7 @@
       "filename": "flap 60.aseprite",
       "frame": {
         "x": 1560,
-        "y": 263,
+        "y": 262,
         "w": 90,
         "h": 101
       },
@@ -5416,7 +5416,7 @@
       "filename": "flap 60.aseprite",
       "frame": {
         "x": 1560,
-        "y": 263,
+        "y": 262,
         "w": 90,
         "h": 101
       },
@@ -5438,7 +5438,7 @@
       "filename": "flap 60.aseprite",
       "frame": {
         "x": 1560,
-        "y": 263,
+        "y": 262,
         "w": 90,
         "h": 101
       },
@@ -5460,7 +5460,7 @@
       "filename": "flap 60.aseprite",
       "frame": {
         "x": 1560,
-        "y": 263,
+        "y": 262,
         "w": 90,
         "h": 101
       },
@@ -5482,7 +5482,7 @@
       "filename": "flap 60.aseprite",
       "frame": {
         "x": 1560,
-        "y": 263,
+        "y": 262,
         "w": 90,
         "h": 101
       },
@@ -5504,7 +5504,7 @@
       "filename": "flap 61.aseprite",
       "frame": {
         "x": 1651,
-        "y": 263,
+        "y": 262,
         "w": 90,
         "h": 99
       },
@@ -5526,7 +5526,7 @@
       "filename": "flap 61.aseprite",
       "frame": {
         "x": 1651,
-        "y": 263,
+        "y": 262,
         "w": 90,
         "h": 99
       },
@@ -5548,7 +5548,7 @@
       "filename": "flap 61.aseprite",
       "frame": {
         "x": 1651,
-        "y": 263,
+        "y": 262,
         "w": 90,
         "h": 99
       },
@@ -5570,7 +5570,7 @@
       "filename": "flap 61.aseprite",
       "frame": {
         "x": 1651,
-        "y": 263,
+        "y": 262,
         "w": 90,
         "h": 99
       },
@@ -5592,7 +5592,7 @@
       "filename": "flap 61.aseprite",
       "frame": {
         "x": 1651,
-        "y": 263,
+        "y": 262,
         "w": 90,
         "h": 99
       },
@@ -5614,7 +5614,7 @@
       "filename": "flap 61.aseprite",
       "frame": {
         "x": 1651,
-        "y": 263,
+        "y": 262,
         "w": 90,
         "h": 99
       },
@@ -5636,7 +5636,7 @@
       "filename": "flap 62.aseprite",
       "frame": {
         "x": 1116,
-        "y": 263,
+        "y": 262,
         "w": 89,
         "h": 104
       },
@@ -5658,7 +5658,7 @@
       "filename": "flap 62.aseprite",
       "frame": {
         "x": 1116,
-        "y": 263,
+        "y": 262,
         "w": 89,
         "h": 104
       },
@@ -5680,7 +5680,7 @@
       "filename": "flap 62.aseprite",
       "frame": {
         "x": 1116,
-        "y": 263,
+        "y": 262,
         "w": 89,
         "h": 104
       },
@@ -5702,7 +5702,7 @@
       "filename": "flap 62.aseprite",
       "frame": {
         "x": 1116,
-        "y": 263,
+        "y": 262,
         "w": 89,
         "h": 104
       },
@@ -5724,7 +5724,7 @@
       "filename": "flap 62.aseprite",
       "frame": {
         "x": 1116,
-        "y": 263,
+        "y": 262,
         "w": 89,
         "h": 104
       },
@@ -5746,7 +5746,7 @@
       "filename": "flap 62.aseprite",
       "frame": {
         "x": 1116,
-        "y": 263,
+        "y": 262,
         "w": 89,
         "h": 104
       },
@@ -5767,7 +5767,7 @@
     {
       "filename": "flap 63.aseprite",
       "frame": {
-        "x": 2036,
+        "x": 2011,
         "y": 136,
         "w": 93,
         "h": 120
@@ -5789,7 +5789,7 @@
     {
       "filename": "flap 63.aseprite",
       "frame": {
-        "x": 2036,
+        "x": 2011,
         "y": 136,
         "w": 93,
         "h": 120
@@ -5811,7 +5811,7 @@
     {
       "filename": "flap 63.aseprite",
       "frame": {
-        "x": 2036,
+        "x": 2011,
         "y": 136,
         "w": 93,
         "h": 120
@@ -5833,7 +5833,7 @@
     {
       "filename": "flap 63.aseprite",
       "frame": {
-        "x": 2036,
+        "x": 2011,
         "y": 136,
         "w": 93,
         "h": 120
@@ -5855,7 +5855,7 @@
     {
       "filename": "flap 63.aseprite",
       "frame": {
-        "x": 2036,
+        "x": 2011,
         "y": 136,
         "w": 93,
         "h": 120
@@ -5877,7 +5877,7 @@
     {
       "filename": "flap 63.aseprite",
       "frame": {
-        "x": 2036,
+        "x": 2011,
         "y": 136,
         "w": 93,
         "h": 120
@@ -5899,7 +5899,7 @@
     {
       "filename": "flap 64.aseprite",
       "frame": {
-        "x": 745,
+        "x": 640,
         "y": 136,
         "w": 105,
         "h": 125
@@ -5921,7 +5921,7 @@
     {
       "filename": "flap 64.aseprite",
       "frame": {
-        "x": 745,
+        "x": 640,
         "y": 136,
         "w": 105,
         "h": 125
@@ -5943,7 +5943,7 @@
     {
       "filename": "flap 64.aseprite",
       "frame": {
-        "x": 745,
+        "x": 640,
         "y": 136,
         "w": 105,
         "h": 125
@@ -5965,7 +5965,7 @@
     {
       "filename": "flap 64.aseprite",
       "frame": {
-        "x": 745,
+        "x": 640,
         "y": 136,
         "w": 105,
         "h": 125
@@ -5987,7 +5987,7 @@
     {
       "filename": "flap 64.aseprite",
       "frame": {
-        "x": 745,
+        "x": 640,
         "y": 136,
         "w": 105,
         "h": 125
@@ -6009,7 +6009,7 @@
     {
       "filename": "flap 64.aseprite",
       "frame": {
-        "x": 745,
+        "x": 640,
         "y": 136,
         "w": 105,
         "h": 125
@@ -6032,7 +6032,7 @@
       "filename": "flap 65.aseprite",
       "frame": {
         "x": 324,
-        "y": 263,
+        "y": 262,
         "w": 112,
         "h": 116
       },
@@ -6053,7 +6053,7 @@
     {
       "filename": "flap 66.aseprite",
       "frame": {
-        "x": 3236,
+        "x": 3211,
         "y": 136,
         "w": 113,
         "h": 118
@@ -6075,7 +6075,7 @@
     {
       "filename": "flap 67.aseprite",
       "frame": {
-        "x": 851,
+        "x": 746,
         "y": 136,
         "w": 107,
         "h": 125
@@ -6097,7 +6097,7 @@
     {
       "filename": "flap 68.aseprite",
       "frame": {
-        "x": 1994,
+        "x": 1624,
         "y": 0,
         "w": 92,
         "h": 130
@@ -6119,7 +6119,7 @@
     {
       "filename": "flap 68.aseprite",
       "frame": {
-        "x": 1994,
+        "x": 1624,
         "y": 0,
         "w": 92,
         "h": 130
@@ -6141,7 +6141,7 @@
     {
       "filename": "flap 69.aseprite",
       "frame": {
-        "x": 3536,
+        "x": 3265,
         "y": 0,
         "w": 118,
         "h": 127
@@ -6163,7 +6163,7 @@
     {
       "filename": "flap 69.aseprite",
       "frame": {
-        "x": 3536,
+        "x": 3265,
         "y": 0,
         "w": 118,
         "h": 127
@@ -6185,7 +6185,7 @@
     {
       "filename": "flap 70.aseprite",
       "frame": {
-        "x": 3015,
+        "x": 2744,
         "y": 0,
         "w": 114,
         "h": 128
@@ -6207,7 +6207,7 @@
     {
       "filename": "flap 70.aseprite",
       "frame": {
-        "x": 3015,
+        "x": 2744,
         "y": 0,
         "w": 114,
         "h": 128
@@ -6229,7 +6229,7 @@
     {
       "filename": "flap 71.aseprite",
       "frame": {
-        "x": 1366,
+        "x": 1088,
         "y": 0,
         "w": 107,
         "h": 131
@@ -6251,7 +6251,7 @@
     {
       "filename": "flap 71.aseprite",
       "frame": {
-        "x": 1366,
+        "x": 1088,
         "y": 0,
         "w": 107,
         "h": 131
@@ -6274,7 +6274,7 @@
       "filename": "flap 72.aseprite",
       "frame": {
         "x": 3329,
-        "y": 263,
+        "y": 262,
         "w": 133,
         "h": 83
       },
@@ -6296,7 +6296,7 @@
       "filename": "flap 72.aseprite",
       "frame": {
         "x": 3329,
-        "y": 263,
+        "y": 262,
         "w": 133,
         "h": 83
       },
@@ -6318,7 +6318,7 @@
       "filename": "flap 73.aseprite",
       "frame": {
         "x": 3765,
-        "y": 263,
+        "y": 262,
         "w": 143,
         "h": 75
       },
@@ -6340,7 +6340,7 @@
       "filename": "flap 73.aseprite",
       "frame": {
         "x": 3765,
-        "y": 263,
+        "y": 262,
         "w": 143,
         "h": 75
       },
@@ -6362,7 +6362,7 @@
       "filename": "flap 74.aseprite",
       "frame": {
         "x": 3463,
-        "y": 263,
+        "y": 262,
         "w": 141,
         "h": 78
       },
@@ -6384,7 +6384,7 @@
       "filename": "flap 74.aseprite",
       "frame": {
         "x": 3463,
-        "y": 263,
+        "y": 262,
         "w": 141,
         "h": 78
       },
@@ -6405,7 +6405,7 @@
     {
       "filename": "flap 75.aseprite",
       "frame": {
-        "x": 576,
+        "x": 391,
         "y": 0,
         "w": 107,
         "h": 133
@@ -6427,7 +6427,7 @@
     {
       "filename": "flap 75.aseprite",
       "frame": {
-        "x": 576,
+        "x": 391,
         "y": 0,
         "w": 107,
         "h": 133
@@ -6449,7 +6449,7 @@
     {
       "filename": "flap 76.aseprite",
       "frame": {
-        "x": 877,
+        "x": 599,
         "y": 0,
         "w": 106,
         "h": 132
@@ -6471,7 +6471,7 @@
     {
       "filename": "flap 76.aseprite",
       "frame": {
-        "x": 877,
+        "x": 599,
         "y": 0,
         "w": 106,
         "h": 132
@@ -6493,7 +6493,7 @@
     {
       "filename": "flap 77.aseprite",
       "frame": {
-        "x": 2087,
+        "x": 1717,
         "y": 0,
         "w": 106,
         "h": 130
@@ -6515,7 +6515,7 @@
     {
       "filename": "flap 77.aseprite",
       "frame": {
-        "x": 2087,
+        "x": 1717,
         "y": 0,
         "w": 106,
         "h": 130
@@ -6538,7 +6538,7 @@
       "filename": "flap 78.aseprite",
       "frame": {
         "x": 2330,
-        "y": 263,
+        "y": 262,
         "w": 111,
         "h": 92
       },
@@ -6560,7 +6560,7 @@
       "filename": "flap 78.aseprite",
       "frame": {
         "x": 2330,
-        "y": 263,
+        "y": 262,
         "w": 111,
         "h": 92
       },
@@ -6582,7 +6582,7 @@
       "filename": "flap 79.aseprite",
       "frame": {
         "x": 2442,
-        "y": 263,
+        "y": 262,
         "w": 111,
         "h": 92
       },
@@ -6604,7 +6604,7 @@
       "filename": "flap 79.aseprite",
       "frame": {
         "x": 2442,
-        "y": 263,
+        "y": 262,
         "w": 111,
         "h": 92
       },
@@ -6626,7 +6626,7 @@
       "filename": "flap 80.aseprite",
       "frame": {
         "x": 2554,
-        "y": 263,
+        "y": 262,
         "w": 111,
         "h": 92
       },
@@ -6648,7 +6648,7 @@
       "filename": "flap 80.aseprite",
       "frame": {
         "x": 2554,
-        "y": 263,
+        "y": 262,
         "w": 111,
         "h": 92
       },
@@ -6669,7 +6669,7 @@
     {
       "filename": "flap 81.aseprite",
       "frame": {
-        "x": 1145,
+        "x": 1040,
         "y": 136,
         "w": 104,
         "h": 124
@@ -6691,7 +6691,7 @@
     {
       "filename": "flap 81.aseprite",
       "frame": {
-        "x": 1145,
+        "x": 1040,
         "y": 136,
         "w": 104,
         "h": 124
@@ -6713,7 +6713,7 @@
     {
       "filename": "flap 82.aseprite",
       "frame": {
-        "x": 1474,
+        "x": 1196,
         "y": 0,
         "w": 129,
         "h": 131
@@ -6735,7 +6735,7 @@
     {
       "filename": "flap 82.aseprite",
       "frame": {
-        "x": 1474,
+        "x": 1196,
         "y": 0,
         "w": 129,
         "h": 131
@@ -6801,7 +6801,7 @@
     {
       "filename": "flap 84.aseprite",
       "frame": {
-        "x": 984,
+        "x": 706,
         "y": 0,
         "w": 95,
         "h": 132
@@ -6823,7 +6823,7 @@
     {
       "filename": "flap 84.aseprite",
       "frame": {
-        "x": 984,
+        "x": 706,
         "y": 0,
         "w": 95,
         "h": 132
@@ -6845,7 +6845,7 @@
     {
       "filename": "flap 85.aseprite",
       "frame": {
-        "x": 2813,
+        "x": 2443,
         "y": 0,
         "w": 98,
         "h": 129
@@ -6867,7 +6867,7 @@
     {
       "filename": "flap 85.aseprite",
       "frame": {
-        "x": 2813,
+        "x": 2443,
         "y": 0,
         "w": 98,
         "h": 129
@@ -6889,8 +6889,8 @@
     {
       "filename": "flap 86.aseprite",
       "frame": {
-        "x": 0,
-        "y": 136,
+        "x": 3882,
+        "y": 0,
         "w": 104,
         "h": 126
       },
@@ -6911,8 +6911,8 @@
     {
       "filename": "flap 86.aseprite",
       "frame": {
-        "x": 0,
-        "y": 136,
+        "x": 3882,
+        "y": 0,
         "w": 104,
         "h": 126
       },
@@ -6933,7 +6933,7 @@
     {
       "filename": "flap 87.aseprite",
       "frame": {
-        "x": 959,
+        "x": 854,
         "y": 136,
         "w": 107,
         "h": 125
@@ -6955,7 +6955,7 @@
     {
       "filename": "flap 87.aseprite",
       "frame": {
-        "x": 959,
+        "x": 854,
         "y": 136,
         "w": 107,
         "h": 125
@@ -6977,7 +6977,7 @@
     {
       "filename": "flap 88.aseprite",
       "frame": {
-        "x": 3015,
+        "x": 2744,
         "y": 0,
         "w": 114,
         "h": 128
@@ -6999,7 +6999,7 @@
     {
       "filename": "flap 88.aseprite",
       "frame": {
-        "x": 3015,
+        "x": 2744,
         "y": 0,
         "w": 114,
         "h": 128
@@ -7021,7 +7021,7 @@
     {
       "filename": "flap 88.aseprite",
       "frame": {
-        "x": 3015,
+        "x": 2744,
         "y": 0,
         "w": 114,
         "h": 128
@@ -7043,7 +7043,7 @@
     {
       "filename": "flap 89.aseprite",
       "frame": {
-        "x": 3015,
+        "x": 2744,
         "y": 0,
         "w": 114,
         "h": 128
@@ -7065,7 +7065,7 @@
     {
       "filename": "flap 89.aseprite",
       "frame": {
-        "x": 3015,
+        "x": 2744,
         "y": 0,
         "w": 114,
         "h": 128
@@ -7087,7 +7087,7 @@
     {
       "filename": "flap 89.aseprite",
       "frame": {
-        "x": 3015,
+        "x": 2744,
         "y": 0,
         "w": 114,
         "h": 128
@@ -7110,7 +7110,7 @@
       "filename": "flap 90.aseprite",
       "frame": {
         "x": 1742,
-        "y": 263,
+        "y": 262,
         "w": 152,
         "h": 99
       },
@@ -7132,7 +7132,7 @@
       "filename": "flap 90.aseprite",
       "frame": {
         "x": 1742,
-        "y": 263,
+        "y": 262,
         "w": 152,
         "h": 99
       },
@@ -7154,7 +7154,7 @@
       "filename": "flap 90.aseprite",
       "frame": {
         "x": 1742,
-        "y": 263,
+        "y": 262,
         "w": 152,
         "h": 99
       },
@@ -7176,7 +7176,7 @@
       "filename": "flap 91.aseprite",
       "frame": {
         "x": 3605,
-        "y": 263,
+        "y": 262,
         "w": 159,
         "h": 76
       },
@@ -7198,7 +7198,7 @@
       "filename": "flap 91.aseprite",
       "frame": {
         "x": 3605,
-        "y": 263,
+        "y": 262,
         "w": 159,
         "h": 76
       },
@@ -7220,7 +7220,7 @@
       "filename": "flap 91.aseprite",
       "frame": {
         "x": 3605,
-        "y": 263,
+        "y": 262,
         "w": 159,
         "h": 76
       },
@@ -7242,7 +7242,7 @@
       "filename": "flap 92.aseprite",
       "frame": {
         "x": 3909,
-        "y": 263,
+        "y": 262,
         "w": 149,
         "h": 75
       },
@@ -7264,7 +7264,7 @@
       "filename": "flap 92.aseprite",
       "frame": {
         "x": 3909,
-        "y": 263,
+        "y": 262,
         "w": 149,
         "h": 75
       },
@@ -7286,7 +7286,7 @@
       "filename": "flap 92.aseprite",
       "frame": {
         "x": 3909,
-        "y": 263,
+        "y": 262,
         "w": 149,
         "h": 75
       },
@@ -7308,7 +7308,7 @@
       "filename": "flap 93.aseprite",
       "frame": {
         "x": 0,
-        "y": 381,
+        "y": 380,
         "w": 162,
         "h": 46
       },
@@ -7330,7 +7330,7 @@
       "filename": "flap 93.aseprite",
       "frame": {
         "x": 0,
-        "y": 381,
+        "y": 380,
         "w": 162,
         "h": 46
       },
@@ -7352,7 +7352,7 @@
       "filename": "flap 93.aseprite",
       "frame": {
         "x": 0,
-        "y": 381,
+        "y": 380,
         "w": 162,
         "h": 46
       },
@@ -7374,7 +7374,7 @@
       "filename": "flap 94.aseprite",
       "frame": {
         "x": 163,
-        "y": 381,
+        "y": 380,
         "w": 164,
         "h": 40
       },
@@ -7396,7 +7396,7 @@
       "filename": "flap 94.aseprite",
       "frame": {
         "x": 163,
-        "y": 381,
+        "y": 380,
         "w": 164,
         "h": 40
       },
@@ -7418,7 +7418,7 @@
       "filename": "flap 94.aseprite",
       "frame": {
         "x": 163,
-        "y": 381,
+        "y": 380,
         "w": 164,
         "h": 40
       },
@@ -7440,7 +7440,7 @@
       "filename": "flap 95.aseprite",
       "frame": {
         "x": 328,
-        "y": 381,
+        "y": 380,
         "w": 164,
         "h": 40
       },
@@ -7462,7 +7462,7 @@
       "filename": "flap 95.aseprite",
       "frame": {
         "x": 328,
-        "y": 381,
+        "y": 380,
         "w": 164,
         "h": 40
       },
@@ -7484,7 +7484,7 @@
       "filename": "flap 95.aseprite",
       "frame": {
         "x": 328,
-        "y": 381,
+        "y": 380,
         "w": 164,
         "h": 40
       },
@@ -7506,7 +7506,7 @@
       "filename": "flap 96.aseprite",
       "frame": {
         "x": 493,
-        "y": 381,
+        "y": 380,
         "w": 164,
         "h": 40
       },
@@ -7528,7 +7528,7 @@
       "filename": "flap 96.aseprite",
       "frame": {
         "x": 493,
-        "y": 381,
+        "y": 380,
         "w": 164,
         "h": 40
       },
@@ -7550,7 +7550,7 @@
       "filename": "flap 96.aseprite",
       "frame": {
         "x": 493,
-        "y": 381,
+        "y": 380,
         "w": 164,
         "h": 40
       },
@@ -7572,7 +7572,7 @@
       "filename": "flap 97.aseprite",
       "frame": {
         "x": 658,
-        "y": 381,
+        "y": 380,
         "w": 164,
         "h": 40
       },
@@ -7594,7 +7594,7 @@
       "filename": "flap 97.aseprite",
       "frame": {
         "x": 658,
-        "y": 381,
+        "y": 380,
         "w": 164,
         "h": 40
       },
@@ -7616,7 +7616,7 @@
       "filename": "flap 97.aseprite",
       "frame": {
         "x": 658,
-        "y": 381,
+        "y": 380,
         "w": 164,
         "h": 40
       },
@@ -7638,7 +7638,7 @@
       "filename": "flap 98.aseprite",
       "frame": {
         "x": 823,
-        "y": 381,
+        "y": 380,
         "w": 164,
         "h": 40
       },
@@ -7660,7 +7660,7 @@
       "filename": "flap 98.aseprite",
       "frame": {
         "x": 823,
-        "y": 381,
+        "y": 380,
         "w": 164,
         "h": 40
       },
@@ -7682,7 +7682,7 @@
       "filename": "flap 98.aseprite",
       "frame": {
         "x": 823,
-        "y": 381,
+        "y": 380,
         "w": 164,
         "h": 40
       },
@@ -7704,7 +7704,7 @@
       "filename": "flap 99.aseprite",
       "frame": {
         "x": 988,
-        "y": 381,
+        "y": 380,
         "w": 164,
         "h": 40
       },
@@ -7726,7 +7726,7 @@
       "filename": "flap 99.aseprite",
       "frame": {
         "x": 988,
-        "y": 381,
+        "y": 380,
         "w": 164,
         "h": 40
       },
@@ -7748,7 +7748,7 @@
       "filename": "flap 99.aseprite",
       "frame": {
         "x": 988,
-        "y": 381,
+        "y": 380,
         "w": 164,
         "h": 40
       },
@@ -7770,7 +7770,7 @@
       "filename": "flap 100.aseprite",
       "frame": {
         "x": 1153,
-        "y": 381,
+        "y": 380,
         "w": 164,
         "h": 40
       },
@@ -7792,7 +7792,7 @@
       "filename": "flap 100.aseprite",
       "frame": {
         "x": 1153,
-        "y": 381,
+        "y": 380,
         "w": 164,
         "h": 40
       },
@@ -7814,7 +7814,7 @@
       "filename": "flap 100.aseprite",
       "frame": {
         "x": 1153,
-        "y": 381,
+        "y": 380,
         "w": 164,
         "h": 40
       },
@@ -7836,7 +7836,7 @@
       "filename": "flap 101.aseprite",
       "frame": {
         "x": 1318,
-        "y": 381,
+        "y": 380,
         "w": 164,
         "h": 40
       },
@@ -7858,7 +7858,7 @@
       "filename": "flap 101.aseprite",
       "frame": {
         "x": 1318,
-        "y": 381,
+        "y": 380,
         "w": 164,
         "h": 40
       },
@@ -7880,7 +7880,7 @@
       "filename": "flap 101.aseprite",
       "frame": {
         "x": 1318,
-        "y": 381,
+        "y": 380,
         "w": 164,
         "h": 40
       },
@@ -7902,7 +7902,7 @@
       "filename": "flap 102.aseprite",
       "frame": {
         "x": 1483,
-        "y": 381,
+        "y": 380,
         "w": 164,
         "h": 40
       },
@@ -7924,7 +7924,7 @@
       "filename": "flap 102.aseprite",
       "frame": {
         "x": 1483,
-        "y": 381,
+        "y": 380,
         "w": 164,
         "h": 40
       },
@@ -7946,7 +7946,7 @@
       "filename": "flap 102.aseprite",
       "frame": {
         "x": 1483,
-        "y": 381,
+        "y": 380,
         "w": 164,
         "h": 40
       },
@@ -7968,7 +7968,7 @@
       "filename": "flap 103.aseprite",
       "frame": {
         "x": 1648,
-        "y": 381,
+        "y": 380,
         "w": 190,
         "h": 40
       },
@@ -7990,7 +7990,7 @@
       "filename": "flap 103.aseprite",
       "frame": {
         "x": 1648,
-        "y": 381,
+        "y": 380,
         "w": 190,
         "h": 40
       },
@@ -8012,7 +8012,7 @@
       "filename": "flap 103.aseprite",
       "frame": {
         "x": 1648,
-        "y": 381,
+        "y": 380,
         "w": 190,
         "h": 40
       },
@@ -8034,7 +8034,7 @@
       "filename": "flap 103.aseprite",
       "frame": {
         "x": 1648,
-        "y": 381,
+        "y": 380,
         "w": 190,
         "h": 40
       },
@@ -8056,7 +8056,7 @@
       "filename": "flap 104.aseprite",
       "frame": {
         "x": 1839,
-        "y": 381,
+        "y": 380,
         "w": 190,
         "h": 39
       },
@@ -8078,7 +8078,7 @@
       "filename": "flap 104.aseprite",
       "frame": {
         "x": 1839,
-        "y": 381,
+        "y": 380,
         "w": 190,
         "h": 39
       },
@@ -8100,7 +8100,7 @@
       "filename": "flap 104.aseprite",
       "frame": {
         "x": 1839,
-        "y": 381,
+        "y": 380,
         "w": 190,
         "h": 39
       },
@@ -8122,7 +8122,7 @@
       "filename": "flap 104.aseprite",
       "frame": {
         "x": 1839,
-        "y": 381,
+        "y": 380,
         "w": 190,
         "h": 39
       },
@@ -8144,7 +8144,7 @@
       "filename": "flap 105.aseprite",
       "frame": {
         "x": 2030,
-        "y": 381,
+        "y": 380,
         "w": 190,
         "h": 39
       },
@@ -8166,7 +8166,7 @@
       "filename": "flap 105.aseprite",
       "frame": {
         "x": 2030,
-        "y": 381,
+        "y": 380,
         "w": 190,
         "h": 39
       },
@@ -8188,7 +8188,7 @@
       "filename": "flap 105.aseprite",
       "frame": {
         "x": 2030,
-        "y": 381,
+        "y": 380,
         "w": 190,
         "h": 39
       },
@@ -8210,7 +8210,7 @@
       "filename": "flap 105.aseprite",
       "frame": {
         "x": 2030,
-        "y": 381,
+        "y": 380,
         "w": 190,
         "h": 39
       },
@@ -8232,7 +8232,7 @@
       "filename": "flap 106.aseprite",
       "frame": {
         "x": 2221,
-        "y": 381,
+        "y": 380,
         "w": 190,
         "h": 39
       },
@@ -8254,7 +8254,7 @@
       "filename": "flap 106.aseprite",
       "frame": {
         "x": 2221,
-        "y": 381,
+        "y": 380,
         "w": 190,
         "h": 39
       },
@@ -8276,7 +8276,7 @@
       "filename": "flap 106.aseprite",
       "frame": {
         "x": 2221,
-        "y": 381,
+        "y": 380,
         "w": 190,
         "h": 39
       },
@@ -8298,7 +8298,7 @@
       "filename": "flap 106.aseprite",
       "frame": {
         "x": 2221,
-        "y": 381,
+        "y": 380,
         "w": 190,
         "h": 39
       },
@@ -8320,7 +8320,7 @@
       "filename": "flap 107.aseprite",
       "frame": {
         "x": 2412,
-        "y": 381,
+        "y": 380,
         "w": 190,
         "h": 39
       },
@@ -8342,7 +8342,7 @@
       "filename": "flap 107.aseprite",
       "frame": {
         "x": 2412,
-        "y": 381,
+        "y": 380,
         "w": 190,
         "h": 39
       },
@@ -8364,7 +8364,7 @@
       "filename": "flap 107.aseprite",
       "frame": {
         "x": 2412,
-        "y": 381,
+        "y": 380,
         "w": 190,
         "h": 39
       },
@@ -8386,7 +8386,7 @@
       "filename": "flap 107.aseprite",
       "frame": {
         "x": 2412,
-        "y": 381,
+        "y": 380,
         "w": 190,
         "h": 39
       },
@@ -8408,7 +8408,7 @@
       "filename": "flap 108.aseprite",
       "frame": {
         "x": 2603,
-        "y": 381,
+        "y": 380,
         "w": 190,
         "h": 39
       },
@@ -8430,7 +8430,7 @@
       "filename": "flap 108.aseprite",
       "frame": {
         "x": 2603,
-        "y": 381,
+        "y": 380,
         "w": 190,
         "h": 39
       },
@@ -8452,7 +8452,7 @@
       "filename": "flap 108.aseprite",
       "frame": {
         "x": 2603,
-        "y": 381,
+        "y": 380,
         "w": 190,
         "h": 39
       },
@@ -8474,7 +8474,7 @@
       "filename": "flap 108.aseprite",
       "frame": {
         "x": 2603,
-        "y": 381,
+        "y": 380,
         "w": 190,
         "h": 39
       },
@@ -8496,7 +8496,7 @@
       "filename": "flap 109.aseprite",
       "frame": {
         "x": 2794,
-        "y": 381,
+        "y": 380,
         "w": 190,
         "h": 39
       },
@@ -8518,7 +8518,7 @@
       "filename": "flap 109.aseprite",
       "frame": {
         "x": 2794,
-        "y": 381,
+        "y": 380,
         "w": 190,
         "h": 39
       },
@@ -8540,7 +8540,7 @@
       "filename": "flap 109.aseprite",
       "frame": {
         "x": 2794,
-        "y": 381,
+        "y": 380,
         "w": 190,
         "h": 39
       },
@@ -8562,7 +8562,7 @@
       "filename": "flap 109.aseprite",
       "frame": {
         "x": 2794,
-        "y": 381,
+        "y": 380,
         "w": 190,
         "h": 39
       },
@@ -8584,7 +8584,7 @@
       "filename": "flap 110.aseprite",
       "frame": {
         "x": 2985,
-        "y": 381,
+        "y": 380,
         "w": 190,
         "h": 39
       },
@@ -8606,7 +8606,7 @@
       "filename": "flap 110.aseprite",
       "frame": {
         "x": 2985,
-        "y": 381,
+        "y": 380,
         "w": 190,
         "h": 39
       },
@@ -8628,7 +8628,7 @@
       "filename": "flap 110.aseprite",
       "frame": {
         "x": 2985,
-        "y": 381,
+        "y": 380,
         "w": 190,
         "h": 39
       },
@@ -8650,7 +8650,7 @@
       "filename": "flap 110.aseprite",
       "frame": {
         "x": 2985,
-        "y": 381,
+        "y": 380,
         "w": 190,
         "h": 39
       },
@@ -8672,7 +8672,7 @@
       "filename": "flap 111.aseprite",
       "frame": {
         "x": 3176,
-        "y": 381,
+        "y": 380,
         "w": 190,
         "h": 39
       },
@@ -8694,7 +8694,7 @@
       "filename": "flap 111.aseprite",
       "frame": {
         "x": 3176,
-        "y": 381,
+        "y": 380,
         "w": 190,
         "h": 39
       },
@@ -8716,7 +8716,7 @@
       "filename": "flap 111.aseprite",
       "frame": {
         "x": 3176,
-        "y": 381,
+        "y": 380,
         "w": 190,
         "h": 39
       },
@@ -8738,7 +8738,7 @@
       "filename": "flap 111.aseprite",
       "frame": {
         "x": 3176,
-        "y": 381,
+        "y": 380,
         "w": 190,
         "h": 39
       },
@@ -8760,7 +8760,7 @@
       "filename": "flap 112.aseprite",
       "frame": {
         "x": 3367,
-        "y": 381,
+        "y": 380,
         "w": 190,
         "h": 39
       },
@@ -8782,7 +8782,7 @@
       "filename": "flap 112.aseprite",
       "frame": {
         "x": 3367,
-        "y": 381,
+        "y": 380,
         "w": 190,
         "h": 39
       },
@@ -8804,7 +8804,7 @@
       "filename": "flap 112.aseprite",
       "frame": {
         "x": 3367,
-        "y": 381,
+        "y": 380,
         "w": 190,
         "h": 39
       },
@@ -8826,7 +8826,7 @@
       "filename": "flap 112.aseprite",
       "frame": {
         "x": 3367,
-        "y": 381,
+        "y": 380,
         "w": 190,
         "h": 39
       },
@@ -8847,7 +8847,7 @@
     {
       "filename": "flap 113.aseprite",
       "frame": {
-        "x": 1458,
+        "x": 1433,
         "y": 136,
         "w": 70,
         "h": 123
@@ -8869,7 +8869,7 @@
     {
       "filename": "flap 114.aseprite",
       "frame": {
-        "x": 2130,
+        "x": 2105,
         "y": 136,
         "w": 84,
         "h": 120
@@ -8891,7 +8891,7 @@
     {
       "filename": "flap 115.aseprite",
       "frame": {
-        "x": 3951,
+        "x": 3926,
         "y": 136,
         "w": 99,
         "h": 117
@@ -8913,7 +8913,7 @@
     {
       "filename": "flap 116.aseprite",
       "frame": {
-        "x": 3350,
+        "x": 3325,
         "y": 136,
         "w": 94,
         "h": 118
@@ -8935,7 +8935,7 @@
     {
       "filename": "flap 117.aseprite",
       "frame": {
-        "x": 2215,
+        "x": 2190,
         "y": 136,
         "w": 82,
         "h": 120
@@ -8957,7 +8957,7 @@
     {
       "filename": "flap 118.aseprite",
       "frame": {
-        "x": 1458,
+        "x": 1433,
         "y": 136,
         "w": 70,
         "h": 123
@@ -8979,7 +8979,7 @@
     {
       "filename": "flap 119.aseprite",
       "frame": {
-        "x": 1458,
+        "x": 1433,
         "y": 136,
         "w": 70,
         "h": 123
@@ -9001,7 +9001,7 @@
     {
       "filename": "flap 120.aseprite",
       "frame": {
-        "x": 2130,
+        "x": 2105,
         "y": 136,
         "w": 84,
         "h": 120
@@ -9023,7 +9023,7 @@
     {
       "filename": "flap 121.aseprite",
       "frame": {
-        "x": 3951,
+        "x": 3926,
         "y": 136,
         "w": 99,
         "h": 117
@@ -9045,7 +9045,7 @@
     {
       "filename": "flap 122.aseprite",
       "frame": {
-        "x": 3350,
+        "x": 3325,
         "y": 136,
         "w": 94,
         "h": 118
@@ -9067,7 +9067,7 @@
     {
       "filename": "flap 123.aseprite",
       "frame": {
-        "x": 2215,
+        "x": 2190,
         "y": 136,
         "w": 82,
         "h": 120
@@ -9089,7 +9089,7 @@
     {
       "filename": "flap 124.aseprite",
       "frame": {
-        "x": 1458,
+        "x": 1433,
         "y": 136,
         "w": 70,
         "h": 123
@@ -9111,7 +9111,7 @@
     {
       "filename": "flap 125.aseprite",
       "frame": {
-        "x": 1458,
+        "x": 1433,
         "y": 136,
         "w": 70,
         "h": 123
@@ -9133,7 +9133,7 @@
     {
       "filename": "flap 126.aseprite",
       "frame": {
-        "x": 2130,
+        "x": 2105,
         "y": 136,
         "w": 84,
         "h": 120
@@ -9155,7 +9155,7 @@
     {
       "filename": "flap 127.aseprite",
       "frame": {
-        "x": 3951,
+        "x": 3926,
         "y": 136,
         "w": 99,
         "h": 117
@@ -9177,7 +9177,7 @@
     {
       "filename": "flap 128.aseprite",
       "frame": {
-        "x": 3350,
+        "x": 3325,
         "y": 136,
         "w": 94,
         "h": 118
@@ -9199,7 +9199,7 @@
     {
       "filename": "flap 129.aseprite",
       "frame": {
-        "x": 2215,
+        "x": 2190,
         "y": 136,
         "w": 82,
         "h": 120
@@ -9221,7 +9221,7 @@
     {
       "filename": "flap 130.aseprite",
       "frame": {
-        "x": 1458,
+        "x": 1433,
         "y": 136,
         "w": 70,
         "h": 123
@@ -9243,7 +9243,7 @@
     {
       "filename": "flap 131.aseprite",
       "frame": {
-        "x": 1458,
+        "x": 1433,
         "y": 136,
         "w": 70,
         "h": 123
@@ -9265,7 +9265,7 @@
     {
       "filename": "flap 132.aseprite",
       "frame": {
-        "x": 2130,
+        "x": 2105,
         "y": 136,
         "w": 84,
         "h": 120
@@ -9287,7 +9287,7 @@
     {
       "filename": "flap 133.aseprite",
       "frame": {
-        "x": 3951,
+        "x": 3926,
         "y": 136,
         "w": 99,
         "h": 117
@@ -9309,7 +9309,7 @@
     {
       "filename": "flap 134.aseprite",
       "frame": {
-        "x": 3350,
+        "x": 3325,
         "y": 136,
         "w": 94,
         "h": 118
@@ -9331,7 +9331,7 @@
     {
       "filename": "flap 135.aseprite",
       "frame": {
-        "x": 2215,
+        "x": 2190,
         "y": 136,
         "w": 82,
         "h": 120
@@ -9353,7 +9353,7 @@
     {
       "filename": "flap 136.aseprite",
       "frame": {
-        "x": 1458,
+        "x": 1433,
         "y": 136,
         "w": 70,
         "h": 123
@@ -9375,7 +9375,7 @@
     {
       "filename": "flap 137.aseprite",
       "frame": {
-        "x": 1458,
+        "x": 1433,
         "y": 136,
         "w": 70,
         "h": 123
@@ -9397,7 +9397,7 @@
     {
       "filename": "flap 138.aseprite",
       "frame": {
-        "x": 2130,
+        "x": 2105,
         "y": 136,
         "w": 84,
         "h": 120
@@ -9419,7 +9419,7 @@
     {
       "filename": "flap 139.aseprite",
       "frame": {
-        "x": 3951,
+        "x": 3926,
         "y": 136,
         "w": 99,
         "h": 117
@@ -9441,7 +9441,7 @@
     {
       "filename": "flap 140.aseprite",
       "frame": {
-        "x": 3350,
+        "x": 3325,
         "y": 136,
         "w": 94,
         "h": 118
@@ -9463,7 +9463,7 @@
     {
       "filename": "flap 141.aseprite",
       "frame": {
-        "x": 2215,
+        "x": 2190,
         "y": 136,
         "w": 82,
         "h": 120
@@ -9485,7 +9485,7 @@
     {
       "filename": "flap 142.aseprite",
       "frame": {
-        "x": 1458,
+        "x": 1433,
         "y": 136,
         "w": 70,
         "h": 123
@@ -9507,7 +9507,7 @@
     {
       "filename": "flap 143.aseprite",
       "frame": {
-        "x": 1458,
+        "x": 1433,
         "y": 136,
         "w": 70,
         "h": 123
@@ -9529,7 +9529,7 @@
     {
       "filename": "flap 144.aseprite",
       "frame": {
-        "x": 2130,
+        "x": 2105,
         "y": 136,
         "w": 84,
         "h": 120
@@ -9551,7 +9551,7 @@
     {
       "filename": "flap 145.aseprite",
       "frame": {
-        "x": 3951,
+        "x": 3926,
         "y": 136,
         "w": 99,
         "h": 117
@@ -9573,7 +9573,7 @@
     {
       "filename": "flap 146.aseprite",
       "frame": {
-        "x": 3350,
+        "x": 3325,
         "y": 136,
         "w": 94,
         "h": 118
@@ -9595,7 +9595,7 @@
     {
       "filename": "flap 147.aseprite",
       "frame": {
-        "x": 2215,
+        "x": 2190,
         "y": 136,
         "w": 82,
         "h": 120
@@ -9617,7 +9617,7 @@
     {
       "filename": "flap 148.aseprite",
       "frame": {
-        "x": 1458,
+        "x": 1433,
         "y": 136,
         "w": 70,
         "h": 123
@@ -9639,7 +9639,7 @@
     {
       "filename": "flap 149.aseprite",
       "frame": {
-        "x": 1458,
+        "x": 1433,
         "y": 136,
         "w": 70,
         "h": 123
@@ -9661,7 +9661,7 @@
     {
       "filename": "flap 150.aseprite",
       "frame": {
-        "x": 2130,
+        "x": 2105,
         "y": 136,
         "w": 84,
         "h": 120
@@ -9683,7 +9683,7 @@
     {
       "filename": "flap 151.aseprite",
       "frame": {
-        "x": 3951,
+        "x": 3926,
         "y": 136,
         "w": 99,
         "h": 117
@@ -9705,7 +9705,7 @@
     {
       "filename": "flap 152.aseprite",
       "frame": {
-        "x": 3350,
+        "x": 3325,
         "y": 136,
         "w": 94,
         "h": 118
@@ -9727,7 +9727,7 @@
     {
       "filename": "flap 153.aseprite",
       "frame": {
-        "x": 2215,
+        "x": 2190,
         "y": 136,
         "w": 82,
         "h": 120
@@ -9749,7 +9749,7 @@
     {
       "filename": "flap 154.aseprite",
       "frame": {
-        "x": 1458,
+        "x": 1433,
         "y": 136,
         "w": 70,
         "h": 123
@@ -9771,7 +9771,7 @@
     {
       "filename": "flap 155.aseprite",
       "frame": {
-        "x": 1458,
+        "x": 1433,
         "y": 136,
         "w": 70,
         "h": 123
@@ -9793,7 +9793,7 @@
     {
       "filename": "flap 156.aseprite",
       "frame": {
-        "x": 2130,
+        "x": 2105,
         "y": 136,
         "w": 84,
         "h": 120
@@ -9815,7 +9815,7 @@
     {
       "filename": "flap 157.aseprite",
       "frame": {
-        "x": 3951,
+        "x": 3926,
         "y": 136,
         "w": 99,
         "h": 117
@@ -9837,7 +9837,7 @@
     {
       "filename": "flap 158.aseprite",
       "frame": {
-        "x": 3350,
+        "x": 3325,
         "y": 136,
         "w": 94,
         "h": 118
@@ -9859,7 +9859,7 @@
     {
       "filename": "flap 159.aseprite",
       "frame": {
-        "x": 2215,
+        "x": 2190,
         "y": 136,
         "w": 82,
         "h": 120
@@ -9881,7 +9881,7 @@
     {
       "filename": "flap 160.aseprite",
       "frame": {
-        "x": 1458,
+        "x": 1433,
         "y": 136,
         "w": 70,
         "h": 123
@@ -9903,7 +9903,7 @@
     {
       "filename": "flap 161.aseprite",
       "frame": {
-        "x": 1458,
+        "x": 1433,
         "y": 136,
         "w": 70,
         "h": 123
@@ -9925,7 +9925,7 @@
     {
       "filename": "flap 162.aseprite",
       "frame": {
-        "x": 2130,
+        "x": 2105,
         "y": 136,
         "w": 84,
         "h": 120
@@ -9947,7 +9947,7 @@
     {
       "filename": "flap 163.aseprite",
       "frame": {
-        "x": 3951,
+        "x": 3926,
         "y": 136,
         "w": 99,
         "h": 117
@@ -9969,7 +9969,7 @@
     {
       "filename": "flap 164.aseprite",
       "frame": {
-        "x": 3350,
+        "x": 3325,
         "y": 136,
         "w": 94,
         "h": 118
@@ -9991,7 +9991,7 @@
     {
       "filename": "flap 165.aseprite",
       "frame": {
-        "x": 2215,
+        "x": 2190,
         "y": 136,
         "w": 82,
         "h": 120
@@ -10013,7 +10013,7 @@
     {
       "filename": "flap 166.aseprite",
       "frame": {
-        "x": 1458,
+        "x": 1433,
         "y": 136,
         "w": 70,
         "h": 123
@@ -10035,7 +10035,7 @@
     {
       "filename": "flap 167.aseprite",
       "frame": {
-        "x": 1458,
+        "x": 1433,
         "y": 136,
         "w": 70,
         "h": 123
@@ -10057,7 +10057,7 @@
     {
       "filename": "flap 168.aseprite",
       "frame": {
-        "x": 2130,
+        "x": 2105,
         "y": 136,
         "w": 84,
         "h": 120
@@ -10079,7 +10079,7 @@
     {
       "filename": "flap 169.aseprite",
       "frame": {
-        "x": 3951,
+        "x": 3926,
         "y": 136,
         "w": 99,
         "h": 117
@@ -10101,7 +10101,7 @@
     {
       "filename": "flap 170.aseprite",
       "frame": {
-        "x": 3350,
+        "x": 3325,
         "y": 136,
         "w": 94,
         "h": 118
@@ -10123,7 +10123,7 @@
     {
       "filename": "flap 171.aseprite",
       "frame": {
-        "x": 2215,
+        "x": 2190,
         "y": 136,
         "w": 82,
         "h": 120
@@ -10145,7 +10145,7 @@
     {
       "filename": "flap 172.aseprite",
       "frame": {
-        "x": 1458,
+        "x": 1433,
         "y": 136,
         "w": 70,
         "h": 123
@@ -10167,7 +10167,7 @@
     {
       "filename": "flap 173.aseprite",
       "frame": {
-        "x": 1458,
+        "x": 1433,
         "y": 136,
         "w": 70,
         "h": 123
@@ -10189,7 +10189,7 @@
     {
       "filename": "flap 174.aseprite",
       "frame": {
-        "x": 2130,
+        "x": 2105,
         "y": 136,
         "w": 84,
         "h": 120
@@ -10211,7 +10211,7 @@
     {
       "filename": "flap 175.aseprite",
       "frame": {
-        "x": 3951,
+        "x": 3926,
         "y": 136,
         "w": 99,
         "h": 117
@@ -10233,7 +10233,7 @@
     {
       "filename": "flap 176.aseprite",
       "frame": {
-        "x": 3350,
+        "x": 3325,
         "y": 136,
         "w": 94,
         "h": 118
@@ -10255,7 +10255,7 @@
     {
       "filename": "flap 177.aseprite",
       "frame": {
-        "x": 2215,
+        "x": 2190,
         "y": 136,
         "w": 82,
         "h": 120
@@ -10277,7 +10277,7 @@
     {
       "filename": "flap 178.aseprite",
       "frame": {
-        "x": 1458,
+        "x": 1433,
         "y": 136,
         "w": 70,
         "h": 123
@@ -10299,7 +10299,7 @@
     {
       "filename": "flap 179.aseprite",
       "frame": {
-        "x": 1458,
+        "x": 1433,
         "y": 136,
         "w": 70,
         "h": 123
@@ -10321,7 +10321,7 @@
     {
       "filename": "flap 180.aseprite",
       "frame": {
-        "x": 2130,
+        "x": 2105,
         "y": 136,
         "w": 84,
         "h": 120
@@ -10343,7 +10343,7 @@
     {
       "filename": "flap 181.aseprite",
       "frame": {
-        "x": 3951,
+        "x": 3926,
         "y": 136,
         "w": 99,
         "h": 117
@@ -10365,7 +10365,7 @@
     {
       "filename": "flap 182.aseprite",
       "frame": {
-        "x": 3350,
+        "x": 3325,
         "y": 136,
         "w": 94,
         "h": 118
@@ -10387,7 +10387,7 @@
     {
       "filename": "flap 183.aseprite",
       "frame": {
-        "x": 2215,
+        "x": 2190,
         "y": 136,
         "w": 82,
         "h": 120
@@ -10409,7 +10409,7 @@
     {
       "filename": "flap 184.aseprite",
       "frame": {
-        "x": 1458,
+        "x": 1433,
         "y": 136,
         "w": 70,
         "h": 123
@@ -10431,7 +10431,7 @@
     {
       "filename": "flap 185.aseprite",
       "frame": {
-        "x": 1458,
+        "x": 1433,
         "y": 136,
         "w": 70,
         "h": 123
@@ -10453,7 +10453,7 @@
     {
       "filename": "flap 186.aseprite",
       "frame": {
-        "x": 2130,
+        "x": 2105,
         "y": 136,
         "w": 84,
         "h": 120
@@ -10475,7 +10475,7 @@
     {
       "filename": "flap 187.aseprite",
       "frame": {
-        "x": 3951,
+        "x": 3926,
         "y": 136,
         "w": 99,
         "h": 117
@@ -10497,7 +10497,7 @@
     {
       "filename": "flap 188.aseprite",
       "frame": {
-        "x": 3350,
+        "x": 3325,
         "y": 136,
         "w": 94,
         "h": 118
@@ -10519,7 +10519,7 @@
     {
       "filename": "flap 189.aseprite",
       "frame": {
-        "x": 2215,
+        "x": 2190,
         "y": 136,
         "w": 82,
         "h": 120
@@ -10541,7 +10541,7 @@
     {
       "filename": "flap 190.aseprite",
       "frame": {
-        "x": 1458,
+        "x": 1433,
         "y": 136,
         "w": 70,
         "h": 123
@@ -10563,7 +10563,7 @@
     {
       "filename": "flap 191.aseprite",
       "frame": {
-        "x": 1458,
+        "x": 1433,
         "y": 136,
         "w": 70,
         "h": 123
@@ -10585,7 +10585,7 @@
     {
       "filename": "flap 192.aseprite",
       "frame": {
-        "x": 2130,
+        "x": 2105,
         "y": 136,
         "w": 84,
         "h": 120
@@ -10607,7 +10607,7 @@
     {
       "filename": "flap 193.aseprite",
       "frame": {
-        "x": 3951,
+        "x": 3926,
         "y": 136,
         "w": 99,
         "h": 117
@@ -10629,7 +10629,7 @@
     {
       "filename": "flap 194.aseprite",
       "frame": {
-        "x": 3350,
+        "x": 3325,
         "y": 136,
         "w": 94,
         "h": 118
@@ -10651,7 +10651,7 @@
     {
       "filename": "flap 195.aseprite",
       "frame": {
-        "x": 2215,
+        "x": 2190,
         "y": 136,
         "w": 82,
         "h": 120
@@ -10673,7 +10673,7 @@
     {
       "filename": "flap 196.aseprite",
       "frame": {
-        "x": 1458,
+        "x": 1433,
         "y": 136,
         "w": 70,
         "h": 123
@@ -10695,7 +10695,7 @@
     {
       "filename": "flap 197.aseprite",
       "frame": {
-        "x": 1458,
+        "x": 1433,
         "y": 136,
         "w": 70,
         "h": 123
@@ -10717,7 +10717,7 @@
     {
       "filename": "flap 198.aseprite",
       "frame": {
-        "x": 3445,
+        "x": 3420,
         "y": 136,
         "w": 91,
         "h": 118
@@ -10739,7 +10739,7 @@
     {
       "filename": "flap 199.aseprite",
       "frame": {
-        "x": 2740,
+        "x": 2715,
         "y": 136,
         "w": 87,
         "h": 119
@@ -10761,7 +10761,7 @@
     {
       "filename": "flap 200.aseprite",
       "frame": {
-        "x": 1458,
+        "x": 1433,
         "y": 136,
         "w": 70,
         "h": 123
@@ -10783,7 +10783,7 @@
     {
       "filename": "flap 201.aseprite",
       "frame": {
-        "x": 1458,
+        "x": 1433,
         "y": 136,
         "w": 70,
         "h": 123
@@ -10805,7 +10805,7 @@
     {
       "filename": "flap 202.aseprite",
       "frame": {
-        "x": 3445,
+        "x": 3420,
         "y": 136,
         "w": 91,
         "h": 118
@@ -10827,7 +10827,7 @@
     {
       "filename": "flap 203.aseprite",
       "frame": {
-        "x": 2740,
+        "x": 2715,
         "y": 136,
         "w": 87,
         "h": 119
@@ -10849,7 +10849,7 @@
     {
       "filename": "flap 204.aseprite",
       "frame": {
-        "x": 1458,
+        "x": 1433,
         "y": 136,
         "w": 70,
         "h": 123
@@ -10871,7 +10871,7 @@
     {
       "filename": "flap 205.aseprite",
       "frame": {
-        "x": 1458,
+        "x": 1433,
         "y": 136,
         "w": 70,
         "h": 123
@@ -10893,7 +10893,7 @@
     {
       "filename": "flap 206.aseprite",
       "frame": {
-        "x": 3445,
+        "x": 3420,
         "y": 136,
         "w": 91,
         "h": 118
@@ -10915,7 +10915,7 @@
     {
       "filename": "flap 207.aseprite",
       "frame": {
-        "x": 2740,
+        "x": 2715,
         "y": 136,
         "w": 87,
         "h": 119
@@ -10937,7 +10937,7 @@
     {
       "filename": "flap 208.aseprite",
       "frame": {
-        "x": 1458,
+        "x": 1433,
         "y": 136,
         "w": 70,
         "h": 123
@@ -10959,7 +10959,7 @@
     {
       "filename": "flap 209.aseprite",
       "frame": {
-        "x": 1458,
+        "x": 1433,
         "y": 136,
         "w": 70,
         "h": 123
@@ -10981,7 +10981,7 @@
     {
       "filename": "flap 210.aseprite",
       "frame": {
-        "x": 2130,
+        "x": 2105,
         "y": 136,
         "w": 84,
         "h": 120
@@ -11003,7 +11003,7 @@
     {
       "filename": "flap 211.aseprite",
       "frame": {
-        "x": 3951,
+        "x": 3926,
         "y": 136,
         "w": 99,
         "h": 117
@@ -11025,7 +11025,7 @@
     {
       "filename": "flap 212.aseprite",
       "frame": {
-        "x": 3350,
+        "x": 3325,
         "y": 136,
         "w": 94,
         "h": 118
@@ -11047,7 +11047,7 @@
     {
       "filename": "flap 213.aseprite",
       "frame": {
-        "x": 2215,
+        "x": 2190,
         "y": 136,
         "w": 82,
         "h": 120
@@ -11069,7 +11069,7 @@
     {
       "filename": "flap 214.aseprite",
       "frame": {
-        "x": 1458,
+        "x": 1433,
         "y": 136,
         "w": 70,
         "h": 123
@@ -11091,7 +11091,7 @@
     {
       "filename": "flap 215.aseprite",
       "frame": {
-        "x": 1458,
+        "x": 1433,
         "y": 136,
         "w": 70,
         "h": 123
@@ -11113,7 +11113,7 @@
     {
       "filename": "flap 216.aseprite",
       "frame": {
-        "x": 2298,
+        "x": 2273,
         "y": 136,
         "w": 81,
         "h": 120
@@ -11136,7 +11136,7 @@
       "filename": "flap 217.aseprite",
       "frame": {
         "x": 0,
-        "y": 263,
+        "y": 262,
         "w": 92,
         "h": 117
       },
@@ -11157,7 +11157,7 @@
     {
       "filename": "flap 218.aseprite",
       "frame": {
-        "x": 3537,
+        "x": 3512,
         "y": 136,
         "w": 89,
         "h": 118
@@ -11179,7 +11179,7 @@
     {
       "filename": "flap 219.aseprite",
       "frame": {
-        "x": 2380,
+        "x": 2355,
         "y": 136,
         "w": 79,
         "h": 120
@@ -11201,7 +11201,7 @@
     {
       "filename": "flap 220.aseprite",
       "frame": {
-        "x": 1458,
+        "x": 1433,
         "y": 136,
         "w": 70,
         "h": 123
@@ -11223,7 +11223,7 @@
     {
       "filename": "flap 221.aseprite",
       "frame": {
-        "x": 1458,
+        "x": 1433,
         "y": 136,
         "w": 70,
         "h": 123
@@ -11245,7 +11245,7 @@
     {
       "filename": "flap 222.aseprite",
       "frame": {
-        "x": 1699,
+        "x": 1674,
         "y": 136,
         "w": 84,
         "h": 121
@@ -11267,7 +11267,7 @@
     {
       "filename": "flap 223.aseprite",
       "frame": {
-        "x": 2828,
+        "x": 2803,
         "y": 136,
         "w": 97,
         "h": 119
@@ -11290,7 +11290,7 @@
       "filename": "flap 224.aseprite",
       "frame": {
         "x": 93,
-        "y": 263,
+        "y": 262,
         "w": 110,
         "h": 117
       },
@@ -11311,7 +11311,7 @@
     {
       "filename": "flap 225.aseprite",
       "frame": {
-        "x": 3627,
+        "x": 3602,
         "y": 136,
         "w": 102,
         "h": 118
@@ -11333,7 +11333,7 @@
     {
       "filename": "flap 226.aseprite",
       "frame": {
-        "x": 2460,
+        "x": 2435,
         "y": 136,
         "w": 92,
         "h": 120
@@ -11355,7 +11355,7 @@
     {
       "filename": "flap 227.aseprite",
       "frame": {
-        "x": 1784,
+        "x": 1759,
         "y": 136,
         "w": 82,
         "h": 121
@@ -11377,7 +11377,7 @@
     {
       "filename": "flap 228.aseprite",
       "frame": {
-        "x": 1458,
+        "x": 1433,
         "y": 136,
         "w": 70,
         "h": 123
@@ -11399,7 +11399,7 @@
     {
       "filename": "flap 229.aseprite",
       "frame": {
-        "x": 1458,
+        "x": 1433,
         "y": 136,
         "w": 70,
         "h": 123
@@ -11421,7 +11421,7 @@
     {
       "filename": "flap 230.aseprite",
       "frame": {
-        "x": 1699,
+        "x": 1674,
         "y": 136,
         "w": 84,
         "h": 121
@@ -11443,7 +11443,7 @@
     {
       "filename": "flap 231.aseprite",
       "frame": {
-        "x": 2828,
+        "x": 2803,
         "y": 136,
         "w": 97,
         "h": 119
@@ -11466,7 +11466,7 @@
       "filename": "flap 232.aseprite",
       "frame": {
         "x": 93,
-        "y": 263,
+        "y": 262,
         "w": 110,
         "h": 117
       },
@@ -11487,7 +11487,7 @@
     {
       "filename": "flap 233.aseprite",
       "frame": {
-        "x": 3627,
+        "x": 3602,
         "y": 136,
         "w": 102,
         "h": 118
@@ -11509,7 +11509,7 @@
     {
       "filename": "flap 234.aseprite",
       "frame": {
-        "x": 2460,
+        "x": 2435,
         "y": 136,
         "w": 92,
         "h": 120
@@ -11531,7 +11531,7 @@
     {
       "filename": "flap 235.aseprite",
       "frame": {
-        "x": 1784,
+        "x": 1759,
         "y": 136,
         "w": 82,
         "h": 121
@@ -11553,7 +11553,7 @@
     {
       "filename": "flap 236.aseprite",
       "frame": {
-        "x": 1458,
+        "x": 1433,
         "y": 136,
         "w": 70,
         "h": 123
@@ -11575,7 +11575,7 @@
     {
       "filename": "flap 237.aseprite",
       "frame": {
-        "x": 1458,
+        "x": 1433,
         "y": 136,
         "w": 70,
         "h": 123
@@ -11597,7 +11597,7 @@
     {
       "filename": "flap 238.aseprite",
       "frame": {
-        "x": 1699,
+        "x": 1674,
         "y": 136,
         "w": 84,
         "h": 121
@@ -11619,7 +11619,7 @@
     {
       "filename": "flap 239.aseprite",
       "frame": {
-        "x": 2828,
+        "x": 2803,
         "y": 136,
         "w": 97,
         "h": 119
@@ -11642,7 +11642,7 @@
       "filename": "flap 240.aseprite",
       "frame": {
         "x": 93,
-        "y": 263,
+        "y": 262,
         "w": 110,
         "h": 117
       },
@@ -11663,7 +11663,7 @@
     {
       "filename": "flap 241.aseprite",
       "frame": {
-        "x": 3627,
+        "x": 3602,
         "y": 136,
         "w": 102,
         "h": 118
@@ -11685,7 +11685,7 @@
     {
       "filename": "flap 242.aseprite",
       "frame": {
-        "x": 2460,
+        "x": 2435,
         "y": 136,
         "w": 92,
         "h": 120
@@ -11707,7 +11707,7 @@
     {
       "filename": "flap 243.aseprite",
       "frame": {
-        "x": 1784,
+        "x": 1759,
         "y": 136,
         "w": 82,
         "h": 121
@@ -11729,7 +11729,7 @@
     {
       "filename": "flap 244.aseprite",
       "frame": {
-        "x": 1458,
+        "x": 1433,
         "y": 136,
         "w": 70,
         "h": 123
@@ -11751,7 +11751,7 @@
     {
       "filename": "flap 245.aseprite",
       "frame": {
-        "x": 1458,
+        "x": 1433,
         "y": 136,
         "w": 70,
         "h": 123
@@ -11773,7 +11773,7 @@
     {
       "filename": "flap 246.aseprite",
       "frame": {
-        "x": 1699,
+        "x": 1674,
         "y": 136,
         "w": 84,
         "h": 121
@@ -11795,7 +11795,7 @@
     {
       "filename": "flap 247.aseprite",
       "frame": {
-        "x": 2828,
+        "x": 2803,
         "y": 136,
         "w": 97,
         "h": 119
@@ -11818,7 +11818,7 @@
       "filename": "flap 248.aseprite",
       "frame": {
         "x": 93,
-        "y": 263,
+        "y": 262,
         "w": 110,
         "h": 117
       },
@@ -11839,7 +11839,7 @@
     {
       "filename": "flap 249.aseprite",
       "frame": {
-        "x": 3627,
+        "x": 3602,
         "y": 136,
         "w": 102,
         "h": 118
@@ -11861,7 +11861,7 @@
     {
       "filename": "flap 250.aseprite",
       "frame": {
-        "x": 2460,
+        "x": 2435,
         "y": 136,
         "w": 92,
         "h": 120
@@ -11883,7 +11883,7 @@
     {
       "filename": "flap 251.aseprite",
       "frame": {
-        "x": 1784,
+        "x": 1759,
         "y": 136,
         "w": 82,
         "h": 121
@@ -11905,7 +11905,7 @@
     {
       "filename": "flap 252.aseprite",
       "frame": {
-        "x": 1458,
+        "x": 1433,
         "y": 136,
         "w": 70,
         "h": 123
@@ -11927,7 +11927,7 @@
     {
       "filename": "flap 253.aseprite",
       "frame": {
-        "x": 1458,
+        "x": 1433,
         "y": 136,
         "w": 70,
         "h": 123
@@ -11949,7 +11949,7 @@
     {
       "filename": "flap 254.aseprite",
       "frame": {
-        "x": 1699,
+        "x": 1674,
         "y": 136,
         "w": 84,
         "h": 121
@@ -11971,7 +11971,7 @@
     {
       "filename": "flap 255.aseprite",
       "frame": {
-        "x": 2828,
+        "x": 2803,
         "y": 136,
         "w": 97,
         "h": 119
@@ -11994,7 +11994,7 @@
       "filename": "flap 256.aseprite",
       "frame": {
         "x": 93,
-        "y": 263,
+        "y": 262,
         "w": 110,
         "h": 117
       },
@@ -12015,7 +12015,7 @@
     {
       "filename": "flap 257.aseprite",
       "frame": {
-        "x": 3627,
+        "x": 3602,
         "y": 136,
         "w": 102,
         "h": 118
@@ -12037,7 +12037,7 @@
     {
       "filename": "flap 258.aseprite",
       "frame": {
-        "x": 2460,
+        "x": 2435,
         "y": 136,
         "w": 92,
         "h": 120
@@ -12059,7 +12059,7 @@
     {
       "filename": "flap 259.aseprite",
       "frame": {
-        "x": 1784,
+        "x": 1759,
         "y": 136,
         "w": 82,
         "h": 121
@@ -12081,7 +12081,7 @@
     {
       "filename": "flap 260.aseprite",
       "frame": {
-        "x": 1458,
+        "x": 1433,
         "y": 136,
         "w": 70,
         "h": 123
@@ -12103,7 +12103,7 @@
     {
       "filename": "flap 261.aseprite",
       "frame": {
-        "x": 1458,
+        "x": 1433,
         "y": 136,
         "w": 70,
         "h": 123
@@ -12125,7 +12125,7 @@
     {
       "filename": "flap 262.aseprite",
       "frame": {
-        "x": 1699,
+        "x": 1674,
         "y": 136,
         "w": 84,
         "h": 121
@@ -12147,7 +12147,7 @@
     {
       "filename": "flap 263.aseprite",
       "frame": {
-        "x": 2828,
+        "x": 2803,
         "y": 136,
         "w": 97,
         "h": 119
@@ -12170,7 +12170,7 @@
       "filename": "flap 264.aseprite",
       "frame": {
         "x": 93,
-        "y": 263,
+        "y": 262,
         "w": 110,
         "h": 117
       },
@@ -12191,7 +12191,7 @@
     {
       "filename": "flap 265.aseprite",
       "frame": {
-        "x": 3627,
+        "x": 3602,
         "y": 136,
         "w": 102,
         "h": 118
@@ -12213,7 +12213,7 @@
     {
       "filename": "flap 266.aseprite",
       "frame": {
-        "x": 2460,
+        "x": 2435,
         "y": 136,
         "w": 92,
         "h": 120
@@ -12235,7 +12235,7 @@
     {
       "filename": "flap 267.aseprite",
       "frame": {
-        "x": 1784,
+        "x": 1759,
         "y": 136,
         "w": 82,
         "h": 121
@@ -12257,7 +12257,7 @@
     {
       "filename": "flap 268.aseprite",
       "frame": {
-        "x": 1458,
+        "x": 1433,
         "y": 136,
         "w": 70,
         "h": 123
@@ -12279,7 +12279,7 @@
     {
       "filename": "flap 269.aseprite",
       "frame": {
-        "x": 1458,
+        "x": 1433,
         "y": 136,
         "w": 70,
         "h": 123
@@ -12301,7 +12301,7 @@
     {
       "filename": "flap 270.aseprite",
       "frame": {
-        "x": 1699,
+        "x": 1674,
         "y": 136,
         "w": 84,
         "h": 121
@@ -12323,7 +12323,7 @@
     {
       "filename": "flap 271.aseprite",
       "frame": {
-        "x": 2828,
+        "x": 2803,
         "y": 136,
         "w": 97,
         "h": 119
@@ -12346,7 +12346,7 @@
       "filename": "flap 272.aseprite",
       "frame": {
         "x": 93,
-        "y": 263,
+        "y": 262,
         "w": 110,
         "h": 117
       },
@@ -12367,7 +12367,7 @@
     {
       "filename": "flap 273.aseprite",
       "frame": {
-        "x": 3627,
+        "x": 3602,
         "y": 136,
         "w": 102,
         "h": 118
@@ -12389,7 +12389,7 @@
     {
       "filename": "flap 274.aseprite",
       "frame": {
-        "x": 2460,
+        "x": 2435,
         "y": 136,
         "w": 92,
         "h": 120
@@ -12411,7 +12411,7 @@
     {
       "filename": "flap 275.aseprite",
       "frame": {
-        "x": 1784,
+        "x": 1759,
         "y": 136,
         "w": 82,
         "h": 121
@@ -12433,7 +12433,7 @@
     {
       "filename": "flap 276.aseprite",
       "frame": {
-        "x": 1458,
+        "x": 1433,
         "y": 136,
         "w": 70,
         "h": 123
@@ -12455,7 +12455,7 @@
     {
       "filename": "flap 277.aseprite",
       "frame": {
-        "x": 1458,
+        "x": 1433,
         "y": 136,
         "w": 70,
         "h": 123
@@ -12477,7 +12477,7 @@
     {
       "filename": "flap 278.aseprite",
       "frame": {
-        "x": 1699,
+        "x": 1674,
         "y": 136,
         "w": 84,
         "h": 121
@@ -12499,7 +12499,7 @@
     {
       "filename": "flap 279.aseprite",
       "frame": {
-        "x": 2828,
+        "x": 2803,
         "y": 136,
         "w": 97,
         "h": 119
@@ -12522,7 +12522,7 @@
       "filename": "flap 280.aseprite",
       "frame": {
         "x": 93,
-        "y": 263,
+        "y": 262,
         "w": 110,
         "h": 117
       },
@@ -12543,7 +12543,7 @@
     {
       "filename": "flap 281.aseprite",
       "frame": {
-        "x": 3627,
+        "x": 3602,
         "y": 136,
         "w": 102,
         "h": 118
@@ -12565,7 +12565,7 @@
     {
       "filename": "flap 282.aseprite",
       "frame": {
-        "x": 2460,
+        "x": 2435,
         "y": 136,
         "w": 92,
         "h": 120
@@ -12587,7 +12587,7 @@
     {
       "filename": "flap 283.aseprite",
       "frame": {
-        "x": 1784,
+        "x": 1759,
         "y": 136,
         "w": 82,
         "h": 121
@@ -12609,7 +12609,7 @@
     {
       "filename": "flap 284.aseprite",
       "frame": {
-        "x": 1458,
+        "x": 1433,
         "y": 136,
         "w": 70,
         "h": 123
@@ -12631,7 +12631,7 @@
     {
       "filename": "flap 285.aseprite",
       "frame": {
-        "x": 1458,
+        "x": 1433,
         "y": 136,
         "w": 70,
         "h": 123
@@ -12653,7 +12653,7 @@
     {
       "filename": "flap 286.aseprite",
       "frame": {
-        "x": 1867,
+        "x": 1842,
         "y": 136,
         "w": 81,
         "h": 121
@@ -12675,7 +12675,7 @@
     {
       "filename": "flap 287.aseprite",
       "frame": {
-        "x": 2553,
+        "x": 2528,
         "y": 136,
         "w": 90,
         "h": 120
@@ -12697,7 +12697,7 @@
     {
       "filename": "flap 288.aseprite",
       "frame": {
-        "x": 2926,
+        "x": 2901,
         "y": 136,
         "w": 100,
         "h": 119
@@ -12719,7 +12719,7 @@
     {
       "filename": "flap 289.aseprite",
       "frame": {
-        "x": 3730,
+        "x": 3705,
         "y": 136,
         "w": 109,
         "h": 118
@@ -12742,7 +12742,7 @@
       "filename": "flap 290.aseprite",
       "frame": {
         "x": 204,
-        "y": 263,
+        "y": 262,
         "w": 119,
         "h": 117
       },
@@ -12763,7 +12763,7 @@
     {
       "filename": "flap 291.aseprite",
       "frame": {
-        "x": 3840,
+        "x": 3815,
         "y": 136,
         "w": 110,
         "h": 118
@@ -12785,7 +12785,7 @@
     {
       "filename": "flap 292.aseprite",
       "frame": {
-        "x": 3027,
+        "x": 3002,
         "y": 136,
         "w": 103,
         "h": 119
@@ -12807,7 +12807,7 @@
     {
       "filename": "flap 293.aseprite",
       "frame": {
-        "x": 2644,
+        "x": 2619,
         "y": 136,
         "w": 95,
         "h": 120
@@ -12829,7 +12829,7 @@
     {
       "filename": "flap 294.aseprite",
       "frame": {
-        "x": 1949,
+        "x": 1924,
         "y": 136,
         "w": 86,
         "h": 121
@@ -12851,7 +12851,7 @@
     {
       "filename": "flap 295.aseprite",
       "frame": {
-        "x": 1529,
+        "x": 1504,
         "y": 136,
         "w": 79,
         "h": 122
@@ -12873,7 +12873,7 @@
     {
       "filename": "flap 296.aseprite",
       "frame": {
-        "x": 1458,
+        "x": 1433,
         "y": 136,
         "w": 70,
         "h": 123
@@ -12895,7 +12895,7 @@
     {
       "filename": "flap 297.aseprite",
       "frame": {
-        "x": 1458,
+        "x": 1433,
         "y": 136,
         "w": 70,
         "h": 123
@@ -12917,7 +12917,7 @@
     {
       "filename": "flap 298.aseprite",
       "frame": {
-        "x": 2298,
+        "x": 2273,
         "y": 136,
         "w": 81,
         "h": 120
@@ -12940,7 +12940,7 @@
       "filename": "flap 299.aseprite",
       "frame": {
         "x": 0,
-        "y": 263,
+        "y": 262,
         "w": 92,
         "h": 117
       },
@@ -12961,7 +12961,7 @@
     {
       "filename": "flap 300.aseprite",
       "frame": {
-        "x": 3537,
+        "x": 3512,
         "y": 136,
         "w": 89,
         "h": 118
@@ -12983,7 +12983,7 @@
     {
       "filename": "flap 301.aseprite",
       "frame": {
-        "x": 2380,
+        "x": 2355,
         "y": 136,
         "w": 79,
         "h": 120
@@ -13005,7 +13005,7 @@
     {
       "filename": "flap 302.aseprite",
       "frame": {
-        "x": 1458,
+        "x": 1433,
         "y": 136,
         "w": 70,
         "h": 123
@@ -13027,7 +13027,7 @@
     {
       "filename": "flap 303.aseprite",
       "frame": {
-        "x": 1458,
+        "x": 1433,
         "y": 136,
         "w": 70,
         "h": 123
@@ -13049,7 +13049,7 @@
     {
       "filename": "flap 304.aseprite",
       "frame": {
-        "x": 1699,
+        "x": 1674,
         "y": 136,
         "w": 84,
         "h": 121
@@ -13071,7 +13071,7 @@
     {
       "filename": "flap 305.aseprite",
       "frame": {
-        "x": 2828,
+        "x": 2803,
         "y": 136,
         "w": 97,
         "h": 119
@@ -13094,7 +13094,7 @@
       "filename": "flap 306.aseprite",
       "frame": {
         "x": 93,
-        "y": 263,
+        "y": 262,
         "w": 110,
         "h": 117
       },
@@ -13115,7 +13115,7 @@
     {
       "filename": "flap 307.aseprite",
       "frame": {
-        "x": 3627,
+        "x": 3602,
         "y": 136,
         "w": 102,
         "h": 118
@@ -13137,7 +13137,7 @@
     {
       "filename": "flap 308.aseprite",
       "frame": {
-        "x": 2460,
+        "x": 2435,
         "y": 136,
         "w": 92,
         "h": 120
@@ -13159,7 +13159,7 @@
     {
       "filename": "flap 309.aseprite",
       "frame": {
-        "x": 1784,
+        "x": 1759,
         "y": 136,
         "w": 82,
         "h": 121
@@ -13181,7 +13181,7 @@
     {
       "filename": "flap 310.aseprite",
       "frame": {
-        "x": 1458,
+        "x": 1433,
         "y": 136,
         "w": 70,
         "h": 123
@@ -13203,7 +13203,7 @@
     {
       "filename": "flap 311.aseprite",
       "frame": {
-        "x": 1458,
+        "x": 1433,
         "y": 136,
         "w": 70,
         "h": 123
@@ -13225,7 +13225,7 @@
     {
       "filename": "flap 312.aseprite",
       "frame": {
-        "x": 1699,
+        "x": 1674,
         "y": 136,
         "w": 84,
         "h": 121
@@ -13247,7 +13247,7 @@
     {
       "filename": "flap 313.aseprite",
       "frame": {
-        "x": 2828,
+        "x": 2803,
         "y": 136,
         "w": 97,
         "h": 119
@@ -13270,7 +13270,7 @@
       "filename": "flap 314.aseprite",
       "frame": {
         "x": 93,
-        "y": 263,
+        "y": 262,
         "w": 110,
         "h": 117
       },
@@ -13291,7 +13291,7 @@
     {
       "filename": "flap 315.aseprite",
       "frame": {
-        "x": 3627,
+        "x": 3602,
         "y": 136,
         "w": 102,
         "h": 118
@@ -13313,7 +13313,7 @@
     {
       "filename": "flap 316.aseprite",
       "frame": {
-        "x": 2460,
+        "x": 2435,
         "y": 136,
         "w": 92,
         "h": 120
@@ -13335,7 +13335,7 @@
     {
       "filename": "flap 317.aseprite",
       "frame": {
-        "x": 1784,
+        "x": 1759,
         "y": 136,
         "w": 82,
         "h": 121
@@ -13357,7 +13357,7 @@
     {
       "filename": "flap 318.aseprite",
       "frame": {
-        "x": 1458,
+        "x": 1433,
         "y": 136,
         "w": 70,
         "h": 123
@@ -13379,7 +13379,7 @@
     {
       "filename": "flap 319.aseprite",
       "frame": {
-        "x": 1458,
+        "x": 1433,
         "y": 136,
         "w": 70,
         "h": 123
@@ -13401,7 +13401,7 @@
     {
       "filename": "flap 320.aseprite",
       "frame": {
-        "x": 1699,
+        "x": 1674,
         "y": 136,
         "w": 84,
         "h": 121
@@ -13423,7 +13423,7 @@
     {
       "filename": "flap 321.aseprite",
       "frame": {
-        "x": 2828,
+        "x": 2803,
         "y": 136,
         "w": 97,
         "h": 119
@@ -13446,7 +13446,7 @@
       "filename": "flap 322.aseprite",
       "frame": {
         "x": 93,
-        "y": 263,
+        "y": 262,
         "w": 110,
         "h": 117
       },
@@ -13467,7 +13467,7 @@
     {
       "filename": "flap 323.aseprite",
       "frame": {
-        "x": 3627,
+        "x": 3602,
         "y": 136,
         "w": 102,
         "h": 118
@@ -13489,7 +13489,7 @@
     {
       "filename": "flap 324.aseprite",
       "frame": {
-        "x": 2460,
+        "x": 2435,
         "y": 136,
         "w": 92,
         "h": 120
@@ -13511,7 +13511,7 @@
     {
       "filename": "flap 325.aseprite",
       "frame": {
-        "x": 1784,
+        "x": 1759,
         "y": 136,
         "w": 82,
         "h": 121
@@ -13533,7 +13533,7 @@
     {
       "filename": "flap 326.aseprite",
       "frame": {
-        "x": 1458,
+        "x": 1433,
         "y": 136,
         "w": 70,
         "h": 123
@@ -13555,7 +13555,7 @@
     {
       "filename": "flap 327.aseprite",
       "frame": {
-        "x": 1458,
+        "x": 1433,
         "y": 136,
         "w": 70,
         "h": 123
@@ -13577,7 +13577,7 @@
     {
       "filename": "flap 328.aseprite",
       "frame": {
-        "x": 1699,
+        "x": 1674,
         "y": 136,
         "w": 84,
         "h": 121
@@ -13599,7 +13599,7 @@
     {
       "filename": "flap 329.aseprite",
       "frame": {
-        "x": 2828,
+        "x": 2803,
         "y": 136,
         "w": 97,
         "h": 119
@@ -13622,7 +13622,7 @@
       "filename": "flap 330.aseprite",
       "frame": {
         "x": 93,
-        "y": 263,
+        "y": 262,
         "w": 110,
         "h": 117
       },
@@ -13643,7 +13643,7 @@
     {
       "filename": "flap 331.aseprite",
       "frame": {
-        "x": 3627,
+        "x": 3602,
         "y": 136,
         "w": 102,
         "h": 118
@@ -13665,7 +13665,7 @@
     {
       "filename": "flap 332.aseprite",
       "frame": {
-        "x": 2460,
+        "x": 2435,
         "y": 136,
         "w": 92,
         "h": 120
@@ -13687,7 +13687,7 @@
     {
       "filename": "flap 333.aseprite",
       "frame": {
-        "x": 1784,
+        "x": 1759,
         "y": 136,
         "w": 82,
         "h": 121
@@ -13709,7 +13709,7 @@
     {
       "filename": "flap 334.aseprite",
       "frame": {
-        "x": 1458,
+        "x": 1433,
         "y": 136,
         "w": 70,
         "h": 123
@@ -13731,7 +13731,7 @@
     {
       "filename": "flap 335.aseprite",
       "frame": {
-        "x": 1458,
+        "x": 1433,
         "y": 136,
         "w": 70,
         "h": 123
@@ -13753,7 +13753,7 @@
     {
       "filename": "flap 336.aseprite",
       "frame": {
-        "x": 1699,
+        "x": 1674,
         "y": 136,
         "w": 84,
         "h": 121
@@ -13775,7 +13775,7 @@
     {
       "filename": "flap 337.aseprite",
       "frame": {
-        "x": 2828,
+        "x": 2803,
         "y": 136,
         "w": 97,
         "h": 119
@@ -13798,7 +13798,7 @@
       "filename": "flap 338.aseprite",
       "frame": {
         "x": 93,
-        "y": 263,
+        "y": 262,
         "w": 110,
         "h": 117
       },
@@ -13819,7 +13819,7 @@
     {
       "filename": "flap 339.aseprite",
       "frame": {
-        "x": 3627,
+        "x": 3602,
         "y": 136,
         "w": 102,
         "h": 118
@@ -13841,7 +13841,7 @@
     {
       "filename": "flap 340.aseprite",
       "frame": {
-        "x": 2460,
+        "x": 2435,
         "y": 136,
         "w": 92,
         "h": 120
@@ -13863,7 +13863,7 @@
     {
       "filename": "flap 341.aseprite",
       "frame": {
-        "x": 1784,
+        "x": 1759,
         "y": 136,
         "w": 82,
         "h": 121
@@ -13885,7 +13885,7 @@
     {
       "filename": "flap 342.aseprite",
       "frame": {
-        "x": 1458,
+        "x": 1433,
         "y": 136,
         "w": 70,
         "h": 123
@@ -13907,7 +13907,7 @@
     {
       "filename": "flap 343.aseprite",
       "frame": {
-        "x": 1458,
+        "x": 1433,
         "y": 136,
         "w": 70,
         "h": 123
@@ -13929,7 +13929,7 @@
     {
       "filename": "flap 344.aseprite",
       "frame": {
-        "x": 1699,
+        "x": 1674,
         "y": 136,
         "w": 84,
         "h": 121
@@ -13951,7 +13951,7 @@
     {
       "filename": "flap 345.aseprite",
       "frame": {
-        "x": 2828,
+        "x": 2803,
         "y": 136,
         "w": 97,
         "h": 119
@@ -13974,7 +13974,7 @@
       "filename": "flap 346.aseprite",
       "frame": {
         "x": 93,
-        "y": 263,
+        "y": 262,
         "w": 110,
         "h": 117
       },
@@ -13995,7 +13995,7 @@
     {
       "filename": "flap 347.aseprite",
       "frame": {
-        "x": 3627,
+        "x": 3602,
         "y": 136,
         "w": 102,
         "h": 118
@@ -14017,7 +14017,7 @@
     {
       "filename": "flap 348.aseprite",
       "frame": {
-        "x": 2460,
+        "x": 2435,
         "y": 136,
         "w": 92,
         "h": 120
@@ -14039,7 +14039,7 @@
     {
       "filename": "flap 349.aseprite",
       "frame": {
-        "x": 1784,
+        "x": 1759,
         "y": 136,
         "w": 82,
         "h": 121
@@ -14061,7 +14061,7 @@
     {
       "filename": "flap 350.aseprite",
       "frame": {
-        "x": 1458,
+        "x": 1433,
         "y": 136,
         "w": 70,
         "h": 123
@@ -14083,7 +14083,7 @@
     {
       "filename": "flap 351.aseprite",
       "frame": {
-        "x": 1458,
+        "x": 1433,
         "y": 136,
         "w": 70,
         "h": 123
@@ -14105,7 +14105,7 @@
     {
       "filename": "flap 352.aseprite",
       "frame": {
-        "x": 1699,
+        "x": 1674,
         "y": 136,
         "w": 84,
         "h": 121
@@ -14127,7 +14127,7 @@
     {
       "filename": "flap 353.aseprite",
       "frame": {
-        "x": 2828,
+        "x": 2803,
         "y": 136,
         "w": 97,
         "h": 119
@@ -14150,7 +14150,7 @@
       "filename": "flap 354.aseprite",
       "frame": {
         "x": 93,
-        "y": 263,
+        "y": 262,
         "w": 110,
         "h": 117
       },
@@ -14171,7 +14171,7 @@
     {
       "filename": "flap 355.aseprite",
       "frame": {
-        "x": 3627,
+        "x": 3602,
         "y": 136,
         "w": 102,
         "h": 118
@@ -14193,7 +14193,7 @@
     {
       "filename": "flap 356.aseprite",
       "frame": {
-        "x": 2460,
+        "x": 2435,
         "y": 136,
         "w": 92,
         "h": 120
@@ -14215,7 +14215,7 @@
     {
       "filename": "flap 357.aseprite",
       "frame": {
-        "x": 1784,
+        "x": 1759,
         "y": 136,
         "w": 82,
         "h": 121
@@ -14237,7 +14237,7 @@
     {
       "filename": "flap 358.aseprite",
       "frame": {
-        "x": 1458,
+        "x": 1433,
         "y": 136,
         "w": 70,
         "h": 123
@@ -14259,7 +14259,7 @@
     {
       "filename": "flap 359.aseprite",
       "frame": {
-        "x": 1458,
+        "x": 1433,
         "y": 136,
         "w": 70,
         "h": 123
@@ -14281,7 +14281,7 @@
     {
       "filename": "flap 360.aseprite",
       "frame": {
-        "x": 1699,
+        "x": 1674,
         "y": 136,
         "w": 84,
         "h": 121
@@ -14303,7 +14303,7 @@
     {
       "filename": "flap 361.aseprite",
       "frame": {
-        "x": 2828,
+        "x": 2803,
         "y": 136,
         "w": 97,
         "h": 119
@@ -14326,7 +14326,7 @@
       "filename": "flap 362.aseprite",
       "frame": {
         "x": 93,
-        "y": 263,
+        "y": 262,
         "w": 110,
         "h": 117
       },
@@ -14347,7 +14347,7 @@
     {
       "filename": "flap 363.aseprite",
       "frame": {
-        "x": 3627,
+        "x": 3602,
         "y": 136,
         "w": 102,
         "h": 118
@@ -14369,7 +14369,7 @@
     {
       "filename": "flap 364.aseprite",
       "frame": {
-        "x": 2460,
+        "x": 2435,
         "y": 136,
         "w": 92,
         "h": 120
@@ -14391,7 +14391,7 @@
     {
       "filename": "flap 365.aseprite",
       "frame": {
-        "x": 1784,
+        "x": 1759,
         "y": 136,
         "w": 82,
         "h": 121
@@ -14413,7 +14413,7 @@
     {
       "filename": "flap 366.aseprite",
       "frame": {
-        "x": 1458,
+        "x": 1433,
         "y": 136,
         "w": 70,
         "h": 123
@@ -14435,7 +14435,7 @@
     {
       "filename": "flap 367.aseprite",
       "frame": {
-        "x": 1458,
+        "x": 1433,
         "y": 136,
         "w": 70,
         "h": 123
@@ -14457,7 +14457,7 @@
     {
       "filename": "flap 368.aseprite",
       "frame": {
-        "x": 1867,
+        "x": 1842,
         "y": 136,
         "w": 81,
         "h": 121
@@ -14479,7 +14479,7 @@
     {
       "filename": "flap 369.aseprite",
       "frame": {
-        "x": 2553,
+        "x": 2528,
         "y": 136,
         "w": 90,
         "h": 120
@@ -14501,7 +14501,7 @@
     {
       "filename": "flap 370.aseprite",
       "frame": {
-        "x": 2926,
+        "x": 2901,
         "y": 136,
         "w": 100,
         "h": 119
@@ -14523,7 +14523,7 @@
     {
       "filename": "flap 371.aseprite",
       "frame": {
-        "x": 3730,
+        "x": 3705,
         "y": 136,
         "w": 109,
         "h": 118
@@ -14546,7 +14546,7 @@
       "filename": "flap 372.aseprite",
       "frame": {
         "x": 204,
-        "y": 263,
+        "y": 262,
         "w": 119,
         "h": 117
       },
@@ -14567,7 +14567,7 @@
     {
       "filename": "flap 373.aseprite",
       "frame": {
-        "x": 3840,
+        "x": 3815,
         "y": 136,
         "w": 110,
         "h": 118
@@ -14589,7 +14589,7 @@
     {
       "filename": "flap 374.aseprite",
       "frame": {
-        "x": 3027,
+        "x": 3002,
         "y": 136,
         "w": 103,
         "h": 119
@@ -14611,7 +14611,7 @@
     {
       "filename": "flap 375.aseprite",
       "frame": {
-        "x": 2644,
+        "x": 2619,
         "y": 136,
         "w": 95,
         "h": 120
@@ -14633,7 +14633,7 @@
     {
       "filename": "flap 376.aseprite",
       "frame": {
-        "x": 1949,
+        "x": 1924,
         "y": 136,
         "w": 86,
         "h": 121
@@ -14655,7 +14655,7 @@
     {
       "filename": "flap 377.aseprite",
       "frame": {
-        "x": 1529,
+        "x": 1504,
         "y": 136,
         "w": 79,
         "h": 122
@@ -14677,7 +14677,7 @@
     {
       "filename": "flap 378.aseprite",
       "frame": {
-        "x": 1458,
+        "x": 1433,
         "y": 136,
         "w": 70,
         "h": 123
@@ -14700,7 +14700,7 @@
       "filename": "flap 379.aseprite",
       "frame": {
         "x": 1206,
-        "y": 263,
+        "y": 262,
         "w": 69,
         "h": 104
       },
@@ -14722,7 +14722,7 @@
       "filename": "flap 380.aseprite",
       "frame": {
         "x": 1276,
-        "y": 263,
+        "y": 262,
         "w": 70,
         "h": 104
       },
@@ -14744,7 +14744,7 @@
       "filename": "flap 381.aseprite",
       "frame": {
         "x": 1347,
-        "y": 263,
+        "y": 262,
         "w": 70,
         "h": 104
       },
@@ -14766,7 +14766,7 @@
       "filename": "flap 382.aseprite",
       "frame": {
         "x": 1418,
-        "y": 263,
+        "y": 262,
         "w": 70,
         "h": 104
       },
@@ -14788,7 +14788,7 @@
       "filename": "flap 383.aseprite",
       "frame": {
         "x": 1489,
-        "y": 263,
+        "y": 262,
         "w": 70,
         "h": 104
       },
@@ -14810,7 +14810,7 @@
       "filename": "flap 384.aseprite",
       "frame": {
         "x": 954,
-        "y": 263,
+        "y": 262,
         "w": 70,
         "h": 105
       },
@@ -14832,7 +14832,7 @@
       "filename": "flap 385.aseprite",
       "frame": {
         "x": 1206,
-        "y": 263,
+        "y": 262,
         "w": 69,
         "h": 104
       },
@@ -14854,7 +14854,7 @@
       "filename": "flap 386.aseprite",
       "frame": {
         "x": 1276,
-        "y": 263,
+        "y": 262,
         "w": 70,
         "h": 104
       },
@@ -14876,7 +14876,7 @@
       "filename": "flap 387.aseprite",
       "frame": {
         "x": 1347,
-        "y": 263,
+        "y": 262,
         "w": 70,
         "h": 104
       },
@@ -14898,7 +14898,7 @@
       "filename": "flap 388.aseprite",
       "frame": {
         "x": 1418,
-        "y": 263,
+        "y": 262,
         "w": 70,
         "h": 104
       },
@@ -14920,7 +14920,7 @@
       "filename": "flap 389.aseprite",
       "frame": {
         "x": 1489,
-        "y": 263,
+        "y": 262,
         "w": 70,
         "h": 104
       },
@@ -14942,7 +14942,7 @@
       "filename": "flap 390.aseprite",
       "frame": {
         "x": 954,
-        "y": 263,
+        "y": 262,
         "w": 70,
         "h": 105
       },
@@ -14964,7 +14964,7 @@
       "filename": "flap 391.aseprite",
       "frame": {
         "x": 1206,
-        "y": 263,
+        "y": 262,
         "w": 69,
         "h": 104
       },
@@ -14986,7 +14986,7 @@
       "filename": "flap 392.aseprite",
       "frame": {
         "x": 1276,
-        "y": 263,
+        "y": 262,
         "w": 70,
         "h": 104
       },
@@ -15008,7 +15008,7 @@
       "filename": "flap 393.aseprite",
       "frame": {
         "x": 1347,
-        "y": 263,
+        "y": 262,
         "w": 70,
         "h": 104
       },
@@ -15030,7 +15030,7 @@
       "filename": "flap 394.aseprite",
       "frame": {
         "x": 1418,
-        "y": 263,
+        "y": 262,
         "w": 70,
         "h": 104
       },
@@ -15052,7 +15052,7 @@
       "filename": "flap 395.aseprite",
       "frame": {
         "x": 1489,
-        "y": 263,
+        "y": 262,
         "w": 70,
         "h": 104
       },
@@ -15074,7 +15074,7 @@
       "filename": "flap 396.aseprite",
       "frame": {
         "x": 954,
-        "y": 263,
+        "y": 262,
         "w": 70,
         "h": 105
       },
@@ -15096,7 +15096,7 @@
       "filename": "flap 397.aseprite",
       "frame": {
         "x": 1206,
-        "y": 263,
+        "y": 262,
         "w": 69,
         "h": 104
       },
@@ -15118,7 +15118,7 @@
       "filename": "flap 398.aseprite",
       "frame": {
         "x": 1276,
-        "y": 263,
+        "y": 262,
         "w": 70,
         "h": 104
       },
@@ -15140,7 +15140,7 @@
       "filename": "flap 399.aseprite",
       "frame": {
         "x": 1347,
-        "y": 263,
+        "y": 262,
         "w": 70,
         "h": 104
       },
@@ -15162,7 +15162,7 @@
       "filename": "flap 400.aseprite",
       "frame": {
         "x": 1418,
-        "y": 263,
+        "y": 262,
         "w": 70,
         "h": 104
       },
@@ -15184,7 +15184,7 @@
       "filename": "flap 401.aseprite",
       "frame": {
         "x": 1489,
-        "y": 263,
+        "y": 262,
         "w": 70,
         "h": 104
       },
@@ -15206,7 +15206,7 @@
       "filename": "flap 402.aseprite",
       "frame": {
         "x": 954,
-        "y": 263,
+        "y": 262,
         "w": 70,
         "h": 105
       },
@@ -15228,7 +15228,7 @@
       "filename": "flap 403.aseprite",
       "frame": {
         "x": 1206,
-        "y": 263,
+        "y": 262,
         "w": 69,
         "h": 104
       },
@@ -15250,7 +15250,7 @@
       "filename": "flap 404.aseprite",
       "frame": {
         "x": 1276,
-        "y": 263,
+        "y": 262,
         "w": 70,
         "h": 104
       },
@@ -15272,7 +15272,7 @@
       "filename": "flap 405.aseprite",
       "frame": {
         "x": 1347,
-        "y": 263,
+        "y": 262,
         "w": 70,
         "h": 104
       },
@@ -15294,7 +15294,7 @@
       "filename": "flap 406.aseprite",
       "frame": {
         "x": 1418,
-        "y": 263,
+        "y": 262,
         "w": 70,
         "h": 104
       },
@@ -15316,7 +15316,7 @@
       "filename": "flap 407.aseprite",
       "frame": {
         "x": 1489,
-        "y": 263,
+        "y": 262,
         "w": 70,
         "h": 104
       },
@@ -15338,7 +15338,7 @@
       "filename": "flap 408.aseprite",
       "frame": {
         "x": 954,
-        "y": 263,
+        "y": 262,
         "w": 70,
         "h": 105
       },
@@ -15360,7 +15360,7 @@
       "filename": "flap 409.aseprite",
       "frame": {
         "x": 1206,
-        "y": 263,
+        "y": 262,
         "w": 69,
         "h": 104
       },
@@ -15382,7 +15382,7 @@
       "filename": "flap 410.aseprite",
       "frame": {
         "x": 1276,
-        "y": 263,
+        "y": 262,
         "w": 70,
         "h": 104
       },
@@ -15404,7 +15404,7 @@
       "filename": "flap 411.aseprite",
       "frame": {
         "x": 1347,
-        "y": 263,
+        "y": 262,
         "w": 70,
         "h": 104
       },
@@ -15426,7 +15426,7 @@
       "filename": "flap 412.aseprite",
       "frame": {
         "x": 1418,
-        "y": 263,
+        "y": 262,
         "w": 70,
         "h": 104
       },
@@ -15448,7 +15448,7 @@
       "filename": "flap 413.aseprite",
       "frame": {
         "x": 1489,
-        "y": 263,
+        "y": 262,
         "w": 70,
         "h": 104
       },
@@ -15470,7 +15470,7 @@
       "filename": "flap 414.aseprite",
       "frame": {
         "x": 954,
-        "y": 263,
+        "y": 262,
         "w": 70,
         "h": 105
       },
@@ -15492,7 +15492,7 @@
       "filename": "flap 415.aseprite",
       "frame": {
         "x": 1206,
-        "y": 263,
+        "y": 262,
         "w": 69,
         "h": 104
       },
@@ -15514,7 +15514,7 @@
       "filename": "flap 416.aseprite",
       "frame": {
         "x": 1276,
-        "y": 263,
+        "y": 262,
         "w": 70,
         "h": 104
       },
@@ -15536,7 +15536,7 @@
       "filename": "flap 417.aseprite",
       "frame": {
         "x": 1347,
-        "y": 263,
+        "y": 262,
         "w": 70,
         "h": 104
       },
@@ -15558,7 +15558,7 @@
       "filename": "flap 418.aseprite",
       "frame": {
         "x": 1418,
-        "y": 263,
+        "y": 262,
         "w": 70,
         "h": 104
       },
@@ -15580,7 +15580,7 @@
       "filename": "flap 419.aseprite",
       "frame": {
         "x": 1489,
-        "y": 263,
+        "y": 262,
         "w": 70,
         "h": 104
       },
@@ -15602,7 +15602,7 @@
       "filename": "flap 420.aseprite",
       "frame": {
         "x": 954,
-        "y": 263,
+        "y": 262,
         "w": 70,
         "h": 105
       },
@@ -15624,7 +15624,7 @@
       "filename": "flap 421.aseprite",
       "frame": {
         "x": 1206,
-        "y": 263,
+        "y": 262,
         "w": 69,
         "h": 104
       },
@@ -15646,7 +15646,7 @@
       "filename": "flap 422.aseprite",
       "frame": {
         "x": 1276,
-        "y": 263,
+        "y": 262,
         "w": 70,
         "h": 104
       },
@@ -15668,7 +15668,7 @@
       "filename": "flap 423.aseprite",
       "frame": {
         "x": 1347,
-        "y": 263,
+        "y": 262,
         "w": 70,
         "h": 104
       },
@@ -15690,7 +15690,7 @@
       "filename": "flap 424.aseprite",
       "frame": {
         "x": 1418,
-        "y": 263,
+        "y": 262,
         "w": 70,
         "h": 104
       },
@@ -15712,7 +15712,7 @@
       "filename": "flap 425.aseprite",
       "frame": {
         "x": 1489,
-        "y": 263,
+        "y": 262,
         "w": 70,
         "h": 104
       },
@@ -15734,7 +15734,7 @@
       "filename": "flap 426.aseprite",
       "frame": {
         "x": 954,
-        "y": 263,
+        "y": 262,
         "w": 70,
         "h": 105
       },
@@ -15756,7 +15756,7 @@
       "filename": "flap 427.aseprite",
       "frame": {
         "x": 1206,
-        "y": 263,
+        "y": 262,
         "w": 69,
         "h": 104
       },
@@ -15778,7 +15778,7 @@
       "filename": "flap 428.aseprite",
       "frame": {
         "x": 1276,
-        "y": 263,
+        "y": 262,
         "w": 70,
         "h": 104
       },
@@ -15800,7 +15800,7 @@
       "filename": "flap 429.aseprite",
       "frame": {
         "x": 1347,
-        "y": 263,
+        "y": 262,
         "w": 70,
         "h": 104
       },
@@ -15822,7 +15822,7 @@
       "filename": "flap 430.aseprite",
       "frame": {
         "x": 1418,
-        "y": 263,
+        "y": 262,
         "w": 70,
         "h": 104
       },
@@ -15844,7 +15844,7 @@
       "filename": "flap 431.aseprite",
       "frame": {
         "x": 1489,
-        "y": 263,
+        "y": 262,
         "w": 70,
         "h": 104
       },
@@ -15866,7 +15866,7 @@
       "filename": "flap 432.aseprite",
       "frame": {
         "x": 954,
-        "y": 263,
+        "y": 262,
         "w": 70,
         "h": 105
       },
@@ -15888,7 +15888,7 @@
       "filename": "flap 433.aseprite",
       "frame": {
         "x": 1206,
-        "y": 263,
+        "y": 262,
         "w": 69,
         "h": 104
       },
@@ -15910,7 +15910,7 @@
       "filename": "flap 434.aseprite",
       "frame": {
         "x": 1276,
-        "y": 263,
+        "y": 262,
         "w": 70,
         "h": 104
       },
@@ -15932,7 +15932,7 @@
       "filename": "flap 435.aseprite",
       "frame": {
         "x": 1347,
-        "y": 263,
+        "y": 262,
         "w": 70,
         "h": 104
       },
@@ -15954,7 +15954,7 @@
       "filename": "flap 436.aseprite",
       "frame": {
         "x": 1418,
-        "y": 263,
+        "y": 262,
         "w": 70,
         "h": 104
       },
@@ -15976,7 +15976,7 @@
       "filename": "flap 437.aseprite",
       "frame": {
         "x": 1489,
-        "y": 263,
+        "y": 262,
         "w": 70,
         "h": 104
       },
@@ -15998,7 +15998,7 @@
       "filename": "flap 438.aseprite",
       "frame": {
         "x": 954,
-        "y": 263,
+        "y": 262,
         "w": 70,
         "h": 105
       },
@@ -16020,7 +16020,7 @@
       "filename": "flap 439.aseprite",
       "frame": {
         "x": 1206,
-        "y": 263,
+        "y": 262,
         "w": 69,
         "h": 104
       },
@@ -16042,7 +16042,7 @@
       "filename": "flap 440.aseprite",
       "frame": {
         "x": 1276,
-        "y": 263,
+        "y": 262,
         "w": 70,
         "h": 104
       },
@@ -16064,7 +16064,7 @@
       "filename": "flap 441.aseprite",
       "frame": {
         "x": 1347,
-        "y": 263,
+        "y": 262,
         "w": 70,
         "h": 104
       },
@@ -16086,7 +16086,7 @@
       "filename": "flap 442.aseprite",
       "frame": {
         "x": 1418,
-        "y": 263,
+        "y": 262,
         "w": 70,
         "h": 104
       },
@@ -16108,7 +16108,7 @@
       "filename": "flap 443.aseprite",
       "frame": {
         "x": 1489,
-        "y": 263,
+        "y": 262,
         "w": 70,
         "h": 104
       },
@@ -16130,7 +16130,7 @@
       "filename": "flap 444.aseprite",
       "frame": {
         "x": 954,
-        "y": 263,
+        "y": 262,
         "w": 70,
         "h": 105
       },
@@ -16155,8 +16155,8 @@
     "image": "flap.png",
     "format": "RGBA8888",
     "size": {
-      "w": 4061,
-      "h": 427
+      "w": 4094,
+      "h": 426
     },
     "scale": "1",
     "origin": {
