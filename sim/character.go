@@ -302,9 +302,10 @@ type Character struct {
 	WalkForward Fix
 	WalkBack    Fix
 
-	DashDistance   Fix
-	DashFrames     int32
-	BackdashFrames int32
+	DashDistance     Fix
+	DashFrames       int32
+	BackdashDistance Fix
+	BackdashFrames   int32
 
 	JumpVelocity  Fix
 	JumpForwardVX Fix

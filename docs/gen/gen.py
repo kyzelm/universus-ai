@@ -671,7 +671,7 @@ P('Jednostki: odległości w jednostkach symulacji, prędkości w jednostkach na
   'bez floatów (D68). Jedna jednostka to 2,4 piksela sprite\'a (D140).')
 _cf = [('id', 'Indeks postaci, równy pozycji pliku w rosterze.'), ('name', 'Nazwa; małymi literami daje art/&lt;name&gt;/ i arkusz sprite\'ów.'),
        ('health', 'Punkty życia.'), ('walkForward', 'Prędkość chodu do przodu [j/klatkę].'), ('walkBack', 'Prędkość chodu do tyłu.'),
-       ('dashDistance', 'Dystans dasha [j].'), ('dashFrames', 'Długość dasha [klatki].'), ('backdashFrames', 'Długość backdasha.'),
+       ('dashDistance', 'Dystans dasha [j].'), ('dashFrames', 'Długość dasha [klatki].'), ('backdashDistance', 'Dystans backdasha [j], własny, bo ciężki zapaśnik cofa się krócej niż doskakuje (D197).'), ('backdashFrames', 'Długość backdasha.'),
        ('jumpVelocity', 'Prędkość pionowa na starcie skoku.'), ('jumpForwardVX', 'Prędkość pozioma skoku w przód/tył.'),
        ('gravity', 'Dodawana do prędkości pionowej co klatkę; ujemna.'), ('preJumpFrames', 'Przysiad przed skokiem [klatki].'),
        ('pushbox', 'Box rozpychania [x, y, szer, wys]: postacie nie wchodzą w siebie.'),

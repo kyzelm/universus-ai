@@ -238,6 +238,21 @@ func TestABackdashIsNotThrowable(t *testing.T) {
 	}
 }
 
+// A backdash travels its own distance, not the forward dash's.
+func TestABackdashTravelsBackdashDistance(t *testing.T) {
+	s := facing(30)
+	s.Advance([2]uint16{0, away})
+	s.Advance([2]uint16{0, 0})
+	x := s.Players[1].X
+	s.Advance([2]uint16{0, away})
+	for s.Players[1].State == StateBackdash {
+		s.Advance([2]uint16{0, 0})
+	}
+	if got := s.Players[1].X - x; got != char().BackdashDistance {
+		t.Fatalf("backdash moved %d, want %d (16.16)", got, char().BackdashDistance)
+	}
+}
+
 // A running throw stops its thrower where it catches the victim, in open space and at the wall.
 func TestAConnectingThrowStopsItsThrower(t *testing.T) {
 	c := char()

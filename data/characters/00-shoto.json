@@ -10,6 +10,7 @@
 
   "dashDistance": 40,
   "dashFrames": 16,
+  "backdashDistance": 40,
   "backdashFrames": 22,
 
   "jumpVelocity": 5.6,

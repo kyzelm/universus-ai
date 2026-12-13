@@ -113,6 +113,8 @@ func testCharacter() Character {
 		DashFrames:     10,
 		BackdashFrames: 20,
 
+		BackdashDistance: FromInt(30),
+
 		JumpVelocity:  FromInt(8),
 		JumpForwardVX: FromInt(2),
 		Gravity:       -One / 2, // 8.0 up at 0.5 down: 32 frames airborne, exactly

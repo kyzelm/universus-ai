@@ -433,7 +433,7 @@ func (s *GameState) advanceState(i int) {
 	case StateDash, StateBackdash:
 		frames, dist := c.DashFrames, c.DashDistance
 		if p.State == StateBackdash {
-			frames, dist = c.BackdashFrames, -c.DashDistance
+			frames, dist = c.BackdashFrames, -c.BackdashDistance
 		}
 		// Exit before applying velocity, not after.
 		if p.StateFrame >= frames {
