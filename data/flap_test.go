@@ -157,3 +157,22 @@ func TestFlapsLariatReachesLittleBehind(t *testing.T) {
 		}
 	}
 }
+
+// The lariat is a high: Relu crouching in front goes under it.
+func TestFlapsLariatGoesOverACrouch(t *testing.T) {
+	cs := loadRoster(t)
+	for _, press := range []uint16{sim.InMP | sim.InHP, sim.InLP | sim.InMP | sim.InHP} {
+		s := flapMatch(t, 34)
+		s.Players[0].Super = 3000
+		for range 4 {
+			s.Advance([2]uint16{0, sim.InDown})
+		}
+		s.Advance([2]uint16{press, sim.InDown})
+		for range 30 {
+			s.Advance([2]uint16{0, sim.InDown})
+		}
+		if s.Players[1].Health < cs[relu].Health {
+			t.Errorf("press %#x hit Relu crouching", press)
+		}
+	}
+}
