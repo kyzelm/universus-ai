@@ -702,7 +702,7 @@ B('Hitboxy są tylko w keyframe\'ach. Keyframe z hit zaczyna się na frame = sta
   'więc rozjazd daje ruch, który działa inaczej, niż mówi tabela. Test TestBoxesFollowTheFrameData sprawdza to tylko dla pierwszego ruchu; '
   'resztę sprawdź w ?training&amp;boxes.',
   'Jedno okno active trafia raz. Ruch wielotrafieniowy to kolejne keyframe\'y z hitNum 1, 2, 3 (D120).',
-  'Rzut ma hitbox jak cios (to zasięg chwytu), throw: true, throwDistance (gdzie trzyma ofiarę, D156) i blockstun 0; nie da się go zablokować.',
+  'Rzut ma hitbox jak cios (to zasięg chwytu), throw: true, throwDistance (gdzie trzyma ofiarę, D156) i blockstun 0; nie da się go zablokować. Złapanie zatrzymuje rzucającego, więc rzut w biegu nie przejeżdża przez ofiarę.',
   'Pocisk ma własny box w projectile.box, względem pozycji pocisku, a punkt startu w projectile.spawn [x, y] względem stóp. Keyframe '
   'ruchu pocisku nie ma hit, to tylko poza rzutu.')
 H3('Przeliczanie z rysunku')
@@ -1795,7 +1795,7 @@ FUNCS = [
     ('projectile.go', [('advanceProjectiles', 'Krok 5: lot, wygaśnięcie, nowe pociski, zderzenia'), ('clashProjectiles', 'Wszystkie pary wrogich pocisków tracą po trafieniu (D130)'),
                        ('spawn, spec', 'Nowy pocisk w pierwszym wolnym slocie; dane ruchu, który go wystrzelił'), ('resolveProjectiles', 'Trafienia pocisków (kroki 6–7)'),
                        ('ProjectileBox', 'Hitbox pocisku w świecie')]),
-    ('throw.go', [('throwable, techFrame', 'Czy obrońcę można rzucić; czy wcisnął tech w oknie'), ('throwOf, applyThrow, tech', 'Zwykły rzut postaci, skutek rzutu (ofiara ustawiona w throwDistance, D156), ucieczka: obaj odsuwają się płynnie (D152)')]),
+    ('throw.go', [('throwable, techFrame', 'Czy obrońcę można rzucić; czy wcisnął tech w oknie'), ('throwOf, applyThrow, tech', 'Zwykły rzut postaci, skutek rzutu (ofiara ustawiona w throwDistance, D156, rzucający staje), ucieczka: obaj odsuwają się płynnie (D152)')]),
     ('resource.go', [('LoadBalance, BalanceOf', 'Instalacja i odczyt tunables'), ('updateResources, anyoneStunned, gainSuper, earnSuper', 'Krok 8: zasoby, trening, przyrost meter z limitem; super nie daje meter atakującemu')]),
     ('round.go', [('updateRound, aheadOnHealth, endRound', 'KO i koniec czasu, zwycięzca rundy'), ('enterPhase, phaseLength, advancePhase', 'Fazy przejściowe'),
                   ('matchWinner, startRound', 'Koniec meczu; reset postaci na następną rundę')]),

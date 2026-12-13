@@ -237,3 +237,40 @@ func TestABackdashIsNotThrowable(t *testing.T) {
 		s.Advance([2]uint16{0, 0})
 	}
 }
+
+// A running throw stops its thrower where it catches the victim, in open space and at the wall.
+func TestAConnectingThrowStopsItsThrower(t *testing.T) {
+	c := char()
+	saved := *c
+	t.Cleanup(func() { *c = saved })
+	c.Moves[commandThrowIndex].LaunchVX = FromInt(3)
+	c.Moves[commandThrowIndex].Active = 12
+
+	for _, atWall := range []bool{false, true} {
+		s := facing(60)
+		if atWall {
+			s.Players[1].X = balance.StageHalfWidth
+			s.Players[0].X = s.Players[1].X - FromInt(60)
+		}
+		hcf(&s, commandThrowInput)
+		for s.Players[1].State != StateThrown && s.Players[0].State == StateAttack {
+			s.Advance([2]uint16{0, 0})
+		}
+		if s.Players[1].State != StateThrown {
+			t.Fatalf("wall %v: the running throw never connected", atWall)
+		}
+		if s.Players[0].VX != 0 {
+			t.Errorf("wall %v: thrower VX = %d after the connect, want 0", atWall, s.Players[0].VX)
+		}
+		x := s.Players[0].X
+		for s.Players[0].State == StateAttack {
+			s.Advance([2]uint16{0, 0})
+		}
+		if s.Players[0].X != x {
+			t.Errorf("wall %v: thrower slid from %d to %d after the connect", atWall, x, s.Players[0].X)
+		}
+		if s.Players[0].X >= s.Players[1].X {
+			t.Errorf("wall %v: thrower at %d is not in front of the victim at %d", atWall, s.Players[0].X, s.Players[1].X)
+		}
+	}
+}
