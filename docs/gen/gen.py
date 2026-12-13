@@ -693,8 +693,9 @@ B('Atak ma własne hurtboxy. Od pierwszego keyframe\'a lista hurt zastępuje sta
   'nietykalność ustaw polem invuln [od, do) (klatki ruchu, przedział prawostronnie otwarty).',
   'Klatki przed pierwszym keyframe\'em używają hurtboxa postawy, dlatego pierwszy keyframe ma zwykle frame 0.',
   'Leżąca postać (knockdown) nie ma hurtboxów wcale.',
-  'Częsta praktyka: wydłużony hurtbox zostaje kilka klatek w recovery, żeby chybiony cios dało się ukarać. Obecne dane wracają do '
-  'postawy od razu po active.')
+  'Hurtbox ataku to ciało (szerokość 24, bez poszerzania) i jeden box kończyny od przedniej krawędzi ciała do najdalszego narysowanego '
+  'piksela w danej klatce, bez energii, w pasie wysokości hitboxów ruchu. Trwa przez startup, active i recovery i cofa się razem z rysunkiem, '
+  'więc chybiony cios da się ukarać w kończynę; sięga 3 jednostki krócej niż hitbox (D192).')
 H3('Hitbox')
 B('Hitboxy są tylko w keyframe\'ach. Keyframe z hit zaczyna się na frame = startup, a następny keyframe (bez hit) na '
   'frame = startup + active. Tabela frame data i przewaga na bloku liczą się ze startup, active i recovery, a trafienie z keyframe\'ów, '
@@ -1887,7 +1888,8 @@ DEC = [('D6', 'Symulacja w Go, kompilowana do WASM dla przeglądarki.'), ('D15',
        ('D188', '5MK Kaia to mid na wysokości brzucha: sierpowy na korpus z łukiem energii; blokuje się go stojąc i w kucki.'),
        ('D189', '5HK Kaia można anulować w specjale, nie tylko w supera.'),
        ('D190', 'Strona sterowania dzieli ruchy na kategorie (special, super, target combo, universal) z opisem wybranego ruchu obok; Kai ma nazwy z sieci neuronowych (activation, backprop, gradient step, boost, dropout, forward pass, epoch, input/output layer, attention is all you need), tylko w Menu.tsx.'),
-       ('D191', 'Menu obsługuje się jak automat: tylko klawiszami graczy z ustawień (drążek, cios wybiera, kopnięcie cofa), bez myszy, Enter i spacji; Esc otwiera menu w meczu; legenda klawiszy na dole każdego ekranu.')]
+       ('D191', 'Menu obsługuje się jak automat: tylko klawiszami graczy z ustawień (drążek, cios wybiera, kopnięcie cofa), bez myszy, Enter i spacji; Esc otwiera menu w meczu; legenda klawiszy na dole każdego ekranu.'),
+       ('D192', 'Hurtboxy ataków Kaia idą za narysowaną kończyną, zmierzoną ze sprite’a (bez energii) w pasie wysokości hitboxu, przez startup, active i recovery; chybiony cios da się ukarać.')]
 T([['Nr', 'Decyzja']] + [list(x) for x in DEC], [14, 156])
 P('Pełne uzasadnienia: vault, 00 Meta/Decision Log.md.')
 

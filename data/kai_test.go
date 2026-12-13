@@ -631,3 +631,22 @@ func TestBlitzHasNoAirLimit(t *testing.T) {
 		}
 	}
 }
+
+// A whiffed sweep leaves the leg out, and a low poke that cannot reach his body still punishes it.
+func TestTheWhiffedSweepIsPunishable(t *testing.T) {
+	bothSides(t, func(t *testing.T, side int32) {
+		d := newDuel(t, 0, 70, side)
+		d.step(1, down, down)
+		d.step(1, down|sim.InHK, down)
+		d.want("2HK")
+		d.step(12, down, down)
+		if d.s.Players[1].Health < 10000 {
+			t.Fatal("the sweep connected; the gap is too short to test a whiff")
+		}
+		d.step(1, down, down|sim.InMK)
+		d.step(15, down, down)
+		if d.s.Players[0].Health == 10000 {
+			t.Error("2MK did not reach the leg of a whiffed 2HK")
+		}
+	})
+}
