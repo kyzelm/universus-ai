@@ -31551,27 +31551,665 @@
     {
       "filename": "relu 1120.aseprite",
       "frame": {
-        "x": 585,
-        "y": 1970,
-        "w": 59,
-        "h": 62
+        "x": 571,
+        "y": 1595,
+        "w": 43,
+        "h": 98
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 202,
-        "y": 226,
-        "w": 59,
-        "h": 62
+        "x": 195,
+        "y": 150,
+        "w": 43,
+        "h": 98
       },
       "sourceSize": {
         "w": 447,
         "h": 302
       },
-      "duration": 17
+      "duration": 100
     },
     {
-      "filename": "relu 1120.aseprite",
+      "filename": "relu 1121.aseprite",
+      "frame": {
+        "x": 615,
+        "y": 1595,
+        "w": 44,
+        "h": 98
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 197,
+        "y": 152,
+        "w": 44,
+        "h": 98
+      },
+      "sourceSize": {
+        "w": 447,
+        "h": 302
+      },
+      "duration": 100
+    },
+    {
+      "filename": "relu 1122.aseprite",
+      "frame": {
+        "x": 660,
+        "y": 1595,
+        "w": 46,
+        "h": 98
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 198,
+        "y": 155,
+        "w": 46,
+        "h": 98
+      },
+      "sourceSize": {
+        "w": 447,
+        "h": 302
+      },
+      "duration": 100
+    },
+    {
+      "filename": "relu 1123.aseprite",
+      "frame": {
+        "x": 707,
+        "y": 1595,
+        "w": 46,
+        "h": 98
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 200,
+        "y": 156,
+        "w": 46,
+        "h": 98
+      },
+      "sourceSize": {
+        "w": 447,
+        "h": 302
+      },
+      "duration": 100
+    },
+    {
+      "filename": "relu 1124.aseprite",
+      "frame": {
+        "x": 754,
+        "y": 1595,
+        "w": 48,
+        "h": 98
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 201,
+        "y": 158,
+        "w": 48,
+        "h": 98
+      },
+      "sourceSize": {
+        "w": 447,
+        "h": 302
+      },
+      "duration": 100
+    },
+    {
+      "filename": "relu 1125.aseprite",
+      "frame": {
+        "x": 803,
+        "y": 1595,
+        "w": 49,
+        "h": 98
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 202,
+        "y": 160,
+        "w": 49,
+        "h": 98
+      },
+      "sourceSize": {
+        "w": 447,
+        "h": 302
+      },
+      "duration": 100
+    },
+    {
+      "filename": "relu 1126.aseprite",
+      "frame": {
+        "x": 571,
+        "y": 1595,
+        "w": 43,
+        "h": 98
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 195,
+        "y": 150,
+        "w": 43,
+        "h": 98
+      },
+      "sourceSize": {
+        "w": 447,
+        "h": 302
+      },
+      "duration": 100
+    },
+    {
+      "filename": "relu 1127.aseprite",
+      "frame": {
+        "x": 615,
+        "y": 1595,
+        "w": 44,
+        "h": 98
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 197,
+        "y": 152,
+        "w": 44,
+        "h": 98
+      },
+      "sourceSize": {
+        "w": 447,
+        "h": 302
+      },
+      "duration": 100
+    },
+    {
+      "filename": "relu 1128.aseprite",
+      "frame": {
+        "x": 660,
+        "y": 1595,
+        "w": 46,
+        "h": 98
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 198,
+        "y": 155,
+        "w": 46,
+        "h": 98
+      },
+      "sourceSize": {
+        "w": 447,
+        "h": 302
+      },
+      "duration": 100
+    },
+    {
+      "filename": "relu 1129.aseprite",
+      "frame": {
+        "x": 707,
+        "y": 1595,
+        "w": 46,
+        "h": 98
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 200,
+        "y": 156,
+        "w": 46,
+        "h": 98
+      },
+      "sourceSize": {
+        "w": 447,
+        "h": 302
+      },
+      "duration": 100
+    },
+    {
+      "filename": "relu 1130.aseprite",
+      "frame": {
+        "x": 754,
+        "y": 1595,
+        "w": 48,
+        "h": 98
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 201,
+        "y": 158,
+        "w": 48,
+        "h": 98
+      },
+      "sourceSize": {
+        "w": 447,
+        "h": 302
+      },
+      "duration": 100
+    },
+    {
+      "filename": "relu 1131.aseprite",
+      "frame": {
+        "x": 803,
+        "y": 1595,
+        "w": 49,
+        "h": 98
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 202,
+        "y": 160,
+        "w": 49,
+        "h": 98
+      },
+      "sourceSize": {
+        "w": 447,
+        "h": 302
+      },
+      "duration": 100
+    },
+    {
+      "filename": "relu 1132.aseprite",
+      "frame": {
+        "x": 571,
+        "y": 1595,
+        "w": 43,
+        "h": 98
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 195,
+        "y": 150,
+        "w": 43,
+        "h": 98
+      },
+      "sourceSize": {
+        "w": 447,
+        "h": 302
+      },
+      "duration": 100
+    },
+    {
+      "filename": "relu 1133.aseprite",
+      "frame": {
+        "x": 615,
+        "y": 1595,
+        "w": 44,
+        "h": 98
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 197,
+        "y": 152,
+        "w": 44,
+        "h": 98
+      },
+      "sourceSize": {
+        "w": 447,
+        "h": 302
+      },
+      "duration": 100
+    },
+    {
+      "filename": "relu 1134.aseprite",
+      "frame": {
+        "x": 660,
+        "y": 1595,
+        "w": 46,
+        "h": 98
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 198,
+        "y": 155,
+        "w": 46,
+        "h": 98
+      },
+      "sourceSize": {
+        "w": 447,
+        "h": 302
+      },
+      "duration": 100
+    },
+    {
+      "filename": "relu 1135.aseprite",
+      "frame": {
+        "x": 707,
+        "y": 1595,
+        "w": 46,
+        "h": 98
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 200,
+        "y": 156,
+        "w": 46,
+        "h": 98
+      },
+      "sourceSize": {
+        "w": 447,
+        "h": 302
+      },
+      "duration": 100
+    },
+    {
+      "filename": "relu 1136.aseprite",
+      "frame": {
+        "x": 754,
+        "y": 1595,
+        "w": 48,
+        "h": 98
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 201,
+        "y": 158,
+        "w": 48,
+        "h": 98
+      },
+      "sourceSize": {
+        "w": 447,
+        "h": 302
+      },
+      "duration": 100
+    },
+    {
+      "filename": "relu 1137.aseprite",
+      "frame": {
+        "x": 803,
+        "y": 1595,
+        "w": 49,
+        "h": 98
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 202,
+        "y": 160,
+        "w": 49,
+        "h": 98
+      },
+      "sourceSize": {
+        "w": 447,
+        "h": 302
+      },
+      "duration": 100
+    },
+    {
+      "filename": "relu 1138.aseprite",
+      "frame": {
+        "x": 571,
+        "y": 1595,
+        "w": 43,
+        "h": 98
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 195,
+        "y": 150,
+        "w": 43,
+        "h": 98
+      },
+      "sourceSize": {
+        "w": 447,
+        "h": 302
+      },
+      "duration": 100
+    },
+    {
+      "filename": "relu 1139.aseprite",
+      "frame": {
+        "x": 615,
+        "y": 1595,
+        "w": 44,
+        "h": 98
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 197,
+        "y": 152,
+        "w": 44,
+        "h": 98
+      },
+      "sourceSize": {
+        "w": 447,
+        "h": 302
+      },
+      "duration": 100
+    },
+    {
+      "filename": "relu 1140.aseprite",
+      "frame": {
+        "x": 660,
+        "y": 1595,
+        "w": 46,
+        "h": 98
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 198,
+        "y": 155,
+        "w": 46,
+        "h": 98
+      },
+      "sourceSize": {
+        "w": 447,
+        "h": 302
+      },
+      "duration": 100
+    },
+    {
+      "filename": "relu 1141.aseprite",
+      "frame": {
+        "x": 707,
+        "y": 1595,
+        "w": 46,
+        "h": 98
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 200,
+        "y": 156,
+        "w": 46,
+        "h": 98
+      },
+      "sourceSize": {
+        "w": 447,
+        "h": 302
+      },
+      "duration": 100
+    },
+    {
+      "filename": "relu 1142.aseprite",
+      "frame": {
+        "x": 754,
+        "y": 1595,
+        "w": 48,
+        "h": 98
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 201,
+        "y": 158,
+        "w": 48,
+        "h": 98
+      },
+      "sourceSize": {
+        "w": 447,
+        "h": 302
+      },
+      "duration": 100
+    },
+    {
+      "filename": "relu 1143.aseprite",
+      "frame": {
+        "x": 803,
+        "y": 1595,
+        "w": 49,
+        "h": 98
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 202,
+        "y": 160,
+        "w": 49,
+        "h": 98
+      },
+      "sourceSize": {
+        "w": 447,
+        "h": 302
+      },
+      "duration": 100
+    },
+    {
+      "filename": "relu 1144.aseprite",
+      "frame": {
+        "x": 571,
+        "y": 1595,
+        "w": 43,
+        "h": 98
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 195,
+        "y": 150,
+        "w": 43,
+        "h": 98
+      },
+      "sourceSize": {
+        "w": 447,
+        "h": 302
+      },
+      "duration": 100
+    },
+    {
+      "filename": "relu 1145.aseprite",
+      "frame": {
+        "x": 615,
+        "y": 1595,
+        "w": 44,
+        "h": 98
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 197,
+        "y": 152,
+        "w": 44,
+        "h": 98
+      },
+      "sourceSize": {
+        "w": 447,
+        "h": 302
+      },
+      "duration": 100
+    },
+    {
+      "filename": "relu 1146.aseprite",
+      "frame": {
+        "x": 660,
+        "y": 1595,
+        "w": 46,
+        "h": 98
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 198,
+        "y": 155,
+        "w": 46,
+        "h": 98
+      },
+      "sourceSize": {
+        "w": 447,
+        "h": 302
+      },
+      "duration": 100
+    },
+    {
+      "filename": "relu 1147.aseprite",
+      "frame": {
+        "x": 707,
+        "y": 1595,
+        "w": 46,
+        "h": 98
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 200,
+        "y": 156,
+        "w": 46,
+        "h": 98
+      },
+      "sourceSize": {
+        "w": 447,
+        "h": 302
+      },
+      "duration": 100
+    },
+    {
+      "filename": "relu 1148.aseprite",
+      "frame": {
+        "x": 754,
+        "y": 1595,
+        "w": 48,
+        "h": 98
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 201,
+        "y": 158,
+        "w": 48,
+        "h": 98
+      },
+      "sourceSize": {
+        "w": 447,
+        "h": 302
+      },
+      "duration": 100
+    },
+    {
+      "filename": "relu 1149.aseprite",
+      "frame": {
+        "x": 803,
+        "y": 1595,
+        "w": 49,
+        "h": 98
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 202,
+        "y": 160,
+        "w": 49,
+        "h": 98
+      },
+      "sourceSize": {
+        "w": 447,
+        "h": 302
+      },
+      "duration": 100
+    },
+    {
+      "filename": "relu 1150.aseprite",
       "frame": {
         "x": 585,
         "y": 1970,
@@ -31593,7 +32231,29 @@
       "duration": 17
     },
     {
-      "filename": "relu 1121.aseprite",
+      "filename": "relu 1150.aseprite",
+      "frame": {
+        "x": 585,
+        "y": 1970,
+        "w": 59,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 202,
+        "y": 226,
+        "w": 59,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 447,
+        "h": 302
+      },
+      "duration": 17
+    },
+    {
+      "filename": "relu 1151.aseprite",
       "frame": {
         "x": 3889,
         "y": 1885,
@@ -31615,7 +32275,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1121.aseprite",
+      "filename": "relu 1151.aseprite",
       "frame": {
         "x": 3889,
         "y": 1885,
@@ -31637,7 +32297,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1122.aseprite",
+      "filename": "relu 1152.aseprite",
       "frame": {
         "x": 645,
         "y": 1970,
@@ -31659,7 +32319,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1122.aseprite",
+      "filename": "relu 1152.aseprite",
       "frame": {
         "x": 645,
         "y": 1970,
@@ -31681,7 +32341,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1123.aseprite",
+      "filename": "relu 1153.aseprite",
       "frame": {
         "x": 1588,
         "y": 1970,
@@ -31703,7 +32363,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1123.aseprite",
+      "filename": "relu 1153.aseprite",
       "frame": {
         "x": 1588,
         "y": 1970,
@@ -31725,7 +32385,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1124.aseprite",
+      "filename": "relu 1154.aseprite",
       "frame": {
         "x": 1410,
         "y": 1970,
@@ -31747,7 +32407,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1124.aseprite",
+      "filename": "relu 1154.aseprite",
       "frame": {
         "x": 1410,
         "y": 1970,
@@ -31769,7 +32429,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1125.aseprite",
+      "filename": "relu 1155.aseprite",
       "frame": {
         "x": 1467,
         "y": 1970,
@@ -31791,7 +32451,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1125.aseprite",
+      "filename": "relu 1155.aseprite",
       "frame": {
         "x": 1467,
         "y": 1970,
@@ -31813,7 +32473,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1126.aseprite",
+      "filename": "relu 1156.aseprite",
       "frame": {
         "x": 1051,
         "y": 1970,
@@ -31835,7 +32495,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1126.aseprite",
+      "filename": "relu 1156.aseprite",
       "frame": {
         "x": 1051,
         "y": 1970,
@@ -31857,7 +32517,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1127.aseprite",
+      "filename": "relu 1157.aseprite",
       "frame": {
         "x": 705,
         "y": 1970,
@@ -31879,7 +32539,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1127.aseprite",
+      "filename": "relu 1157.aseprite",
       "frame": {
         "x": 705,
         "y": 1970,
@@ -31901,7 +32561,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1128.aseprite",
+      "filename": "relu 1158.aseprite",
       "frame": {
         "x": 1527,
         "y": 1970,
@@ -31923,7 +32583,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1128.aseprite",
+      "filename": "relu 1158.aseprite",
       "frame": {
         "x": 1527,
         "y": 1970,
@@ -31945,7 +32605,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1129.aseprite",
+      "filename": "relu 1159.aseprite",
       "frame": {
         "x": 1847,
         "y": 1970,
@@ -31967,7 +32627,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1129.aseprite",
+      "filename": "relu 1159.aseprite",
       "frame": {
         "x": 1847,
         "y": 1970,
@@ -31989,7 +32649,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1130.aseprite",
+      "filename": "relu 1160.aseprite",
       "frame": {
         "x": 1904,
         "y": 1970,
@@ -32011,7 +32671,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1130.aseprite",
+      "filename": "relu 1160.aseprite",
       "frame": {
         "x": 1904,
         "y": 1970,
@@ -32033,7 +32693,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1131.aseprite",
+      "filename": "relu 1161.aseprite",
       "frame": {
         "x": 1116,
         "y": 1970,
@@ -32055,7 +32715,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1131.aseprite",
+      "filename": "relu 1161.aseprite",
       "frame": {
         "x": 1116,
         "y": 1970,
@@ -32077,7 +32737,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1132.aseprite",
+      "filename": "relu 1162.aseprite",
       "frame": {
         "x": 3952,
         "y": 1885,
@@ -32099,7 +32759,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1132.aseprite",
+      "filename": "relu 1162.aseprite",
       "frame": {
         "x": 3952,
         "y": 1885,
@@ -32121,7 +32781,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1133.aseprite",
+      "filename": "relu 1163.aseprite",
       "frame": {
         "x": 4010,
         "y": 1885,
@@ -32143,7 +32803,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1133.aseprite",
+      "filename": "relu 1163.aseprite",
       "frame": {
         "x": 4010,
         "y": 1885,
@@ -32165,7 +32825,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1134.aseprite",
+      "filename": "relu 1164.aseprite",
       "frame": {
         "x": 1177,
         "y": 1970,
@@ -32187,7 +32847,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1134.aseprite",
+      "filename": "relu 1164.aseprite",
       "frame": {
         "x": 1177,
         "y": 1970,
@@ -32209,7 +32869,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1135.aseprite",
+      "filename": "relu 1165.aseprite",
       "frame": {
         "x": 1237,
         "y": 1970,
@@ -32231,7 +32891,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1135.aseprite",
+      "filename": "relu 1165.aseprite",
       "frame": {
         "x": 1237,
         "y": 1970,
@@ -32253,7 +32913,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1136.aseprite",
+      "filename": "relu 1166.aseprite",
       "frame": {
         "x": 771,
         "y": 1970,
@@ -32275,7 +32935,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1136.aseprite",
+      "filename": "relu 1166.aseprite",
       "frame": {
         "x": 771,
         "y": 1970,
@@ -32297,7 +32957,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1137.aseprite",
+      "filename": "relu 1167.aseprite",
       "frame": {
         "x": 1293,
         "y": 1970,
@@ -32319,7 +32979,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1137.aseprite",
+      "filename": "relu 1167.aseprite",
       "frame": {
         "x": 1293,
         "y": 1970,
@@ -32341,7 +33001,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1138.aseprite",
+      "filename": "relu 1168.aseprite",
       "frame": {
         "x": 1644,
         "y": 1970,
@@ -32363,7 +33023,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1138.aseprite",
+      "filename": "relu 1168.aseprite",
       "frame": {
         "x": 1644,
         "y": 1970,
@@ -32385,7 +33045,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1139.aseprite",
+      "filename": "relu 1169.aseprite",
       "frame": {
         "x": 828,
         "y": 1970,
@@ -32407,7 +33067,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1139.aseprite",
+      "filename": "relu 1169.aseprite",
       "frame": {
         "x": 828,
         "y": 1970,
@@ -32429,7 +33089,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1140.aseprite",
+      "filename": "relu 1170.aseprite",
       "frame": {
         "x": 988,
         "y": 1970,
@@ -32451,7 +33111,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1140.aseprite",
+      "filename": "relu 1170.aseprite",
       "frame": {
         "x": 988,
         "y": 1970,
@@ -32473,7 +33133,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1141.aseprite",
+      "filename": "relu 1171.aseprite",
       "frame": {
         "x": 1965,
         "y": 1970,
@@ -32495,7 +33155,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1141.aseprite",
+      "filename": "relu 1171.aseprite",
       "frame": {
         "x": 1965,
         "y": 1970,
@@ -32517,7 +33177,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1142.aseprite",
+      "filename": "relu 1172.aseprite",
       "frame": {
         "x": 1706,
         "y": 1970,
@@ -32539,7 +33199,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1142.aseprite",
+      "filename": "relu 1172.aseprite",
       "frame": {
         "x": 1706,
         "y": 1970,
@@ -32561,7 +33221,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1143.aseprite",
+      "filename": "relu 1173.aseprite",
       "frame": {
         "x": 1353,
         "y": 1970,
@@ -32583,7 +33243,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1143.aseprite",
+      "filename": "relu 1173.aseprite",
       "frame": {
         "x": 1353,
         "y": 1970,
@@ -32605,7 +33265,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1144.aseprite",
+      "filename": "relu 1174.aseprite",
       "frame": {
         "x": 2177,
         "y": 1970,
@@ -32627,7 +33287,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1144.aseprite",
+      "filename": "relu 1174.aseprite",
       "frame": {
         "x": 2177,
         "y": 1970,
@@ -32649,7 +33309,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1145.aseprite",
+      "filename": "relu 1175.aseprite",
       "frame": {
         "x": 1765,
         "y": 1970,
@@ -32671,7 +33331,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1145.aseprite",
+      "filename": "relu 1175.aseprite",
       "frame": {
         "x": 1765,
         "y": 1970,
@@ -32693,7 +33353,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1146.aseprite",
+      "filename": "relu 1176.aseprite",
       "frame": {
         "x": 2257,
         "y": 1970,
@@ -32715,7 +33375,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1146.aseprite",
+      "filename": "relu 1176.aseprite",
       "frame": {
         "x": 2257,
         "y": 1970,
@@ -32737,7 +33397,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1147.aseprite",
+      "filename": "relu 1177.aseprite",
       "frame": {
         "x": 3449,
         "y": 1970,
@@ -32759,7 +33419,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1147.aseprite",
+      "filename": "relu 1177.aseprite",
       "frame": {
         "x": 3449,
         "y": 1970,
@@ -32781,7 +33441,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1148.aseprite",
+      "filename": "relu 1178.aseprite",
       "frame": {
         "x": 2971,
         "y": 1970,
@@ -32803,7 +33463,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1148.aseprite",
+      "filename": "relu 1178.aseprite",
       "frame": {
         "x": 2971,
         "y": 1970,
@@ -32825,7 +33485,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1149.aseprite",
+      "filename": "relu 1179.aseprite",
       "frame": {
         "x": 3048,
         "y": 1970,
@@ -32847,7 +33507,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1149.aseprite",
+      "filename": "relu 1179.aseprite",
       "frame": {
         "x": 3048,
         "y": 1970,
@@ -32869,7 +33529,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1150.aseprite",
+      "filename": "relu 1180.aseprite",
       "frame": {
         "x": 2653,
         "y": 1970,
@@ -32891,7 +33551,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1150.aseprite",
+      "filename": "relu 1180.aseprite",
       "frame": {
         "x": 2653,
         "y": 1970,
@@ -32913,7 +33573,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1151.aseprite",
+      "filename": "relu 1181.aseprite",
       "frame": {
         "x": 2495,
         "y": 1970,
@@ -32935,7 +33595,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1151.aseprite",
+      "filename": "relu 1181.aseprite",
       "frame": {
         "x": 2495,
         "y": 1970,
@@ -32957,7 +33617,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1152.aseprite",
+      "filename": "relu 1182.aseprite",
       "frame": {
         "x": 3126,
         "y": 1970,
@@ -32979,7 +33639,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1152.aseprite",
+      "filename": "relu 1182.aseprite",
       "frame": {
         "x": 3126,
         "y": 1970,
@@ -33001,7 +33661,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1153.aseprite",
+      "filename": "relu 1183.aseprite",
       "frame": {
         "x": 3754,
         "y": 1970,
@@ -33023,7 +33683,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1153.aseprite",
+      "filename": "relu 1183.aseprite",
       "frame": {
         "x": 3754,
         "y": 1970,
@@ -33045,7 +33705,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1154.aseprite",
+      "filename": "relu 1184.aseprite",
       "frame": {
         "x": 3525,
         "y": 1970,
@@ -33067,7 +33727,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1154.aseprite",
+      "filename": "relu 1184.aseprite",
       "frame": {
         "x": 3525,
         "y": 1970,
@@ -33089,7 +33749,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1155.aseprite",
+      "filename": "relu 1185.aseprite",
       "frame": {
         "x": 2735,
         "y": 1970,
@@ -33111,7 +33771,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1155.aseprite",
+      "filename": "relu 1185.aseprite",
       "frame": {
         "x": 2735,
         "y": 1970,
@@ -33133,7 +33793,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1156.aseprite",
+      "filename": "relu 1186.aseprite",
       "frame": {
         "x": 2024,
         "y": 1970,
@@ -33155,7 +33815,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1156.aseprite",
+      "filename": "relu 1186.aseprite",
       "frame": {
         "x": 2024,
         "y": 1970,
@@ -33177,7 +33837,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1157.aseprite",
+      "filename": "relu 1187.aseprite",
       "frame": {
         "x": 2098,
         "y": 1970,
@@ -33199,7 +33859,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1157.aseprite",
+      "filename": "relu 1187.aseprite",
       "frame": {
         "x": 2098,
         "y": 1970,
@@ -33221,7 +33881,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1158.aseprite",
+      "filename": "relu 1188.aseprite",
       "frame": {
         "x": 2813,
         "y": 1970,
@@ -33243,7 +33903,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1158.aseprite",
+      "filename": "relu 1188.aseprite",
       "frame": {
         "x": 2813,
         "y": 1970,
@@ -33265,7 +33925,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1159.aseprite",
+      "filename": "relu 1189.aseprite",
       "frame": {
         "x": 3206,
         "y": 1970,
@@ -33287,7 +33947,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1159.aseprite",
+      "filename": "relu 1189.aseprite",
       "frame": {
         "x": 3206,
         "y": 1970,
@@ -33309,7 +33969,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1160.aseprite",
+      "filename": "relu 1190.aseprite",
       "frame": {
         "x": 2336,
         "y": 1970,
@@ -33331,7 +33991,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1160.aseprite",
+      "filename": "relu 1190.aseprite",
       "frame": {
         "x": 2336,
         "y": 1970,
@@ -33353,7 +34013,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1161.aseprite",
+      "filename": "relu 1191.aseprite",
       "frame": {
         "x": 3285,
         "y": 1970,
@@ -33375,7 +34035,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1161.aseprite",
+      "filename": "relu 1191.aseprite",
       "frame": {
         "x": 3285,
         "y": 1970,
@@ -33397,7 +34057,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1162.aseprite",
+      "filename": "relu 1192.aseprite",
       "frame": {
         "x": 3367,
         "y": 1970,
@@ -33419,7 +34079,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1162.aseprite",
+      "filename": "relu 1192.aseprite",
       "frame": {
         "x": 3367,
         "y": 1970,
@@ -33441,7 +34101,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1163.aseprite",
+      "filename": "relu 1193.aseprite",
       "frame": {
         "x": 2416,
         "y": 1970,
@@ -33463,7 +34123,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1163.aseprite",
+      "filename": "relu 1193.aseprite",
       "frame": {
         "x": 2416,
         "y": 1970,
@@ -33485,7 +34145,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1164.aseprite",
+      "filename": "relu 1194.aseprite",
       "frame": {
         "x": 2577,
         "y": 1970,
@@ -33507,7 +34167,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1164.aseprite",
+      "filename": "relu 1194.aseprite",
       "frame": {
         "x": 2577,
         "y": 1970,
@@ -33529,7 +34189,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1165.aseprite",
+      "filename": "relu 1195.aseprite",
       "frame": {
         "x": 3604,
         "y": 1970,
@@ -33551,7 +34211,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1165.aseprite",
+      "filename": "relu 1195.aseprite",
       "frame": {
         "x": 3604,
         "y": 1970,
@@ -33573,7 +34233,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1166.aseprite",
+      "filename": "relu 1196.aseprite",
       "frame": {
         "x": 3678,
         "y": 1970,
@@ -33595,7 +34255,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1166.aseprite",
+      "filename": "relu 1196.aseprite",
       "frame": {
         "x": 3678,
         "y": 1970,
@@ -33617,7 +34277,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1167.aseprite",
+      "filename": "relu 1197.aseprite",
       "frame": {
         "x": 2894,
         "y": 1970,
@@ -33639,7 +34299,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1167.aseprite",
+      "filename": "relu 1197.aseprite",
       "frame": {
         "x": 2894,
         "y": 1970,
@@ -33661,7 +34321,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1168.aseprite",
+      "filename": "relu 1198.aseprite",
       "frame": {
         "x": 2244,
         "y": 1885,
@@ -33683,7 +34343,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1168.aseprite",
+      "filename": "relu 1198.aseprite",
       "frame": {
         "x": 2244,
         "y": 1885,
@@ -33705,7 +34365,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1169.aseprite",
+      "filename": "relu 1199.aseprite",
       "frame": {
         "x": 1790,
         "y": 1885,
@@ -33727,7 +34387,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1169.aseprite",
+      "filename": "relu 1199.aseprite",
       "frame": {
         "x": 1790,
         "y": 1885,
@@ -33749,7 +34409,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1170.aseprite",
+      "filename": "relu 1200.aseprite",
       "frame": {
         "x": 2286,
         "y": 1885,
@@ -33771,7 +34431,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1170.aseprite",
+      "filename": "relu 1200.aseprite",
       "frame": {
         "x": 2286,
         "y": 1885,
@@ -33793,7 +34453,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1171.aseprite",
+      "filename": "relu 1201.aseprite",
       "frame": {
         "x": 3517,
         "y": 1885,
@@ -33815,7 +34475,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1171.aseprite",
+      "filename": "relu 1201.aseprite",
       "frame": {
         "x": 3517,
         "y": 1885,
@@ -33837,7 +34497,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1172.aseprite",
+      "filename": "relu 1202.aseprite",
       "frame": {
         "x": 3394,
         "y": 1885,
@@ -33859,7 +34519,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1172.aseprite",
+      "filename": "relu 1202.aseprite",
       "frame": {
         "x": 3394,
         "y": 1885,
@@ -33881,7 +34541,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1173.aseprite",
+      "filename": "relu 1203.aseprite",
       "frame": {
         "x": 3433,
         "y": 1885,
@@ -33903,7 +34563,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1173.aseprite",
+      "filename": "relu 1203.aseprite",
       "frame": {
         "x": 3433,
         "y": 1885,
@@ -33925,7 +34585,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1174.aseprite",
+      "filename": "relu 1204.aseprite",
       "frame": {
         "x": 2844,
         "y": 1885,
@@ -33947,7 +34607,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1174.aseprite",
+      "filename": "relu 1204.aseprite",
       "frame": {
         "x": 2844,
         "y": 1885,
@@ -33969,7 +34629,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1175.aseprite",
+      "filename": "relu 1205.aseprite",
       "frame": {
         "x": 2888,
         "y": 1885,
@@ -33991,7 +34651,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1175.aseprite",
+      "filename": "relu 1205.aseprite",
       "frame": {
         "x": 2888,
         "y": 1885,
@@ -34013,7 +34673,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1176.aseprite",
+      "filename": "relu 1206.aseprite",
       "frame": {
         "x": 3475,
         "y": 1885,
@@ -34035,7 +34695,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1176.aseprite",
+      "filename": "relu 1206.aseprite",
       "frame": {
         "x": 3475,
         "y": 1885,
@@ -34057,7 +34717,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1177.aseprite",
+      "filename": "relu 1207.aseprite",
       "frame": {
         "x": 3555,
         "y": 1885,
@@ -34079,7 +34739,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1177.aseprite",
+      "filename": "relu 1207.aseprite",
       "frame": {
         "x": 3555,
         "y": 1885,
@@ -34101,7 +34761,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1178.aseprite",
+      "filename": "relu 1208.aseprite",
       "frame": {
         "x": 3638,
         "y": 1885,
@@ -34123,7 +34783,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1178.aseprite",
+      "filename": "relu 1208.aseprite",
       "frame": {
         "x": 3638,
         "y": 1885,
@@ -34145,7 +34805,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1179.aseprite",
+      "filename": "relu 1209.aseprite",
       "frame": {
         "x": 2977,
         "y": 1885,
@@ -34167,7 +34827,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1179.aseprite",
+      "filename": "relu 1209.aseprite",
       "frame": {
         "x": 2977,
         "y": 1885,
@@ -34189,7 +34849,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1180.aseprite",
+      "filename": "relu 1210.aseprite",
       "frame": {
         "x": 2076,
         "y": 1885,
@@ -34211,7 +34871,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1180.aseprite",
+      "filename": "relu 1210.aseprite",
       "frame": {
         "x": 2076,
         "y": 1885,
@@ -34233,7 +34893,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1181.aseprite",
+      "filename": "relu 1211.aseprite",
       "frame": {
         "x": 2116,
         "y": 1885,
@@ -34255,7 +34915,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1181.aseprite",
+      "filename": "relu 1211.aseprite",
       "frame": {
         "x": 2116,
         "y": 1885,
@@ -34277,7 +34937,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1182.aseprite",
+      "filename": "relu 1212.aseprite",
       "frame": {
         "x": 3019,
         "y": 1885,
@@ -34299,7 +34959,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1182.aseprite",
+      "filename": "relu 1212.aseprite",
       "frame": {
         "x": 3019,
         "y": 1885,
@@ -34321,7 +34981,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1183.aseprite",
+      "filename": "relu 1213.aseprite",
       "frame": {
         "x": 3061,
         "y": 1885,
@@ -34343,7 +35003,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1183.aseprite",
+      "filename": "relu 1213.aseprite",
       "frame": {
         "x": 3061,
         "y": 1885,
@@ -34365,7 +35025,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1184.aseprite",
+      "filename": "relu 1214.aseprite",
       "frame": {
         "x": 2804,
         "y": 1885,
@@ -34387,7 +35047,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1184.aseprite",
+      "filename": "relu 1214.aseprite",
       "frame": {
         "x": 2804,
         "y": 1885,
@@ -34409,7 +35069,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1185.aseprite",
+      "filename": "relu 1215.aseprite",
       "frame": {
         "x": 3100,
         "y": 1885,
@@ -34431,7 +35091,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1185.aseprite",
+      "filename": "relu 1215.aseprite",
       "frame": {
         "x": 3100,
         "y": 1885,
@@ -34445,1326 +35105,6 @@
         "y": 222,
         "w": 41,
         "h": 70
-      },
-      "sourceSize": {
-        "w": 447,
-        "h": 302
-      },
-      "duration": 17
-    },
-    {
-      "filename": "relu 1186.aseprite",
-      "frame": {
-        "x": 3595,
-        "y": 1885,
-        "w": 42,
-        "h": 68
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 210,
-        "y": 222,
-        "w": 42,
-        "h": 68
-      },
-      "sourceSize": {
-        "w": 447,
-        "h": 302
-      },
-      "duration": 17
-    },
-    {
-      "filename": "relu 1186.aseprite",
-      "frame": {
-        "x": 3595,
-        "y": 1885,
-        "w": 42,
-        "h": 68
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 210,
-        "y": 222,
-        "w": 42,
-        "h": 68
-      },
-      "sourceSize": {
-        "w": 447,
-        "h": 302
-      },
-      "duration": 17
-    },
-    {
-      "filename": "relu 1187.aseprite",
-      "frame": {
-        "x": 2327,
-        "y": 1885,
-        "w": 43,
-        "h": 74
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 208,
-        "y": 221,
-        "w": 43,
-        "h": 74
-      },
-      "sourceSize": {
-        "w": 447,
-        "h": 302
-      },
-      "duration": 17
-    },
-    {
-      "filename": "relu 1187.aseprite",
-      "frame": {
-        "x": 2327,
-        "y": 1885,
-        "w": 43,
-        "h": 74
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 208,
-        "y": 221,
-        "w": 43,
-        "h": 74
-      },
-      "sourceSize": {
-        "w": 447,
-        "h": 302
-      },
-      "duration": 17
-    },
-    {
-      "filename": "relu 1188.aseprite",
-      "frame": {
-        "x": 2934,
-        "y": 1885,
-        "w": 42,
-        "h": 72
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 207,
-        "y": 222,
-        "w": 42,
-        "h": 72
-      },
-      "sourceSize": {
-        "w": 447,
-        "h": 302
-      },
-      "duration": 17
-    },
-    {
-      "filename": "relu 1188.aseprite",
-      "frame": {
-        "x": 2934,
-        "y": 1885,
-        "w": 42,
-        "h": 72
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 207,
-        "y": 222,
-        "w": 42,
-        "h": 72
-      },
-      "sourceSize": {
-        "w": 447,
-        "h": 302
-      },
-      "duration": 17
-    },
-    {
-      "filename": "relu 1189.aseprite",
-      "frame": {
-        "x": 3680,
-        "y": 1885,
-        "w": 40,
-        "h": 67
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 208,
-        "y": 225,
-        "w": 40,
-        "h": 67
-      },
-      "sourceSize": {
-        "w": 447,
-        "h": 302
-      },
-      "duration": 17
-    },
-    {
-      "filename": "relu 1189.aseprite",
-      "frame": {
-        "x": 3680,
-        "y": 1885,
-        "w": 40,
-        "h": 67
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 208,
-        "y": 225,
-        "w": 40,
-        "h": 67
-      },
-      "sourceSize": {
-        "w": 447,
-        "h": 302
-      },
-      "duration": 17
-    },
-    {
-      "filename": "relu 1190.aseprite",
-      "frame": {
-        "x": 3721,
-        "y": 1885,
-        "w": 40,
-        "h": 67
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 209,
-        "y": 225,
-        "w": 40,
-        "h": 67
-      },
-      "sourceSize": {
-        "w": 447,
-        "h": 302
-      },
-      "duration": 17
-    },
-    {
-      "filename": "relu 1190.aseprite",
-      "frame": {
-        "x": 3721,
-        "y": 1885,
-        "w": 40,
-        "h": 67
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 209,
-        "y": 225,
-        "w": 40,
-        "h": 67
-      },
-      "sourceSize": {
-        "w": 447,
-        "h": 302
-      },
-      "duration": 17
-    },
-    {
-      "filename": "relu 1191.aseprite",
-      "frame": {
-        "x": 3142,
-        "y": 1885,
-        "w": 38,
-        "h": 70
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 212,
-        "y": 224,
-        "w": 38,
-        "h": 70
-      },
-      "sourceSize": {
-        "w": 447,
-        "h": 302
-      },
-      "duration": 17
-    },
-    {
-      "filename": "relu 1191.aseprite",
-      "frame": {
-        "x": 3142,
-        "y": 1885,
-        "w": 38,
-        "h": 70
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 212,
-        "y": 224,
-        "w": 38,
-        "h": 70
-      },
-      "sourceSize": {
-        "w": 447,
-        "h": 302
-      },
-      "duration": 17
-    },
-    {
-      "filename": "relu 1192.aseprite",
-      "frame": {
-        "x": 3966,
-        "y": 1970,
-        "w": 67,
-        "h": 45
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 193,
-        "y": 235,
-        "w": 67,
-        "h": 45
-      },
-      "sourceSize": {
-        "w": 447,
-        "h": 302
-      },
-      "duration": 17
-    },
-    {
-      "filename": "relu 1192.aseprite",
-      "frame": {
-        "x": 3966,
-        "y": 1970,
-        "w": 67,
-        "h": 45
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 193,
-        "y": 235,
-        "w": 67,
-        "h": 45
-      },
-      "sourceSize": {
-        "w": 447,
-        "h": 302
-      },
-      "duration": 17
-    },
-    {
-      "filename": "relu 1193.aseprite",
-      "frame": {
-        "x": 3833,
-        "y": 1970,
-        "w": 69,
-        "h": 47
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 193,
-        "y": 233,
-        "w": 69,
-        "h": 47
-      },
-      "sourceSize": {
-        "w": 447,
-        "h": 302
-      },
-      "duration": 17
-    },
-    {
-      "filename": "relu 1193.aseprite",
-      "frame": {
-        "x": 3833,
-        "y": 1970,
-        "w": 69,
-        "h": 47
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 193,
-        "y": 233,
-        "w": 69,
-        "h": 47
-      },
-      "sourceSize": {
-        "w": 447,
-        "h": 302
-      },
-      "duration": 17
-    },
-    {
-      "filename": "relu 1194.aseprite",
-      "frame": {
-        "x": 193,
-        "y": 2033,
-        "w": 67,
-        "h": 44
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 193,
-        "y": 234,
-        "w": 67,
-        "h": 44
-      },
-      "sourceSize": {
-        "w": 447,
-        "h": 302
-      },
-      "duration": 17
-    },
-    {
-      "filename": "relu 1194.aseprite",
-      "frame": {
-        "x": 193,
-        "y": 2033,
-        "w": 67,
-        "h": 44
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 193,
-        "y": 234,
-        "w": 67,
-        "h": 44
-      },
-      "sourceSize": {
-        "w": 447,
-        "h": 302
-      },
-      "duration": 17
-    },
-    {
-      "filename": "relu 1195.aseprite",
-      "frame": {
-        "x": 1072,
-        "y": 2033,
-        "w": 64,
-        "h": 41
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 193,
-        "y": 235,
-        "w": 64,
-        "h": 41
-      },
-      "sourceSize": {
-        "w": 447,
-        "h": 302
-      },
-      "duration": 17
-    },
-    {
-      "filename": "relu 1195.aseprite",
-      "frame": {
-        "x": 1072,
-        "y": 2033,
-        "w": 64,
-        "h": 41
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 193,
-        "y": 235,
-        "w": 64,
-        "h": 41
-      },
-      "sourceSize": {
-        "w": 447,
-        "h": 302
-      },
-      "duration": 17
-    },
-    {
-      "filename": "relu 1196.aseprite",
-      "frame": {
-        "x": 872,
-        "y": 2033,
-        "w": 64,
-        "h": 42
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 193,
-        "y": 236,
-        "w": 64,
-        "h": 42
-      },
-      "sourceSize": {
-        "w": 447,
-        "h": 302
-      },
-      "duration": 17
-    },
-    {
-      "filename": "relu 1196.aseprite",
-      "frame": {
-        "x": 872,
-        "y": 2033,
-        "w": 64,
-        "h": 42
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 193,
-        "y": 236,
-        "w": 64,
-        "h": 42
-      },
-      "sourceSize": {
-        "w": 447,
-        "h": 302
-      },
-      "duration": 17
-    },
-    {
-      "filename": "relu 1197.aseprite",
-      "frame": {
-        "x": 1137,
-        "y": 2033,
-        "w": 66,
-        "h": 41
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 193,
-        "y": 238,
-        "w": 66,
-        "h": 41
-      },
-      "sourceSize": {
-        "w": 447,
-        "h": 302
-      },
-      "duration": 17
-    },
-    {
-      "filename": "relu 1197.aseprite",
-      "frame": {
-        "x": 1137,
-        "y": 2033,
-        "w": 66,
-        "h": 41
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 193,
-        "y": 238,
-        "w": 66,
-        "h": 41
-      },
-      "sourceSize": {
-        "w": 447,
-        "h": 302
-      },
-      "duration": 17
-    },
-    {
-      "filename": "relu 1198.aseprite",
-      "frame": {
-        "x": 466,
-        "y": 2033,
-        "w": 68,
-        "h": 43
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 193,
-        "y": 238,
-        "w": 68,
-        "h": 43
-      },
-      "sourceSize": {
-        "w": 447,
-        "h": 302
-      },
-      "duration": 17
-    },
-    {
-      "filename": "relu 1198.aseprite",
-      "frame": {
-        "x": 466,
-        "y": 2033,
-        "w": 68,
-        "h": 43
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 193,
-        "y": 238,
-        "w": 68,
-        "h": 43
-      },
-      "sourceSize": {
-        "w": 447,
-        "h": 302
-      },
-      "duration": 17
-    },
-    {
-      "filename": "relu 1199.aseprite",
-      "frame": {
-        "x": 261,
-        "y": 2033,
-        "w": 69,
-        "h": 44
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 193,
-        "y": 237,
-        "w": 69,
-        "h": 44
-      },
-      "sourceSize": {
-        "w": 447,
-        "h": 302
-      },
-      "duration": 17
-    },
-    {
-      "filename": "relu 1199.aseprite",
-      "frame": {
-        "x": 261,
-        "y": 2033,
-        "w": 69,
-        "h": 44
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 193,
-        "y": 237,
-        "w": 69,
-        "h": 44
-      },
-      "sourceSize": {
-        "w": 447,
-        "h": 302
-      },
-      "duration": 17
-    },
-    {
-      "filename": "relu 1200.aseprite",
-      "frame": {
-        "x": 937,
-        "y": 2033,
-        "w": 67,
-        "h": 42
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 193,
-        "y": 236,
-        "w": 67,
-        "h": 42
-      },
-      "sourceSize": {
-        "w": 447,
-        "h": 302
-      },
-      "duration": 17
-    },
-    {
-      "filename": "relu 1200.aseprite",
-      "frame": {
-        "x": 937,
-        "y": 2033,
-        "w": 67,
-        "h": 42
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 193,
-        "y": 236,
-        "w": 67,
-        "h": 42
-      },
-      "sourceSize": {
-        "w": 447,
-        "h": 302
-      },
-      "duration": 17
-    },
-    {
-      "filename": "relu 1201.aseprite",
-      "frame": {
-        "x": 1204,
-        "y": 2033,
-        "w": 66,
-        "h": 41
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 193,
-        "y": 236,
-        "w": 66,
-        "h": 41
-      },
-      "sourceSize": {
-        "w": 447,
-        "h": 302
-      },
-      "duration": 17
-    },
-    {
-      "filename": "relu 1201.aseprite",
-      "frame": {
-        "x": 1204,
-        "y": 2033,
-        "w": 66,
-        "h": 41
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 193,
-        "y": 236,
-        "w": 66,
-        "h": 41
-      },
-      "sourceSize": {
-        "w": 447,
-        "h": 302
-      },
-      "duration": 17
-    },
-    {
-      "filename": "relu 1202.aseprite",
-      "frame": {
-        "x": 1271,
-        "y": 2033,
-        "w": 67,
-        "h": 41
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 193,
-        "y": 236,
-        "w": 67,
-        "h": 41
-      },
-      "sourceSize": {
-        "w": 447,
-        "h": 302
-      },
-      "duration": 17
-    },
-    {
-      "filename": "relu 1202.aseprite",
-      "frame": {
-        "x": 1271,
-        "y": 2033,
-        "w": 67,
-        "h": 41
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 193,
-        "y": 236,
-        "w": 67,
-        "h": 41
-      },
-      "sourceSize": {
-        "w": 447,
-        "h": 302
-      },
-      "duration": 17
-    },
-    {
-      "filename": "relu 1203.aseprite",
-      "frame": {
-        "x": 535,
-        "y": 2033,
-        "w": 66,
-        "h": 43
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 193,
-        "y": 235,
-        "w": 66,
-        "h": 43
-      },
-      "sourceSize": {
-        "w": 447,
-        "h": 302
-      },
-      "duration": 17
-    },
-    {
-      "filename": "relu 1203.aseprite",
-      "frame": {
-        "x": 535,
-        "y": 2033,
-        "w": 66,
-        "h": 43
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 193,
-        "y": 235,
-        "w": 66,
-        "h": 43
-      },
-      "sourceSize": {
-        "w": 447,
-        "h": 302
-      },
-      "duration": 17
-    },
-    {
-      "filename": "relu 1204.aseprite",
-      "frame": {
-        "x": 3903,
-        "y": 1970,
-        "w": 62,
-        "h": 46
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 193,
-        "y": 233,
-        "w": 62,
-        "h": 46
-      },
-      "sourceSize": {
-        "w": 447,
-        "h": 302
-      },
-      "duration": 17
-    },
-    {
-      "filename": "relu 1204.aseprite",
-      "frame": {
-        "x": 3903,
-        "y": 1970,
-        "w": 62,
-        "h": 46
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 193,
-        "y": 233,
-        "w": 62,
-        "h": 46
-      },
-      "sourceSize": {
-        "w": 447,
-        "h": 302
-      },
-      "duration": 17
-    },
-    {
-      "filename": "relu 1205.aseprite",
-      "frame": {
-        "x": 0,
-        "y": 2033,
-        "w": 66,
-        "h": 45
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 193,
-        "y": 235,
-        "w": 66,
-        "h": 45
-      },
-      "sourceSize": {
-        "w": 447,
-        "h": 302
-      },
-      "duration": 17
-    },
-    {
-      "filename": "relu 1205.aseprite",
-      "frame": {
-        "x": 0,
-        "y": 2033,
-        "w": 66,
-        "h": 45
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 193,
-        "y": 235,
-        "w": 66,
-        "h": 45
-      },
-      "sourceSize": {
-        "w": 447,
-        "h": 302
-      },
-      "duration": 17
-    },
-    {
-      "filename": "relu 1206.aseprite",
-      "frame": {
-        "x": 602,
-        "y": 2033,
-        "w": 68,
-        "h": 43
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 193,
-        "y": 238,
-        "w": 68,
-        "h": 43
-      },
-      "sourceSize": {
-        "w": 447,
-        "h": 302
-      },
-      "duration": 17
-    },
-    {
-      "filename": "relu 1206.aseprite",
-      "frame": {
-        "x": 602,
-        "y": 2033,
-        "w": 68,
-        "h": 43
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 193,
-        "y": 238,
-        "w": 68,
-        "h": 43
-      },
-      "sourceSize": {
-        "w": 447,
-        "h": 302
-      },
-      "duration": 17
-    },
-    {
-      "filename": "relu 1207.aseprite",
-      "frame": {
-        "x": 1005,
-        "y": 2033,
-        "w": 66,
-        "h": 42
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 193,
-        "y": 238,
-        "w": 66,
-        "h": 42
-      },
-      "sourceSize": {
-        "w": 447,
-        "h": 302
-      },
-      "duration": 17
-    },
-    {
-      "filename": "relu 1207.aseprite",
-      "frame": {
-        "x": 1005,
-        "y": 2033,
-        "w": 66,
-        "h": 42
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 193,
-        "y": 238,
-        "w": 66,
-        "h": 42
-      },
-      "sourceSize": {
-        "w": 447,
-        "h": 302
-      },
-      "duration": 17
-    },
-    {
-      "filename": "relu 1208.aseprite",
-      "frame": {
-        "x": 331,
-        "y": 2033,
-        "w": 67,
-        "h": 44
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 193,
-        "y": 237,
-        "w": 67,
-        "h": 44
-      },
-      "sourceSize": {
-        "w": 447,
-        "h": 302
-      },
-      "duration": 17
-    },
-    {
-      "filename": "relu 1208.aseprite",
-      "frame": {
-        "x": 331,
-        "y": 2033,
-        "w": 67,
-        "h": 44
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 193,
-        "y": 237,
-        "w": 67,
-        "h": 44
-      },
-      "sourceSize": {
-        "w": 447,
-        "h": 302
-      },
-      "duration": 17
-    },
-    {
-      "filename": "relu 1209.aseprite",
-      "frame": {
-        "x": 671,
-        "y": 2033,
-        "w": 69,
-        "h": 43
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 193,
-        "y": 236,
-        "w": 69,
-        "h": 43
-      },
-      "sourceSize": {
-        "w": 447,
-        "h": 302
-      },
-      "duration": 17
-    },
-    {
-      "filename": "relu 1209.aseprite",
-      "frame": {
-        "x": 671,
-        "y": 2033,
-        "w": 69,
-        "h": 43
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 193,
-        "y": 236,
-        "w": 69,
-        "h": 43
-      },
-      "sourceSize": {
-        "w": 447,
-        "h": 302
-      },
-      "duration": 17
-    },
-    {
-      "filename": "relu 1210.aseprite",
-      "frame": {
-        "x": 1339,
-        "y": 2033,
-        "w": 68,
-        "h": 41
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 193,
-        "y": 236,
-        "w": 68,
-        "h": 41
-      },
-      "sourceSize": {
-        "w": 447,
-        "h": 302
-      },
-      "duration": 17
-    },
-    {
-      "filename": "relu 1210.aseprite",
-      "frame": {
-        "x": 1339,
-        "y": 2033,
-        "w": 68,
-        "h": 41
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 193,
-        "y": 236,
-        "w": 68,
-        "h": 41
-      },
-      "sourceSize": {
-        "w": 447,
-        "h": 302
-      },
-      "duration": 17
-    },
-    {
-      "filename": "relu 1211.aseprite",
-      "frame": {
-        "x": 399,
-        "y": 2033,
-        "w": 66,
-        "h": 44
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 193,
-        "y": 236,
-        "w": 66,
-        "h": 44
-      },
-      "sourceSize": {
-        "w": 447,
-        "h": 302
-      },
-      "duration": 17
-    },
-    {
-      "filename": "relu 1211.aseprite",
-      "frame": {
-        "x": 399,
-        "y": 2033,
-        "w": 66,
-        "h": 44
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 193,
-        "y": 236,
-        "w": 66,
-        "h": 44
-      },
-      "sourceSize": {
-        "w": 447,
-        "h": 302
-      },
-      "duration": 17
-    },
-    {
-      "filename": "relu 1212.aseprite",
-      "frame": {
-        "x": 741,
-        "y": 2033,
-        "w": 64,
-        "h": 43
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 193,
-        "y": 236,
-        "w": 64,
-        "h": 43
-      },
-      "sourceSize": {
-        "w": 447,
-        "h": 302
-      },
-      "duration": 17
-    },
-    {
-      "filename": "relu 1212.aseprite",
-      "frame": {
-        "x": 741,
-        "y": 2033,
-        "w": 64,
-        "h": 43
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 193,
-        "y": 236,
-        "w": 64,
-        "h": 43
-      },
-      "sourceSize": {
-        "w": 447,
-        "h": 302
-      },
-      "duration": 17
-    },
-    {
-      "filename": "relu 1213.aseprite",
-      "frame": {
-        "x": 1472,
-        "y": 2033,
-        "w": 62,
-        "h": 40
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 193,
-        "y": 238,
-        "w": 62,
-        "h": 40
-      },
-      "sourceSize": {
-        "w": 447,
-        "h": 302
-      },
-      "duration": 17
-    },
-    {
-      "filename": "relu 1213.aseprite",
-      "frame": {
-        "x": 1472,
-        "y": 2033,
-        "w": 62,
-        "h": 40
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 193,
-        "y": 238,
-        "w": 62,
-        "h": 40
-      },
-      "sourceSize": {
-        "w": 447,
-        "h": 302
-      },
-      "duration": 17
-    },
-    {
-      "filename": "relu 1214.aseprite",
-      "frame": {
-        "x": 1408,
-        "y": 2033,
-        "w": 63,
-        "h": 41
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 193,
-        "y": 238,
-        "w": 63,
-        "h": 41
-      },
-      "sourceSize": {
-        "w": 447,
-        "h": 302
-      },
-      "duration": 17
-    },
-    {
-      "filename": "relu 1214.aseprite",
-      "frame": {
-        "x": 1408,
-        "y": 2033,
-        "w": 63,
-        "h": 41
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 193,
-        "y": 238,
-        "w": 63,
-        "h": 41
-      },
-      "sourceSize": {
-        "w": 447,
-        "h": 302
-      },
-      "duration": 17
-    },
-    {
-      "filename": "relu 1215.aseprite",
-      "frame": {
-        "x": 806,
-        "y": 2033,
-        "w": 65,
-        "h": 43
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 193,
-        "y": 237,
-        "w": 65,
-        "h": 43
-      },
-      "sourceSize": {
-        "w": 447,
-        "h": 302
-      },
-      "duration": 17
-    },
-    {
-      "filename": "relu 1215.aseprite",
-      "frame": {
-        "x": 806,
-        "y": 2033,
-        "w": 65,
-        "h": 43
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 193,
-        "y": 237,
-        "w": 65,
-        "h": 43
       },
       "sourceSize": {
         "w": 447,
@@ -35775,18 +35115,40 @@
     {
       "filename": "relu 1216.aseprite",
       "frame": {
-        "x": 2963,
-        "y": 953,
-        "w": 80,
-        "h": 110
+        "x": 3595,
+        "y": 1885,
+        "w": 42,
+        "h": 68
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 186,
-        "y": 148,
-        "w": 80,
-        "h": 110
+        "x": 210,
+        "y": 222,
+        "w": 42,
+        "h": 68
+      },
+      "sourceSize": {
+        "w": 447,
+        "h": 302
+      },
+      "duration": 17
+    },
+    {
+      "filename": "relu 1216.aseprite",
+      "frame": {
+        "x": 3595,
+        "y": 1885,
+        "w": 42,
+        "h": 68
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 210,
+        "y": 222,
+        "w": 42,
+        "h": 68
       },
       "sourceSize": {
         "w": 447,
@@ -35797,6 +35159,1282 @@
     {
       "filename": "relu 1217.aseprite",
       "frame": {
+        "x": 2327,
+        "y": 1885,
+        "w": 43,
+        "h": 74
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 208,
+        "y": 221,
+        "w": 43,
+        "h": 74
+      },
+      "sourceSize": {
+        "w": 447,
+        "h": 302
+      },
+      "duration": 17
+    },
+    {
+      "filename": "relu 1217.aseprite",
+      "frame": {
+        "x": 2327,
+        "y": 1885,
+        "w": 43,
+        "h": 74
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 208,
+        "y": 221,
+        "w": 43,
+        "h": 74
+      },
+      "sourceSize": {
+        "w": 447,
+        "h": 302
+      },
+      "duration": 17
+    },
+    {
+      "filename": "relu 1218.aseprite",
+      "frame": {
+        "x": 2934,
+        "y": 1885,
+        "w": 42,
+        "h": 72
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 207,
+        "y": 222,
+        "w": 42,
+        "h": 72
+      },
+      "sourceSize": {
+        "w": 447,
+        "h": 302
+      },
+      "duration": 17
+    },
+    {
+      "filename": "relu 1218.aseprite",
+      "frame": {
+        "x": 2934,
+        "y": 1885,
+        "w": 42,
+        "h": 72
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 207,
+        "y": 222,
+        "w": 42,
+        "h": 72
+      },
+      "sourceSize": {
+        "w": 447,
+        "h": 302
+      },
+      "duration": 17
+    },
+    {
+      "filename": "relu 1219.aseprite",
+      "frame": {
+        "x": 3680,
+        "y": 1885,
+        "w": 40,
+        "h": 67
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 208,
+        "y": 225,
+        "w": 40,
+        "h": 67
+      },
+      "sourceSize": {
+        "w": 447,
+        "h": 302
+      },
+      "duration": 17
+    },
+    {
+      "filename": "relu 1219.aseprite",
+      "frame": {
+        "x": 3680,
+        "y": 1885,
+        "w": 40,
+        "h": 67
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 208,
+        "y": 225,
+        "w": 40,
+        "h": 67
+      },
+      "sourceSize": {
+        "w": 447,
+        "h": 302
+      },
+      "duration": 17
+    },
+    {
+      "filename": "relu 1220.aseprite",
+      "frame": {
+        "x": 3721,
+        "y": 1885,
+        "w": 40,
+        "h": 67
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 209,
+        "y": 225,
+        "w": 40,
+        "h": 67
+      },
+      "sourceSize": {
+        "w": 447,
+        "h": 302
+      },
+      "duration": 17
+    },
+    {
+      "filename": "relu 1220.aseprite",
+      "frame": {
+        "x": 3721,
+        "y": 1885,
+        "w": 40,
+        "h": 67
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 209,
+        "y": 225,
+        "w": 40,
+        "h": 67
+      },
+      "sourceSize": {
+        "w": 447,
+        "h": 302
+      },
+      "duration": 17
+    },
+    {
+      "filename": "relu 1221.aseprite",
+      "frame": {
+        "x": 3142,
+        "y": 1885,
+        "w": 38,
+        "h": 70
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 212,
+        "y": 224,
+        "w": 38,
+        "h": 70
+      },
+      "sourceSize": {
+        "w": 447,
+        "h": 302
+      },
+      "duration": 17
+    },
+    {
+      "filename": "relu 1221.aseprite",
+      "frame": {
+        "x": 3142,
+        "y": 1885,
+        "w": 38,
+        "h": 70
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 212,
+        "y": 224,
+        "w": 38,
+        "h": 70
+      },
+      "sourceSize": {
+        "w": 447,
+        "h": 302
+      },
+      "duration": 17
+    },
+    {
+      "filename": "relu 1222.aseprite",
+      "frame": {
+        "x": 3966,
+        "y": 1970,
+        "w": 67,
+        "h": 45
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 193,
+        "y": 235,
+        "w": 67,
+        "h": 45
+      },
+      "sourceSize": {
+        "w": 447,
+        "h": 302
+      },
+      "duration": 17
+    },
+    {
+      "filename": "relu 1222.aseprite",
+      "frame": {
+        "x": 3966,
+        "y": 1970,
+        "w": 67,
+        "h": 45
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 193,
+        "y": 235,
+        "w": 67,
+        "h": 45
+      },
+      "sourceSize": {
+        "w": 447,
+        "h": 302
+      },
+      "duration": 17
+    },
+    {
+      "filename": "relu 1223.aseprite",
+      "frame": {
+        "x": 3833,
+        "y": 1970,
+        "w": 69,
+        "h": 47
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 193,
+        "y": 233,
+        "w": 69,
+        "h": 47
+      },
+      "sourceSize": {
+        "w": 447,
+        "h": 302
+      },
+      "duration": 17
+    },
+    {
+      "filename": "relu 1223.aseprite",
+      "frame": {
+        "x": 3833,
+        "y": 1970,
+        "w": 69,
+        "h": 47
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 193,
+        "y": 233,
+        "w": 69,
+        "h": 47
+      },
+      "sourceSize": {
+        "w": 447,
+        "h": 302
+      },
+      "duration": 17
+    },
+    {
+      "filename": "relu 1224.aseprite",
+      "frame": {
+        "x": 193,
+        "y": 2033,
+        "w": 67,
+        "h": 44
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 193,
+        "y": 234,
+        "w": 67,
+        "h": 44
+      },
+      "sourceSize": {
+        "w": 447,
+        "h": 302
+      },
+      "duration": 17
+    },
+    {
+      "filename": "relu 1224.aseprite",
+      "frame": {
+        "x": 193,
+        "y": 2033,
+        "w": 67,
+        "h": 44
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 193,
+        "y": 234,
+        "w": 67,
+        "h": 44
+      },
+      "sourceSize": {
+        "w": 447,
+        "h": 302
+      },
+      "duration": 17
+    },
+    {
+      "filename": "relu 1225.aseprite",
+      "frame": {
+        "x": 1072,
+        "y": 2033,
+        "w": 64,
+        "h": 41
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 193,
+        "y": 235,
+        "w": 64,
+        "h": 41
+      },
+      "sourceSize": {
+        "w": 447,
+        "h": 302
+      },
+      "duration": 17
+    },
+    {
+      "filename": "relu 1225.aseprite",
+      "frame": {
+        "x": 1072,
+        "y": 2033,
+        "w": 64,
+        "h": 41
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 193,
+        "y": 235,
+        "w": 64,
+        "h": 41
+      },
+      "sourceSize": {
+        "w": 447,
+        "h": 302
+      },
+      "duration": 17
+    },
+    {
+      "filename": "relu 1226.aseprite",
+      "frame": {
+        "x": 872,
+        "y": 2033,
+        "w": 64,
+        "h": 42
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 193,
+        "y": 236,
+        "w": 64,
+        "h": 42
+      },
+      "sourceSize": {
+        "w": 447,
+        "h": 302
+      },
+      "duration": 17
+    },
+    {
+      "filename": "relu 1226.aseprite",
+      "frame": {
+        "x": 872,
+        "y": 2033,
+        "w": 64,
+        "h": 42
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 193,
+        "y": 236,
+        "w": 64,
+        "h": 42
+      },
+      "sourceSize": {
+        "w": 447,
+        "h": 302
+      },
+      "duration": 17
+    },
+    {
+      "filename": "relu 1227.aseprite",
+      "frame": {
+        "x": 1137,
+        "y": 2033,
+        "w": 66,
+        "h": 41
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 193,
+        "y": 238,
+        "w": 66,
+        "h": 41
+      },
+      "sourceSize": {
+        "w": 447,
+        "h": 302
+      },
+      "duration": 17
+    },
+    {
+      "filename": "relu 1227.aseprite",
+      "frame": {
+        "x": 1137,
+        "y": 2033,
+        "w": 66,
+        "h": 41
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 193,
+        "y": 238,
+        "w": 66,
+        "h": 41
+      },
+      "sourceSize": {
+        "w": 447,
+        "h": 302
+      },
+      "duration": 17
+    },
+    {
+      "filename": "relu 1228.aseprite",
+      "frame": {
+        "x": 466,
+        "y": 2033,
+        "w": 68,
+        "h": 43
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 193,
+        "y": 238,
+        "w": 68,
+        "h": 43
+      },
+      "sourceSize": {
+        "w": 447,
+        "h": 302
+      },
+      "duration": 17
+    },
+    {
+      "filename": "relu 1228.aseprite",
+      "frame": {
+        "x": 466,
+        "y": 2033,
+        "w": 68,
+        "h": 43
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 193,
+        "y": 238,
+        "w": 68,
+        "h": 43
+      },
+      "sourceSize": {
+        "w": 447,
+        "h": 302
+      },
+      "duration": 17
+    },
+    {
+      "filename": "relu 1229.aseprite",
+      "frame": {
+        "x": 261,
+        "y": 2033,
+        "w": 69,
+        "h": 44
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 193,
+        "y": 237,
+        "w": 69,
+        "h": 44
+      },
+      "sourceSize": {
+        "w": 447,
+        "h": 302
+      },
+      "duration": 17
+    },
+    {
+      "filename": "relu 1229.aseprite",
+      "frame": {
+        "x": 261,
+        "y": 2033,
+        "w": 69,
+        "h": 44
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 193,
+        "y": 237,
+        "w": 69,
+        "h": 44
+      },
+      "sourceSize": {
+        "w": 447,
+        "h": 302
+      },
+      "duration": 17
+    },
+    {
+      "filename": "relu 1230.aseprite",
+      "frame": {
+        "x": 937,
+        "y": 2033,
+        "w": 67,
+        "h": 42
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 193,
+        "y": 236,
+        "w": 67,
+        "h": 42
+      },
+      "sourceSize": {
+        "w": 447,
+        "h": 302
+      },
+      "duration": 17
+    },
+    {
+      "filename": "relu 1230.aseprite",
+      "frame": {
+        "x": 937,
+        "y": 2033,
+        "w": 67,
+        "h": 42
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 193,
+        "y": 236,
+        "w": 67,
+        "h": 42
+      },
+      "sourceSize": {
+        "w": 447,
+        "h": 302
+      },
+      "duration": 17
+    },
+    {
+      "filename": "relu 1231.aseprite",
+      "frame": {
+        "x": 1204,
+        "y": 2033,
+        "w": 66,
+        "h": 41
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 193,
+        "y": 236,
+        "w": 66,
+        "h": 41
+      },
+      "sourceSize": {
+        "w": 447,
+        "h": 302
+      },
+      "duration": 17
+    },
+    {
+      "filename": "relu 1231.aseprite",
+      "frame": {
+        "x": 1204,
+        "y": 2033,
+        "w": 66,
+        "h": 41
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 193,
+        "y": 236,
+        "w": 66,
+        "h": 41
+      },
+      "sourceSize": {
+        "w": 447,
+        "h": 302
+      },
+      "duration": 17
+    },
+    {
+      "filename": "relu 1232.aseprite",
+      "frame": {
+        "x": 1271,
+        "y": 2033,
+        "w": 67,
+        "h": 41
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 193,
+        "y": 236,
+        "w": 67,
+        "h": 41
+      },
+      "sourceSize": {
+        "w": 447,
+        "h": 302
+      },
+      "duration": 17
+    },
+    {
+      "filename": "relu 1232.aseprite",
+      "frame": {
+        "x": 1271,
+        "y": 2033,
+        "w": 67,
+        "h": 41
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 193,
+        "y": 236,
+        "w": 67,
+        "h": 41
+      },
+      "sourceSize": {
+        "w": 447,
+        "h": 302
+      },
+      "duration": 17
+    },
+    {
+      "filename": "relu 1233.aseprite",
+      "frame": {
+        "x": 535,
+        "y": 2033,
+        "w": 66,
+        "h": 43
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 193,
+        "y": 235,
+        "w": 66,
+        "h": 43
+      },
+      "sourceSize": {
+        "w": 447,
+        "h": 302
+      },
+      "duration": 17
+    },
+    {
+      "filename": "relu 1233.aseprite",
+      "frame": {
+        "x": 535,
+        "y": 2033,
+        "w": 66,
+        "h": 43
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 193,
+        "y": 235,
+        "w": 66,
+        "h": 43
+      },
+      "sourceSize": {
+        "w": 447,
+        "h": 302
+      },
+      "duration": 17
+    },
+    {
+      "filename": "relu 1234.aseprite",
+      "frame": {
+        "x": 3903,
+        "y": 1970,
+        "w": 62,
+        "h": 46
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 193,
+        "y": 233,
+        "w": 62,
+        "h": 46
+      },
+      "sourceSize": {
+        "w": 447,
+        "h": 302
+      },
+      "duration": 17
+    },
+    {
+      "filename": "relu 1234.aseprite",
+      "frame": {
+        "x": 3903,
+        "y": 1970,
+        "w": 62,
+        "h": 46
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 193,
+        "y": 233,
+        "w": 62,
+        "h": 46
+      },
+      "sourceSize": {
+        "w": 447,
+        "h": 302
+      },
+      "duration": 17
+    },
+    {
+      "filename": "relu 1235.aseprite",
+      "frame": {
+        "x": 0,
+        "y": 2033,
+        "w": 66,
+        "h": 45
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 193,
+        "y": 235,
+        "w": 66,
+        "h": 45
+      },
+      "sourceSize": {
+        "w": 447,
+        "h": 302
+      },
+      "duration": 17
+    },
+    {
+      "filename": "relu 1235.aseprite",
+      "frame": {
+        "x": 0,
+        "y": 2033,
+        "w": 66,
+        "h": 45
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 193,
+        "y": 235,
+        "w": 66,
+        "h": 45
+      },
+      "sourceSize": {
+        "w": 447,
+        "h": 302
+      },
+      "duration": 17
+    },
+    {
+      "filename": "relu 1236.aseprite",
+      "frame": {
+        "x": 602,
+        "y": 2033,
+        "w": 68,
+        "h": 43
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 193,
+        "y": 238,
+        "w": 68,
+        "h": 43
+      },
+      "sourceSize": {
+        "w": 447,
+        "h": 302
+      },
+      "duration": 17
+    },
+    {
+      "filename": "relu 1236.aseprite",
+      "frame": {
+        "x": 602,
+        "y": 2033,
+        "w": 68,
+        "h": 43
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 193,
+        "y": 238,
+        "w": 68,
+        "h": 43
+      },
+      "sourceSize": {
+        "w": 447,
+        "h": 302
+      },
+      "duration": 17
+    },
+    {
+      "filename": "relu 1237.aseprite",
+      "frame": {
+        "x": 1005,
+        "y": 2033,
+        "w": 66,
+        "h": 42
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 193,
+        "y": 238,
+        "w": 66,
+        "h": 42
+      },
+      "sourceSize": {
+        "w": 447,
+        "h": 302
+      },
+      "duration": 17
+    },
+    {
+      "filename": "relu 1237.aseprite",
+      "frame": {
+        "x": 1005,
+        "y": 2033,
+        "w": 66,
+        "h": 42
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 193,
+        "y": 238,
+        "w": 66,
+        "h": 42
+      },
+      "sourceSize": {
+        "w": 447,
+        "h": 302
+      },
+      "duration": 17
+    },
+    {
+      "filename": "relu 1238.aseprite",
+      "frame": {
+        "x": 331,
+        "y": 2033,
+        "w": 67,
+        "h": 44
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 193,
+        "y": 237,
+        "w": 67,
+        "h": 44
+      },
+      "sourceSize": {
+        "w": 447,
+        "h": 302
+      },
+      "duration": 17
+    },
+    {
+      "filename": "relu 1238.aseprite",
+      "frame": {
+        "x": 331,
+        "y": 2033,
+        "w": 67,
+        "h": 44
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 193,
+        "y": 237,
+        "w": 67,
+        "h": 44
+      },
+      "sourceSize": {
+        "w": 447,
+        "h": 302
+      },
+      "duration": 17
+    },
+    {
+      "filename": "relu 1239.aseprite",
+      "frame": {
+        "x": 671,
+        "y": 2033,
+        "w": 69,
+        "h": 43
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 193,
+        "y": 236,
+        "w": 69,
+        "h": 43
+      },
+      "sourceSize": {
+        "w": 447,
+        "h": 302
+      },
+      "duration": 17
+    },
+    {
+      "filename": "relu 1239.aseprite",
+      "frame": {
+        "x": 671,
+        "y": 2033,
+        "w": 69,
+        "h": 43
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 193,
+        "y": 236,
+        "w": 69,
+        "h": 43
+      },
+      "sourceSize": {
+        "w": 447,
+        "h": 302
+      },
+      "duration": 17
+    },
+    {
+      "filename": "relu 1240.aseprite",
+      "frame": {
+        "x": 1339,
+        "y": 2033,
+        "w": 68,
+        "h": 41
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 193,
+        "y": 236,
+        "w": 68,
+        "h": 41
+      },
+      "sourceSize": {
+        "w": 447,
+        "h": 302
+      },
+      "duration": 17
+    },
+    {
+      "filename": "relu 1240.aseprite",
+      "frame": {
+        "x": 1339,
+        "y": 2033,
+        "w": 68,
+        "h": 41
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 193,
+        "y": 236,
+        "w": 68,
+        "h": 41
+      },
+      "sourceSize": {
+        "w": 447,
+        "h": 302
+      },
+      "duration": 17
+    },
+    {
+      "filename": "relu 1241.aseprite",
+      "frame": {
+        "x": 399,
+        "y": 2033,
+        "w": 66,
+        "h": 44
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 193,
+        "y": 236,
+        "w": 66,
+        "h": 44
+      },
+      "sourceSize": {
+        "w": 447,
+        "h": 302
+      },
+      "duration": 17
+    },
+    {
+      "filename": "relu 1241.aseprite",
+      "frame": {
+        "x": 399,
+        "y": 2033,
+        "w": 66,
+        "h": 44
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 193,
+        "y": 236,
+        "w": 66,
+        "h": 44
+      },
+      "sourceSize": {
+        "w": 447,
+        "h": 302
+      },
+      "duration": 17
+    },
+    {
+      "filename": "relu 1242.aseprite",
+      "frame": {
+        "x": 741,
+        "y": 2033,
+        "w": 64,
+        "h": 43
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 193,
+        "y": 236,
+        "w": 64,
+        "h": 43
+      },
+      "sourceSize": {
+        "w": 447,
+        "h": 302
+      },
+      "duration": 17
+    },
+    {
+      "filename": "relu 1242.aseprite",
+      "frame": {
+        "x": 741,
+        "y": 2033,
+        "w": 64,
+        "h": 43
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 193,
+        "y": 236,
+        "w": 64,
+        "h": 43
+      },
+      "sourceSize": {
+        "w": 447,
+        "h": 302
+      },
+      "duration": 17
+    },
+    {
+      "filename": "relu 1243.aseprite",
+      "frame": {
+        "x": 1472,
+        "y": 2033,
+        "w": 62,
+        "h": 40
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 193,
+        "y": 238,
+        "w": 62,
+        "h": 40
+      },
+      "sourceSize": {
+        "w": 447,
+        "h": 302
+      },
+      "duration": 17
+    },
+    {
+      "filename": "relu 1243.aseprite",
+      "frame": {
+        "x": 1472,
+        "y": 2033,
+        "w": 62,
+        "h": 40
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 193,
+        "y": 238,
+        "w": 62,
+        "h": 40
+      },
+      "sourceSize": {
+        "w": 447,
+        "h": 302
+      },
+      "duration": 17
+    },
+    {
+      "filename": "relu 1244.aseprite",
+      "frame": {
+        "x": 1408,
+        "y": 2033,
+        "w": 63,
+        "h": 41
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 193,
+        "y": 238,
+        "w": 63,
+        "h": 41
+      },
+      "sourceSize": {
+        "w": 447,
+        "h": 302
+      },
+      "duration": 17
+    },
+    {
+      "filename": "relu 1244.aseprite",
+      "frame": {
+        "x": 1408,
+        "y": 2033,
+        "w": 63,
+        "h": 41
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 193,
+        "y": 238,
+        "w": 63,
+        "h": 41
+      },
+      "sourceSize": {
+        "w": 447,
+        "h": 302
+      },
+      "duration": 17
+    },
+    {
+      "filename": "relu 1245.aseprite",
+      "frame": {
+        "x": 806,
+        "y": 2033,
+        "w": 65,
+        "h": 43
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 193,
+        "y": 237,
+        "w": 65,
+        "h": 43
+      },
+      "sourceSize": {
+        "w": 447,
+        "h": 302
+      },
+      "duration": 17
+    },
+    {
+      "filename": "relu 1245.aseprite",
+      "frame": {
+        "x": 806,
+        "y": 2033,
+        "w": 65,
+        "h": 43
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 193,
+        "y": 237,
+        "w": 65,
+        "h": 43
+      },
+      "sourceSize": {
+        "w": 447,
+        "h": 302
+      },
+      "duration": 17
+    },
+    {
+      "filename": "relu 1246.aseprite",
+      "frame": {
         "x": 2963,
         "y": 953,
         "w": 80,
@@ -35817,7 +36455,29 @@
       "duration": 17
     },
     {
-      "filename": "relu 1218.aseprite",
+      "filename": "relu 1247.aseprite",
+      "frame": {
+        "x": 2963,
+        "y": 953,
+        "w": 80,
+        "h": 110
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 186,
+        "y": 148,
+        "w": 80,
+        "h": 110
+      },
+      "sourceSize": {
+        "w": 447,
+        "h": 302
+      },
+      "duration": 17
+    },
+    {
+      "filename": "relu 1248.aseprite",
       "frame": {
         "x": 2952,
         "y": 1389,
@@ -35839,7 +36499,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1219.aseprite",
+      "filename": "relu 1249.aseprite",
       "frame": {
         "x": 2952,
         "y": 1389,
@@ -35861,7 +36521,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1220.aseprite",
+      "filename": "relu 1250.aseprite",
       "frame": {
         "x": 853,
         "y": 1595,
@@ -35883,7 +36543,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1221.aseprite",
+      "filename": "relu 1251.aseprite",
       "frame": {
         "x": 948,
         "y": 1595,
@@ -35905,7 +36565,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1222.aseprite",
+      "filename": "relu 1252.aseprite",
       "frame": {
         "x": 1044,
         "y": 1595,
@@ -35927,7 +36587,7 @@
       "duration": 17
     },
     {
-      "filename": "relu 1223.aseprite",
+      "filename": "relu 1253.aseprite",
       "frame": {
         "x": 1142,
         "y": 1595,
@@ -36271,7 +36931,7 @@
         "direction": "forward"
       },
       {
-        "name": "thrown_flap_41236PP",
+        "name": "thrown_flap_LPLK",
         "from": 1404,
         "to": 1409,
         "direction": "forward"
@@ -36295,39 +36955,69 @@
         "direction": "forward"
       },
       {
-        "name": "thrown_flap_LPLK",
+        "name": "thrown_flap_41236PP",
         "from": 1428,
         "to": 1433,
         "direction": "forward"
       },
       {
-        "name": "236236P_shot",
+        "name": "thrown_flap_41236LK",
         "from": 1434,
-        "to": 1481,
+        "to": 1439,
+        "direction": "forward"
+      },
+      {
+        "name": "thrown_flap_41236MK",
+        "from": 1440,
+        "to": 1445,
+        "direction": "forward"
+      },
+      {
+        "name": "thrown_flap_41236HK",
+        "from": 1446,
+        "to": 1451,
+        "direction": "forward"
+      },
+      {
+        "name": "thrown_flap_41236KK",
+        "from": 1452,
+        "to": 1457,
+        "direction": "forward"
+      },
+      {
+        "name": "thrown_flap_236236K",
+        "from": 1458,
+        "to": 1463,
+        "direction": "forward"
+      },
+      {
+        "name": "236236P_shot",
+        "from": 1464,
+        "to": 1511,
         "direction": "forward"
       },
       {
         "name": "236PP_shot",
-        "from": 1482,
-        "to": 1529,
+        "from": 1512,
+        "to": 1559,
         "direction": "forward"
       },
       {
         "name": "236P_left",
-        "from": 1530,
-        "to": 1577,
+        "from": 1560,
+        "to": 1607,
         "direction": "forward"
       },
       {
         "name": "236P>6P_shot",
-        "from": 1578,
-        "to": 1625,
+        "from": 1608,
+        "to": 1655,
         "direction": "forward"
       },
       {
         "name": "236LK_to_236K",
-        "from": 1626,
-        "to": 1633,
+        "from": 1656,
+        "to": 1663,
         "direction": "forward"
       }
     ],

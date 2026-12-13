@@ -427,18 +427,19 @@ P('Ruch, który trafił (albo został zablokowany), otwiera okno cancel od pierw
   'Ruch na dwa lub trzy przyciski bez motion, który nie jest rzutem (lariat Flapa, PP), loader oznacza jako special: '
   'wychodzi z cancela jak special, daje chip i bonus metera.')
 H2('4.7 Combosy, ruchy wieloetapowe i wielokrotne trafienia')
-B('Target combo (5LP &gt; 5MP i 5MP &gt; 5HP u Relu, 5HP &gt; 5HP u Flapa): kolejny cios to osobny ruch z polem "after". Wychodzi tylko w oknie '
+B('Target combo (5LP &gt; 5MP i 5MP &gt; 5HP u Relu): kolejny cios to osobny ruch z polem "after". Wychodzi tylko w oknie '
   'cancel poprzednika, a poza nim ten sam przycisk daje zwykły normal (D119).',
   'Drugi etap specjala (u Relu 236P wypala iskrę przy pięści, a 6+P posyła ją przez ekran): ruch z "after", "dir" (wymagany kierunek), "needsHit": false '
   '(może wyjść po chybieniu) i opcjonalnym "window" (zakres klatek poprzednika) (D121).',
   'Przytrzymanie: follow-up z "hold" nie czeka na nowe naciśnięcie, tylko sprawdza, czy przycisk jest wciśnięty w klatkach okna. Okno jednej klatki '
-  'rozdziela więc krótkie i długie naciśnięcie (D162). U Relu: 236LK puszczone to szybki cios, trzymane przechodzi w 236K, który przyciąga.',
-  'Wiele trafień w jednym ruchu (np. 214HP Flapa): keyframe z hitboxem ma "hitNum". Każdy numer trafia raz, a HasHit pamięta numer '
+  'rozdziela więc krótkie i długie naciśnięcie (D162). U Relu: 236LK puszczone to szybki cios, trzymane przechodzi w 236K, który przyciąga. '
+  'U Flapa: 5HP trzymane do 8. klatki przechodzi w 5HP&gt;HP, który ma pancerz na jedno trafienie (D195).',
+  'Wiele trafień w jednym ruchu (np. lariat PP Flapa, po trafieniu z przodu i z tyłu): keyframe z hitboxem ma "hitNum". Każdy numer trafia raz, a HasHit pamięta numer '
   'ostatniego trafienia (D120).')
 H2('4.8 Super, EX i super freeze')
 B('Jeden super meter z 3 pasków, 3000 jednostek (superMax, D139). Drive i Burnout zostały usunięte (D122).',
   'EX: motion i dwa ciosy albo dwa kopnięcia, koszt 1000, czyli 1 pasek. Każdy EX to osobny ruch z własnymi frame data i tagiem sprite\'a.',
-  'Jeden super na postać, 236236 i dowolny przycisk swojego rodzaju: Relu 236236P, Flap 236236K, koszt 3000, czyli pełny meter (D123, D139).',
+  'Jeden super na postać, 236236 i dowolny przycisk swojego rodzaju: Relu 236236P, Flap 236236K (chwyt, D195), koszt 3000, czyli pełny meter (D123, D139).',
   'Start supera ustawia EventSuper; krok 8 ustawia Freeze = superFreeze (40). Widok błyska na tej samej fladze, tylko na potwierdzonych klatkach (D126).',
   'Chip (chipPercent = 12%) dotyczy zablokowanych specjali, ich follow-upów, EX i superów (Move.IsSpecial, D165) i może zabić, tak samo jak zmniejszone obrażenia przez pancerz (armorDamagePercent = 40%).')
 
@@ -576,13 +577,13 @@ P('Pliki są wbudowane w binarkę przez go:embed. Version() liczy FNV-1a nazw i 
 H2('6.1 Postacie')
 T([['', chars[0]['name'], chars[1]['name']],
    ['Plik', '00-shoto.json', '01-grappler.json'],
-   ['Styl', 'bokser ze średniego dystansu, słaby z bliska (D161)', 'grappler: rzuty komendowe, pancerz'],
+   ['Styl', 'bokser ze średniego dystansu, słaby z bliska (D161)', 'grappler: chwyty komendowe, lariat, pancerz (D195)'],
    ['Życie', str(chars[0]['health']), str(chars[1]['health'])],
    ['Chód przód / tył', f"{chars[0]['walkForward']} / {chars[0]['walkBack']}", f"{chars[1]['walkForward']} / {chars[1]['walkBack']}"],
    ['Skok (prędkość) / grawitacja', f"{chars[0]['jumpVelocity']} / {chars[0]['gravity']}", f"{chars[1]['jumpVelocity']} / {chars[1]['gravity']}"],
    ['Ruchy', str(len(chars[0]['moves'])), str(len(chars[1]['moves']))],
-   ['Super', '236236P, wolna sieć neuronowa: 2–4 trafienia po 600, do 5 (rehit 24), gdy gracz utrzyma rywala nad nią', '236236K, 2100 obrażeń, pancerz 2'],
-   ['Specjale', '236K Flicker (trzymany przyciąga), 236P Spark > 6P Shoot, 214P Blitz (trzy ciosy)', '41236 rzut komendowy, 214 atak z pancerzem'],
+   ['Super', '236236P, wolna sieć neuronowa: 2–4 trafienia po 600, do 5 (rehit 24), gdy gracz utrzyma rywala nad nią', '236236K, chwyt z bliska, 3500 obrażeń, nietykalny na starcie'],
+   ['Specjale', '236K Flicker (trzymany przyciąga), 236P Spark > 6P Shoot, 214P Blitz (trzy ciosy)', '41236P chwyt komendowy, 41236K chwyt w biegu (stop), PP lariat, PPP EX lariat'],
    ], [46, 62, 62])
 
 

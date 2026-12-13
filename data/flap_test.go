@@ -1,0 +1,137 @@
+package data
+
+import (
+	"testing"
+
+	"universus/sim"
+)
+
+// Flap's moves against the real roster: Flap is player 0, Relu player 1.
+
+const flap, relu = 1, 0
+
+// flapMatch is Flap and Relu gap units apart, facing each other.
+func flapMatch(t *testing.T, gap int) sim.GameState {
+	t.Helper()
+	if err := Install(); err != nil {
+		t.Fatal(err)
+	}
+	s := sim.NewMatch(flap, relu)
+	s.Players[0].X, s.Players[1].X = -sim.FromInt(gap/2), sim.FromInt(gap-gap/2)
+	return s
+}
+
+// halfCircle walks Flap through ← ↙ ↓ ↘ → and presses button on the last frame.
+func halfCircle(s *sim.GameState, button uint16) {
+	for _, in := range []uint16{sim.InLeft, sim.InLeft | sim.InDown, sim.InDown, sim.InDown | sim.InRight} {
+		s.Advance([2]uint16{in, 0})
+	}
+	s.Advance([2]uint16{sim.InRight | button, 0})
+}
+
+// A running grab stops at its stop frame when it misses, and in front of its victim when it lands.
+func TestFlapsRunningGrabStops(t *testing.T) {
+	cs := loadRoster(t)
+	for id, button := range map[string]uint16{"41236LK": sim.InLK, "41236MK": sim.InMK, "41236HK": sim.InHK, "41236KK": sim.InLK | sim.InMK} {
+		mv := &cs[flap].Moves[moveNamed(t, "01-grappler.json", id)]
+
+		s := flapMatch(t, 140)
+		s.Players[0].Super = 3000
+		halfCircle(&s, button)
+		start := s.Players[0].X
+		for s.Players[0].State == sim.StateAttack {
+			s.Advance([2]uint16{0, 0})
+		}
+		want := mv.LaunchVX * sim.Fix(mv.Stop)
+		// The first frame's step lands before start is read, so a frame of travel either way.
+		if got := s.Players[0].X - start; got < want-mv.LaunchVX || got > want+mv.LaunchVX {
+			t.Errorf("%s whiffed: ran %d, want launch × stop = %d", id, got, want)
+		}
+
+		s = flapMatch(t, 50)
+		s.Players[0].Super = 3000
+		halfCircle(&s, button)
+		for s.Players[1].State != sim.StateThrown && s.Players[0].State == sim.StateAttack {
+			s.Advance([2]uint16{0, 0})
+		}
+		if s.Players[1].State != sim.StateThrown {
+			t.Errorf("%s from 50 apart never grabbed", id)
+		}
+		if s.Players[0].X >= s.Players[1].X {
+			t.Errorf("%s: Flap at %d ran past his victim at %d", id, s.Players[0].X, s.Players[1].X)
+		}
+	}
+}
+
+// Held, the heavy punch takes Relu's jab on its armour and still lands.
+func TestFlapsHeldHeavyAbsorbsAJab(t *testing.T) {
+	cs := loadRoster(t)
+	held := moveNamed(t, "01-grappler.json", "5HP>HP")
+	full := cs[relu].Health
+
+	s := flapMatch(t, 40)
+	absorbed := false
+	for f := range 60 {
+		flapIn, reluIn := uint16(0), uint16(0)
+		if f < 20 {
+			flapIn = sim.InHP
+		}
+		if f == 10 {
+			reluIn = sim.InLP
+		}
+		s.Advance([2]uint16{flapIn, reluIn})
+		if s.Players[1].HasHit != 0 && s.Players[0].MoveIndex == held && s.Players[0].State == sim.StateAttack {
+			absorbed = true
+		}
+	}
+	if !absorbed {
+		t.Error("Relu's jab did not land on the held heavy while it was winding up")
+	}
+	if s.Players[1].Health >= full {
+		t.Error("the held heavy never landed on Relu")
+	}
+}
+
+// MP, then MP and HP a frame later, is the lariat and not a single punch.
+func TestFlapsLateSecondPunchIsTheLariat(t *testing.T) {
+	lariat := moveNamed(t, "01-grappler.json", "PP")
+	s := flapMatch(t, 60)
+	s.Advance([2]uint16{sim.InMP, 0})
+	s.Advance([2]uint16{sim.InMP | sim.InHP, 0})
+	if got := s.Players[0].MoveIndex; got != lariat {
+		t.Errorf("move %d, want the lariat %d", got, lariat)
+	}
+}
+
+// The lariat takes Relu out of a jump-in and Flap takes nothing.
+func TestFlapsLariatBeatsAJumpIn(t *testing.T) {
+	cs := loadRoster(t)
+	full := [2]int32{cs[flap].Health, cs[relu].Health}
+
+	s := flapMatch(t, 70)
+	spun := false
+	for f := range 90 {
+		flapIn, reluIn := uint16(0), uint16(0)
+		if f < 3 {
+			reluIn = sim.InUp | sim.InLeft
+		}
+		// A deep jump-in: Relu presses HP on the way down.
+		if s.Players[1].VY < 0 && s.Players[1].Y > 0 && s.Players[1].Y < sim.FromInt(50) {
+			reluIn = sim.InHP
+		}
+		// Flap spins as Relu starts down within reach.
+		if !spun && s.Players[1].VY < 0 && s.Players[1].X-s.Players[0].X < sim.FromInt(30) {
+			flapIn, spun = sim.InMP|sim.InHP, true
+		}
+		s.Advance([2]uint16{flapIn, reluIn})
+	}
+	if !spun {
+		t.Fatal("Relu never came down in front of Flap")
+	}
+	if s.Players[1].Health >= full[1] {
+		t.Error("the lariat did not hit the jump-in")
+	}
+	if s.Players[0].Health < full[0] {
+		t.Errorf("Flap took %d damage from the jump-in", full[0]-s.Players[0].Health)
+	}
+}

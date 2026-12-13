@@ -3765,18 +3765,18 @@
     {
       "filename": "flap 81.aseprite",
       "frame": {
-        "x": 577,
+        "x": 914,
         "y": 0,
-        "w": 81,
-        "h": 121
+        "w": 84,
+        "h": 120
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 42,
-        "y": 62,
-        "w": 81,
-        "h": 121
+        "x": 43,
+        "y": 63,
+        "w": 84,
+        "h": 120
       },
       "sourceSize": {
         "w": 230,
@@ -3787,18 +3787,18 @@
     {
       "filename": "flap 82.aseprite",
       "frame": {
-        "x": 914,
+        "x": 2595,
         "y": 0,
-        "w": 90,
-        "h": 120
+        "w": 99,
+        "h": 117
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 43,
-        "y": 63,
-        "w": 90,
-        "h": 120
+        "x": 44,
+        "y": 66,
+        "w": 99,
+        "h": 117
       },
       "sourceSize": {
         "w": 230,
@@ -3809,18 +3809,18 @@
     {
       "filename": "flap 83.aseprite",
       "frame": {
-        "x": 1603,
+        "x": 1994,
         "y": 0,
-        "w": 100,
-        "h": 119
+        "w": 94,
+        "h": 118
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 43,
-        "y": 64,
-        "w": 100,
-        "h": 119
+        "y": 65,
+        "w": 94,
+        "h": 118
       },
       "sourceSize": {
         "w": 230,
@@ -3831,18 +3831,18 @@
     {
       "filename": "flap 84.aseprite",
       "frame": {
-        "x": 1994,
+        "x": 999,
         "y": 0,
-        "w": 109,
-        "h": 118
+        "w": 82,
+        "h": 120
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 44,
-        "y": 65,
-        "w": 109,
-        "h": 118
+        "x": 43,
+        "y": 63,
+        "w": 82,
+        "h": 120
       },
       "sourceSize": {
         "w": 230,
@@ -3853,18 +3853,18 @@
     {
       "filename": "flap 85.aseprite",
       "frame": {
-        "x": 2595,
+        "x": 0,
         "y": 0,
-        "w": 119,
-        "h": 117
+        "w": 70,
+        "h": 123
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 44,
-        "y": 66,
-        "w": 119,
-        "h": 117
+        "x": 42,
+        "y": 60,
+        "w": 70,
+        "h": 123
       },
       "sourceSize": {
         "w": 230,
@@ -3875,18 +3875,18 @@
     {
       "filename": "flap 86.aseprite",
       "frame": {
-        "x": 2104,
+        "x": 0,
         "y": 0,
-        "w": 110,
-        "h": 118
+        "w": 70,
+        "h": 123
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 44,
-        "y": 65,
-        "w": 110,
-        "h": 118
+        "x": 42,
+        "y": 60,
+        "w": 70,
+        "h": 123
       },
       "sourceSize": {
         "w": 230,
@@ -3897,18 +3897,18 @@
     {
       "filename": "flap 87.aseprite",
       "frame": {
-        "x": 1704,
+        "x": 914,
         "y": 0,
-        "w": 103,
-        "h": 119
+        "w": 84,
+        "h": 120
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 43,
-        "y": 64,
-        "w": 103,
-        "h": 119
+        "y": 63,
+        "w": 84,
+        "h": 120
       },
       "sourceSize": {
         "w": 230,
@@ -3919,18 +3919,18 @@
     {
       "filename": "flap 88.aseprite",
       "frame": {
-        "x": 1005,
+        "x": 2595,
         "y": 0,
-        "w": 95,
-        "h": 120
+        "w": 99,
+        "h": 117
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 43,
-        "y": 63,
-        "w": 95,
-        "h": 120
+        "x": 44,
+        "y": 66,
+        "w": 99,
+        "h": 117
       },
       "sourceSize": {
         "w": 230,
@@ -3941,18 +3941,18 @@
     {
       "filename": "flap 89.aseprite",
       "frame": {
-        "x": 659,
+        "x": 1994,
         "y": 0,
-        "w": 86,
-        "h": 121
+        "w": 94,
+        "h": 118
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 43,
-        "y": 62,
-        "w": 86,
-        "h": 121
+        "y": 65,
+        "w": 94,
+        "h": 118
       },
       "sourceSize": {
         "w": 230,
@@ -3963,18 +3963,18 @@
     {
       "filename": "flap 90.aseprite",
       "frame": {
-        "x": 497,
+        "x": 999,
         "y": 0,
-        "w": 79,
-        "h": 122
+        "w": 82,
+        "h": 120
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 42,
-        "y": 61,
-        "w": 79,
-        "h": 122
+        "x": 43,
+        "y": 63,
+        "w": 82,
+        "h": 120
       },
       "sourceSize": {
         "w": 230,
@@ -4029,18 +4029,18 @@
     {
       "filename": "flap 93.aseprite",
       "frame": {
-        "x": 746,
+        "x": 914,
         "y": 0,
         "w": 84,
-        "h": 121
+        "h": 120
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 42,
-        "y": 62,
+        "x": 43,
+        "y": 63,
         "w": 84,
-        "h": 121
+        "h": 120
       },
       "sourceSize": {
         "w": 230,
@@ -4051,18 +4051,18 @@
     {
       "filename": "flap 94.aseprite",
       "frame": {
-        "x": 1808,
+        "x": 2595,
         "y": 0,
-        "w": 97,
-        "h": 119
+        "w": 99,
+        "h": 117
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 43,
-        "y": 64,
-        "w": 97,
-        "h": 119
+        "x": 44,
+        "y": 66,
+        "w": 99,
+        "h": 117
       },
       "sourceSize": {
         "w": 230,
@@ -4073,18 +4073,18 @@
     {
       "filename": "flap 95.aseprite",
       "frame": {
-        "x": 2715,
+        "x": 1994,
         "y": 0,
-        "w": 110,
-        "h": 117
+        "w": 94,
+        "h": 118
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 44,
-        "y": 66,
-        "w": 110,
-        "h": 117
+        "x": 43,
+        "y": 65,
+        "w": 94,
+        "h": 118
       },
       "sourceSize": {
         "w": 230,
@@ -4095,18 +4095,18 @@
     {
       "filename": "flap 96.aseprite",
       "frame": {
-        "x": 2215,
+        "x": 999,
         "y": 0,
-        "w": 102,
-        "h": 118
+        "w": 82,
+        "h": 120
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 44,
-        "y": 65,
-        "w": 102,
-        "h": 118
+        "x": 43,
+        "y": 63,
+        "w": 82,
+        "h": 120
       },
       "sourceSize": {
         "w": 230,
@@ -4117,18 +4117,18 @@
     {
       "filename": "flap 97.aseprite",
       "frame": {
-        "x": 1101,
+        "x": 0,
         "y": 0,
-        "w": 92,
-        "h": 120
+        "w": 70,
+        "h": 123
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 43,
-        "y": 63,
-        "w": 92,
-        "h": 120
+        "x": 42,
+        "y": 60,
+        "w": 70,
+        "h": 123
       },
       "sourceSize": {
         "w": 230,
@@ -4139,18 +4139,18 @@
     {
       "filename": "flap 98.aseprite",
       "frame": {
-        "x": 831,
+        "x": 0,
         "y": 0,
-        "w": 82,
-        "h": 121
+        "w": 70,
+        "h": 123
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 42,
-        "y": 62,
-        "w": 82,
-        "h": 121
+        "y": 60,
+        "w": 70,
+        "h": 123
       },
       "sourceSize": {
         "w": 230,
@@ -4161,18 +4161,18 @@
     {
       "filename": "flap 99.aseprite",
       "frame": {
-        "x": 0,
+        "x": 914,
         "y": 0,
-        "w": 70,
-        "h": 123
+        "w": 84,
+        "h": 120
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 42,
-        "y": 60,
-        "w": 70,
-        "h": 123
+        "x": 43,
+        "y": 63,
+        "w": 84,
+        "h": 120
       },
       "sourceSize": {
         "w": 230,
@@ -4183,6 +4183,72 @@
     {
       "filename": "flap 100.aseprite",
       "frame": {
+        "x": 2595,
+        "y": 0,
+        "w": 99,
+        "h": 117
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 44,
+        "y": 66,
+        "w": 99,
+        "h": 117
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 101.aseprite",
+      "frame": {
+        "x": 1994,
+        "y": 0,
+        "w": 94,
+        "h": 118
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 43,
+        "y": 65,
+        "w": 94,
+        "h": 118
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 102.aseprite",
+      "frame": {
+        "x": 999,
+        "y": 0,
+        "w": 82,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 43,
+        "y": 63,
+        "w": 82,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 103.aseprite",
+      "frame": {
         "x": 0,
         "y": 0,
         "w": 70,
@@ -4203,86 +4269,20 @@
       "duration": 100
     },
     {
-      "filename": "flap 101.aseprite",
+      "filename": "flap 104.aseprite",
       "frame": {
-        "x": 746,
+        "x": 0,
         "y": 0,
-        "w": 84,
-        "h": 121
+        "w": 70,
+        "h": 123
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 42,
-        "y": 62,
-        "w": 84,
-        "h": 121
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "flap 102.aseprite",
-      "frame": {
-        "x": 1808,
-        "y": 0,
-        "w": 97,
-        "h": 119
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 43,
-        "y": 64,
-        "w": 97,
-        "h": 119
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "flap 103.aseprite",
-      "frame": {
-        "x": 2715,
-        "y": 0,
-        "w": 110,
-        "h": 117
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 44,
-        "y": 66,
-        "w": 110,
-        "h": 117
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "flap 104.aseprite",
-      "frame": {
-        "x": 2215,
-        "y": 0,
-        "w": 102,
-        "h": 118
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 44,
-        "y": 65,
-        "w": 102,
-        "h": 118
+        "y": 60,
+        "w": 70,
+        "h": 123
       },
       "sourceSize": {
         "w": 230,
@@ -4293,9 +4293,9 @@
     {
       "filename": "flap 105.aseprite",
       "frame": {
-        "x": 1101,
+        "x": 914,
         "y": 0,
-        "w": 92,
+        "w": 84,
         "h": 120
       },
       "rotated": false,
@@ -4303,7 +4303,7 @@
       "spriteSourceSize": {
         "x": 43,
         "y": 63,
-        "w": 92,
+        "w": 84,
         "h": 120
       },
       "sourceSize": {
@@ -4315,18 +4315,18 @@
     {
       "filename": "flap 106.aseprite",
       "frame": {
-        "x": 831,
+        "x": 2595,
         "y": 0,
-        "w": 82,
-        "h": 121
+        "w": 99,
+        "h": 117
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 42,
-        "y": 62,
-        "w": 82,
-        "h": 121
+        "x": 44,
+        "y": 66,
+        "w": 99,
+        "h": 117
       },
       "sourceSize": {
         "w": 230,
@@ -4337,18 +4337,18 @@
     {
       "filename": "flap 107.aseprite",
       "frame": {
-        "x": 0,
+        "x": 1994,
         "y": 0,
-        "w": 70,
-        "h": 123
+        "w": 94,
+        "h": 118
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 42,
-        "y": 60,
-        "w": 70,
-        "h": 123
+        "x": 43,
+        "y": 65,
+        "w": 94,
+        "h": 118
       },
       "sourceSize": {
         "w": 230,
@@ -4359,6 +4359,28 @@
     {
       "filename": "flap 108.aseprite",
       "frame": {
+        "x": 999,
+        "y": 0,
+        "w": 82,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 43,
+        "y": 63,
+        "w": 82,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 109.aseprite",
+      "frame": {
         "x": 0,
         "y": 0,
         "w": 70,
@@ -4379,42 +4401,20 @@
       "duration": 100
     },
     {
-      "filename": "flap 109.aseprite",
+      "filename": "flap 110.aseprite",
       "frame": {
-        "x": 746,
+        "x": 0,
         "y": 0,
-        "w": 84,
-        "h": 121
+        "w": 70,
+        "h": 123
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 42,
-        "y": 62,
-        "w": 84,
-        "h": 121
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "flap 110.aseprite",
-      "frame": {
-        "x": 1808,
-        "y": 0,
-        "w": 97,
-        "h": 119
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 43,
-        "y": 64,
-        "w": 97,
-        "h": 119
+        "y": 60,
+        "w": 70,
+        "h": 123
       },
       "sourceSize": {
         "w": 230,
@@ -4425,18 +4425,18 @@
     {
       "filename": "flap 111.aseprite",
       "frame": {
-        "x": 2715,
+        "x": 914,
         "y": 0,
-        "w": 110,
-        "h": 117
+        "w": 84,
+        "h": 120
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 44,
-        "y": 66,
-        "w": 110,
-        "h": 117
+        "x": 43,
+        "y": 63,
+        "w": 84,
+        "h": 120
       },
       "sourceSize": {
         "w": 230,
@@ -4447,18 +4447,18 @@
     {
       "filename": "flap 112.aseprite",
       "frame": {
-        "x": 2215,
+        "x": 2595,
         "y": 0,
-        "w": 102,
-        "h": 118
+        "w": 99,
+        "h": 117
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 44,
-        "y": 65,
-        "w": 102,
-        "h": 118
+        "y": 66,
+        "w": 99,
+        "h": 117
       },
       "sourceSize": {
         "w": 230,
@@ -4469,18 +4469,18 @@
     {
       "filename": "flap 113.aseprite",
       "frame": {
-        "x": 1101,
+        "x": 1994,
         "y": 0,
-        "w": 92,
-        "h": 120
+        "w": 94,
+        "h": 118
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 43,
-        "y": 63,
-        "w": 92,
-        "h": 120
+        "y": 65,
+        "w": 94,
+        "h": 118
       },
       "sourceSize": {
         "w": 230,
@@ -4491,18 +4491,18 @@
     {
       "filename": "flap 114.aseprite",
       "frame": {
-        "x": 831,
+        "x": 999,
         "y": 0,
         "w": 82,
-        "h": 121
+        "h": 120
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 42,
-        "y": 62,
+        "x": 43,
+        "y": 63,
         "w": 82,
-        "h": 121
+        "h": 120
       },
       "sourceSize": {
         "w": 230,
@@ -4557,18 +4557,18 @@
     {
       "filename": "flap 117.aseprite",
       "frame": {
-        "x": 746,
+        "x": 914,
         "y": 0,
         "w": 84,
-        "h": 121
+        "h": 120
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 42,
-        "y": 62,
+        "x": 43,
+        "y": 63,
         "w": 84,
-        "h": 121
+        "h": 120
       },
       "sourceSize": {
         "w": 230,
@@ -4579,18 +4579,18 @@
     {
       "filename": "flap 118.aseprite",
       "frame": {
-        "x": 1808,
+        "x": 2595,
         "y": 0,
-        "w": 97,
-        "h": 119
+        "w": 99,
+        "h": 117
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 43,
-        "y": 64,
-        "w": 97,
-        "h": 119
+        "x": 44,
+        "y": 66,
+        "w": 99,
+        "h": 117
       },
       "sourceSize": {
         "w": 230,
@@ -4601,18 +4601,18 @@
     {
       "filename": "flap 119.aseprite",
       "frame": {
-        "x": 2715,
+        "x": 1994,
         "y": 0,
-        "w": 110,
-        "h": 117
+        "w": 94,
+        "h": 118
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 44,
-        "y": 66,
-        "w": 110,
-        "h": 117
+        "x": 43,
+        "y": 65,
+        "w": 94,
+        "h": 118
       },
       "sourceSize": {
         "w": 230,
@@ -4623,18 +4623,18 @@
     {
       "filename": "flap 120.aseprite",
       "frame": {
-        "x": 2215,
+        "x": 999,
         "y": 0,
-        "w": 102,
-        "h": 118
+        "w": 82,
+        "h": 120
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 44,
-        "y": 65,
-        "w": 102,
-        "h": 118
+        "x": 43,
+        "y": 63,
+        "w": 82,
+        "h": 120
       },
       "sourceSize": {
         "w": 230,
@@ -4645,18 +4645,18 @@
     {
       "filename": "flap 121.aseprite",
       "frame": {
-        "x": 1101,
+        "x": 0,
         "y": 0,
-        "w": 92,
-        "h": 120
+        "w": 70,
+        "h": 123
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 43,
-        "y": 63,
-        "w": 92,
-        "h": 120
+        "x": 42,
+        "y": 60,
+        "w": 70,
+        "h": 123
       },
       "sourceSize": {
         "w": 230,
@@ -4667,18 +4667,18 @@
     {
       "filename": "flap 122.aseprite",
       "frame": {
-        "x": 831,
+        "x": 0,
         "y": 0,
-        "w": 82,
-        "h": 121
+        "w": 70,
+        "h": 123
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 42,
-        "y": 62,
-        "w": 82,
-        "h": 121
+        "y": 60,
+        "w": 70,
+        "h": 123
       },
       "sourceSize": {
         "w": 230,
@@ -4689,18 +4689,18 @@
     {
       "filename": "flap 123.aseprite",
       "frame": {
-        "x": 0,
+        "x": 914,
         "y": 0,
-        "w": 70,
-        "h": 123
+        "w": 84,
+        "h": 120
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 42,
-        "y": 60,
-        "w": 70,
-        "h": 123
+        "x": 43,
+        "y": 63,
+        "w": 84,
+        "h": 120
       },
       "sourceSize": {
         "w": 230,
@@ -4711,6 +4711,72 @@
     {
       "filename": "flap 124.aseprite",
       "frame": {
+        "x": 2595,
+        "y": 0,
+        "w": 99,
+        "h": 117
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 44,
+        "y": 66,
+        "w": 99,
+        "h": 117
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 125.aseprite",
+      "frame": {
+        "x": 1994,
+        "y": 0,
+        "w": 94,
+        "h": 118
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 43,
+        "y": 65,
+        "w": 94,
+        "h": 118
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 126.aseprite",
+      "frame": {
+        "x": 999,
+        "y": 0,
+        "w": 82,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 43,
+        "y": 63,
+        "w": 82,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 127.aseprite",
+      "frame": {
         "x": 0,
         "y": 0,
         "w": 70,
@@ -4731,86 +4797,20 @@
       "duration": 100
     },
     {
-      "filename": "flap 125.aseprite",
+      "filename": "flap 128.aseprite",
       "frame": {
-        "x": 746,
+        "x": 0,
         "y": 0,
-        "w": 84,
-        "h": 121
+        "w": 70,
+        "h": 123
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 42,
-        "y": 62,
-        "w": 84,
-        "h": 121
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "flap 126.aseprite",
-      "frame": {
-        "x": 1808,
-        "y": 0,
-        "w": 97,
-        "h": 119
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 43,
-        "y": 64,
-        "w": 97,
-        "h": 119
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "flap 127.aseprite",
-      "frame": {
-        "x": 2715,
-        "y": 0,
-        "w": 110,
-        "h": 117
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 44,
-        "y": 66,
-        "w": 110,
-        "h": 117
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "flap 128.aseprite",
-      "frame": {
-        "x": 2215,
-        "y": 0,
-        "w": 102,
-        "h": 118
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 44,
-        "y": 65,
-        "w": 102,
-        "h": 118
+        "y": 60,
+        "w": 70,
+        "h": 123
       },
       "sourceSize": {
         "w": 230,
@@ -4821,9 +4821,9 @@
     {
       "filename": "flap 129.aseprite",
       "frame": {
-        "x": 1101,
+        "x": 914,
         "y": 0,
-        "w": 92,
+        "w": 84,
         "h": 120
       },
       "rotated": false,
@@ -4831,7 +4831,7 @@
       "spriteSourceSize": {
         "x": 43,
         "y": 63,
-        "w": 92,
+        "w": 84,
         "h": 120
       },
       "sourceSize": {
@@ -4843,18 +4843,18 @@
     {
       "filename": "flap 130.aseprite",
       "frame": {
-        "x": 831,
+        "x": 2595,
         "y": 0,
-        "w": 82,
-        "h": 121
+        "w": 99,
+        "h": 117
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 42,
-        "y": 62,
-        "w": 82,
-        "h": 121
+        "x": 44,
+        "y": 66,
+        "w": 99,
+        "h": 117
       },
       "sourceSize": {
         "w": 230,
@@ -4865,18 +4865,18 @@
     {
       "filename": "flap 131.aseprite",
       "frame": {
-        "x": 0,
+        "x": 1994,
         "y": 0,
-        "w": 70,
-        "h": 123
+        "w": 94,
+        "h": 118
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 42,
-        "y": 60,
-        "w": 70,
-        "h": 123
+        "x": 43,
+        "y": 65,
+        "w": 94,
+        "h": 118
       },
       "sourceSize": {
         "w": 230,
@@ -4887,6 +4887,28 @@
     {
       "filename": "flap 132.aseprite",
       "frame": {
+        "x": 999,
+        "y": 0,
+        "w": 82,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 43,
+        "y": 63,
+        "w": 82,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 133.aseprite",
+      "frame": {
         "x": 0,
         "y": 0,
         "w": 70,
@@ -4907,42 +4929,20 @@
       "duration": 100
     },
     {
-      "filename": "flap 133.aseprite",
+      "filename": "flap 134.aseprite",
       "frame": {
-        "x": 746,
+        "x": 0,
         "y": 0,
-        "w": 84,
-        "h": 121
+        "w": 70,
+        "h": 123
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 42,
-        "y": 62,
-        "w": 84,
-        "h": 121
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "flap 134.aseprite",
-      "frame": {
-        "x": 1808,
-        "y": 0,
-        "w": 97,
-        "h": 119
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 43,
-        "y": 64,
-        "w": 97,
-        "h": 119
+        "y": 60,
+        "w": 70,
+        "h": 123
       },
       "sourceSize": {
         "w": 230,
@@ -4953,18 +4953,18 @@
     {
       "filename": "flap 135.aseprite",
       "frame": {
-        "x": 2715,
+        "x": 914,
         "y": 0,
-        "w": 110,
-        "h": 117
+        "w": 84,
+        "h": 120
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 44,
-        "y": 66,
-        "w": 110,
-        "h": 117
+        "x": 43,
+        "y": 63,
+        "w": 84,
+        "h": 120
       },
       "sourceSize": {
         "w": 230,
@@ -4975,18 +4975,18 @@
     {
       "filename": "flap 136.aseprite",
       "frame": {
-        "x": 2215,
+        "x": 2595,
         "y": 0,
-        "w": 102,
-        "h": 118
+        "w": 99,
+        "h": 117
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 44,
-        "y": 65,
-        "w": 102,
-        "h": 118
+        "y": 66,
+        "w": 99,
+        "h": 117
       },
       "sourceSize": {
         "w": 230,
@@ -4997,18 +4997,18 @@
     {
       "filename": "flap 137.aseprite",
       "frame": {
-        "x": 1101,
+        "x": 1994,
         "y": 0,
-        "w": 92,
-        "h": 120
+        "w": 94,
+        "h": 118
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 43,
-        "y": 63,
-        "w": 92,
-        "h": 120
+        "y": 65,
+        "w": 94,
+        "h": 118
       },
       "sourceSize": {
         "w": 230,
@@ -5019,18 +5019,18 @@
     {
       "filename": "flap 138.aseprite",
       "frame": {
-        "x": 831,
+        "x": 999,
         "y": 0,
         "w": 82,
-        "h": 121
+        "h": 120
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 42,
-        "y": 62,
+        "x": 43,
+        "y": 63,
         "w": 82,
-        "h": 121
+        "h": 120
       },
       "sourceSize": {
         "w": 230,
@@ -5085,18 +5085,18 @@
     {
       "filename": "flap 141.aseprite",
       "frame": {
-        "x": 746,
+        "x": 914,
         "y": 0,
         "w": 84,
-        "h": 121
+        "h": 120
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 42,
-        "y": 62,
+        "x": 43,
+        "y": 63,
         "w": 84,
-        "h": 121
+        "h": 120
       },
       "sourceSize": {
         "w": 230,
@@ -5107,18 +5107,18 @@
     {
       "filename": "flap 142.aseprite",
       "frame": {
-        "x": 1808,
+        "x": 2595,
         "y": 0,
-        "w": 97,
-        "h": 119
+        "w": 99,
+        "h": 117
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 43,
-        "y": 64,
-        "w": 97,
-        "h": 119
+        "x": 44,
+        "y": 66,
+        "w": 99,
+        "h": 117
       },
       "sourceSize": {
         "w": 230,
@@ -5129,18 +5129,18 @@
     {
       "filename": "flap 143.aseprite",
       "frame": {
-        "x": 2715,
+        "x": 1994,
         "y": 0,
-        "w": 110,
-        "h": 117
+        "w": 94,
+        "h": 118
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 44,
-        "y": 66,
-        "w": 110,
-        "h": 117
+        "x": 43,
+        "y": 65,
+        "w": 94,
+        "h": 118
       },
       "sourceSize": {
         "w": 230,
@@ -5151,18 +5151,18 @@
     {
       "filename": "flap 144.aseprite",
       "frame": {
-        "x": 2215,
+        "x": 999,
         "y": 0,
-        "w": 102,
-        "h": 118
+        "w": 82,
+        "h": 120
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 44,
-        "y": 65,
-        "w": 102,
-        "h": 118
+        "x": 43,
+        "y": 63,
+        "w": 82,
+        "h": 120
       },
       "sourceSize": {
         "w": 230,
@@ -5173,18 +5173,18 @@
     {
       "filename": "flap 145.aseprite",
       "frame": {
-        "x": 1101,
+        "x": 0,
         "y": 0,
-        "w": 92,
-        "h": 120
+        "w": 70,
+        "h": 123
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 43,
-        "y": 63,
-        "w": 92,
-        "h": 120
+        "x": 42,
+        "y": 60,
+        "w": 70,
+        "h": 123
       },
       "sourceSize": {
         "w": 230,
@@ -5195,18 +5195,18 @@
     {
       "filename": "flap 146.aseprite",
       "frame": {
-        "x": 831,
+        "x": 0,
         "y": 0,
-        "w": 82,
-        "h": 121
+        "w": 70,
+        "h": 123
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 42,
-        "y": 62,
-        "w": 82,
-        "h": 121
+        "y": 60,
+        "w": 70,
+        "h": 123
       },
       "sourceSize": {
         "w": 230,
@@ -5217,18 +5217,18 @@
     {
       "filename": "flap 147.aseprite",
       "frame": {
-        "x": 0,
+        "x": 914,
         "y": 0,
-        "w": 70,
-        "h": 123
+        "w": 84,
+        "h": 120
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 42,
-        "y": 60,
-        "w": 70,
-        "h": 123
+        "x": 43,
+        "y": 63,
+        "w": 84,
+        "h": 120
       },
       "sourceSize": {
         "w": 230,
@@ -5239,6 +5239,72 @@
     {
       "filename": "flap 148.aseprite",
       "frame": {
+        "x": 2595,
+        "y": 0,
+        "w": 99,
+        "h": 117
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 44,
+        "y": 66,
+        "w": 99,
+        "h": 117
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 149.aseprite",
+      "frame": {
+        "x": 1994,
+        "y": 0,
+        "w": 94,
+        "h": 118
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 43,
+        "y": 65,
+        "w": 94,
+        "h": 118
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 150.aseprite",
+      "frame": {
+        "x": 999,
+        "y": 0,
+        "w": 82,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 43,
+        "y": 63,
+        "w": 82,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 151.aseprite",
+      "frame": {
         "x": 0,
         "y": 0,
         "w": 70,
@@ -5259,86 +5325,20 @@
       "duration": 100
     },
     {
-      "filename": "flap 149.aseprite",
+      "filename": "flap 152.aseprite",
       "frame": {
-        "x": 746,
+        "x": 0,
         "y": 0,
-        "w": 84,
-        "h": 121
+        "w": 70,
+        "h": 123
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 42,
-        "y": 62,
-        "w": 84,
-        "h": 121
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "flap 150.aseprite",
-      "frame": {
-        "x": 1808,
-        "y": 0,
-        "w": 97,
-        "h": 119
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 43,
-        "y": 64,
-        "w": 97,
-        "h": 119
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "flap 151.aseprite",
-      "frame": {
-        "x": 2715,
-        "y": 0,
-        "w": 110,
-        "h": 117
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 44,
-        "y": 66,
-        "w": 110,
-        "h": 117
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "flap 152.aseprite",
-      "frame": {
-        "x": 2215,
-        "y": 0,
-        "w": 102,
-        "h": 118
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 44,
-        "y": 65,
-        "w": 102,
-        "h": 118
+        "y": 60,
+        "w": 70,
+        "h": 123
       },
       "sourceSize": {
         "w": 230,
@@ -5349,9 +5349,9 @@
     {
       "filename": "flap 153.aseprite",
       "frame": {
-        "x": 1101,
+        "x": 914,
         "y": 0,
-        "w": 92,
+        "w": 84,
         "h": 120
       },
       "rotated": false,
@@ -5359,7 +5359,7 @@
       "spriteSourceSize": {
         "x": 43,
         "y": 63,
-        "w": 92,
+        "w": 84,
         "h": 120
       },
       "sourceSize": {
@@ -5371,18 +5371,18 @@
     {
       "filename": "flap 154.aseprite",
       "frame": {
-        "x": 831,
+        "x": 2595,
         "y": 0,
-        "w": 82,
-        "h": 121
+        "w": 99,
+        "h": 117
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 42,
-        "y": 62,
-        "w": 82,
-        "h": 121
+        "x": 44,
+        "y": 66,
+        "w": 99,
+        "h": 117
       },
       "sourceSize": {
         "w": 230,
@@ -5393,18 +5393,18 @@
     {
       "filename": "flap 155.aseprite",
       "frame": {
-        "x": 0,
+        "x": 1994,
         "y": 0,
-        "w": 70,
-        "h": 123
+        "w": 94,
+        "h": 118
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 42,
-        "y": 60,
-        "w": 70,
-        "h": 123
+        "x": 43,
+        "y": 65,
+        "w": 94,
+        "h": 118
       },
       "sourceSize": {
         "w": 230,
@@ -5415,18 +5415,18 @@
     {
       "filename": "flap 156.aseprite",
       "frame": {
-        "x": 0,
+        "x": 999,
         "y": 0,
-        "w": 70,
-        "h": 123
+        "w": 82,
+        "h": 120
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 42,
-        "y": 60,
-        "w": 70,
-        "h": 123
+        "x": 43,
+        "y": 63,
+        "w": 82,
+        "h": 120
       },
       "sourceSize": {
         "w": 230,
@@ -5437,18 +5437,18 @@
     {
       "filename": "flap 157.aseprite",
       "frame": {
-        "x": 1194,
+        "x": 0,
         "y": 0,
-        "w": 81,
-        "h": 120
+        "w": 70,
+        "h": 123
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 43,
-        "y": 63,
-        "w": 81,
-        "h": 120
+        "x": 42,
+        "y": 60,
+        "w": 70,
+        "h": 123
       },
       "sourceSize": {
         "w": 230,
@@ -5459,18 +5459,18 @@
     {
       "filename": "flap 158.aseprite",
       "frame": {
-        "x": 2826,
+        "x": 0,
         "y": 0,
-        "w": 92,
-        "h": 117
+        "w": 70,
+        "h": 123
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 44,
-        "y": 66,
-        "w": 92,
-        "h": 117
+        "x": 42,
+        "y": 60,
+        "w": 70,
+        "h": 123
       },
       "sourceSize": {
         "w": 230,
@@ -5481,18 +5481,18 @@
     {
       "filename": "flap 159.aseprite",
       "frame": {
-        "x": 2318,
+        "x": 914,
         "y": 0,
-        "w": 89,
-        "h": 118
+        "w": 84,
+        "h": 120
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 43,
-        "y": 65,
-        "w": 89,
-        "h": 118
+        "y": 63,
+        "w": 84,
+        "h": 120
       },
       "sourceSize": {
         "w": 230,
@@ -5503,95 +5503,7 @@
     {
       "filename": "flap 160.aseprite",
       "frame": {
-        "x": 1276,
-        "y": 0,
-        "w": 79,
-        "h": 120
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 43,
-        "y": 63,
-        "w": 79,
-        "h": 120
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "flap 161.aseprite",
-      "frame": {
-        "x": 0,
-        "y": 0,
-        "w": 70,
-        "h": 123
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 42,
-        "y": 60,
-        "w": 70,
-        "h": 123
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "flap 162.aseprite",
-      "frame": {
-        "x": 0,
-        "y": 0,
-        "w": 70,
-        "h": 123
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 42,
-        "y": 60,
-        "w": 70,
-        "h": 123
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "flap 163.aseprite",
-      "frame": {
-        "x": 1356,
-        "y": 0,
-        "w": 84,
-        "h": 120
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 43,
-        "y": 63,
-        "w": 84,
-        "h": 120
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "flap 164.aseprite",
-      "frame": {
-        "x": 2919,
+        "x": 2595,
         "y": 0,
         "w": 99,
         "h": 117
@@ -5611,9 +5523,9 @@
       "duration": 100
     },
     {
-      "filename": "flap 165.aseprite",
+      "filename": "flap 161.aseprite",
       "frame": {
-        "x": 2408,
+        "x": 1994,
         "y": 0,
         "w": 94,
         "h": 118
@@ -5624,6 +5536,94 @@
         "x": 43,
         "y": 65,
         "w": 94,
+        "h": 118
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 162.aseprite",
+      "frame": {
+        "x": 999,
+        "y": 0,
+        "w": 82,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 43,
+        "y": 63,
+        "w": 82,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 163.aseprite",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 70,
+        "h": 123
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 42,
+        "y": 60,
+        "w": 70,
+        "h": 123
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 164.aseprite",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 70,
+        "h": 123
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 42,
+        "y": 60,
+        "w": 70,
+        "h": 123
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 165.aseprite",
+      "frame": {
+        "x": 2089,
+        "y": 0,
+        "w": 91,
+        "h": 118
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 43,
+        "y": 65,
+        "w": 91,
         "h": 118
       },
       "sourceSize": {
@@ -5635,18 +5635,18 @@
     {
       "filename": "flap 166.aseprite",
       "frame": {
-        "x": 1441,
+        "x": 1603,
         "y": 0,
-        "w": 82,
-        "h": 120
+        "w": 87,
+        "h": 119
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 43,
-        "y": 63,
-        "w": 82,
-        "h": 120
+        "y": 64,
+        "w": 87,
+        "h": 119
       },
       "sourceSize": {
         "w": 230,
@@ -5701,18 +5701,18 @@
     {
       "filename": "flap 169.aseprite",
       "frame": {
-        "x": 1356,
+        "x": 2089,
         "y": 0,
-        "w": 84,
-        "h": 120
+        "w": 91,
+        "h": 118
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 43,
-        "y": 63,
-        "w": 84,
-        "h": 120
+        "y": 65,
+        "w": 91,
+        "h": 118
       },
       "sourceSize": {
         "w": 230,
@@ -5723,18 +5723,18 @@
     {
       "filename": "flap 170.aseprite",
       "frame": {
-        "x": 2919,
+        "x": 1603,
         "y": 0,
-        "w": 99,
-        "h": 117
+        "w": 87,
+        "h": 119
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 44,
-        "y": 66,
-        "w": 99,
-        "h": 117
+        "x": 43,
+        "y": 64,
+        "w": 87,
+        "h": 119
       },
       "sourceSize": {
         "w": 230,
@@ -5745,18 +5745,18 @@
     {
       "filename": "flap 171.aseprite",
       "frame": {
-        "x": 2408,
+        "x": 0,
         "y": 0,
-        "w": 94,
-        "h": 118
+        "w": 70,
+        "h": 123
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 43,
-        "y": 65,
-        "w": 94,
-        "h": 118
+        "x": 42,
+        "y": 60,
+        "w": 70,
+        "h": 123
       },
       "sourceSize": {
         "w": 230,
@@ -5767,18 +5767,18 @@
     {
       "filename": "flap 172.aseprite",
       "frame": {
-        "x": 1441,
+        "x": 0,
         "y": 0,
-        "w": 82,
-        "h": 120
+        "w": 70,
+        "h": 123
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 43,
-        "y": 63,
-        "w": 82,
-        "h": 120
+        "x": 42,
+        "y": 60,
+        "w": 70,
+        "h": 123
       },
       "sourceSize": {
         "w": 230,
@@ -5789,18 +5789,18 @@
     {
       "filename": "flap 173.aseprite",
       "frame": {
-        "x": 0,
+        "x": 2089,
         "y": 0,
-        "w": 70,
-        "h": 123
+        "w": 91,
+        "h": 118
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 42,
-        "y": 60,
-        "w": 70,
-        "h": 123
+        "x": 43,
+        "y": 65,
+        "w": 91,
+        "h": 118
       },
       "sourceSize": {
         "w": 230,
@@ -5811,18 +5811,18 @@
     {
       "filename": "flap 174.aseprite",
       "frame": {
-        "x": 0,
+        "x": 1603,
         "y": 0,
-        "w": 70,
-        "h": 123
+        "w": 87,
+        "h": 119
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 42,
-        "y": 60,
-        "w": 70,
-        "h": 123
+        "x": 43,
+        "y": 64,
+        "w": 87,
+        "h": 119
       },
       "sourceSize": {
         "w": 230,
@@ -5833,18 +5833,18 @@
     {
       "filename": "flap 175.aseprite",
       "frame": {
-        "x": 1356,
+        "x": 0,
         "y": 0,
-        "w": 84,
-        "h": 120
+        "w": 70,
+        "h": 123
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 43,
-        "y": 63,
-        "w": 84,
-        "h": 120
+        "x": 42,
+        "y": 60,
+        "w": 70,
+        "h": 123
       },
       "sourceSize": {
         "w": 230,
@@ -5855,18 +5855,18 @@
     {
       "filename": "flap 176.aseprite",
       "frame": {
-        "x": 2919,
+        "x": 0,
         "y": 0,
-        "w": 99,
-        "h": 117
+        "w": 70,
+        "h": 123
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 44,
-        "y": 66,
-        "w": 99,
-        "h": 117
+        "x": 42,
+        "y": 60,
+        "w": 70,
+        "h": 123
       },
       "sourceSize": {
         "w": 230,
@@ -5877,18 +5877,18 @@
     {
       "filename": "flap 177.aseprite",
       "frame": {
-        "x": 2408,
+        "x": 914,
         "y": 0,
-        "w": 94,
-        "h": 118
+        "w": 84,
+        "h": 120
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 43,
-        "y": 65,
-        "w": 94,
-        "h": 118
+        "y": 63,
+        "w": 84,
+        "h": 120
       },
       "sourceSize": {
         "w": 230,
@@ -5899,18 +5899,18 @@
     {
       "filename": "flap 178.aseprite",
       "frame": {
-        "x": 1441,
+        "x": 2595,
         "y": 0,
-        "w": 82,
-        "h": 120
+        "w": 99,
+        "h": 117
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 43,
-        "y": 63,
-        "w": 82,
-        "h": 120
+        "x": 44,
+        "y": 66,
+        "w": 99,
+        "h": 117
       },
       "sourceSize": {
         "w": 230,
@@ -5921,18 +5921,18 @@
     {
       "filename": "flap 179.aseprite",
       "frame": {
-        "x": 0,
+        "x": 1994,
         "y": 0,
-        "w": 70,
-        "h": 123
+        "w": 94,
+        "h": 118
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 42,
-        "y": 60,
-        "w": 70,
-        "h": 123
+        "x": 43,
+        "y": 65,
+        "w": 94,
+        "h": 118
       },
       "sourceSize": {
         "w": 230,
@@ -5943,18 +5943,18 @@
     {
       "filename": "flap 180.aseprite",
       "frame": {
-        "x": 0,
+        "x": 999,
         "y": 0,
-        "w": 70,
-        "h": 123
+        "w": 82,
+        "h": 120
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 42,
-        "y": 60,
-        "w": 70,
-        "h": 123
+        "x": 43,
+        "y": 63,
+        "w": 82,
+        "h": 120
       },
       "sourceSize": {
         "w": 230,
@@ -5965,18 +5965,18 @@
     {
       "filename": "flap 181.aseprite",
       "frame": {
-        "x": 1356,
+        "x": 0,
         "y": 0,
-        "w": 84,
-        "h": 120
+        "w": 70,
+        "h": 123
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 43,
-        "y": 63,
-        "w": 84,
-        "h": 120
+        "x": 42,
+        "y": 60,
+        "w": 70,
+        "h": 123
       },
       "sourceSize": {
         "w": 230,
@@ -5987,18 +5987,18 @@
     {
       "filename": "flap 182.aseprite",
       "frame": {
-        "x": 2919,
+        "x": 0,
         "y": 0,
-        "w": 99,
-        "h": 117
+        "w": 70,
+        "h": 123
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 44,
-        "y": 66,
-        "w": 99,
-        "h": 117
+        "x": 42,
+        "y": 60,
+        "w": 70,
+        "h": 123
       },
       "sourceSize": {
         "w": 230,
@@ -6009,18 +6009,18 @@
     {
       "filename": "flap 183.aseprite",
       "frame": {
-        "x": 2408,
+        "x": 1082,
         "y": 0,
-        "w": 94,
-        "h": 118
+        "w": 81,
+        "h": 120
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 43,
-        "y": 65,
-        "w": 94,
-        "h": 118
+        "y": 63,
+        "w": 81,
+        "h": 120
       },
       "sourceSize": {
         "w": 230,
@@ -6031,18 +6031,18 @@
     {
       "filename": "flap 184.aseprite",
       "frame": {
-        "x": 1441,
+        "x": 2695,
         "y": 0,
-        "w": 82,
-        "h": 120
+        "w": 92,
+        "h": 117
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 43,
-        "y": 63,
-        "w": 82,
-        "h": 120
+        "x": 44,
+        "y": 66,
+        "w": 92,
+        "h": 117
       },
       "sourceSize": {
         "w": 230,
@@ -6053,18 +6053,18 @@
     {
       "filename": "flap 185.aseprite",
       "frame": {
-        "x": 0,
+        "x": 2181,
         "y": 0,
-        "w": 70,
-        "h": 123
+        "w": 89,
+        "h": 118
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 42,
-        "y": 60,
-        "w": 70,
-        "h": 123
+        "x": 43,
+        "y": 65,
+        "w": 89,
+        "h": 118
       },
       "sourceSize": {
         "w": 230,
@@ -6075,18 +6075,18 @@
     {
       "filename": "flap 186.aseprite",
       "frame": {
-        "x": 0,
+        "x": 1164,
         "y": 0,
-        "w": 70,
-        "h": 123
+        "w": 79,
+        "h": 120
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 42,
-        "y": 60,
-        "w": 70,
-        "h": 123
+        "x": 43,
+        "y": 63,
+        "w": 79,
+        "h": 120
       },
       "sourceSize": {
         "w": 230,
@@ -6097,18 +6097,18 @@
     {
       "filename": "flap 187.aseprite",
       "frame": {
-        "x": 1356,
+        "x": 0,
         "y": 0,
-        "w": 84,
-        "h": 120
+        "w": 70,
+        "h": 123
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 43,
-        "y": 63,
-        "w": 84,
-        "h": 120
+        "x": 42,
+        "y": 60,
+        "w": 70,
+        "h": 123
       },
       "sourceSize": {
         "w": 230,
@@ -6119,18 +6119,18 @@
     {
       "filename": "flap 188.aseprite",
       "frame": {
-        "x": 2919,
+        "x": 0,
         "y": 0,
-        "w": 99,
-        "h": 117
+        "w": 70,
+        "h": 123
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 44,
-        "y": 66,
-        "w": 99,
-        "h": 117
+        "x": 42,
+        "y": 60,
+        "w": 70,
+        "h": 123
       },
       "sourceSize": {
         "w": 230,
@@ -6141,18 +6141,18 @@
     {
       "filename": "flap 189.aseprite",
       "frame": {
-        "x": 2408,
+        "x": 577,
         "y": 0,
-        "w": 94,
-        "h": 118
+        "w": 84,
+        "h": 121
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 43,
-        "y": 65,
-        "w": 94,
-        "h": 118
+        "x": 42,
+        "y": 62,
+        "w": 84,
+        "h": 121
       },
       "sourceSize": {
         "w": 230,
@@ -6163,18 +6163,18 @@
     {
       "filename": "flap 190.aseprite",
       "frame": {
-        "x": 1441,
+        "x": 1691,
         "y": 0,
-        "w": 82,
-        "h": 120
+        "w": 97,
+        "h": 119
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 43,
-        "y": 63,
-        "w": 82,
-        "h": 120
+        "y": 64,
+        "w": 97,
+        "h": 119
       },
       "sourceSize": {
         "w": 230,
@@ -6185,18 +6185,18 @@
     {
       "filename": "flap 191.aseprite",
       "frame": {
-        "x": 0,
+        "x": 2788,
         "y": 0,
-        "w": 70,
-        "h": 123
+        "w": 110,
+        "h": 117
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 42,
-        "y": 60,
-        "w": 70,
-        "h": 123
+        "x": 44,
+        "y": 66,
+        "w": 110,
+        "h": 117
       },
       "sourceSize": {
         "w": 230,
@@ -6207,18 +6207,18 @@
     {
       "filename": "flap 192.aseprite",
       "frame": {
-        "x": 0,
+        "x": 2271,
         "y": 0,
-        "w": 70,
-        "h": 123
+        "w": 102,
+        "h": 118
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 42,
-        "y": 60,
-        "w": 70,
-        "h": 123
+        "x": 44,
+        "y": 65,
+        "w": 102,
+        "h": 118
       },
       "sourceSize": {
         "w": 230,
@@ -6229,9 +6229,9 @@
     {
       "filename": "flap 193.aseprite",
       "frame": {
-        "x": 1356,
+        "x": 1244,
         "y": 0,
-        "w": 84,
+        "w": 92,
         "h": 120
       },
       "rotated": false,
@@ -6239,7 +6239,7 @@
       "spriteSourceSize": {
         "x": 43,
         "y": 63,
-        "w": 84,
+        "w": 92,
         "h": 120
       },
       "sourceSize": {
@@ -6251,18 +6251,18 @@
     {
       "filename": "flap 194.aseprite",
       "frame": {
-        "x": 2919,
+        "x": 662,
         "y": 0,
-        "w": 99,
-        "h": 117
+        "w": 82,
+        "h": 121
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 44,
-        "y": 66,
-        "w": 99,
-        "h": 117
+        "x": 42,
+        "y": 62,
+        "w": 82,
+        "h": 121
       },
       "sourceSize": {
         "w": 230,
@@ -6273,18 +6273,18 @@
     {
       "filename": "flap 195.aseprite",
       "frame": {
-        "x": 2408,
+        "x": 0,
         "y": 0,
-        "w": 94,
-        "h": 118
+        "w": 70,
+        "h": 123
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 43,
-        "y": 65,
-        "w": 94,
-        "h": 118
+        "x": 42,
+        "y": 60,
+        "w": 70,
+        "h": 123
       },
       "sourceSize": {
         "w": 230,
@@ -6295,18 +6295,18 @@
     {
       "filename": "flap 196.aseprite",
       "frame": {
-        "x": 1441,
+        "x": 0,
         "y": 0,
-        "w": 82,
-        "h": 120
+        "w": 70,
+        "h": 123
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 43,
-        "y": 63,
-        "w": 82,
-        "h": 120
+        "x": 42,
+        "y": 60,
+        "w": 70,
+        "h": 123
       },
       "sourceSize": {
         "w": 230,
@@ -6317,18 +6317,18 @@
     {
       "filename": "flap 197.aseprite",
       "frame": {
-        "x": 0,
+        "x": 577,
         "y": 0,
-        "w": 70,
-        "h": 123
+        "w": 84,
+        "h": 121
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 42,
-        "y": 60,
-        "w": 70,
-        "h": 123
+        "y": 62,
+        "w": 84,
+        "h": 121
       },
       "sourceSize": {
         "w": 230,
@@ -6339,18 +6339,18 @@
     {
       "filename": "flap 198.aseprite",
       "frame": {
-        "x": 0,
+        "x": 1691,
         "y": 0,
-        "w": 70,
-        "h": 123
+        "w": 97,
+        "h": 119
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 42,
-        "y": 60,
-        "w": 70,
-        "h": 123
+        "x": 43,
+        "y": 64,
+        "w": 97,
+        "h": 119
       },
       "sourceSize": {
         "w": 230,
@@ -6361,18 +6361,18 @@
     {
       "filename": "flap 199.aseprite",
       "frame": {
-        "x": 1356,
+        "x": 2788,
         "y": 0,
-        "w": 84,
-        "h": 120
+        "w": 110,
+        "h": 117
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 43,
-        "y": 63,
-        "w": 84,
-        "h": 120
+        "x": 44,
+        "y": 66,
+        "w": 110,
+        "h": 117
       },
       "sourceSize": {
         "w": 230,
@@ -6383,18 +6383,18 @@
     {
       "filename": "flap 200.aseprite",
       "frame": {
-        "x": 2919,
+        "x": 2271,
         "y": 0,
-        "w": 99,
-        "h": 117
+        "w": 102,
+        "h": 118
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 44,
-        "y": 66,
-        "w": 99,
-        "h": 117
+        "y": 65,
+        "w": 102,
+        "h": 118
       },
       "sourceSize": {
         "w": 230,
@@ -6405,18 +6405,18 @@
     {
       "filename": "flap 201.aseprite",
       "frame": {
-        "x": 2408,
+        "x": 1244,
         "y": 0,
-        "w": 94,
-        "h": 118
+        "w": 92,
+        "h": 120
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 43,
-        "y": 65,
-        "w": 94,
-        "h": 118
+        "y": 63,
+        "w": 92,
+        "h": 120
       },
       "sourceSize": {
         "w": 230,
@@ -6427,18 +6427,18 @@
     {
       "filename": "flap 202.aseprite",
       "frame": {
-        "x": 1441,
+        "x": 662,
         "y": 0,
         "w": 82,
-        "h": 120
+        "h": 121
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 43,
-        "y": 63,
+        "x": 42,
+        "y": 62,
         "w": 82,
-        "h": 120
+        "h": 121
       },
       "sourceSize": {
         "w": 230,
@@ -6493,18 +6493,18 @@
     {
       "filename": "flap 205.aseprite",
       "frame": {
-        "x": 1356,
+        "x": 577,
         "y": 0,
         "w": 84,
-        "h": 120
+        "h": 121
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 43,
-        "y": 63,
+        "x": 42,
+        "y": 62,
         "w": 84,
-        "h": 120
+        "h": 121
       },
       "sourceSize": {
         "w": 230,
@@ -6515,18 +6515,18 @@
     {
       "filename": "flap 206.aseprite",
       "frame": {
-        "x": 2919,
+        "x": 1691,
         "y": 0,
-        "w": 99,
-        "h": 117
+        "w": 97,
+        "h": 119
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 44,
-        "y": 66,
-        "w": 99,
-        "h": 117
+        "x": 43,
+        "y": 64,
+        "w": 97,
+        "h": 119
       },
       "sourceSize": {
         "w": 230,
@@ -6537,18 +6537,18 @@
     {
       "filename": "flap 207.aseprite",
       "frame": {
-        "x": 2408,
+        "x": 2788,
         "y": 0,
-        "w": 94,
-        "h": 118
+        "w": 110,
+        "h": 117
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 43,
-        "y": 65,
-        "w": 94,
-        "h": 118
+        "x": 44,
+        "y": 66,
+        "w": 110,
+        "h": 117
       },
       "sourceSize": {
         "w": 230,
@@ -6559,18 +6559,18 @@
     {
       "filename": "flap 208.aseprite",
       "frame": {
-        "x": 1441,
+        "x": 2271,
         "y": 0,
-        "w": 82,
-        "h": 120
+        "w": 102,
+        "h": 118
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 43,
-        "y": 63,
-        "w": 82,
-        "h": 120
+        "x": 44,
+        "y": 65,
+        "w": 102,
+        "h": 118
       },
       "sourceSize": {
         "w": 230,
@@ -6581,18 +6581,18 @@
     {
       "filename": "flap 209.aseprite",
       "frame": {
-        "x": 0,
+        "x": 1244,
         "y": 0,
-        "w": 70,
-        "h": 123
+        "w": 92,
+        "h": 120
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 42,
-        "y": 60,
-        "w": 70,
-        "h": 123
+        "x": 43,
+        "y": 63,
+        "w": 92,
+        "h": 120
       },
       "sourceSize": {
         "w": 230,
@@ -6603,18 +6603,18 @@
     {
       "filename": "flap 210.aseprite",
       "frame": {
-        "x": 0,
+        "x": 662,
         "y": 0,
-        "w": 70,
-        "h": 123
+        "w": 82,
+        "h": 121
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 42,
-        "y": 60,
-        "w": 70,
-        "h": 123
+        "y": 62,
+        "w": 82,
+        "h": 121
       },
       "sourceSize": {
         "w": 230,
@@ -6625,18 +6625,18 @@
     {
       "filename": "flap 211.aseprite",
       "frame": {
-        "x": 1356,
+        "x": 0,
         "y": 0,
-        "w": 84,
-        "h": 120
+        "w": 70,
+        "h": 123
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 43,
-        "y": 63,
-        "w": 84,
-        "h": 120
+        "x": 42,
+        "y": 60,
+        "w": 70,
+        "h": 123
       },
       "sourceSize": {
         "w": 230,
@@ -6647,18 +6647,18 @@
     {
       "filename": "flap 212.aseprite",
       "frame": {
-        "x": 2919,
+        "x": 0,
         "y": 0,
-        "w": 99,
-        "h": 117
+        "w": 70,
+        "h": 123
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 44,
-        "y": 66,
-        "w": 99,
-        "h": 117
+        "x": 42,
+        "y": 60,
+        "w": 70,
+        "h": 123
       },
       "sourceSize": {
         "w": 230,
@@ -6669,18 +6669,18 @@
     {
       "filename": "flap 213.aseprite",
       "frame": {
-        "x": 2408,
+        "x": 577,
         "y": 0,
-        "w": 94,
-        "h": 118
+        "w": 84,
+        "h": 121
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 43,
-        "y": 65,
-        "w": 94,
-        "h": 118
+        "x": 42,
+        "y": 62,
+        "w": 84,
+        "h": 121
       },
       "sourceSize": {
         "w": 230,
@@ -6691,18 +6691,18 @@
     {
       "filename": "flap 214.aseprite",
       "frame": {
-        "x": 1441,
+        "x": 1691,
         "y": 0,
-        "w": 82,
-        "h": 120
+        "w": 97,
+        "h": 119
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 43,
-        "y": 63,
-        "w": 82,
-        "h": 120
+        "y": 64,
+        "w": 97,
+        "h": 119
       },
       "sourceSize": {
         "w": 230,
@@ -6713,18 +6713,18 @@
     {
       "filename": "flap 215.aseprite",
       "frame": {
-        "x": 0,
+        "x": 2788,
         "y": 0,
-        "w": 70,
-        "h": 123
+        "w": 110,
+        "h": 117
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 42,
-        "y": 60,
-        "w": 70,
-        "h": 123
+        "x": 44,
+        "y": 66,
+        "w": 110,
+        "h": 117
       },
       "sourceSize": {
         "w": 230,
@@ -6735,18 +6735,18 @@
     {
       "filename": "flap 216.aseprite",
       "frame": {
-        "x": 0,
+        "x": 2271,
         "y": 0,
-        "w": 70,
-        "h": 123
+        "w": 102,
+        "h": 118
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 42,
-        "y": 60,
-        "w": 70,
-        "h": 123
+        "x": 44,
+        "y": 65,
+        "w": 102,
+        "h": 118
       },
       "sourceSize": {
         "w": 230,
@@ -6757,9 +6757,9 @@
     {
       "filename": "flap 217.aseprite",
       "frame": {
-        "x": 1356,
+        "x": 1244,
         "y": 0,
-        "w": 84,
+        "w": 92,
         "h": 120
       },
       "rotated": false,
@@ -6767,7 +6767,7 @@
       "spriteSourceSize": {
         "x": 43,
         "y": 63,
-        "w": 84,
+        "w": 92,
         "h": 120
       },
       "sourceSize": {
@@ -6779,18 +6779,18 @@
     {
       "filename": "flap 218.aseprite",
       "frame": {
-        "x": 2919,
+        "x": 662,
         "y": 0,
-        "w": 99,
-        "h": 117
+        "w": 82,
+        "h": 121
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 44,
-        "y": 66,
-        "w": 99,
-        "h": 117
+        "x": 42,
+        "y": 62,
+        "w": 82,
+        "h": 121
       },
       "sourceSize": {
         "w": 230,
@@ -6801,18 +6801,18 @@
     {
       "filename": "flap 219.aseprite",
       "frame": {
-        "x": 2408,
+        "x": 0,
         "y": 0,
-        "w": 94,
-        "h": 118
+        "w": 70,
+        "h": 123
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 43,
-        "y": 65,
-        "w": 94,
-        "h": 118
+        "x": 42,
+        "y": 60,
+        "w": 70,
+        "h": 123
       },
       "sourceSize": {
         "w": 230,
@@ -6823,18 +6823,18 @@
     {
       "filename": "flap 220.aseprite",
       "frame": {
-        "x": 1441,
+        "x": 0,
         "y": 0,
-        "w": 82,
-        "h": 120
+        "w": 70,
+        "h": 123
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 43,
-        "y": 63,
-        "w": 82,
-        "h": 120
+        "x": 42,
+        "y": 60,
+        "w": 70,
+        "h": 123
       },
       "sourceSize": {
         "w": 230,
@@ -6845,18 +6845,18 @@
     {
       "filename": "flap 221.aseprite",
       "frame": {
-        "x": 0,
+        "x": 577,
         "y": 0,
-        "w": 70,
-        "h": 123
+        "w": 84,
+        "h": 121
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 42,
-        "y": 60,
-        "w": 70,
-        "h": 123
+        "y": 62,
+        "w": 84,
+        "h": 121
       },
       "sourceSize": {
         "w": 230,
@@ -6867,18 +6867,18 @@
     {
       "filename": "flap 222.aseprite",
       "frame": {
-        "x": 0,
+        "x": 1691,
         "y": 0,
-        "w": 70,
-        "h": 123
+        "w": 97,
+        "h": 119
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 42,
-        "y": 60,
-        "w": 70,
-        "h": 123
+        "x": 43,
+        "y": 64,
+        "w": 97,
+        "h": 119
       },
       "sourceSize": {
         "w": 230,
@@ -6889,18 +6889,18 @@
     {
       "filename": "flap 223.aseprite",
       "frame": {
-        "x": 1356,
+        "x": 2788,
         "y": 0,
-        "w": 84,
-        "h": 120
+        "w": 110,
+        "h": 117
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 43,
-        "y": 63,
-        "w": 84,
-        "h": 120
+        "x": 44,
+        "y": 66,
+        "w": 110,
+        "h": 117
       },
       "sourceSize": {
         "w": 230,
@@ -6911,18 +6911,18 @@
     {
       "filename": "flap 224.aseprite",
       "frame": {
-        "x": 2919,
+        "x": 2271,
         "y": 0,
-        "w": 99,
-        "h": 117
+        "w": 102,
+        "h": 118
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 44,
-        "y": 66,
-        "w": 99,
-        "h": 117
+        "y": 65,
+        "w": 102,
+        "h": 118
       },
       "sourceSize": {
         "w": 230,
@@ -6933,18 +6933,18 @@
     {
       "filename": "flap 225.aseprite",
       "frame": {
-        "x": 2408,
+        "x": 1244,
         "y": 0,
-        "w": 94,
-        "h": 118
+        "w": 92,
+        "h": 120
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 43,
-        "y": 65,
-        "w": 94,
-        "h": 118
+        "y": 63,
+        "w": 92,
+        "h": 120
       },
       "sourceSize": {
         "w": 230,
@@ -6955,18 +6955,18 @@
     {
       "filename": "flap 226.aseprite",
       "frame": {
-        "x": 1441,
+        "x": 662,
         "y": 0,
         "w": 82,
-        "h": 120
+        "h": 121
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 43,
-        "y": 63,
+        "x": 42,
+        "y": 62,
         "w": 82,
-        "h": 120
+        "h": 121
       },
       "sourceSize": {
         "w": 230,
@@ -7021,18 +7021,18 @@
     {
       "filename": "flap 229.aseprite",
       "frame": {
-        "x": 1356,
+        "x": 577,
         "y": 0,
         "w": 84,
-        "h": 120
+        "h": 121
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 43,
-        "y": 63,
+        "x": 42,
+        "y": 62,
         "w": 84,
-        "h": 120
+        "h": 121
       },
       "sourceSize": {
         "w": 230,
@@ -7043,18 +7043,18 @@
     {
       "filename": "flap 230.aseprite",
       "frame": {
-        "x": 2919,
+        "x": 1691,
         "y": 0,
-        "w": 99,
-        "h": 117
+        "w": 97,
+        "h": 119
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 44,
-        "y": 66,
-        "w": 99,
-        "h": 117
+        "x": 43,
+        "y": 64,
+        "w": 97,
+        "h": 119
       },
       "sourceSize": {
         "w": 230,
@@ -7065,18 +7065,18 @@
     {
       "filename": "flap 231.aseprite",
       "frame": {
-        "x": 2408,
+        "x": 2788,
         "y": 0,
-        "w": 94,
-        "h": 118
+        "w": 110,
+        "h": 117
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 43,
-        "y": 65,
-        "w": 94,
-        "h": 118
+        "x": 44,
+        "y": 66,
+        "w": 110,
+        "h": 117
       },
       "sourceSize": {
         "w": 230,
@@ -7087,18 +7087,18 @@
     {
       "filename": "flap 232.aseprite",
       "frame": {
-        "x": 1441,
+        "x": 2271,
         "y": 0,
-        "w": 82,
-        "h": 120
+        "w": 102,
+        "h": 118
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 43,
-        "y": 63,
-        "w": 82,
-        "h": 120
+        "x": 44,
+        "y": 65,
+        "w": 102,
+        "h": 118
       },
       "sourceSize": {
         "w": 230,
@@ -7109,18 +7109,18 @@
     {
       "filename": "flap 233.aseprite",
       "frame": {
-        "x": 0,
+        "x": 1244,
         "y": 0,
-        "w": 70,
-        "h": 123
+        "w": 92,
+        "h": 120
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 42,
-        "y": 60,
-        "w": 70,
-        "h": 123
+        "x": 43,
+        "y": 63,
+        "w": 92,
+        "h": 120
       },
       "sourceSize": {
         "w": 230,
@@ -7131,18 +7131,18 @@
     {
       "filename": "flap 234.aseprite",
       "frame": {
-        "x": 0,
+        "x": 662,
         "y": 0,
-        "w": 70,
-        "h": 123
+        "w": 82,
+        "h": 121
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 42,
-        "y": 60,
-        "w": 70,
-        "h": 123
+        "y": 62,
+        "w": 82,
+        "h": 121
       },
       "sourceSize": {
         "w": 230,
@@ -7153,18 +7153,18 @@
     {
       "filename": "flap 235.aseprite",
       "frame": {
-        "x": 2503,
+        "x": 0,
         "y": 0,
-        "w": 91,
-        "h": 118
+        "w": 70,
+        "h": 123
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 43,
-        "y": 65,
-        "w": 91,
-        "h": 118
+        "x": 42,
+        "y": 60,
+        "w": 70,
+        "h": 123
       },
       "sourceSize": {
         "w": 230,
@@ -7175,18 +7175,18 @@
     {
       "filename": "flap 236.aseprite",
       "frame": {
-        "x": 1906,
+        "x": 0,
         "y": 0,
-        "w": 87,
-        "h": 119
+        "w": 70,
+        "h": 123
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 43,
-        "y": 64,
-        "w": 87,
-        "h": 119
+        "x": 42,
+        "y": 60,
+        "w": 70,
+        "h": 123
       },
       "sourceSize": {
         "w": 230,
@@ -7197,18 +7197,18 @@
     {
       "filename": "flap 237.aseprite",
       "frame": {
-        "x": 0,
+        "x": 577,
         "y": 0,
-        "w": 70,
-        "h": 123
+        "w": 84,
+        "h": 121
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 42,
-        "y": 60,
-        "w": 70,
-        "h": 123
+        "y": 62,
+        "w": 84,
+        "h": 121
       },
       "sourceSize": {
         "w": 230,
@@ -7219,18 +7219,18 @@
     {
       "filename": "flap 238.aseprite",
       "frame": {
-        "x": 0,
+        "x": 1691,
         "y": 0,
-        "w": 70,
-        "h": 123
+        "w": 97,
+        "h": 119
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 42,
-        "y": 60,
-        "w": 70,
-        "h": 123
+        "x": 43,
+        "y": 64,
+        "w": 97,
+        "h": 119
       },
       "sourceSize": {
         "w": 230,
@@ -7241,18 +7241,18 @@
     {
       "filename": "flap 239.aseprite",
       "frame": {
-        "x": 2503,
+        "x": 2788,
         "y": 0,
-        "w": 91,
-        "h": 118
+        "w": 110,
+        "h": 117
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 43,
-        "y": 65,
-        "w": 91,
-        "h": 118
+        "x": 44,
+        "y": 66,
+        "w": 110,
+        "h": 117
       },
       "sourceSize": {
         "w": 230,
@@ -7263,18 +7263,18 @@
     {
       "filename": "flap 240.aseprite",
       "frame": {
-        "x": 1906,
+        "x": 2271,
         "y": 0,
-        "w": 87,
-        "h": 119
+        "w": 102,
+        "h": 118
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 43,
-        "y": 64,
-        "w": 87,
-        "h": 119
+        "x": 44,
+        "y": 65,
+        "w": 102,
+        "h": 118
       },
       "sourceSize": {
         "w": 230,
@@ -7285,18 +7285,18 @@
     {
       "filename": "flap 241.aseprite",
       "frame": {
-        "x": 0,
+        "x": 1244,
         "y": 0,
-        "w": 70,
-        "h": 123
+        "w": 92,
+        "h": 120
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 42,
-        "y": 60,
-        "w": 70,
-        "h": 123
+        "x": 43,
+        "y": 63,
+        "w": 92,
+        "h": 120
       },
       "sourceSize": {
         "w": 230,
@@ -7307,18 +7307,18 @@
     {
       "filename": "flap 242.aseprite",
       "frame": {
-        "x": 0,
+        "x": 662,
         "y": 0,
-        "w": 70,
-        "h": 123
+        "w": 82,
+        "h": 121
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 42,
-        "y": 60,
-        "w": 70,
-        "h": 123
+        "y": 62,
+        "w": 82,
+        "h": 121
       },
       "sourceSize": {
         "w": 230,
@@ -7329,18 +7329,18 @@
     {
       "filename": "flap 243.aseprite",
       "frame": {
-        "x": 2503,
+        "x": 0,
         "y": 0,
-        "w": 91,
-        "h": 118
+        "w": 70,
+        "h": 123
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 43,
-        "y": 65,
-        "w": 91,
-        "h": 118
+        "x": 42,
+        "y": 60,
+        "w": 70,
+        "h": 123
       },
       "sourceSize": {
         "w": 230,
@@ -7351,18 +7351,18 @@
     {
       "filename": "flap 244.aseprite",
       "frame": {
-        "x": 1906,
+        "x": 0,
         "y": 0,
-        "w": 87,
-        "h": 119
+        "w": 70,
+        "h": 123
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 43,
-        "y": 64,
-        "w": 87,
-        "h": 119
+        "x": 42,
+        "y": 60,
+        "w": 70,
+        "h": 123
       },
       "sourceSize": {
         "w": 230,
@@ -7373,18 +7373,18 @@
     {
       "filename": "flap 245.aseprite",
       "frame": {
-        "x": 0,
+        "x": 577,
         "y": 0,
-        "w": 70,
-        "h": 123
+        "w": 84,
+        "h": 121
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 42,
-        "y": 60,
-        "w": 70,
-        "h": 123
+        "y": 62,
+        "w": 84,
+        "h": 121
       },
       "sourceSize": {
         "w": 230,
@@ -7395,18 +7395,18 @@
     {
       "filename": "flap 246.aseprite",
       "frame": {
-        "x": 0,
+        "x": 1691,
         "y": 0,
-        "w": 70,
-        "h": 123
+        "w": 97,
+        "h": 119
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 42,
-        "y": 60,
-        "w": 70,
-        "h": 123
+        "x": 43,
+        "y": 64,
+        "w": 97,
+        "h": 119
       },
       "sourceSize": {
         "w": 230,
@@ -7417,18 +7417,18 @@
     {
       "filename": "flap 247.aseprite",
       "frame": {
-        "x": 1356,
+        "x": 2788,
         "y": 0,
-        "w": 84,
-        "h": 120
+        "w": 110,
+        "h": 117
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 43,
-        "y": 63,
-        "w": 84,
-        "h": 120
+        "x": 44,
+        "y": 66,
+        "w": 110,
+        "h": 117
       },
       "sourceSize": {
         "w": 230,
@@ -7439,18 +7439,18 @@
     {
       "filename": "flap 248.aseprite",
       "frame": {
-        "x": 2919,
+        "x": 2271,
         "y": 0,
-        "w": 99,
-        "h": 117
+        "w": 102,
+        "h": 118
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 44,
-        "y": 66,
-        "w": 99,
-        "h": 117
+        "y": 65,
+        "w": 102,
+        "h": 118
       },
       "sourceSize": {
         "w": 230,
@@ -7461,18 +7461,18 @@
     {
       "filename": "flap 249.aseprite",
       "frame": {
-        "x": 2408,
+        "x": 1244,
         "y": 0,
-        "w": 94,
-        "h": 118
+        "w": 92,
+        "h": 120
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 43,
-        "y": 65,
-        "w": 94,
-        "h": 118
+        "y": 63,
+        "w": 92,
+        "h": 120
       },
       "sourceSize": {
         "w": 230,
@@ -7483,18 +7483,18 @@
     {
       "filename": "flap 250.aseprite",
       "frame": {
-        "x": 1441,
+        "x": 662,
         "y": 0,
         "w": 82,
-        "h": 120
+        "h": 121
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 43,
-        "y": 63,
+        "x": 42,
+        "y": 62,
         "w": 82,
-        "h": 120
+        "h": 121
       },
       "sourceSize": {
         "w": 230,
@@ -7549,9 +7549,9 @@
     {
       "filename": "flap 253.aseprite",
       "frame": {
-        "x": 746,
+        "x": 745,
         "y": 0,
-        "w": 84,
+        "w": 81,
         "h": 121
       },
       "rotated": false,
@@ -7559,7 +7559,7 @@
       "spriteSourceSize": {
         "x": 42,
         "y": 62,
-        "w": 84,
+        "w": 81,
         "h": 121
       },
       "sourceSize": {
@@ -7571,18 +7571,18 @@
     {
       "filename": "flap 254.aseprite",
       "frame": {
-        "x": 1808,
+        "x": 1337,
         "y": 0,
-        "w": 97,
-        "h": 119
+        "w": 90,
+        "h": 120
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 43,
-        "y": 64,
-        "w": 97,
-        "h": 119
+        "y": 63,
+        "w": 90,
+        "h": 120
       },
       "sourceSize": {
         "w": 230,
@@ -7593,18 +7593,18 @@
     {
       "filename": "flap 255.aseprite",
       "frame": {
-        "x": 2715,
+        "x": 1789,
         "y": 0,
-        "w": 110,
-        "h": 117
+        "w": 100,
+        "h": 119
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 44,
-        "y": 66,
-        "w": 110,
-        "h": 117
+        "x": 43,
+        "y": 64,
+        "w": 100,
+        "h": 119
       },
       "sourceSize": {
         "w": 230,
@@ -7615,9 +7615,9 @@
     {
       "filename": "flap 256.aseprite",
       "frame": {
-        "x": 2215,
+        "x": 2374,
         "y": 0,
-        "w": 102,
+        "w": 109,
         "h": 118
       },
       "rotated": false,
@@ -7625,7 +7625,7 @@
       "spriteSourceSize": {
         "x": 44,
         "y": 65,
-        "w": 102,
+        "w": 109,
         "h": 118
       },
       "sourceSize": {
@@ -7637,18 +7637,18 @@
     {
       "filename": "flap 257.aseprite",
       "frame": {
-        "x": 1101,
+        "x": 2899,
         "y": 0,
-        "w": 92,
-        "h": 120
+        "w": 119,
+        "h": 117
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 43,
-        "y": 63,
-        "w": 92,
-        "h": 120
+        "x": 44,
+        "y": 66,
+        "w": 119,
+        "h": 117
       },
       "sourceSize": {
         "w": 230,
@@ -7659,18 +7659,18 @@
     {
       "filename": "flap 258.aseprite",
       "frame": {
-        "x": 831,
+        "x": 2484,
         "y": 0,
-        "w": 82,
-        "h": 121
+        "w": 110,
+        "h": 118
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 42,
-        "y": 62,
-        "w": 82,
-        "h": 121
+        "x": 44,
+        "y": 65,
+        "w": 110,
+        "h": 118
       },
       "sourceSize": {
         "w": 230,
@@ -7681,18 +7681,18 @@
     {
       "filename": "flap 259.aseprite",
       "frame": {
-        "x": 0,
+        "x": 1890,
         "y": 0,
-        "w": 70,
-        "h": 123
+        "w": 103,
+        "h": 119
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 42,
-        "y": 60,
-        "w": 70,
-        "h": 123
+        "x": 43,
+        "y": 64,
+        "w": 103,
+        "h": 119
       },
       "sourceSize": {
         "w": 230,
@@ -7703,18 +7703,18 @@
     {
       "filename": "flap 260.aseprite",
       "frame": {
-        "x": 0,
+        "x": 1428,
         "y": 0,
-        "w": 70,
-        "h": 123
+        "w": 95,
+        "h": 120
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 42,
-        "y": 60,
-        "w": 70,
-        "h": 123
+        "x": 43,
+        "y": 63,
+        "w": 95,
+        "h": 120
       },
       "sourceSize": {
         "w": 230,
@@ -7725,17 +7725,17 @@
     {
       "filename": "flap 261.aseprite",
       "frame": {
-        "x": 746,
+        "x": 827,
         "y": 0,
-        "w": 84,
+        "w": 86,
         "h": 121
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 42,
+        "x": 43,
         "y": 62,
-        "w": 84,
+        "w": 86,
         "h": 121
       },
       "sourceSize": {
@@ -7747,18 +7747,18 @@
     {
       "filename": "flap 262.aseprite",
       "frame": {
-        "x": 1808,
+        "x": 497,
         "y": 0,
-        "w": 97,
-        "h": 119
+        "w": 79,
+        "h": 122
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 43,
-        "y": 64,
-        "w": 97,
-        "h": 119
+        "x": 42,
+        "y": 61,
+        "w": 79,
+        "h": 122
       },
       "sourceSize": {
         "w": 230,
@@ -7769,18 +7769,18 @@
     {
       "filename": "flap 263.aseprite",
       "frame": {
-        "x": 2715,
+        "x": 0,
         "y": 0,
-        "w": 110,
-        "h": 117
+        "w": 70,
+        "h": 123
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 44,
-        "y": 66,
-        "w": 110,
-        "h": 117
+        "x": 42,
+        "y": 60,
+        "w": 70,
+        "h": 123
       },
       "sourceSize": {
         "w": 230,
@@ -7791,18 +7791,18 @@
     {
       "filename": "flap 264.aseprite",
       "frame": {
-        "x": 2215,
+        "x": 0,
         "y": 0,
-        "w": 102,
-        "h": 118
+        "w": 70,
+        "h": 123
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 44,
-        "y": 65,
-        "w": 102,
-        "h": 118
+        "x": 42,
+        "y": 60,
+        "w": 70,
+        "h": 123
       },
       "sourceSize": {
         "w": 230,
@@ -7813,9 +7813,9 @@
     {
       "filename": "flap 265.aseprite",
       "frame": {
-        "x": 1101,
+        "x": 1082,
         "y": 0,
-        "w": 92,
+        "w": 81,
         "h": 120
       },
       "rotated": false,
@@ -7823,7 +7823,7 @@
       "spriteSourceSize": {
         "x": 43,
         "y": 63,
-        "w": 92,
+        "w": 81,
         "h": 120
       },
       "sourceSize": {
@@ -7835,18 +7835,18 @@
     {
       "filename": "flap 266.aseprite",
       "frame": {
-        "x": 831,
+        "x": 2695,
         "y": 0,
-        "w": 82,
-        "h": 121
+        "w": 92,
+        "h": 117
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 42,
-        "y": 62,
-        "w": 82,
-        "h": 121
+        "x": 44,
+        "y": 66,
+        "w": 92,
+        "h": 117
       },
       "sourceSize": {
         "w": 230,
@@ -7857,18 +7857,18 @@
     {
       "filename": "flap 267.aseprite",
       "frame": {
-        "x": 0,
+        "x": 2181,
         "y": 0,
-        "w": 70,
-        "h": 123
+        "w": 89,
+        "h": 118
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 42,
-        "y": 60,
-        "w": 70,
-        "h": 123
+        "x": 43,
+        "y": 65,
+        "w": 89,
+        "h": 118
       },
       "sourceSize": {
         "w": 230,
@@ -7879,18 +7879,18 @@
     {
       "filename": "flap 268.aseprite",
       "frame": {
-        "x": 0,
+        "x": 1164,
         "y": 0,
-        "w": 70,
-        "h": 123
+        "w": 79,
+        "h": 120
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 42,
-        "y": 60,
-        "w": 70,
-        "h": 123
+        "x": 43,
+        "y": 63,
+        "w": 79,
+        "h": 120
       },
       "sourceSize": {
         "w": 230,
@@ -7901,18 +7901,18 @@
     {
       "filename": "flap 269.aseprite",
       "frame": {
-        "x": 746,
+        "x": 0,
         "y": 0,
-        "w": 84,
-        "h": 121
+        "w": 70,
+        "h": 123
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 42,
-        "y": 62,
-        "w": 84,
-        "h": 121
+        "y": 60,
+        "w": 70,
+        "h": 123
       },
       "sourceSize": {
         "w": 230,
@@ -7923,18 +7923,18 @@
     {
       "filename": "flap 270.aseprite",
       "frame": {
-        "x": 1808,
+        "x": 0,
         "y": 0,
-        "w": 97,
-        "h": 119
+        "w": 70,
+        "h": 123
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 43,
-        "y": 64,
-        "w": 97,
-        "h": 119
+        "x": 42,
+        "y": 60,
+        "w": 70,
+        "h": 123
       },
       "sourceSize": {
         "w": 230,
@@ -7945,18 +7945,18 @@
     {
       "filename": "flap 271.aseprite",
       "frame": {
-        "x": 2715,
+        "x": 577,
         "y": 0,
-        "w": 110,
-        "h": 117
+        "w": 84,
+        "h": 121
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 44,
-        "y": 66,
-        "w": 110,
-        "h": 117
+        "x": 42,
+        "y": 62,
+        "w": 84,
+        "h": 121
       },
       "sourceSize": {
         "w": 230,
@@ -7967,139 +7967,7 @@
     {
       "filename": "flap 272.aseprite",
       "frame": {
-        "x": 2215,
-        "y": 0,
-        "w": 102,
-        "h": 118
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 44,
-        "y": 65,
-        "w": 102,
-        "h": 118
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "flap 273.aseprite",
-      "frame": {
-        "x": 1101,
-        "y": 0,
-        "w": 92,
-        "h": 120
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 43,
-        "y": 63,
-        "w": 92,
-        "h": 120
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "flap 274.aseprite",
-      "frame": {
-        "x": 831,
-        "y": 0,
-        "w": 82,
-        "h": 121
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 42,
-        "y": 62,
-        "w": 82,
-        "h": 121
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "flap 275.aseprite",
-      "frame": {
-        "x": 0,
-        "y": 0,
-        "w": 70,
-        "h": 123
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 42,
-        "y": 60,
-        "w": 70,
-        "h": 123
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "flap 276.aseprite",
-      "frame": {
-        "x": 0,
-        "y": 0,
-        "w": 70,
-        "h": 123
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 42,
-        "y": 60,
-        "w": 70,
-        "h": 123
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "flap 277.aseprite",
-      "frame": {
-        "x": 746,
-        "y": 0,
-        "w": 84,
-        "h": 121
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 42,
-        "y": 62,
-        "w": 84,
-        "h": 121
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "flap 278.aseprite",
-      "frame": {
-        "x": 1808,
+        "x": 1691,
         "y": 0,
         "w": 97,
         "h": 119
@@ -8119,9 +7987,9 @@
       "duration": 100
     },
     {
-      "filename": "flap 279.aseprite",
+      "filename": "flap 273.aseprite",
       "frame": {
-        "x": 2715,
+        "x": 2788,
         "y": 0,
         "w": 110,
         "h": 117
@@ -8141,9 +8009,9 @@
       "duration": 100
     },
     {
-      "filename": "flap 280.aseprite",
+      "filename": "flap 274.aseprite",
       "frame": {
-        "x": 2215,
+        "x": 2271,
         "y": 0,
         "w": 102,
         "h": 118
@@ -8163,9 +8031,9 @@
       "duration": 100
     },
     {
-      "filename": "flap 281.aseprite",
+      "filename": "flap 275.aseprite",
       "frame": {
-        "x": 1101,
+        "x": 1244,
         "y": 0,
         "w": 92,
         "h": 120
@@ -8185,9 +8053,9 @@
       "duration": 100
     },
     {
-      "filename": "flap 282.aseprite",
+      "filename": "flap 276.aseprite",
       "frame": {
-        "x": 831,
+        "x": 662,
         "y": 0,
         "w": 82,
         "h": 121
@@ -8207,7 +8075,7 @@
       "duration": 100
     },
     {
-      "filename": "flap 283.aseprite",
+      "filename": "flap 277.aseprite",
       "frame": {
         "x": 0,
         "y": 0,
@@ -8221,6 +8089,138 @@
         "y": 60,
         "w": 70,
         "h": 123
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 278.aseprite",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 70,
+        "h": 123
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 42,
+        "y": 60,
+        "w": 70,
+        "h": 123
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 279.aseprite",
+      "frame": {
+        "x": 577,
+        "y": 0,
+        "w": 84,
+        "h": 121
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 42,
+        "y": 62,
+        "w": 84,
+        "h": 121
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 280.aseprite",
+      "frame": {
+        "x": 1691,
+        "y": 0,
+        "w": 97,
+        "h": 119
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 43,
+        "y": 64,
+        "w": 97,
+        "h": 119
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 281.aseprite",
+      "frame": {
+        "x": 2788,
+        "y": 0,
+        "w": 110,
+        "h": 117
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 44,
+        "y": 66,
+        "w": 110,
+        "h": 117
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 282.aseprite",
+      "frame": {
+        "x": 2271,
+        "y": 0,
+        "w": 102,
+        "h": 118
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 44,
+        "y": 65,
+        "w": 102,
+        "h": 118
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 283.aseprite",
+      "frame": {
+        "x": 1244,
+        "y": 0,
+        "w": 92,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 43,
+        "y": 63,
+        "w": 92,
+        "h": 120
       },
       "sourceSize": {
         "w": 230,
@@ -8231,18 +8231,18 @@
     {
       "filename": "flap 284.aseprite",
       "frame": {
-        "x": 0,
+        "x": 662,
         "y": 0,
-        "w": 70,
-        "h": 123
+        "w": 82,
+        "h": 121
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 42,
-        "y": 60,
-        "w": 70,
-        "h": 123
+        "y": 62,
+        "w": 82,
+        "h": 121
       },
       "sourceSize": {
         "w": 230,
@@ -8253,18 +8253,18 @@
     {
       "filename": "flap 285.aseprite",
       "frame": {
-        "x": 1194,
+        "x": 0,
         "y": 0,
-        "w": 81,
-        "h": 120
+        "w": 70,
+        "h": 123
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 43,
-        "y": 63,
-        "w": 81,
-        "h": 120
+        "x": 42,
+        "y": 60,
+        "w": 70,
+        "h": 123
       },
       "sourceSize": {
         "w": 230,
@@ -8274,72 +8274,6 @@
     },
     {
       "filename": "flap 286.aseprite",
-      "frame": {
-        "x": 2826,
-        "y": 0,
-        "w": 92,
-        "h": 117
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 44,
-        "y": 66,
-        "w": 92,
-        "h": 117
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "flap 287.aseprite",
-      "frame": {
-        "x": 2318,
-        "y": 0,
-        "w": 89,
-        "h": 118
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 43,
-        "y": 65,
-        "w": 89,
-        "h": 118
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "flap 288.aseprite",
-      "frame": {
-        "x": 1276,
-        "y": 0,
-        "w": 79,
-        "h": 120
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 43,
-        "y": 63,
-        "w": 79,
-        "h": 120
-      },
-      "sourceSize": {
-        "w": 230,
-        "h": 192
-      },
-      "duration": 100
-    },
-    {
-      "filename": "flap 289.aseprite",
       "frame": {
         "x": 0,
         "y": 0,
@@ -8361,20 +8295,86 @@
       "duration": 100
     },
     {
-      "filename": "flap 290.aseprite",
+      "filename": "flap 287.aseprite",
       "frame": {
-        "x": 3737,
+        "x": 577,
         "y": 0,
-        "w": 69,
-        "h": 104
+        "w": 84,
+        "h": 121
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 30,
-        "y": 69,
-        "w": 69,
-        "h": 104
+        "x": 42,
+        "y": 62,
+        "w": 84,
+        "h": 121
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 288.aseprite",
+      "frame": {
+        "x": 1691,
+        "y": 0,
+        "w": 97,
+        "h": 119
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 43,
+        "y": 64,
+        "w": 97,
+        "h": 119
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 289.aseprite",
+      "frame": {
+        "x": 2788,
+        "y": 0,
+        "w": 110,
+        "h": 117
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 44,
+        "y": 66,
+        "w": 110,
+        "h": 117
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 290.aseprite",
+      "frame": {
+        "x": 2271,
+        "y": 0,
+        "w": 102,
+        "h": 118
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 44,
+        "y": 65,
+        "w": 102,
+        "h": 118
       },
       "sourceSize": {
         "w": 230,
@@ -8385,18 +8385,18 @@
     {
       "filename": "flap 291.aseprite",
       "frame": {
-        "x": 3807,
+        "x": 1244,
         "y": 0,
-        "w": 70,
-        "h": 104
+        "w": 92,
+        "h": 120
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 32,
-        "y": 71,
-        "w": 70,
-        "h": 104
+        "x": 43,
+        "y": 63,
+        "w": 92,
+        "h": 120
       },
       "sourceSize": {
         "w": 230,
@@ -8407,18 +8407,18 @@
     {
       "filename": "flap 292.aseprite",
       "frame": {
-        "x": 3878,
+        "x": 662,
         "y": 0,
-        "w": 70,
-        "h": 104
+        "w": 82,
+        "h": 121
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 35,
-        "y": 74,
-        "w": 70,
-        "h": 104
+        "x": 42,
+        "y": 62,
+        "w": 82,
+        "h": 121
       },
       "sourceSize": {
         "w": 230,
@@ -8429,18 +8429,18 @@
     {
       "filename": "flap 293.aseprite",
       "frame": {
-        "x": 3949,
+        "x": 0,
         "y": 0,
         "w": 70,
-        "h": 104
+        "h": 123
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 37,
-        "y": 75,
+        "x": 42,
+        "y": 60,
         "w": 70,
-        "h": 104
+        "h": 123
       },
       "sourceSize": {
         "w": 230,
@@ -8451,18 +8451,18 @@
     {
       "filename": "flap 294.aseprite",
       "frame": {
-        "x": 4020,
+        "x": 0,
         "y": 0,
         "w": 70,
-        "h": 104
+        "h": 123
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 40,
-        "y": 77,
+        "x": 42,
+        "y": 60,
         "w": 70,
-        "h": 104
+        "h": 123
       },
       "sourceSize": {
         "w": 230,
@@ -8473,18 +8473,18 @@
     {
       "filename": "flap 295.aseprite",
       "frame": {
-        "x": 3666,
+        "x": 577,
         "y": 0,
-        "w": 70,
-        "h": 105
+        "w": 84,
+        "h": 121
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 42,
-        "y": 78,
-        "w": 70,
-        "h": 105
+        "y": 62,
+        "w": 84,
+        "h": 121
       },
       "sourceSize": {
         "w": 230,
@@ -8495,18 +8495,18 @@
     {
       "filename": "flap 296.aseprite",
       "frame": {
-        "x": 3737,
+        "x": 1691,
         "y": 0,
-        "w": 69,
-        "h": 104
+        "w": 97,
+        "h": 119
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 30,
-        "y": 69,
-        "w": 69,
-        "h": 104
+        "x": 43,
+        "y": 64,
+        "w": 97,
+        "h": 119
       },
       "sourceSize": {
         "w": 230,
@@ -8517,18 +8517,18 @@
     {
       "filename": "flap 297.aseprite",
       "frame": {
-        "x": 3807,
+        "x": 2788,
         "y": 0,
-        "w": 70,
-        "h": 104
+        "w": 110,
+        "h": 117
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 32,
-        "y": 71,
-        "w": 70,
-        "h": 104
+        "x": 44,
+        "y": 66,
+        "w": 110,
+        "h": 117
       },
       "sourceSize": {
         "w": 230,
@@ -8539,18 +8539,18 @@
     {
       "filename": "flap 298.aseprite",
       "frame": {
-        "x": 3878,
+        "x": 2271,
         "y": 0,
-        "w": 70,
-        "h": 104
+        "w": 102,
+        "h": 118
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 35,
-        "y": 74,
-        "w": 70,
-        "h": 104
+        "x": 44,
+        "y": 65,
+        "w": 102,
+        "h": 118
       },
       "sourceSize": {
         "w": 230,
@@ -8561,18 +8561,18 @@
     {
       "filename": "flap 299.aseprite",
       "frame": {
-        "x": 3949,
+        "x": 1244,
         "y": 0,
-        "w": 70,
-        "h": 104
+        "w": 92,
+        "h": 120
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 37,
-        "y": 75,
-        "w": 70,
-        "h": 104
+        "x": 43,
+        "y": 63,
+        "w": 92,
+        "h": 120
       },
       "sourceSize": {
         "w": 230,
@@ -8583,18 +8583,18 @@
     {
       "filename": "flap 300.aseprite",
       "frame": {
-        "x": 4020,
+        "x": 662,
         "y": 0,
-        "w": 70,
-        "h": 104
+        "w": 82,
+        "h": 121
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 40,
-        "y": 77,
-        "w": 70,
-        "h": 104
+        "x": 42,
+        "y": 62,
+        "w": 82,
+        "h": 121
       },
       "sourceSize": {
         "w": 230,
@@ -8605,18 +8605,18 @@
     {
       "filename": "flap 301.aseprite",
       "frame": {
-        "x": 3666,
+        "x": 0,
         "y": 0,
         "w": 70,
-        "h": 105
+        "h": 123
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 42,
-        "y": 78,
+        "y": 60,
         "w": 70,
-        "h": 105
+        "h": 123
       },
       "sourceSize": {
         "w": 230,
@@ -8627,18 +8627,18 @@
     {
       "filename": "flap 302.aseprite",
       "frame": {
-        "x": 3737,
+        "x": 0,
         "y": 0,
-        "w": 69,
-        "h": 104
+        "w": 70,
+        "h": 123
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 30,
-        "y": 69,
-        "w": 69,
-        "h": 104
+        "x": 42,
+        "y": 60,
+        "w": 70,
+        "h": 123
       },
       "sourceSize": {
         "w": 230,
@@ -8649,18 +8649,18 @@
     {
       "filename": "flap 303.aseprite",
       "frame": {
-        "x": 3807,
+        "x": 577,
         "y": 0,
-        "w": 70,
-        "h": 104
+        "w": 84,
+        "h": 121
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 32,
-        "y": 71,
-        "w": 70,
-        "h": 104
+        "x": 42,
+        "y": 62,
+        "w": 84,
+        "h": 121
       },
       "sourceSize": {
         "w": 230,
@@ -8671,18 +8671,18 @@
     {
       "filename": "flap 304.aseprite",
       "frame": {
-        "x": 3878,
+        "x": 1691,
         "y": 0,
-        "w": 70,
-        "h": 104
+        "w": 97,
+        "h": 119
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 35,
-        "y": 74,
-        "w": 70,
-        "h": 104
+        "x": 43,
+        "y": 64,
+        "w": 97,
+        "h": 119
       },
       "sourceSize": {
         "w": 230,
@@ -8693,18 +8693,18 @@
     {
       "filename": "flap 305.aseprite",
       "frame": {
-        "x": 3949,
+        "x": 2788,
         "y": 0,
-        "w": 70,
-        "h": 104
+        "w": 110,
+        "h": 117
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 37,
-        "y": 75,
-        "w": 70,
-        "h": 104
+        "x": 44,
+        "y": 66,
+        "w": 110,
+        "h": 117
       },
       "sourceSize": {
         "w": 230,
@@ -8715,18 +8715,18 @@
     {
       "filename": "flap 306.aseprite",
       "frame": {
-        "x": 4020,
+        "x": 2271,
         "y": 0,
-        "w": 70,
-        "h": 104
+        "w": 102,
+        "h": 118
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 40,
-        "y": 77,
-        "w": 70,
-        "h": 104
+        "x": 44,
+        "y": 65,
+        "w": 102,
+        "h": 118
       },
       "sourceSize": {
         "w": 230,
@@ -8737,18 +8737,18 @@
     {
       "filename": "flap 307.aseprite",
       "frame": {
-        "x": 3666,
+        "x": 1244,
         "y": 0,
-        "w": 70,
-        "h": 105
+        "w": 92,
+        "h": 120
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 42,
-        "y": 78,
-        "w": 70,
-        "h": 105
+        "x": 43,
+        "y": 63,
+        "w": 92,
+        "h": 120
       },
       "sourceSize": {
         "w": 230,
@@ -8759,18 +8759,18 @@
     {
       "filename": "flap 308.aseprite",
       "frame": {
-        "x": 3737,
+        "x": 662,
         "y": 0,
-        "w": 69,
-        "h": 104
+        "w": 82,
+        "h": 121
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 30,
-        "y": 69,
-        "w": 69,
-        "h": 104
+        "x": 42,
+        "y": 62,
+        "w": 82,
+        "h": 121
       },
       "sourceSize": {
         "w": 230,
@@ -8781,18 +8781,18 @@
     {
       "filename": "flap 309.aseprite",
       "frame": {
-        "x": 3807,
+        "x": 0,
         "y": 0,
         "w": 70,
-        "h": 104
+        "h": 123
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 32,
-        "y": 71,
+        "x": 42,
+        "y": 60,
         "w": 70,
-        "h": 104
+        "h": 123
       },
       "sourceSize": {
         "w": 230,
@@ -8803,18 +8803,18 @@
     {
       "filename": "flap 310.aseprite",
       "frame": {
-        "x": 3878,
+        "x": 0,
         "y": 0,
         "w": 70,
-        "h": 104
+        "h": 123
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 35,
-        "y": 74,
+        "x": 42,
+        "y": 60,
         "w": 70,
-        "h": 104
+        "h": 123
       },
       "sourceSize": {
         "w": 230,
@@ -8825,18 +8825,18 @@
     {
       "filename": "flap 311.aseprite",
       "frame": {
-        "x": 3949,
+        "x": 577,
         "y": 0,
-        "w": 70,
-        "h": 104
+        "w": 84,
+        "h": 121
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 37,
-        "y": 75,
-        "w": 70,
-        "h": 104
+        "x": 42,
+        "y": 62,
+        "w": 84,
+        "h": 121
       },
       "sourceSize": {
         "w": 230,
@@ -8847,18 +8847,18 @@
     {
       "filename": "flap 312.aseprite",
       "frame": {
-        "x": 4020,
+        "x": 1691,
         "y": 0,
-        "w": 70,
-        "h": 104
+        "w": 97,
+        "h": 119
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 40,
-        "y": 77,
-        "w": 70,
-        "h": 104
+        "x": 43,
+        "y": 64,
+        "w": 97,
+        "h": 119
       },
       "sourceSize": {
         "w": 230,
@@ -8869,18 +8869,18 @@
     {
       "filename": "flap 313.aseprite",
       "frame": {
-        "x": 3666,
+        "x": 2788,
         "y": 0,
-        "w": 70,
-        "h": 105
+        "w": 110,
+        "h": 117
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 42,
-        "y": 78,
-        "w": 70,
-        "h": 105
+        "x": 44,
+        "y": 66,
+        "w": 110,
+        "h": 117
       },
       "sourceSize": {
         "w": 230,
@@ -8891,6 +8891,710 @@
     {
       "filename": "flap 314.aseprite",
       "frame": {
+        "x": 2271,
+        "y": 0,
+        "w": 102,
+        "h": 118
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 44,
+        "y": 65,
+        "w": 102,
+        "h": 118
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 315.aseprite",
+      "frame": {
+        "x": 1244,
+        "y": 0,
+        "w": 92,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 43,
+        "y": 63,
+        "w": 92,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 316.aseprite",
+      "frame": {
+        "x": 662,
+        "y": 0,
+        "w": 82,
+        "h": 121
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 42,
+        "y": 62,
+        "w": 82,
+        "h": 121
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 317.aseprite",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 70,
+        "h": 123
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 42,
+        "y": 60,
+        "w": 70,
+        "h": 123
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 318.aseprite",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 70,
+        "h": 123
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 42,
+        "y": 60,
+        "w": 70,
+        "h": 123
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 319.aseprite",
+      "frame": {
+        "x": 577,
+        "y": 0,
+        "w": 84,
+        "h": 121
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 42,
+        "y": 62,
+        "w": 84,
+        "h": 121
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 320.aseprite",
+      "frame": {
+        "x": 1691,
+        "y": 0,
+        "w": 97,
+        "h": 119
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 43,
+        "y": 64,
+        "w": 97,
+        "h": 119
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 321.aseprite",
+      "frame": {
+        "x": 2788,
+        "y": 0,
+        "w": 110,
+        "h": 117
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 44,
+        "y": 66,
+        "w": 110,
+        "h": 117
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 322.aseprite",
+      "frame": {
+        "x": 2271,
+        "y": 0,
+        "w": 102,
+        "h": 118
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 44,
+        "y": 65,
+        "w": 102,
+        "h": 118
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 323.aseprite",
+      "frame": {
+        "x": 1244,
+        "y": 0,
+        "w": 92,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 43,
+        "y": 63,
+        "w": 92,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 324.aseprite",
+      "frame": {
+        "x": 662,
+        "y": 0,
+        "w": 82,
+        "h": 121
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 42,
+        "y": 62,
+        "w": 82,
+        "h": 121
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 325.aseprite",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 70,
+        "h": 123
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 42,
+        "y": 60,
+        "w": 70,
+        "h": 123
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 326.aseprite",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 70,
+        "h": 123
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 42,
+        "y": 60,
+        "w": 70,
+        "h": 123
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 327.aseprite",
+      "frame": {
+        "x": 577,
+        "y": 0,
+        "w": 84,
+        "h": 121
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 42,
+        "y": 62,
+        "w": 84,
+        "h": 121
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 328.aseprite",
+      "frame": {
+        "x": 1691,
+        "y": 0,
+        "w": 97,
+        "h": 119
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 43,
+        "y": 64,
+        "w": 97,
+        "h": 119
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 329.aseprite",
+      "frame": {
+        "x": 2788,
+        "y": 0,
+        "w": 110,
+        "h": 117
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 44,
+        "y": 66,
+        "w": 110,
+        "h": 117
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 330.aseprite",
+      "frame": {
+        "x": 2271,
+        "y": 0,
+        "w": 102,
+        "h": 118
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 44,
+        "y": 65,
+        "w": 102,
+        "h": 118
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 331.aseprite",
+      "frame": {
+        "x": 1244,
+        "y": 0,
+        "w": 92,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 43,
+        "y": 63,
+        "w": 92,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 332.aseprite",
+      "frame": {
+        "x": 662,
+        "y": 0,
+        "w": 82,
+        "h": 121
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 42,
+        "y": 62,
+        "w": 82,
+        "h": 121
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 333.aseprite",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 70,
+        "h": 123
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 42,
+        "y": 60,
+        "w": 70,
+        "h": 123
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 334.aseprite",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 70,
+        "h": 123
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 42,
+        "y": 60,
+        "w": 70,
+        "h": 123
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 335.aseprite",
+      "frame": {
+        "x": 745,
+        "y": 0,
+        "w": 81,
+        "h": 121
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 42,
+        "y": 62,
+        "w": 81,
+        "h": 121
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 336.aseprite",
+      "frame": {
+        "x": 1337,
+        "y": 0,
+        "w": 90,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 43,
+        "y": 63,
+        "w": 90,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 337.aseprite",
+      "frame": {
+        "x": 1789,
+        "y": 0,
+        "w": 100,
+        "h": 119
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 43,
+        "y": 64,
+        "w": 100,
+        "h": 119
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 338.aseprite",
+      "frame": {
+        "x": 2374,
+        "y": 0,
+        "w": 109,
+        "h": 118
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 44,
+        "y": 65,
+        "w": 109,
+        "h": 118
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 339.aseprite",
+      "frame": {
+        "x": 2899,
+        "y": 0,
+        "w": 119,
+        "h": 117
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 44,
+        "y": 66,
+        "w": 119,
+        "h": 117
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 340.aseprite",
+      "frame": {
+        "x": 2484,
+        "y": 0,
+        "w": 110,
+        "h": 118
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 44,
+        "y": 65,
+        "w": 110,
+        "h": 118
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 341.aseprite",
+      "frame": {
+        "x": 1890,
+        "y": 0,
+        "w": 103,
+        "h": 119
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 43,
+        "y": 64,
+        "w": 103,
+        "h": 119
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 342.aseprite",
+      "frame": {
+        "x": 1428,
+        "y": 0,
+        "w": 95,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 43,
+        "y": 63,
+        "w": 95,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 343.aseprite",
+      "frame": {
+        "x": 827,
+        "y": 0,
+        "w": 86,
+        "h": 121
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 43,
+        "y": 62,
+        "w": 86,
+        "h": 121
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 344.aseprite",
+      "frame": {
+        "x": 497,
+        "y": 0,
+        "w": 79,
+        "h": 122
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 42,
+        "y": 61,
+        "w": 79,
+        "h": 122
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 345.aseprite",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 70,
+        "h": 123
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 42,
+        "y": 60,
+        "w": 70,
+        "h": 123
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 346.aseprite",
+      "frame": {
         "x": 3737,
         "y": 0,
         "w": 69,
@@ -8911,7 +9615,7 @@
       "duration": 100
     },
     {
-      "filename": "flap 315.aseprite",
+      "filename": "flap 347.aseprite",
       "frame": {
         "x": 3807,
         "y": 0,
@@ -8933,7 +9637,7 @@
       "duration": 100
     },
     {
-      "filename": "flap 316.aseprite",
+      "filename": "flap 348.aseprite",
       "frame": {
         "x": 3878,
         "y": 0,
@@ -8955,7 +9659,7 @@
       "duration": 100
     },
     {
-      "filename": "flap 317.aseprite",
+      "filename": "flap 349.aseprite",
       "frame": {
         "x": 3949,
         "y": 0,
@@ -8977,7 +9681,7 @@
       "duration": 100
     },
     {
-      "filename": "flap 318.aseprite",
+      "filename": "flap 350.aseprite",
       "frame": {
         "x": 4020,
         "y": 0,
@@ -8999,7 +9703,7 @@
       "duration": 100
     },
     {
-      "filename": "flap 319.aseprite",
+      "filename": "flap 351.aseprite",
       "frame": {
         "x": 3666,
         "y": 0,
@@ -9021,7 +9725,7 @@
       "duration": 100
     },
     {
-      "filename": "flap 320.aseprite",
+      "filename": "flap 352.aseprite",
       "frame": {
         "x": 3737,
         "y": 0,
@@ -9043,7 +9747,7 @@
       "duration": 100
     },
     {
-      "filename": "flap 321.aseprite",
+      "filename": "flap 353.aseprite",
       "frame": {
         "x": 3807,
         "y": 0,
@@ -9065,7 +9769,7 @@
       "duration": 100
     },
     {
-      "filename": "flap 322.aseprite",
+      "filename": "flap 354.aseprite",
       "frame": {
         "x": 3878,
         "y": 0,
@@ -9087,7 +9791,7 @@
       "duration": 100
     },
     {
-      "filename": "flap 323.aseprite",
+      "filename": "flap 355.aseprite",
       "frame": {
         "x": 3949,
         "y": 0,
@@ -9109,7 +9813,7 @@
       "duration": 100
     },
     {
-      "filename": "flap 324.aseprite",
+      "filename": "flap 356.aseprite",
       "frame": {
         "x": 4020,
         "y": 0,
@@ -9131,7 +9835,1195 @@
       "duration": 100
     },
     {
-      "filename": "flap 325.aseprite",
+      "filename": "flap 357.aseprite",
+      "frame": {
+        "x": 3666,
+        "y": 0,
+        "w": 70,
+        "h": 105
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 42,
+        "y": 78,
+        "w": 70,
+        "h": 105
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 358.aseprite",
+      "frame": {
+        "x": 3737,
+        "y": 0,
+        "w": 69,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 30,
+        "y": 69,
+        "w": 69,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 359.aseprite",
+      "frame": {
+        "x": 3807,
+        "y": 0,
+        "w": 70,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 32,
+        "y": 71,
+        "w": 70,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 360.aseprite",
+      "frame": {
+        "x": 3878,
+        "y": 0,
+        "w": 70,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 35,
+        "y": 74,
+        "w": 70,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 361.aseprite",
+      "frame": {
+        "x": 3949,
+        "y": 0,
+        "w": 70,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 37,
+        "y": 75,
+        "w": 70,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 362.aseprite",
+      "frame": {
+        "x": 4020,
+        "y": 0,
+        "w": 70,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 40,
+        "y": 77,
+        "w": 70,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 363.aseprite",
+      "frame": {
+        "x": 3666,
+        "y": 0,
+        "w": 70,
+        "h": 105
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 42,
+        "y": 78,
+        "w": 70,
+        "h": 105
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 364.aseprite",
+      "frame": {
+        "x": 3737,
+        "y": 0,
+        "w": 69,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 30,
+        "y": 69,
+        "w": 69,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 365.aseprite",
+      "frame": {
+        "x": 3807,
+        "y": 0,
+        "w": 70,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 32,
+        "y": 71,
+        "w": 70,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 366.aseprite",
+      "frame": {
+        "x": 3878,
+        "y": 0,
+        "w": 70,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 35,
+        "y": 74,
+        "w": 70,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 367.aseprite",
+      "frame": {
+        "x": 3949,
+        "y": 0,
+        "w": 70,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 37,
+        "y": 75,
+        "w": 70,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 368.aseprite",
+      "frame": {
+        "x": 4020,
+        "y": 0,
+        "w": 70,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 40,
+        "y": 77,
+        "w": 70,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 369.aseprite",
+      "frame": {
+        "x": 3666,
+        "y": 0,
+        "w": 70,
+        "h": 105
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 42,
+        "y": 78,
+        "w": 70,
+        "h": 105
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 370.aseprite",
+      "frame": {
+        "x": 3737,
+        "y": 0,
+        "w": 69,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 30,
+        "y": 69,
+        "w": 69,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 371.aseprite",
+      "frame": {
+        "x": 3807,
+        "y": 0,
+        "w": 70,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 32,
+        "y": 71,
+        "w": 70,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 372.aseprite",
+      "frame": {
+        "x": 3878,
+        "y": 0,
+        "w": 70,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 35,
+        "y": 74,
+        "w": 70,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 373.aseprite",
+      "frame": {
+        "x": 3949,
+        "y": 0,
+        "w": 70,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 37,
+        "y": 75,
+        "w": 70,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 374.aseprite",
+      "frame": {
+        "x": 4020,
+        "y": 0,
+        "w": 70,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 40,
+        "y": 77,
+        "w": 70,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 375.aseprite",
+      "frame": {
+        "x": 3666,
+        "y": 0,
+        "w": 70,
+        "h": 105
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 42,
+        "y": 78,
+        "w": 70,
+        "h": 105
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 376.aseprite",
+      "frame": {
+        "x": 3737,
+        "y": 0,
+        "w": 69,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 30,
+        "y": 69,
+        "w": 69,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 377.aseprite",
+      "frame": {
+        "x": 3807,
+        "y": 0,
+        "w": 70,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 32,
+        "y": 71,
+        "w": 70,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 378.aseprite",
+      "frame": {
+        "x": 3878,
+        "y": 0,
+        "w": 70,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 35,
+        "y": 74,
+        "w": 70,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 379.aseprite",
+      "frame": {
+        "x": 3949,
+        "y": 0,
+        "w": 70,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 37,
+        "y": 75,
+        "w": 70,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 380.aseprite",
+      "frame": {
+        "x": 4020,
+        "y": 0,
+        "w": 70,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 40,
+        "y": 77,
+        "w": 70,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 381.aseprite",
+      "frame": {
+        "x": 3666,
+        "y": 0,
+        "w": 70,
+        "h": 105
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 42,
+        "y": 78,
+        "w": 70,
+        "h": 105
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 382.aseprite",
+      "frame": {
+        "x": 3737,
+        "y": 0,
+        "w": 69,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 30,
+        "y": 69,
+        "w": 69,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 383.aseprite",
+      "frame": {
+        "x": 3807,
+        "y": 0,
+        "w": 70,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 32,
+        "y": 71,
+        "w": 70,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 384.aseprite",
+      "frame": {
+        "x": 3878,
+        "y": 0,
+        "w": 70,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 35,
+        "y": 74,
+        "w": 70,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 385.aseprite",
+      "frame": {
+        "x": 3949,
+        "y": 0,
+        "w": 70,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 37,
+        "y": 75,
+        "w": 70,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 386.aseprite",
+      "frame": {
+        "x": 4020,
+        "y": 0,
+        "w": 70,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 40,
+        "y": 77,
+        "w": 70,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 387.aseprite",
+      "frame": {
+        "x": 3666,
+        "y": 0,
+        "w": 70,
+        "h": 105
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 42,
+        "y": 78,
+        "w": 70,
+        "h": 105
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 388.aseprite",
+      "frame": {
+        "x": 3737,
+        "y": 0,
+        "w": 69,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 30,
+        "y": 69,
+        "w": 69,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 389.aseprite",
+      "frame": {
+        "x": 3807,
+        "y": 0,
+        "w": 70,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 32,
+        "y": 71,
+        "w": 70,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 390.aseprite",
+      "frame": {
+        "x": 3878,
+        "y": 0,
+        "w": 70,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 35,
+        "y": 74,
+        "w": 70,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 391.aseprite",
+      "frame": {
+        "x": 3949,
+        "y": 0,
+        "w": 70,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 37,
+        "y": 75,
+        "w": 70,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 392.aseprite",
+      "frame": {
+        "x": 4020,
+        "y": 0,
+        "w": 70,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 40,
+        "y": 77,
+        "w": 70,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 393.aseprite",
+      "frame": {
+        "x": 3666,
+        "y": 0,
+        "w": 70,
+        "h": 105
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 42,
+        "y": 78,
+        "w": 70,
+        "h": 105
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 394.aseprite",
+      "frame": {
+        "x": 3737,
+        "y": 0,
+        "w": 69,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 30,
+        "y": 69,
+        "w": 69,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 395.aseprite",
+      "frame": {
+        "x": 3807,
+        "y": 0,
+        "w": 70,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 32,
+        "y": 71,
+        "w": 70,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 396.aseprite",
+      "frame": {
+        "x": 3878,
+        "y": 0,
+        "w": 70,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 35,
+        "y": 74,
+        "w": 70,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 397.aseprite",
+      "frame": {
+        "x": 3949,
+        "y": 0,
+        "w": 70,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 37,
+        "y": 75,
+        "w": 70,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 398.aseprite",
+      "frame": {
+        "x": 4020,
+        "y": 0,
+        "w": 70,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 40,
+        "y": 77,
+        "w": 70,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 399.aseprite",
+      "frame": {
+        "x": 3666,
+        "y": 0,
+        "w": 70,
+        "h": 105
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 42,
+        "y": 78,
+        "w": 70,
+        "h": 105
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 400.aseprite",
+      "frame": {
+        "x": 3737,
+        "y": 0,
+        "w": 69,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 30,
+        "y": 69,
+        "w": 69,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 401.aseprite",
+      "frame": {
+        "x": 3807,
+        "y": 0,
+        "w": 70,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 32,
+        "y": 71,
+        "w": 70,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 402.aseprite",
+      "frame": {
+        "x": 3878,
+        "y": 0,
+        "w": 70,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 35,
+        "y": 74,
+        "w": 70,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 403.aseprite",
+      "frame": {
+        "x": 3949,
+        "y": 0,
+        "w": 70,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 37,
+        "y": 75,
+        "w": 70,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 404.aseprite",
+      "frame": {
+        "x": 4020,
+        "y": 0,
+        "w": 70,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 40,
+        "y": 77,
+        "w": 70,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 405.aseprite",
+      "frame": {
+        "x": 3666,
+        "y": 0,
+        "w": 70,
+        "h": 105
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 42,
+        "y": 78,
+        "w": 70,
+        "h": 105
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 406.aseprite",
+      "frame": {
+        "x": 3737,
+        "y": 0,
+        "w": 69,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 30,
+        "y": 69,
+        "w": 69,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 407.aseprite",
+      "frame": {
+        "x": 3807,
+        "y": 0,
+        "w": 70,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 32,
+        "y": 71,
+        "w": 70,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 408.aseprite",
+      "frame": {
+        "x": 3878,
+        "y": 0,
+        "w": 70,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 35,
+        "y": 74,
+        "w": 70,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 409.aseprite",
+      "frame": {
+        "x": 3949,
+        "y": 0,
+        "w": 70,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 37,
+        "y": 75,
+        "w": 70,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 410.aseprite",
+      "frame": {
+        "x": 4020,
+        "y": 0,
+        "w": 70,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 40,
+        "y": 77,
+        "w": 70,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 230,
+        "h": 192
+      },
+      "duration": 100
+    },
+    {
+      "filename": "flap 411.aseprite",
       "frame": {
         "x": 3666,
         "y": 0,
@@ -9271,239 +11163,303 @@
         "direction": "forward"
       },
       {
-        "name": "236236K",
+        "name": "PP",
         "from": 170,
+        "to": 175,
+        "direction": "forward"
+      },
+      {
+        "name": "PPP",
+        "from": 176,
         "to": 181,
         "direction": "forward"
       },
       {
-        "name": "41236PP",
-        "from": 182,
-        "to": 189,
-        "direction": "forward"
-      },
-      {
-        "name": "214EX",
-        "from": 190,
-        "to": 197,
-        "direction": "forward"
-      },
-      {
-        "name": "41236LP",
-        "from": 198,
-        "to": 205,
-        "direction": "forward"
-      },
-      {
-        "name": "41236MP",
-        "from": 206,
-        "to": 213,
-        "direction": "forward"
-      },
-      {
-        "name": "41236HP",
-        "from": 214,
-        "to": 221,
-        "direction": "forward"
-      },
-      {
-        "name": "214LP",
-        "from": 222,
-        "to": 229,
-        "direction": "forward"
-      },
-      {
-        "name": "214MP",
-        "from": 230,
-        "to": 237,
-        "direction": "forward"
-      },
-      {
-        "name": "214HP",
-        "from": 238,
-        "to": 245,
-        "direction": "forward"
-      },
-      {
-        "name": "LPLK",
-        "from": 246,
-        "to": 251,
-        "direction": "forward"
-      },
-      {
         "name": "5LP",
-        "from": 252,
-        "to": 257,
+        "from": 182,
+        "to": 187,
         "direction": "forward"
       },
       {
         "name": "5MP",
-        "from": 258,
-        "to": 263,
+        "from": 188,
+        "to": 193,
         "direction": "forward"
       },
       {
         "name": "5HP",
-        "from": 264,
-        "to": 269,
+        "from": 194,
+        "to": 199,
         "direction": "forward"
       },
       {
         "name": "5LK",
-        "from": 270,
-        "to": 275,
+        "from": 200,
+        "to": 205,
         "direction": "forward"
       },
       {
         "name": "5MK",
-        "from": 276,
-        "to": 281,
+        "from": 206,
+        "to": 211,
         "direction": "forward"
       },
       {
         "name": "5HK",
-        "from": 282,
-        "to": 287,
+        "from": 212,
+        "to": 217,
         "direction": "forward"
       },
       {
         "name": "2LP",
-        "from": 288,
-        "to": 293,
-        "direction": "forward"
-      },
-      {
-        "name": "2LK",
-        "from": 294,
-        "to": 299,
+        "from": 218,
+        "to": 223,
         "direction": "forward"
       },
       {
         "name": "2MP",
-        "from": 300,
-        "to": 305,
+        "from": 224,
+        "to": 229,
         "direction": "forward"
       },
       {
         "name": "2HP",
-        "from": 306,
-        "to": 311,
+        "from": 230,
+        "to": 235,
+        "direction": "forward"
+      },
+      {
+        "name": "2LK",
+        "from": 236,
+        "to": 241,
         "direction": "forward"
       },
       {
         "name": "2MK",
-        "from": 312,
-        "to": 317,
+        "from": 242,
+        "to": 247,
         "direction": "forward"
       },
       {
         "name": "2HK",
-        "from": 318,
-        "to": 323,
+        "from": 248,
+        "to": 253,
         "direction": "forward"
       },
       {
         "name": "jLP",
-        "from": 324,
-        "to": 327,
+        "from": 254,
+        "to": 257,
         "direction": "forward"
       },
       {
         "name": "jHP",
-        "from": 328,
-        "to": 331,
+        "from": 258,
+        "to": 261,
         "direction": "forward"
       },
       {
         "name": "jHK",
-        "from": 332,
-        "to": 335,
+        "from": 262,
+        "to": 265,
         "direction": "forward"
       },
       {
-        "name": "5HP>5HP",
-        "from": 336,
+        "name": "5HP>HP",
+        "from": 266,
+        "to": 271,
+        "direction": "forward"
+      },
+      {
+        "name": "LPLK",
+        "from": 272,
+        "to": 277,
+        "direction": "forward"
+      },
+      {
+        "name": "41236LP",
+        "from": 278,
+        "to": 285,
+        "direction": "forward"
+      },
+      {
+        "name": "41236MP",
+        "from": 286,
+        "to": 293,
+        "direction": "forward"
+      },
+      {
+        "name": "41236HP",
+        "from": 294,
+        "to": 301,
+        "direction": "forward"
+      },
+      {
+        "name": "41236PP",
+        "from": 302,
+        "to": 309,
+        "direction": "forward"
+      },
+      {
+        "name": "41236LK",
+        "from": 310,
+        "to": 317,
+        "direction": "forward"
+      },
+      {
+        "name": "41236MK",
+        "from": 318,
+        "to": 325,
+        "direction": "forward"
+      },
+      {
+        "name": "41236HK",
+        "from": 326,
+        "to": 333,
+        "direction": "forward"
+      },
+      {
+        "name": "41236KK",
+        "from": 334,
         "to": 341,
         "direction": "forward"
       },
       {
-        "name": "41236PP_whiff",
+        "name": "236236K",
         "from": 342,
-        "to": 349,
-        "direction": "forward"
-      },
-      {
-        "name": "41236LP_whiff",
-        "from": 350,
-        "to": 357,
-        "direction": "forward"
-      },
-      {
-        "name": "41236MP_whiff",
-        "from": 358,
-        "to": 365,
-        "direction": "forward"
-      },
-      {
-        "name": "41236HP_whiff",
-        "from": 366,
-        "to": 373,
+        "to": 353,
         "direction": "forward"
       },
       {
         "name": "LPLK_whiff",
-        "from": 374,
-        "to": 379,
+        "from": 354,
+        "to": 359,
         "direction": "forward"
       },
       {
-        "name": "thrown_relu_LPLK",
-        "from": 380,
-        "to": 385,
+        "name": "41236LP_whiff",
+        "from": 360,
+        "to": 367,
         "direction": "forward"
       },
       {
-        "name": "thrown_flap_41236PP",
-        "from": 386,
+        "name": "41236MP_whiff",
+        "from": 368,
+        "to": 375,
+        "direction": "forward"
+      },
+      {
+        "name": "41236HP_whiff",
+        "from": 376,
+        "to": 383,
+        "direction": "forward"
+      },
+      {
+        "name": "41236PP_whiff",
+        "from": 384,
         "to": 391,
         "direction": "forward"
       },
       {
-        "name": "thrown_flap_41236LP",
+        "name": "41236LK_whiff",
         "from": 392,
-        "to": 397,
+        "to": 399,
         "direction": "forward"
       },
       {
-        "name": "thrown_flap_41236MP",
-        "from": 398,
-        "to": 403,
+        "name": "41236MK_whiff",
+        "from": 400,
+        "to": 407,
         "direction": "forward"
       },
       {
-        "name": "thrown_flap_41236HP",
-        "from": 404,
-        "to": 409,
+        "name": "41236HK_whiff",
+        "from": 408,
+        "to": 415,
+        "direction": "forward"
+      },
+      {
+        "name": "41236KK_whiff",
+        "from": 416,
+        "to": 423,
+        "direction": "forward"
+      },
+      {
+        "name": "236236K_whiff",
+        "from": 424,
+        "to": 435,
+        "direction": "forward"
+      },
+      {
+        "name": "thrown_relu_LPLK",
+        "from": 436,
+        "to": 441,
         "direction": "forward"
       },
       {
         "name": "thrown_flap_LPLK",
-        "from": 410,
-        "to": 415,
+        "from": 442,
+        "to": 447,
+        "direction": "forward"
+      },
+      {
+        "name": "thrown_flap_41236LP",
+        "from": 448,
+        "to": 453,
+        "direction": "forward"
+      },
+      {
+        "name": "thrown_flap_41236MP",
+        "from": 454,
+        "to": 459,
+        "direction": "forward"
+      },
+      {
+        "name": "thrown_flap_41236HP",
+        "from": 460,
+        "to": 465,
+        "direction": "forward"
+      },
+      {
+        "name": "thrown_flap_41236PP",
+        "from": 466,
+        "to": 471,
+        "direction": "forward"
+      },
+      {
+        "name": "thrown_flap_41236LK",
+        "from": 472,
+        "to": 477,
+        "direction": "forward"
+      },
+      {
+        "name": "thrown_flap_41236MK",
+        "from": 478,
+        "to": 483,
+        "direction": "forward"
+      },
+      {
+        "name": "thrown_flap_41236HK",
+        "from": 484,
+        "to": 489,
+        "direction": "forward"
+      },
+      {
+        "name": "thrown_flap_41236KK",
+        "from": 490,
+        "to": 495,
+        "direction": "forward"
+      },
+      {
+        "name": "thrown_flap_236236K",
+        "from": 496,
+        "to": 501,
         "direction": "forward"
       }
     ],
     "moveTags": [
-      "236236K",
-      "41236PP",
-      "214EX",
-      "41236LP",
-      "41236MP",
-      "41236HP",
-      "214LP",
-      "214MP",
-      "214HP",
-      "LPLK",
+      "PP",
+      "PPP",
       "5LP",
       "5MP",
       "5HP",
@@ -9511,43 +11467,55 @@
       "5MK",
       "5HK",
       "2LP",
-      "2LK",
       "2MP",
       "2HP",
+      "2LK",
       "2MK",
       "2HK",
       "jLP",
       "jHP",
       "jHK",
-      "5HP>5HP"
+      "5HP>HP",
+      "LPLK",
+      "41236LP",
+      "41236MP",
+      "41236HP",
+      "41236PP",
+      "41236LK",
+      "41236MK",
+      "41236HK",
+      "41236KK",
+      "236236K"
     ],
     "thrownTags": [
       "",
-      "thrown_flap_41236PP",
       "",
-      "thrown_flap_41236LP",
-      "thrown_flap_41236MP",
-      "thrown_flap_41236HP",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
       "",
       "",
       "",
       "thrown_flap_LPLK",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
+      "thrown_flap_41236LP",
+      "thrown_flap_41236MP",
+      "thrown_flap_41236HP",
+      "thrown_flap_41236PP",
+      "thrown_flap_41236LK",
+      "thrown_flap_41236MK",
+      "thrown_flap_41236HK",
+      "thrown_flap_41236KK",
+      "thrown_flap_236236K"
     ]
   }
 }

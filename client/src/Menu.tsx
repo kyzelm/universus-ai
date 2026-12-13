@@ -281,11 +281,13 @@ const MOVES: Record<string, Record<string, Move[]>> = {
   },
   Flap: {
     special: [
-      ['grab', '←↙↓↘→ + P', 'Command throw: it cannot be blocked.'],
-      ['advance', '↓↙← + P', 'An armoured step forward that takes a hit and keeps going. HP hits twice.'],
+      ['leg day driver', '←↙↓↘→ + P', 'Command grab: no block, no tech. LP reaches furthest, HP hits hardest.'],
+      ['pre-workout rush', '←↙↓↘→ + K', 'Runs in and grabs, blocking or not. HK and EX take a hit. A miss stumbles.'],
+      ['arm day', 'P P', 'Two punches: a spinning lariat, arms out on both sides. Beats a jump.'],
+      ['pump cover off', 'P P P', 'All three punches, one bar: invincible until the arms are out.'],
     ],
-    super: [['super', '↓↘→↓↘→ + K', 'Three bars. The armoured advance at full power.']],
-    'target combo': [['double heavy', 'HP, HP', 'Heavy punch into a second heavy punch.']],
+    super: [['where is my protein?!', '↓↘→↓↘→ + K', 'Three bars. A point-blank grab, invincible as it starts.']],
+    normal: [['rest-pause', 'hold HP', 'Keep heavy punch down: the wind-up takes one hit, then the punch lands.']],
   },
 }
 
