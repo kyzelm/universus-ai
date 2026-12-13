@@ -223,6 +223,10 @@ func (j *move) convert() (sim.Move, error) {
 	if j.Throw && m.ThrowDistance <= 0 {
 		return m, fmt.Errorf("a throw needs a throwDistance, where it holds its victim (D156)")
 	}
+	// Two or three buttons with no motion are a special press, like Flap's lariat.
+	if m.Motion == sim.MotionNone && m.Need >= 2 && !j.Throw {
+		m.Special = 1
+	}
 	if j.NeedsHit != nil && !*j.NeedsHit {
 		m.Whiff = 1
 	}

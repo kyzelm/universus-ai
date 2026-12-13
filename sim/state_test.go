@@ -560,3 +560,20 @@ func TestWalkingIntoAQuarterCircleOnAnotherButton(t *testing.T) {
 		}
 	}
 }
+
+// A move flagged special without a motion is cancelled into as a special.
+func TestASpecialFlaggedMoveIsCancelledIntoAsSpecial(t *testing.T) {
+	c := char()
+	saved := *c
+	t.Cleanup(func() { *c = saved })
+	lariat := c.NumMoves
+	c.Moves[lariat] = c.Moves[0]
+	c.Moves[lariat].Button, c.Moves[lariat].Need, c.Moves[lariat].Special = InMP|InHP, 2, 1
+	c.NumMoves++
+
+	s := cancelWindow(t, 30)
+	s.Advance([2]uint16{InMP | InHP, 0})
+	if got := s.Players[0].MoveIndex; got != lariat {
+		t.Errorf("move %d after MP+HP in the jab's window, want the special-flagged %d", got, lariat)
+	}
+}

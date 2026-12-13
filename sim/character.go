@@ -256,7 +256,7 @@ func (m *Move) Category() uint16 {
 	if m.Super != 0 {
 		return CancelSuper
 	}
-	if m.Motion != MotionNone {
+	if m.IsSpecial() {
 		return CancelSpecial
 	}
 	return CancelChain

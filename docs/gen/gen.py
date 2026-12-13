@@ -423,7 +423,9 @@ P('Wciśnięcie ruchu to zbiór przycisków i liczba wymaganych (Button, Need): 
   'nie jest cofany przez drugi przycisk spóźniony o klatkę. Eaten zapamiętuje ostatnią klatkę, której wciśnięcia zostały zużyte, '
   'żeby jedno wciśnięcie nie wywołało dwóch ruchów.')
 P('Ruch, który trafił (albo został zablokowany), otwiera okno cancel od pierwszej aktywnej klatki. W tym oknie może wyjść tylko '
-  'ruch z kategorii wymienionej w polu cancel (chain, special, super). Ruch, który chybił, nie daje cancela (D74).')
+  'ruch z kategorii wymienionej w polu cancel (chain, special, super). Ruch, który chybił, nie daje cancela (D74). '
+  'Ruch na dwa lub trzy przyciski bez motion, który nie jest rzutem (lariat Flapa, PP), loader oznacza jako special: '
+  'wychodzi z cancela jak special, daje chip i bonus metera.')
 H2('4.7 Combosy, ruchy wieloetapowe i wielokrotne trafienia')
 B('Target combo (5LP &gt; 5MP i 5MP &gt; 5HP u Relu, 5HP &gt; 5HP u Torva): kolejny cios to osobny ruch z polem "after". Wychodzi tylko w oknie '
   'cancel poprzednika, a poza nim ten sam przycisk daje zwykły normal (D119).',

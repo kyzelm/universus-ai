@@ -262,8 +262,8 @@ func TestFollowUpsOfSpecialsAreSpecial(t *testing.T) {
 	if got := cs[0].Moves[moveNamed(t, "00-shoto.json", "236P>6P")].Special; got != 1 {
 		t.Errorf("236P>6P: Special = %d, want 1", got)
 	}
-	if got := cs[1].Moves[moveNamed(t, "01-grappler.json", "5HP>5HP")].Special; got != 0 {
-		t.Errorf("5HP>5HP: Special = %d, want 0", got)
+	if got := cs[0].Moves[moveNamed(t, "00-shoto.json", "5LP>5MP")].Special; got != 0 {
+		t.Errorf("5LP>5MP: Special = %d, want 0", got)
 	}
 }
 
@@ -289,6 +289,38 @@ func TestThreeOfAKind(t *testing.T) {
 		mask, need, err := parseButtons(spec)
 		if err != nil || mask != want || need != 3 {
 			t.Errorf("%s = %#x need %d, %v", spec, mask, need, err)
+		}
+	}
+}
+
+// Two or three buttons with no motion make a special, unless the move is a throw.
+func TestTwoButtonMovesAreSpecial(t *testing.T) {
+	for _, tc := range []struct {
+		raw  string
+		want int32
+	}{
+		{`{"input": {"stance": "stand", "button": "PP"}, "attackLevel": "mid"}`, 1},
+		{`{"input": {"stance": "stand", "button": "PPP"}, "attackLevel": "mid"}`, 1},
+		{`{"input": {"stance": "stand", "button": "LP+LK"}, "attackLevel": "mid", "throw": true, "throwDistance": 40}`, 0},
+		{`{"input": {"stance": "stand", "button": "HP"}, "attackLevel": "mid"}`, 0},
+	} {
+		var j move
+		if err := json.Unmarshal([]byte(tc.raw), &j); err != nil {
+			t.Fatal(err)
+		}
+		m, err := j.convert()
+		if err != nil || m.Special != tc.want {
+			t.Errorf("%s: Special = %d, %v, want %d", tc.raw, m.Special, err, tc.want)
+		}
+	}
+}
+
+// Relu's steps out of the charge stay follow-ups.
+func TestRelusStepsStayFollowUps(t *testing.T) {
+	cs := loadRoster(t)
+	for _, id := range []string{"236K>KK", "236K>4KK"} {
+		if got := cs[0].Moves[moveNamed(t, "00-shoto.json", id)].Category(); got != sim.CancelTarget {
+			t.Errorf("%s: category %#x, want a follow-up", id, got)
 		}
 	}
 }
