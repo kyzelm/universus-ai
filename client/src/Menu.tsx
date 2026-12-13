@@ -61,7 +61,7 @@ export function Portrait({name, flip = false}: {name: string; flip?: boolean}) {
         const start = performance.now()
         const tick = (now: number) => {
           const n = idle.to - idle.from + 1
-          placeFrame(div, s, idle.from + (Math.floor(((now - start) * 60) / 1000) % n), 1, flip)
+          placeFrame(div, s, idle.from + (Math.floor((Math.max(0, now - start) * 60) / 1000) % n), 1, flip)
           raf = requestAnimationFrame(tick)
         }
         raf = requestAnimationFrame(tick)
