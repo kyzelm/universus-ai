@@ -140,3 +140,20 @@ func TestFlapsLariatBeatsAJumpIn(t *testing.T) {
 		t.Errorf("Flap took %d damage from the jump-in", full[0]-s.Players[0].Health)
 	}
 }
+
+// The lariat's rear arm is drawn but barely hits: an opponent a body length behind is safe.
+func TestFlapsLariatReachesLittleBehind(t *testing.T) {
+	cs := loadRoster(t)
+	for _, press := range []uint16{sim.InMP | sim.InHP, sim.InLP | sim.InMP | sim.InHP} {
+		s := flapMatch(t, 120)
+		s.Players[0].Super = 3000
+		s.Advance([2]uint16{press, 0})
+		s.Players[0].X, s.Players[1].X = 0, -sim.FromInt(40) // mid-stage, clear of the wall
+		for range 30 {
+			s.Advance([2]uint16{0, 0})
+		}
+		if s.Players[1].Health < cs[relu].Health {
+			t.Errorf("press %#x hit Relu 40 behind Flap", press)
+		}
+	}
+}

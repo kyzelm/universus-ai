@@ -434,7 +434,7 @@ B('Target combo (5LP &gt; 5MP i 5MP &gt; 5HP u Relu): kolejny cios to osobny ruc
   'Przytrzymanie: follow-up z "hold" nie czeka na nowe naciśnięcie, tylko sprawdza, czy przycisk jest wciśnięty w klatkach okna. Okno jednej klatki '
   'rozdziela więc krótkie i długie naciśnięcie (D162). U Relu: 236LK puszczone to szybki cios, trzymane przechodzi w 236K, który przyciąga. '
   'U Flapa: 5HP trzymane do 8. klatki przechodzi w 5HP&gt;HP, który ma pancerz na jedno trafienie (D195).',
-  'Wiele trafień w jednym ruchu (np. lariat PP Flapa, po trafieniu z przodu i z tyłu): keyframe z hitboxem ma "hitNum". Każdy numer trafia raz, a HasHit pamięta numer '
+  'Wiele trafień w jednym ruchu (np. lariat PP Flapa, dwa obroty; hitbox z przodu i nad głową, z tyłu tylko trochę, jak w SF6): keyframe z hitboxem ma "hitNum". Każdy numer trafia raz, a HasHit pamięta numer '
   'ostatniego trafienia (D120).')
 H2('4.8 Super, EX i super freeze')
 B('Jeden super meter z 3 pasków, 3000 jednostek (superMax, D139). Drive i Burnout zostały usunięte (D122).',

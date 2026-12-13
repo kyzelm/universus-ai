@@ -26,7 +26,7 @@
 
   "moves": [
     {
-      "_comment": "Arm Day: a spinning double lariat on two punches, arms out on both sides at shoulder height. Listed first so two punches beat a single one.",
+      "_comment": "Arm Day: a spinning double lariat on two punches, arms out on both sides, but it hits only in front and overhead, a little behind (as in SF6). Listed first so two punches beat a single one.",
       "id": "PP",
       "input": { "stance": "stand", "button": "PP" },
       "startup": 6,
@@ -40,8 +40,8 @@
       "knockback": [2.0, 2.0],
       "boxes": [
         { "frame": 0, "hurt": [[-14, 0, 28, 52]] },
-        { "frame": 6, "hurt": [[-14, 0, 28, 52]], "hit": [[10, 34, 30, 26], [-40, 34, 30, 26]] },
-        { "frame": 10, "hurt": [[-14, 0, 28, 52]], "hit": [[10, 34, 30, 26], [-40, 34, 30, 26]], "hitNum": 2 },
+        { "frame": 6, "hurt": [[-14, 0, 28, 52]], "hit": [[8, 30, 34, 30], [-22, 44, 44, 28]] },
+        { "frame": 10, "hurt": [[-14, 0, 28, 52]], "hit": [[8, 30, 34, 30], [-22, 44, 44, 28]], "hitNum": 2 },
         { "frame": 14, "hurt": [[-14, 0, 28, 52]] }
       ]
     },
@@ -64,9 +64,9 @@
       "juggleLimit": 99,
       "boxes": [
         { "frame": 0, "hurt": [[-14, 0, 28, 52]] },
-        { "frame": 5, "hurt": [[-14, 0, 28, 52]], "hit": [[10, 30, 32, 30], [-42, 30, 32, 30]] },
-        { "frame": 8, "hurt": [[-14, 0, 28, 52]], "hit": [[10, 30, 32, 30], [-42, 30, 32, 30]], "hitNum": 2 },
-        { "frame": 11, "hurt": [[-14, 0, 28, 52]], "hit": [[10, 30, 32, 30], [-42, 30, 32, 30]], "hitNum": 3 },
+        { "frame": 5, "hurt": [[-14, 0, 28, 52]], "hit": [[8, 28, 36, 32], [-24, 42, 48, 30]] },
+        { "frame": 8, "hurt": [[-14, 0, 28, 52]], "hit": [[8, 28, 36, 32], [-24, 42, 48, 30]], "hitNum": 2 },
+        { "frame": 11, "hurt": [[-14, 0, 28, 52]], "hit": [[8, 28, 36, 32], [-24, 42, 48, 30]], "hitNum": 3 },
         { "frame": 14, "hurt": [[-14, 0, 28, 52]] }
       ]
     },
