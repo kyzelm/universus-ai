@@ -200,8 +200,8 @@ func TestEXMovesTakeAnyTwoOfAKind(t *testing.T) {
 				continue
 			}
 			n++
-			if mv.Need != 2 || (mv.Button != punches && mv.Button != kicks) {
-				t.Errorf("character %d move %d: buttons %#x need %d, want any two of a kind", i, m, mv.Button, mv.Need)
+			if (mv.Need != 2 && mv.Need != 3) || (mv.Button != punches && mv.Button != kicks) {
+				t.Errorf("character %d move %d: buttons %#x need %d, want any two or three of a kind", i, m, mv.Button, mv.Need)
 			}
 		}
 	}
@@ -281,5 +281,14 @@ func TestAFollowUpComesAfterItsSource(t *testing.T) {
 	}
 	if _, err := j.convert(); err == nil {
 		t.Error("a follow-up listed first loaded")
+	}
+}
+
+func TestThreeOfAKind(t *testing.T) {
+	for spec, want := range map[string]uint16{"PPP": sim.InLP | sim.InMP | sim.InHP, "KKK": sim.InLK | sim.InMK | sim.InHK} {
+		mask, need, err := parseButtons(spec)
+		if err != nil || mask != want || need != 3 {
+			t.Errorf("%s = %#x need %d, %v", spec, mask, need, err)
+		}
 	}
 }

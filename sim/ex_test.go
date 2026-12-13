@@ -144,3 +144,34 @@ func TestAThrowBeatsArmor(t *testing.T) {
 		t.Errorf("armor = %d: the throw was absorbed instead of landing", s.Players[1].Armor)
 	}
 }
+
+// Three punches are the paid move when it is affordable, and the two-punch one when it is not.
+func TestThreePunchesPickTheEXOnlyWhenPaid(t *testing.T) {
+	c := char()
+	saved := *c
+	t.Cleanup(func() { *c = saved })
+
+	// A tie goes to the move listed first, so the two-punch move takes the jab's slot.
+	two, three := int32(0), c.NumMoves
+	c.Moves[two].Button, c.Moves[two].Need = InLP|InMP|InHP, 2
+	c.Moves[three] = c.Moves[two]
+	c.Moves[three].Need, c.Moves[three].Meter = 3, 1000
+	c.NumMoves++
+
+	for _, tc := range []struct {
+		press uint16
+		super int32
+		want  int32
+	}{
+		{InLP | InMP | InHP, 1000, three},
+		{InLP | InMP | InHP, 0, two},
+		{InLP | InMP, 1000, two},
+	} {
+		s := New()
+		s.Players[0].Super = tc.super
+		s.Advance([2]uint16{tc.press, 0})
+		if got := s.Players[0].MoveIndex; got != tc.want {
+			t.Errorf("press %#x with %d meter: move %d, want %d", tc.press, tc.super, got, tc.want)
+		}
+	}
+}

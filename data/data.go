@@ -269,13 +269,17 @@ var buttons = map[string]uint16{
 	"LK": sim.InLK, "MK": sim.InMK, "HK": sim.InHK,
 }
 
-// A kind of button, pressed n at a time: the super's any one, the EX's any two.
+// A kind of button, pressed n at a time: the super's any one, the EX's any two, a lariat's three.
 var kinds = map[string]struct {
 	mask uint16
 	need int32
 }{
-	"P": {sim.InLP | sim.InMP | sim.InHP, 1}, "PP": {sim.InLP | sim.InMP | sim.InHP, 2},
-	"K": {sim.InLK | sim.InMK | sim.InHK, 1}, "KK": {sim.InLK | sim.InMK | sim.InHK, 2},
+	"P":   {sim.InLP | sim.InMP | sim.InHP, 1},
+	"PP":  {sim.InLP | sim.InMP | sim.InHP, 2},
+	"PPP": {sim.InLP | sim.InMP | sim.InHP, 3},
+	"K":   {sim.InLK | sim.InMK | sim.InHK, 1},
+	"KK":  {sim.InLK | sim.InMK | sim.InHK, 2},
+	"KKK": {sim.InLK | sim.InMK | sim.InHK, 3},
 }
 
 // parseButtons reads "LP", "LP+LK", "LP/LK" for either, or a kind; need 0 means every named button.

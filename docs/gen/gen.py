@@ -418,7 +418,7 @@ P('Co klatkę fighter.go sprawdza, czy gracz może działać. Jeśli tak, moveFo
   'Ruch, na który nie stać gracza (pole meter), jest pomijany, więc dwa ciosy na 236236 z pełnym paskiem dają supera, a z pustym '
   'spadają do zwykłego specjala (D123). Wciśnięcie żyje w buforze przez 6 klatek, więc przycisk naciśnięty trochę za wcześnie '
   '(np. w czasie hitstopu) i tak zadziała w pierwszej możliwej klatce.')
-P('Wciśnięcie ruchu to zbiór przycisków i liczba wymaganych (Button, Need): „P” to dowolny cios, „PP” dowolne dwa ciosy. '
+P('Wciśnięcie ruchu to zbiór przycisków i liczba wymaganych (Button, Need): „P” to dowolny cios, „PP” dowolne dwa ciosy, „PPP” wszystkie trzy. '
   'Krawędź wciśnięcia to dowolny nowo wciśnięty przycisk zbioru, więc trzymany cios nie połyka supera. Ruch już opłacony nigdy '
   'nie jest cofany przez drugi przycisk spóźniony o klatkę. Eaten zapamiętuje ostatnią klatkę, której wciśnięcia zostały zużyte, '
   'żeby jedno wciśnięcie nie wywołało dwóch ruchów.')
@@ -635,7 +635,7 @@ G(D.bar_chart('Startup normali [klatki]', normals, [[k[n]['startup'] for n in no
 H2('6.4 Pola ruchu')
 T([['Pole', 'Znaczenie'],
    ['id', 'Nazwa ruchu w notacji numpad, np. 5LP, 236MK, 236PP, 236236P, a follow-up dopisuje swój przycisk: 236K>KK. Jest też nazwą tagu animacji (D113).'],
-   ['input', 'stance (stand, crouch, air), button (LP…HK; P lub K = dowolny jeden; PP lub KK = dowolne dwa; LP/LK = jeden z wymienionych; LP+LK = oba naraz, rzut), motion (qcf, qcb, dp, qcfx2, hcf).'],
+   ['input', 'stance (stand, crouch, air), button (LP…HK; P lub K = dowolny jeden; PP lub KK = dowolne dwa; PPP lub KKK = wszystkie trzy; LP/LK = jeden z wymienionych; LP+LK = oba naraz, rzut), motion (qcf, qcb, dp, qcfx2, hcf).'],
    ['startup, active, recovery', 'Klatki do pierwszego trafienia, klatki z hitboxem, klatki powrotu.'],
    ['damage, hitstun, blockstun, hitstop', 'Obrażenia i czasy ogłuszenia oraz zamrożenia po trafieniu.'],
    ['attackLevel', 'mid, high, low, overhead. Low trzeba blokować w kucki, overhead na stojąco, mid i high dowolnie. High mija kucającego, który nie blokuje; overhead trafia każdego kucającego (D172, D183).'],
