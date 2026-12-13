@@ -577,3 +577,24 @@ func TestASpecialFlaggedMoveIsCancelledIntoAsSpecial(t *testing.T) {
 		t.Errorf("move %d after MP+HP in the jab's window, want the special-flagged %d", got, lariat)
 	}
 }
+
+// A crouching move that runs out while down is held recovers into the crouch, never one frame
+// standing (user, 2026-12-14).
+func TestACrouchingMoveRecoversCrouchedWhileDownIsHeld(t *testing.T) {
+	s := New()
+	feed(&s, 2, 2)
+	s.Advance([2]uint16{pad[2] | InLK, 0})
+	var states []int32
+	for range char().Moves[1].Total() + 3 {
+		s.Advance([2]uint16{pad[2], 0})
+		states = append(states, s.Players[0].State)
+	}
+	for f, st := range states {
+		if st == StateIdle {
+			t.Fatalf("frame %d after the kick is idle (states %v): one standing frame while down is held", f+1, states)
+		}
+	}
+	if got := states[len(states)-1]; got != StateCrouch {
+		t.Errorf("state %d after the kick, want crouch", got)
+	}
+}

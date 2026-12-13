@@ -307,14 +307,16 @@ func TestTheBlockedSuperHasGaps(t *testing.T) {
 	}
 }
 
-// The ball bounces them two to four times by itself; a High Flicker from below earns more.
+// The ball bounces them two to four times by itself (five on Flap); a High Flicker from below earns more.
 func TestTheSuperPaysForAFollowUp(t *testing.T) {
 	for foe := range int32(2) {
 		for _, gap := range []int32{24, 60, 110} {
 			alone := newDuel(t, foe, gap, 1)
 			alone.super(0)
-			if n := alone.hits(300, 0); n < 2 || n > 4 {
-				t.Errorf("character %d from %d: the ball hit %d times by itself, want 2 to 4", foe, gap, n)
+			// Flap's body is wider (D201), so the ball keeps him one bounce longer.
+			most := 4 + foe
+			if n := alone.hits(300, 0); n < 2 || n > int(most) {
+				t.Errorf("character %d from %d: the ball hit %d times by itself, want 2 to %d", foe, gap, n, most)
 			}
 			if gap == 110 {
 				continue

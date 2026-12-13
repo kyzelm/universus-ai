@@ -470,6 +470,11 @@ func (s *GameState) advanceState(i int) {
 				p.Landing = owed
 				return
 			}
+			// A crouching move recovers crouched; step 1 stands the player up next frame if down is let go.
+			if mv != nil && mv.Stance == StanceCrouch {
+				p.enter(StateCrouch)
+				return
+			}
 			p.enter(StateIdle)
 			return
 		}

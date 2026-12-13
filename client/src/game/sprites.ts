@@ -150,6 +150,8 @@ export function buildSheet(meta: SheetMeta, base: Texture): Sheet {
       // Idle opens with the `<from>_end` run of what it came from (D151), a move with its `<from>_to_<move>` run (D187).
       const open = textures.get(tag === 'idle' ? `${from}_end` : `${from}_to_${tag}`)
       if (open && stateFrame < open.length) return open[Math.max(stateFrame, 0)]
+      // A crouching move recovers crouched (D200), so its crouch skips the ease down from standing.
+      if (tag === 'crouch' && meta.meta.moveTags.includes(from)) stateFrame += textures.get('crouch')!.length
       const {run, loopFrom} = runs.get(tag) ?? idle
       return run[frameOf(stateFrame, run.length, loopFrom)]
     },

@@ -21,8 +21,8 @@
 
   "knockdownFrames": 40,
 
-  "knockbackHit": 2.0,
-  "knockbackBlock": 3.0,
+  "knockbackHit": 1.0,
+  "knockbackBlock": 1.5,
   "knockbackDecay": 80,
 
   "juggleLimit": 3,

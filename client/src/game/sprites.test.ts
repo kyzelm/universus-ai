@@ -1,6 +1,7 @@
 import {Texture} from 'pixi.js'
 import {expect, test} from 'vitest'
 
+import {STATE_NAMES} from '../sim/wasm'
 import {ATTACK, BLOCKSTUN, buildSheet, frameOf, missingTags, type SheetMeta} from './sprites'
 
 test('a run plays through, then cycles from loopFrom', () => {
@@ -59,4 +60,12 @@ test('a block out of a crouch draws blockstun_crouch, any other block blockstun'
 
   expect(x('crouch')).toBe(at.blockstun_crouch)
   expect(x('walk_b')).toBe(at.blockstun)
+})
+
+test('a crouching move recovers into the crouch loop, not the ease down from standing', () => {
+  const {sheet, at} = sheetOf(['2MK'], {crouch: 3, crouch_loop: 2})
+  const x = (from: string) => sheet.texture(STATE_NAMES.indexOf('crouch'), 0, -1, '', from, false, false).frame.x
+
+  expect(x('2MK')).toBe(at.crouch_loop)
+  expect(x('idle')).toBe(at.crouch)
 })
