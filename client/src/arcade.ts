@@ -80,6 +80,13 @@ export function menuKey(code: string): string | null {
 
 /** Plays every menu from the seats' bindings alone, like a cabinet, and keeps a cell focused for them. */
 export function arcadeKeys() {
+  // The pointer hides after two still seconds, not the moment it enters, so it can still reach other tabs.
+  let still = 0
+  addEventListener('mousemove', () => {
+    document.documentElement.classList.remove('idle')
+    clearTimeout(still)
+    still = window.setTimeout(() => document.documentElement.classList.add('idle'), 2000)
+  })
   // The cursor stays drawn on the last focused cell when the window takes focus away.
   addEventListener('focusin', (e) => {
     if (!(e.target instanceof HTMLElement)) return

@@ -60,8 +60,8 @@ input {
   font-size: 0.8rem;
 }
 
-/* A full arcade: no pointer, and a click does nothing; the keyboard plays every screen. */
-html {
+/* A full arcade: the pointer hides once still, and a click does nothing; the keyboard plays every screen. */
+html.idle {
   cursor: none;
 }
 

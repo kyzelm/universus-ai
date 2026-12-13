@@ -1,4 +1,4 @@
-import {expect, test} from 'vitest'
+import {expect, test, vi} from 'vitest'
 import {arcadeKeys} from './arcade'
 import {DEFAULTS, options, rebind, setOptions} from './options'
 
@@ -50,4 +50,18 @@ test('a key puts lost focus back on the last cell', () => {
   expect(b.dataset.sel).toBe('')
   press('KeyW', 'w')
   expect(document.activeElement).toBe(b)
+})
+
+test('the pointer shows while it moves and hides after two still seconds', () => {
+  vi.useFakeTimers()
+  const idle = () => document.documentElement.classList.contains('idle')
+  dispatchEvent(new MouseEvent('mousemove'))
+  expect(idle()).toBe(false)
+  vi.advanceTimersByTime(1999)
+  expect(idle()).toBe(false)
+  vi.advanceTimersByTime(1)
+  expect(idle()).toBe(true)
+  dispatchEvent(new MouseEvent('mousemove'))
+  expect(idle()).toBe(false)
+  vi.useRealTimers()
 })
