@@ -408,7 +408,10 @@ func (s *GameState) advanceState(i int) {
 	// than one frame of movement), and stun, which keeps the pushback the hit gave it.
 	switch {
 	case p.State == StateAttack:
-		// Keeps whatever enterMove handed it.
+		// Keeps whatever enterMove handed it, up to the move's stop frame.
+		if mv := p.move(); mv != nil && mv.Stop > 0 && p.StateFrame >= mv.Stop && !p.Airborne() {
+			p.VX = 0
+		}
 
 	case stunned(p.State):
 		// Pushback bleeds off on the ground and not in the air.

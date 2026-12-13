@@ -155,6 +155,9 @@ type Move struct {
 	// ponytail: one impulse per move, not per keyframe.
 	LaunchVX, LaunchVY Fix
 
+	// Stop is the move frame from which a grounded move stands still, 0 for never.
+	Stop int32
+
 	// Knockbacks is the velocity [x, y] each hit of the move gives the defender, forward-relative: one
 	// entry per hit, the last one repeating, none for the balance default.
 	Knockbacks    [MaxKeyframes][2]Fix

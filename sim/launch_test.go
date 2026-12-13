@@ -71,3 +71,42 @@ func TestAMoveEndingInTheAirFallsOutIntoAJump(t *testing.T) {
 	}
 	t.Error("never landed")
 }
+
+// A move with a stop frame travels until it and stands still after, in both facings.
+func TestAMoveStopsAtItsStopFrame(t *testing.T) {
+	c := char()
+	saved := *c
+	t.Cleanup(func() { *c = saved })
+	c.Moves[0].LaunchVX = FromInt(2)
+
+	for _, stop := range []int32{3, 0} {
+		c.Moves[0].Stop = stop
+		for _, flip := range []bool{false, true} {
+			s := facing(80)
+			if flip {
+				s.Players[0].X, s.Players[1].X = s.Players[1].X, s.Players[0].X
+				s.Players[0].Facing, s.Players[1].Facing = -1, 1
+			}
+			start, fwd := s.Players[0].X, s.Players[0].Facing
+			s.Advance([2]uint16{InLP, 0})
+			var atStop Fix
+			last := s.Players[0].X
+			for s.Players[0].State == StateAttack {
+				if s.Players[0].StateFrame == stop {
+					atStop = s.Players[0].X
+				}
+				last = s.Players[0].X
+				s.Advance([2]uint16{0, 0})
+			}
+			if (atStop-start)*Fix(fwd) <= 0 && stop > 0 {
+				t.Errorf("stop %d flip %v: did not travel forward before the stop", stop, flip)
+			}
+			if stop > 0 && last != atStop {
+				t.Errorf("stop %d flip %v: moved from %d to %d after the stop frame", stop, flip, atStop, last)
+			}
+			if stop == 0 && (last-start)*Fix(fwd) <= FromInt(2*int(c.Moves[0].Total()-2)) {
+				t.Errorf("no stop flip %v: travelled only %d", flip, last-start)
+			}
+		}
+	}
+}
