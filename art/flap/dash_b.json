@@ -7,7 +7,7 @@
     "w": 160,
     "h": 160
    },
-   "duration": 33
+   "duration": 50
   },
   {
    "frame": {
@@ -16,7 +16,7 @@
     "w": 160,
     "h": 160
    },
-   "duration": 33
+   "duration": 50
   },
   {
    "frame": {
@@ -25,7 +25,7 @@
     "w": 160,
     "h": 160
    },
-   "duration": 33
+   "duration": 50
   },
   {
    "frame": {
@@ -34,7 +34,7 @@
     "w": 160,
     "h": 160
    },
-   "duration": 33
+   "duration": 50
   },
   {
    "frame": {
@@ -43,7 +43,7 @@
     "w": 160,
     "h": 160
    },
-   "duration": 33
+   "duration": 50
   },
   {
    "frame": {
@@ -52,7 +52,7 @@
     "w": 160,
     "h": 160
    },
-   "duration": 33
+   "duration": 50
   },
   {
    "frame": {
@@ -61,7 +61,7 @@
     "w": 160,
     "h": 160
    },
-   "duration": 33
+   "duration": 50
   },
   {
    "frame": {
@@ -70,43 +70,7 @@
     "w": 160,
     "h": 160
    },
-   "duration": 33
-  },
-  {
-   "frame": {
-    "x": 1280,
-    "y": 0,
-    "w": 160,
-    "h": 160
-   },
-   "duration": 33
-  },
-  {
-   "frame": {
-    "x": 1440,
-    "y": 0,
-    "w": 160,
-    "h": 160
-   },
-   "duration": 33
-  },
-  {
-   "frame": {
-    "x": 1600,
-    "y": 0,
-    "w": 160,
-    "h": 160
-   },
-   "duration": 33
-  },
-  {
-   "frame": {
-    "x": 1760,
-    "y": 0,
-    "w": 160,
-    "h": 160
-   },
-   "duration": 33
+   "duration": 50
   }
  ],
  "meta": {
@@ -115,7 +79,7 @@
    {
     "name": "dash_b",
     "from": 0,
-    "to": 11,
+    "to": 7,
     "direction": "forward"
    }
   ],
