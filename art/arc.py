@@ -1,4 +1,4 @@
-"""Paints Kai's energy, the nerve-fibre trails and the neural webs, into his PixelLab clips and writes them to art/kai/ (D182, D184).
+"""Paints Relu's energy, the nerve-fibre trails and the neural webs, into his PixelLab clips and writes them to art/relu/ (D182, D184).
 
 uv run --with pillow python art/arc.py
 """
@@ -13,7 +13,7 @@ import pixellab as P
 from PIL import Image
 from web import CORE, DARK, HOT, LINE, TURN, lash, web
 
-KAI = Path(__file__).parent.parent / "data/characters/00-shoto.json"
+RELU = Path(__file__).parent.parent / "data/characters/00-shoto.json"
 
 HOOK = "126d40ab-f95f-4322-8c9f-a5df9ded9339"
 BODY = "51cf712b-e8e9-4003-9dc4-6cebaf6baf11"  # the body hook of 5MK (D188)
@@ -436,7 +436,7 @@ def body(clip, n):
 
 
 def trail(size, shape, age):
-    """One drawing of the trail in two layers: the return edge goes behind Kai and the near edge in front."""
+    """One drawing of the trail in two layers: the return edge goes behind Relu and the near edge in front."""
     tail, head, hot = STEPS[age]
     layers = Image.new("RGBA", size), Image.new("RGBA", size)
     up, along = math.sin(math.radians(shape.turn)), math.cos(math.radians(shape.turn))
@@ -548,7 +548,7 @@ def drawn(drawings):
 
 
 if __name__ == "__main__":
-    moves = {m["id"]: m for m in json.loads(KAI.read_text())["moves"]}
+    moves = {m["id"]: m for m in json.loads(RELU.read_text())["moves"]}
     for tag, (energy_of, clips, drawings) in MOVES.items():
         parts, mv = drawn(drawings), moves[tag]
         assert [len(p) for p in parts] == [mv["startup"], mv["active"], mv["recovery"]], (tag, [len(p) for p in parts])
@@ -563,7 +563,7 @@ if __name__ == "__main__":
             for e in energy_of:
                 f = effect(f, e, i, mv["startup"], mv["active"])
             out.append(f)
-        P.export(out, "kai", tag, 1, (ORIGIN[0], ORIGIN[1] + ROOM[1]))
+        P.export(out, "relu", tag, 1, (ORIGIN[0], ORIGIN[1] + ROOM[1]))
     for (source, tag), (clips, drawings) in OPENINGS.items():
         out = []
         for i, d in enumerate(drawn(drawings)[0]):
@@ -571,10 +571,10 @@ if __name__ == "__main__":
             for e in MOVES[tag][0] if i > 3 else []:  # its fist is back by then
                 f = effect(f, e, i, moves[tag]["startup"], moves[tag]["active"])
             out.append(f)
-        P.export(out, "kai", f"{source}_to_{tag}", 1, (ORIGIN[0], ORIGIN[1] + ROOM[1]))
+        P.export(out, "relu", f"{source}_to_{tag}", 1, (ORIGIN[0], ORIGIN[1] + ROOM[1]))
     for tag, (rx, ry, tail) in SHOTS.items():
         at = rx * 3 // 2 + tail, ry * 3 // 2
         out = [Image.new("RGBA", (at[0] + rx * 3 // 2, 2 * at[1])) for _ in range(TURN)]
         for step, f in enumerate(out):
             web(f, at, (rx, ry), step, tail=tail)
-        P.export(out, "kai", tag, 2, at)
+        P.export(out, "relu", tag, 2, at)

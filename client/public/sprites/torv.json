@@ -9457,7 +9457,7 @@
         "direction": "forward"
       },
       {
-        "name": "thrown_kai_LPLK",
+        "name": "thrown_relu_LPLK",
         "from": 380,
         "to": 385,
         "direction": "forward"

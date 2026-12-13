@@ -101,10 +101,10 @@
   }
  ],
  "meta": {
-  "image": "thrown_kai_LPLK.png",
+  "image": "thrown_relu_LPLK.png",
   "frameTags": [
    {
-    "name": "thrown_kai_LPLK",
+    "name": "thrown_relu_LPLK",
     "from": 0,
     "to": 10,
     "direction": "forward"

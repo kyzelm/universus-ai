@@ -6,7 +6,7 @@ import (
 	"universus/sim"
 )
 
-// duel is Kai against one opponent, scripted as if Kai faced right whichever side he is on.
+// duel is Relu against one opponent, scripted as if Relu faced right whichever side he is on.
 type duel struct {
 	t    *testing.T
 	s    sim.GameState
@@ -30,9 +30,9 @@ func newDuel(t *testing.T, foe, gap, side int32) *duel {
 }
 
 // step plays n frames of the same inputs.
-func (d *duel) step(n int, kai, foe uint16) {
+func (d *duel) step(n int, relu, foe uint16) {
 	for range n {
-		in := [2]uint16{kai, foe}
+		in := [2]uint16{relu, foe}
 		for i, b := range in {
 			if d.side < 0 && b&(fwd|back) != 0 {
 				in[i] = b ^ (fwd | back)
@@ -66,7 +66,7 @@ func (d *duel) super(foe uint16) {
 	d.want("236236P")
 }
 
-// doing reports the move Kai is in.
+// doing reports the move Relu is in.
 func (d *duel) doing(id string) bool {
 	return d.s.Players[0].MoveIndex == moveNamed(d.t, "00-shoto.json", id)
 }
@@ -78,12 +78,12 @@ func (d *duel) want(id string) {
 	}
 }
 
-// at is a fighter's position along the direction Kai faces at the start.
+// at is a fighter's position along the direction Relu faces at the start.
 func (d *duel) at(i int) sim.Fix { return d.s.Players[i].X * sim.Fix(d.side) }
 
 func (d *duel) gap() sim.Fix { return d.at(1) - d.at(0) }
 
-// hits plays n frames with Kai's hands off and returns how often the opponent lost health.
+// hits plays n frames with Relu's hands off and returns how often the opponent lost health.
 func (d *duel) hits(n int, foe uint16) (hits int) {
 	for range n {
 		before := d.s.Players[1].Health
@@ -95,13 +95,13 @@ func (d *duel) hits(n int, foe uint16) (hits int) {
 	return hits
 }
 
-// bothSides runs a script with Kai on the left and on the right.
+// bothSides runs a script with Relu on the left and on the right.
 func bothSides(t *testing.T, f func(t *testing.T, side int32)) {
 	t.Run("from the left", func(t *testing.T) { f(t, 1) })
 	t.Run("from the right", func(t *testing.T) { f(t, -1) })
 }
 
-func TestKaiFillsHisSlots(t *testing.T) {
+func TestReluFillsHisSlots(t *testing.T) {
 	c := loadRoster(t)[0]
 	if c.NumMoves != sim.MaxMoves {
 		t.Errorf("%d moves, want %d", c.NumMoves, sim.MaxMoves)
@@ -280,7 +280,7 @@ func TestThePullOffTheWall(t *testing.T) {
 		for range 100 {
 			d.step(1, sim.InLK, guard)
 			if d.at(1) > wall || d.at(0) < from {
-				t.Fatalf("Kai at %d from %d, defender at %d", d.at(0), from, d.at(1))
+				t.Fatalf("Relu at %d from %d, defender at %d", d.at(0), from, d.at(1))
 			}
 		}
 		if d.gap() > sim.FromInt(45) {
@@ -332,8 +332,8 @@ func TestTheSuperPaysForAFollowUp(t *testing.T) {
 	}
 }
 
-// Kai walks on smoothly while the super's ball hits.
-func TestTheSuperDoesNotFreezeKai(t *testing.T) {
+// Relu walks on smoothly while the super's ball hits.
+func TestTheSuperDoesNotFreezeRelu(t *testing.T) {
 	d := newDuel(t, 0, 60, 1)
 	d.super(0)
 	for range 300 {
@@ -347,7 +347,7 @@ func TestTheSuperDoesNotFreezeKai(t *testing.T) {
 	}
 }
 
-// airReach jumps at and over the opponent from every distance and returns how far ahead of and behind Kai the button hit.
+// airReach jumps at and over the opponent from every distance and returns how far ahead of and behind Relu the button hit.
 func airReach(t *testing.T, side int32, button uint16) (front, behind sim.Fix) {
 	for start := int32(20); start <= 120; start += 4 {
 		for press := 1; press <= 38; press++ {

@@ -14,7 +14,7 @@ test('one fighter: their moves by category, the first one explained, no picker',
 })
 
 test('two fighters: one at a time, picked by name; focus explains a move', () => {
-  const {container} = render(<Controls names={['Kai', 'Torv']} onBack={() => {}} />)
+  const {container} = render(<Controls names={['Relu', 'Torv']} onBack={() => {}} />)
 
   screen.getByRole('button', {name: 'activation'})
   fireEvent.focus(screen.getByRole('button', {name: 'epoch'}))

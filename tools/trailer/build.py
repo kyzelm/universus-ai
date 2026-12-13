@@ -18,7 +18,7 @@ VIOLET, WHITE, BG = (180, 140, 255), (240, 240, 240), (14, 10, 20)
 FONT = f"{REPO}/client/public/fonts/PressStart2P.ttf"
 font = lambda size: ImageFont.truetype(FONT, size)
 
-meta = json.load(open(f"{HERE}/kai.json"))
+meta = json.load(open(f"{HERE}/relu.json"))
 cues = {}
 for c in meta["cues"]:
     cues.setdefault(c["frame"], []).append(c["clip"])
@@ -48,7 +48,7 @@ assert len(game) <= need, f"{len(game)} game frames, room for {need}"
 # Hold the last frame (the round won) to fill up to the end card.
 game += [(game[-1][0], False)] * (need - len(game))
 
-portrait = Image.open(f"{REPO}/client/public/portraits/kai.png").convert("RGBA")
+portrait = Image.open(f"{REPO}/client/public/portraits/relu.png").convert("RGBA")
 
 
 def text(d, xy, s, size, fill, anchor="mm", stroke=0):
@@ -63,12 +63,12 @@ def card(i, final):
             text(d, (W // 2, 300), "A NEW CHALLENGER", 40, WHITE)
         if i >= 90:
             im.paste(p := portrait.resize((384, 384), Image.NEAREST), (W // 2 - 192, 380), p)
-            text(d, (W // 2, 880), "KAI", 120, VIOLET)
+            text(d, (W // 2, 880), "RELU", 120, VIOLET)
         if 90 <= i < 94:
             im = Image.new("RGB", (W, H), (255, 255, 255))
         return im
     im.paste(p := portrait.resize((288, 288), Image.NEAREST), (W // 2 - 144, 200), p)
-    text(d, (W // 2, 600), "KAI", 110, VIOLET)
+    text(d, (W // 2, 600), "RELU", 110, VIOLET)
     if i >= 30:
         text(d, (W // 2, 760), "UNIVERSUS", 48, WHITE)
     if i >= 60:

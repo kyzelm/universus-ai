@@ -1,6 +1,6 @@
 {
   "id": 0,
-  "name": "Kai",
+  "name": "Relu",
   "_comment": "A boxer with neurons from his fists, modelled on Ed from Street Fighter 6 (D161). Strong at mid range, weak up close.",
 
   "health": 10000,

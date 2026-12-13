@@ -1,4 +1,4 @@
-"""Kai's neural web as pixels: the energy of Spark, Shoot and the super, and what gathers round a charged fist (D184)."""
+"""Relu's neural web as pixels: the energy of Spark, Shoot and the super, and what gathers round a charged fist (D184)."""
 
 import math
 

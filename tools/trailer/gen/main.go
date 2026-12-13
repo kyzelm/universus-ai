@@ -1,4 +1,4 @@
-// Command gen scripts Kai against an idle Kai, checks every hit in the native sim, and writes
+// Command gen scripts Relu against an idle Relu, checks every hit in the native sim, and writes
 // the input log, the segment frame ranges and the sound cues the trailer is cut from. Run from the
 // repo root through tools/trailer/run.sh.
 package main
@@ -104,7 +104,7 @@ func (r *run) place(x0, x1 int) {
 	}
 }
 
-// approach walks Kai forward until the gap is at most g.
+// approach walks Relu forward until the gap is at most g.
 func (r *run) approach(g int) {
 	for i := 0; i < 300 && r.gap() > g; i++ {
 		r.step(1, R, 0)

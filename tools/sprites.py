@@ -52,9 +52,9 @@ STATE_TAGS = [
 
 # Silhouette metrics, in sim units at 1 px each, measured up from the feet.
 BODIES = {
-    # Kai carries a neck: the head clears the shoulders, so the outline is a
+    # Relu carries a neck: the head clears the shoulders, so the outline is a
     # column with a notch.
-    "kai": dict(
+    "relu": dict(
         height=96, head_r=9, head_y=86, shoulder_w=34, hip_w=24,
         torso_top=74, torso_bot=44, leg_w=9, arm_w=7,
         fill=(214, 206, 188), shade=(150, 142, 126), tails=True,
@@ -66,7 +66,7 @@ BODIES = {
     ),
 }
 # A character added to the roster before anyone gives it a silhouette.
-DEFAULT_BODY = dict(BODIES["kai"], fill=(170, 170, 170), shade=(110, 110, 110), tails=False)
+DEFAULT_BODY = dict(BODIES["relu"], fill=(170, 170, 170), shade=(110, 110, 110), tails=False)
 
 
 def thrown_tag(thrower, mv):
@@ -177,11 +177,11 @@ def draw(d, body, p, ox, oy):
     # Front arm, which is the thing that extends on an attack.
     box(hw_s - aw, top - aw, hw_s + reach, top, fill)
 
-    # Head: sunk between Torv's shoulders, clear of Kai's.
+    # Head: sunk between Torv's shoulders, clear of Relu's.
     hr, hy = body["head_r"], body["head_y"]
     box(-hr, hy - hr, hr, hy + hr, fill)
 
-    # Kai's belt tails: asymmetry that reads at 96 px and costs two rectangles.
+    # Relu's belt tails: asymmetry that reads at 96 px and costs two rectangles.
     if body["tails"]:
         box(-hw_h - 7, bot - 2, -hw_h, bot + 3, shade)
         box(-hw_h - 11, bot - 8, -hw_h - 4, bot - 3, shade)
@@ -366,20 +366,20 @@ def check_composite(rosters):
 
     with tempfile.TemporaryDirectory() as tmp:
         tmp = pathlib.Path(tmp)
-        (tmp / "kai").mkdir()
+        (tmp / "relu").mkdir()
         # Wider behind the feet and taller than the placeholder canvas...
-        export(tmp / "kai", "idle", 260, 200, (90, 190), "idle", [100, 17])
+        export(tmp / "relu", "idle", 260, 200, (90, 190), "idle", [100, 17])
         # ...and one that is small, but deeper below its feet than either.
-        export(tmp / "kai", "walk", 100, 100, (50, 80), "walk_f", [100])
-        build("kai", rosters, art=tmp, out=tmp / "out")
-        sheet = json.loads((tmp / "out/kai.json").read_text())
-        img = Image.open(tmp / "out/kai.png")
+        export(tmp / "relu", "walk", 100, 100, (50, 80), "walk_f", [100])
+        build("relu", rosters, art=tmp, out=tmp / "out")
+        sheet = json.loads((tmp / "out/relu.json").read_text())
+        img = Image.open(tmp / "out/relu.png")
 
         tags = {t["name"]: t for t in sheet["meta"]["frameTags"]}
         assert (tags["idle"]["from"], tags["idle"]["to"]) == (0, 6), tags["idle"]  # 100 ms = 6, + 1
         assert tags["walk_f"]["to"] - tags["walk_f"]["from"] + 1 == 6
         assert tags["walk_b"]["to"] - tags["walk_b"]["from"] + 1 == FRAMES["walk"] * HOLD["walk"]
-        assert len(tags) == len(tags_for("kai", rosters)[0]) and sheet["meta"]["moveTags"]
+        assert len(tags) == len(tags_for("relu", rosters)[0]) and sheet["meta"]["moveTags"]
 
         # Behind: 90 and above: 190 (idle), below: 20 (walk).
         assert {(f["sourceSize"]["w"], f["sourceSize"]["h"]) for f in sheet["frames"]} == {(260, 210)}
@@ -402,17 +402,17 @@ def check_composite(rosters):
 
 def check(rosters):
     """The tag rules, asserted on the real roster."""
-    tags, moves, thrown = tags_for("kai", rosters)
+    tags, moves, thrown = tags_for("relu", rosters)
     names = [n for n, _ in tags]
     assert len(names) == len(set(names)), "a tag is listed twice"
 
     # Every strength of a special draws from its own tag (D143).
     assert {"236LK", "236MK", "236HK", "236K", "214P", "prejump", "landing"} <= set(names)
 
-    # Kai is thrown differently by each grab in the roster, his own included.
-    assert {"thrown_kai_LPLK", "thrown_torv_LPLK", "thrown_torv_63214HP"} <= set(names)
+    # Relu is thrown differently by each grab in the roster, his own included.
+    assert {"thrown_relu_LPLK", "thrown_torv_LPLK", "thrown_torv_63214HP"} <= set(names)
     assert "LPLK_whiff" in names and "5LP_whiff" not in names
-    assert thrown[moves.index("LPLK")] == "thrown_kai_LPLK" and thrown[moves.index("5LP")] == ""
+    assert thrown[moves.index("LPLK")] == "thrown_relu_LPLK" and thrown[moves.index("5LP")] == ""
 
     print("tag rules ok")
 

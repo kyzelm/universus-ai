@@ -208,9 +208,9 @@ func (r *run) hits(n int) (k int) {
 	return k
 }
 
-// finaleInputs is testdata/kai-combo.inputs' first seat from frame 40, where it starts walking.
+// finaleInputs is testdata/relu-combo.inputs' first seat from frame 40, where it starts walking.
 func finaleInputs() (in []uint16) {
-	b, err := os.ReadFile("testdata/kai-combo.inputs")
+	b, err := os.ReadFile("testdata/relu-combo.inputs")
 	if err != nil {
 		panic(err)
 	}
@@ -220,7 +220,7 @@ func finaleInputs() (in []uint16) {
 	return in
 }
 
-// earliest is the fewest idle frames before Kai's inputs from press that bring out move id and grow
+// earliest is the fewest idle frames before Relu's inputs from press that bring out move id and grow
 // the combo, tried on copies of the state.
 func (r *run) earliest(press func(c *sim.GameState, i int) uint16, id string) int {
 	for d := 0; d < 40; d++ {

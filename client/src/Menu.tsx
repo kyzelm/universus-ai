@@ -261,7 +261,7 @@ type Move = [name: string, input: string, text: string, depth?: number]
 
 /** Each fighter's moves by category and roster name: display text, kept out of the hashed data (D113). */
 const MOVES: Record<string, Record<string, Move[]>> = {
-  Kai: {
+  Relu: {
     special: [
       ['activation', '↓↘→ + K', 'A web of neurons thrown from his fist. The kick sets its reach.'],
       ['backprop', 'hold K', 'Keep the kick down: the web pulls them in.', 1],

@@ -154,7 +154,7 @@ results chapter and they are painful to retrofit.
 AI, bot-vs-bot harness, and the whole backend spine: auth, Postgres with embedded migrations, ranked
 and casual queues, match results, the ladder, disconnect handling, verification by re-simulation,
 all three anti-cheat checks, match history with replays, menus, character select, options and a
-result screen. Decision Log runs to **D192**.
+result screen. Decision Log runs to **D193**.
 
 What the refactor changed, so old notes and old habits do not bring it back:
 
@@ -186,7 +186,7 @@ Since the refactor:
   /api/profile` lists the last 20 reported online matches, `GET /api/replay/{id}` returns a stored
   input log to its two players only. Offline matches are not stored; a saved log file covers them.
   Vite proxies `/api` and `/ws` to `:8080` in dev.
-- **Kai has his designed moveset** (D161–D182, 2026-12-10): modelled on Ed from SF6, 32 of 32 slots, spec in
+- **Relu (named Kai until D193) has his designed moveset** (D161–D182, 2026-12-10): modelled on Ed from SF6, 32 of 32 slots, spec in
   `docs/superpowers/specs/2026-12-10-kai-moveset-design.md`. The sim rules it needed are data fields any
   character can use: `hold`, `blockPush`, projectile `rehit`, a `knockback` per hit, any-of buttons (`LP/MP`). His energy is
   painted into the sprites by `art/arc.py` (arcs) and `art/web.py` (neuron webs), never drawn by the view (D179, D182, D184). Projectiles are
@@ -230,7 +230,7 @@ Art pipeline, unchanged by the refactor:
 
 The match is 398×224, as near 16:9 as whole pixels get at the CPS3 board's height, one sprite pixel per screen pixel at rest, drawn at the
 next whole scale and shrunk smoothly to fill the window (sharp bilinear). The world is 2.4 px per
-unit, so Kai's 48-unit hurtbox is 115 px; the camera is `cameraHalfWidth` 83 and the view throws if
+unit, so Relu's 48-unit hurtbox is 115 px; the camera is `cameraHalfWidth` 83 and the view throws if
 the two disagree by more than a pixel (D138, D140). The view zooms out to 0.8 when a fighter
 is high in a jump or the two are further apart than at round start, easing over ~0.2 s toward a
 target computed from the snapshot (D141). Sprite canvas 230×192, feet

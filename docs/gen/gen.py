@@ -425,18 +425,18 @@ P('Wciśnięcie ruchu to zbiór przycisków i liczba wymaganych (Button, Need): 
 P('Ruch, który trafił (albo został zablokowany), otwiera okno cancel od pierwszej aktywnej klatki. W tym oknie może wyjść tylko '
   'ruch z kategorii wymienionej w polu cancel (chain, special, super). Ruch, który chybił, nie daje cancela (D74).')
 H2('4.7 Combosy, ruchy wieloetapowe i wielokrotne trafienia')
-B('Target combo (5LP &gt; 5MP i 5MP &gt; 5HP u Kaia, 5HP &gt; 5HP u Torva): kolejny cios to osobny ruch z polem "after". Wychodzi tylko w oknie '
+B('Target combo (5LP &gt; 5MP i 5MP &gt; 5HP u Relu, 5HP &gt; 5HP u Torva): kolejny cios to osobny ruch z polem "after". Wychodzi tylko w oknie '
   'cancel poprzednika, a poza nim ten sam przycisk daje zwykły normal (D119).',
-  'Drugi etap specjala (u Kaia 236P wypala iskrę przy pięści, a 6+P posyła ją przez ekran): ruch z "after", "dir" (wymagany kierunek), "needsHit": false '
+  'Drugi etap specjala (u Relu 236P wypala iskrę przy pięści, a 6+P posyła ją przez ekran): ruch z "after", "dir" (wymagany kierunek), "needsHit": false '
   '(może wyjść po chybieniu) i opcjonalnym "window" (zakres klatek poprzednika) (D121).',
   'Przytrzymanie: follow-up z "hold" nie czeka na nowe naciśnięcie, tylko sprawdza, czy przycisk jest wciśnięty w klatkach okna. Okno jednej klatki '
-  'rozdziela więc krótkie i długie naciśnięcie (D162). U Kaia: 236LK puszczone to szybki cios, trzymane przechodzi w 236K, który przyciąga.',
+  'rozdziela więc krótkie i długie naciśnięcie (D162). U Relu: 236LK puszczone to szybki cios, trzymane przechodzi w 236K, który przyciąga.',
   'Wiele trafień w jednym ruchu (np. 214HP Torva): keyframe z hitboxem ma "hitNum". Każdy numer trafia raz, a HasHit pamięta numer '
   'ostatniego trafienia (D120).')
 H2('4.8 Super, EX i super freeze')
 B('Jeden super meter z 3 pasków, 3000 jednostek (superMax, D139). Drive i Burnout zostały usunięte (D122).',
   'EX: motion i dwa ciosy albo dwa kopnięcia, koszt 1000, czyli 1 pasek. Każdy EX to osobny ruch z własnymi frame data i tagiem sprite\'a.',
-  'Jeden super na postać, 236236 i dowolny przycisk swojego rodzaju: Kai 236236P, Torv 236236K, koszt 3000, czyli pełny meter (D123, D139).',
+  'Jeden super na postać, 236236 i dowolny przycisk swojego rodzaju: Relu 236236P, Torv 236236K, koszt 3000, czyli pełny meter (D123, D139).',
   'Start supera ustawia EventSuper; krok 8 ustawia Freeze = superFreeze (40). Widok błyska na tej samej fladze, tylko na potwierdzonych klatkach (D126).',
   'Chip (chipPercent = 12%) dotyczy zablokowanych specjali, ich follow-upów, EX i superów (Move.IsSpecial, D165) i może zabić, tak samo jak zmniejszone obrażenia przez pancerz (armorDamagePercent = 40%).')
 
@@ -448,7 +448,7 @@ G(D.bar_chart('comboScale: mnożnik n-tego trafienia w combo [%]', [str(i) for i
 P(f"Starter (ruch rozpoczynający combo) mnoży całe combo: lekki {balance['starterLight']}%, średni {balance['starterMedium']}%, "
   f"ciężki {balance['starterHeavy']}%. Counter hit to ×{balance['counterHitPercent']}% po podłodze i +{balance['counterHitstun']} klatki "
   f"hitstunu; punish daje +{balance['punishHitstun']} klatek hitstunu.")
-P('<b>Przykład</b>: Kai, combo 5LP (300) → 5LP&gt;5MP (500) → 236MK (800), starter lekki (80%):')
+P('<b>Przykład</b>: Relu, combo 5LP (300) → 5LP&gt;5MP (500) → 236MK (800), starter lekki (80%):')
 ex = []
 for n, base in enumerate([300, 500, 800], 1):
     v = base * balance['starterLight'] // 100
@@ -458,7 +458,7 @@ for n, base in enumerate([300, 500, 800], 1):
 C(f"trafienie 1: 300 × 80/100 = 240 × 100/100 = {ex[0]}\n"
   f"trafienie 2: 500 × 80/100 = 400 × 100/100 = {ex[1]}\n"
   f"trafienie 3: 800 × 80/100 = 640 ×  80/100 = {ex[2]}      max(512, 800×15/100=120) = {ex[2]}\n"
-  f"razem: {sum(ex)} z 10000 życia Kaia")
+  f"razem: {sum(ex)} z 10000 życia Relu")
 P(f"Meter: atakujący dostaje damage × {balance['superDealtPercent']}/100, obrońca damage × {balance['superTakenPercent']}/100, a za "
   f"wykonanie specjala +{balance['superOnSpecial']}. Przykład: trafienie za 600 daje atakującemu 180 jednostek, obrońcy 90; EX "
   f"(1000) to więc pięć do sześciu średnich trafień. Super nie daje atakującemu żadnego meter (earnSuper, D166); obrońca dostaje swoją część.")
@@ -467,7 +467,7 @@ H2('4.10 Pociski')
 B('Lot w dwóch wymiarach (D131): speed (do przodu), speedY (w górę przy wystrzale) i gravity (dodawana do prędkości pionowej co klatkę). '
   'Pocisk znika po czasie life albo przy podłodze. Kierunek właściciela zapisuje się w pocisku przy wystrzale.',
   'Zderzenia (D130): każdy pocisk ma Hits z pola durability. Każda nakładająca się para wrogich pocisków kosztuje oba jedno trafienie na '
-  'klatkę; pocisk z zerem znika. Wszystkie pary są wyznaczane przed odjęciem, więc kolejność slotów nie wybiera zwycięzcy. U Kaia '
+  'klatkę; pocisk z zerem znika. Wszystkie pary są wyznaczane przed odjęciem, więc kolejność slotów nie wybiera zwycięzcy. U Relu '
   'Spark i Shoot mają po 1, EX 2, super 5. Zdarzenie EventClash daje sygnał dźwiękowy.',
   'Wiele trafień (D164): pocisk z rehit trafia przy kontakcie, a potem przy każdym kontakcie, byle rehit klatek po poprzednim trafieniu, aż skończy się '
   'durability. Odstęp odlicza pole Wait (D176). Te trafienia nie zwiększają licznika juggle.',
@@ -628,10 +628,10 @@ def byid(c):
 k, t = byid(chars[0]), byid(chars[1])
 G(D.bar_chart('Przewaga na bloku normali [klatki]', normals, [[adv(k[n], 'blockstun') for n in normals], [adv(t[n], 'blockstun') for n in normals]],
               [chars[0]['name'], chars[1]['name']], -12, 6, 2, height=170, hline=0, hlabel='0 = równo'),
-  'Rys. 7. Kai nie ma normala z przewagą na bloku, więc z bliska nie utrzyma presji. Torv jest wolniejszy, ale bije mocniej.')
+  'Rys. 7. Relu nie ma normala z przewagą na bloku, więc z bliska nie utrzyma presji. Torv jest wolniejszy, ale bije mocniej.')
 G(D.bar_chart('Startup normali [klatki]', normals, [[k[n]['startup'] for n in normals], [t[n]['startup'] for n in normals]],
               [chars[0]['name'], chars[1]['name']], 0, 22, 2, height=150),
-  'Rys. 8. Startup: im mniej, tym szybciej cios trafia. Najszybsze ciosy (4 klatki Kaia) to narzędzia do przerywania presji.')
+  'Rys. 8. Startup: im mniej, tym szybciej cios trafia. Najszybsze ciosy (4 klatki Relu) to narzędzia do przerywania presji.')
 H2('6.4 Pola ruchu')
 T([['Pole', 'Znaczenie'],
    ['id', 'Nazwa ruchu w notacji numpad, np. 5LP, 236MK, 236PP, 236236P, a follow-up dopisuje swój przycisk: 236K>KK. Jest też nazwą tagu animacji (D113).'],
@@ -898,15 +898,15 @@ T([['Narzędzie', 'Co robi', 'Dlaczego'],
    ['tools/bench.mjs', 'Mierzy przejście granicy, krok i klatkę z rollbackiem 8 w WASM (partie po 500/100, rozgrzewka JIT, percentyle).', 'Regresja wydajności: progi M0 0,5 ms i 4 ms.'],
    ['tools/sprites.py', 'Zastępcze arkusze sprite\'ów, tabela indeks ruchu → tag i tło sceny; nakłada rysunki z art/ tag po tagu; przycina każdy rysunek do jego pikseli i pakuje je w rzędy (D149).', 'Arkusz zawsze pasuje do rostera.'],
    ['tools/sounds.py', 'Syntezuje dźwięki i pętle muzyczne; nagranie z art/sounds/ wygrywa (numpy, lame, espeak-ng).', 'Dźwięk nie blokuje pracy.'],
-   ['tools/trailer/', 'run.sh: gen skryptuje ruchy Kaia przeciw stojącemu Kaiowi i sprawdza każde trafienie natywnie, capture.mjs gra ten log w prawdziwym kliencie (headless Chrome, sztuczny zegar, zrzut co klatkę symulacji), music.py syntezuje muzykę, build.py tnie 30 s z dźwiękami gry; wynik docs/kai-trailer.mp4.', 'Zwiastun na prezentację, odtwarzalny po każdej zmianie grafiki.'],
+   ['tools/trailer/', 'run.sh: gen skryptuje ruchy Relu przeciw stojącemu Relu i sprawdza każde trafienie natywnie, capture.mjs gra ten log w prawdziwym kliencie (headless Chrome, sztuczny zegar, zrzut co klatkę symulacji), music.py syntezuje muzykę, build.py tnie 30 s z dźwiękami gry; wynik docs/relu-trailer.mp4.', 'Zwiastun na prezentację, odtwarzalny po każdej zmianie grafiki.'],
    ['tools/dev.sh', 'Dzieli kartę kitty: Postgres z compose, pnpm dev, go run ./server, lazydocker.', 'Jedno polecenie na pętlę deweloperską.'],
    ], [34, 90, 46])
 T([['Log w testdata/', 'Skąd', 'Co pokrywa'],
    ['m0-10k.inputs', 'replay gen 10000', '10 000 klatek szumu wejść'],
    ['botmatch.inputs', 'replay bot', 'Pełny mecz AI kontra AI: rundy, KO, koniec meczu'],
    ['playtest.inputs, playtest-m1.inputs', 'zapisane sesje', 'Prawdziwa gra człowieka'],
-   ['kai-combo.inputs', 'praktyczne combo Kaia', '11 trafień, 3660: flicker, super, Spark, kucany HP, Blitz'],
-   ['kai-combo-hard.inputs', 'trudne combo Kaia', '13 trafień, 4085: HK z wyskoku, kucany HP, super, dash, HP, HK, LP, Blitz'],
+   ['relu-combo.inputs', 'praktyczne combo Relu', '11 trafień, 3660: flicker, super, Spark, kucany HP, Blitz'],
+   ['relu-combo-hard.inputs', 'trudne combo Relu', '13 trafień, 4085: HK z wyskoku, kucany HP, super, dash, HP, HK, LP, Blitz'],
    ], [52, 36, 82], mono_cols=(0,))
 P('Zmiana czegokolwiek w data/ zmienia Version(), więc oba generowane logi trzeba wtedy wygenerować ponownie (rozdział 15).')
 
@@ -1418,7 +1418,7 @@ C("go test ./sim -run 'TestAnAIMatchIsReproducible|TestAIDecisionsRollBack'\ngo 
 H3(f'Etap 9: backend (~{hours(stage_hours["9"])} h)')
 P('<b>Cel:</b> konta, kolejka, wyniki z porównaniem obu raportów, ranking, weryfikacja przez ponowną symulację, historia, anty-cheat.')
 B('Runner migracji sam tworzy schema_migrations. Migracje to numerowane pliki .sql, stosowane przy starcie, każda dokładnie raz.',
-  'Mecz z kolejki powstaje przed wyborem postaci, więc kolumny postaci są nullable (migracja 002): 0 to Kai, a nie „brak”.',
+  'Mecz z kolejki powstaje przed wyborem postaci, więc kolumny postaci są nullable (migracja 002): 0 to Relu, a nie „brak”.',
   'Wynik liczy się, gdy oba raporty się zgadzają. Niezgodność unieważnia mecz i flaguje obu. Pojedynczy raport czeka 30 s karencji, '
   'inaczej gracz, który uciekł, ściga się ze swoją ofiarą o to, czyj pakiet dojdzie pierwszy.',
   'Weryfikacja ranked: ponowna symulacja logu po stronie serwera (sim natywnie), porównanie checksumów co 30 klatek, odrzucenie z numerem klatki.',
@@ -1647,7 +1647,7 @@ P('Krótko: płótno 230×192, stopy w (77, 182) zaznaczone slice\'em origin, po
   'potem python3 tools/sprites.py.')
 H3('Nowy projekt')
 B('File → New: szerokość 230, wysokość 192, Color Mode RGBA, tło przezroczyste. Plik .aseprite zapisz w art/&lt;postać&gt;/, gdzie '
-  'nazwa to pole name z JSON postaci małymi literami (art/kai/, art/torv/). Pliki .aseprite to źródła, commituj je obok eksportów.',
+  'nazwa to pole name z JSON postaci małymi literami (art/relu/, art/torv/). Pliki .aseprite to źródła, commituj je obok eksportów.',
   'Liczba plików jest dowolna (D118): jeden na animację (idle.aseprite, 5HP.aseprite), jeden na grupę (normals, specials) albo jeden '
   'na wszystko. Każdy plik może mieć własne płótno, np. szerokie dla knockdown. Generator wyrównuje je po stopach. Warunki: każdy '
   'plik ma własny slice origin, a każdy tag jest tylko w jednym pliku.',
@@ -1837,7 +1837,7 @@ DEC = [('D6', 'Symulacja w Go, kompilowana do WASM dla przeglądarki.'), ('D15',
        ('D137', 'Grafika może powstać z AI (PixelLab), deklarowane w pracy.'),
        ('D138', 'Mecz i menu 384×224 jak CPS3, ekran 192 jednostki, bez zoomu, sharp bilinear do okna.'),
        ('D139', 'Meter z 3 pasków: EX 1 pasek, super 3.'),
-       ('D140', 'Świat w skali 2,4 px na jednostkę, ekran 160 jednostek: Kai ma 115 px wzrostu.'),
+       ('D140', 'Świat w skali 2,4 px na jednostkę, ekran 160 jednostek: Relu ma 115 px wzrostu.'),
        ('D141', 'Skok niższy o 30% przy tym samym czasie lotu; widok płynnie oddala się do 0,8 przy wysokim skoku i dużym dystansie.'),
        ('D142', 'Ekran 398×224, najbliżej 16:9 przy wysokości CPS3; kamera 83 jednostki; pozycja startowa w danych (startX).'),
        ('D143', 'Każdy tag ma własną animację: osobne siły specjali, prejump i landing, rzucany osobno dla każdego chwytu.'),
@@ -1853,43 +1853,44 @@ DEC = [('D6', 'Symulacja w Go, kompilowana do WASM dla przeglądarki.'), ('D15',
        ('D153', 'Trafiony w powietrzu ma własną animację hitstun_air; widok wybiera ją, gdy postać w hitstunie jest nad podłogą.'),
        ('D154', 'Okno techu 5 → 10 klatek, liczone wstecz od klatki, w której rzut trafia.'),
        ('D155', 'Knockdown po rzucie zaczyna się od leżenia (knockdown_floor): upadek rysuje animacja rzucanego.'),
-       ('D156', 'Rzut ustawia ofiarę w throwDistance przed rzucającym, niezależnie od zasięgu, z którego chwycił (Kai 30 jednostek).'),
+       ('D156', 'Rzut ustawia ofiarę w throwDistance przed rzucającym, niezależnie od zasięgu, z którego chwycił (Relu 30 jednostek).'),
        ('D157', 'Rzut i rzucany generowani jako jedna animacja dwóch postaci (ofiara na zielono), rozdzielana kolorem na dwa eksporty (art/pair.py).'),
        ('D158', 'Trafienie odwraca obrońcę twarzą do atakującego, także w powietrzu i w hitstunie, gdzie sam się nie obraca.'),
        ('D159', 'Postaci w backdashu nie da się rzucić żadnym rzutem, także komendowym.'),
        ('D160', 'Chybiony rzut ma własną animację &lt;id&gt;_whiff; RenderSnapshot niesie HasHit, widok gra ją, dopóki ruch nie trafił.'),
-       ('D161', 'Kai wzorowany na Edzie ze Street Fighter 6: bokser z neuronami z pięści, silny na średnim dystansie, słaby z bliska; 32 ruchy.'),
+       ('D161', 'Relu wzorowany na Edzie ze Street Fighter 6: bokser z neuronami z pięści, silny na średnim dystansie, słaby z bliska; 32 ruchy.'),
        ('D162', 'Follow-up z hold wychodzi, jeśli przycisk jest trzymany w klatce okna; bez licznika ładowania w stanie.'),
        ('D163', 'Ruch może mieć własny odrzut przy bloku (blockPush); ujemny przyciąga.'),
        ('D164', 'Pocisk z rehit trafia co N klatek, aż skończy się durability; te trafienia nie liczą się do juggle.'),
        ('D165', 'Follow-up specjala jest specjalem: chip, bonus meter, ciężki starter, bez wymogu postawy.'),
        ('D166', 'Super nie daje meter atakującemu; obrońca dostaje swoją część.'),
-       ('D167', 'Neurony Kaia rysował kod widoku; zastąpione przez D179 i D184.'),
+       ('D167', 'Neurony Relu rysował kod widoku; zastąpione przez D179 i D184.'),
        ('D168', 'AI wyprowadza drugi etap własnego pocisku i ucieka tylko niewrażliwym, opłaconym DP.'),
        ('D169', 'Ćwierćkole z chodu daje ruch QCF, jeśli na tym przycisku nie ma DP.'),
        ('D170', 'Kierunek follow-upu pomija dół: 4 przyjmuje też 1, a 6 też 3.'),
        ('D171', 'Dasha nic nie przerywa, nawet specjal; → ↓ ↘ po chodzie i krótkiej przerwie daje więc dash.'),
        ('D172', 'High mija kucającego, który nie blokuje; overhead trafia. Blok w kucki: patrz D183.'),
-       ('D173', 'Blitz (214P, trzy ciosy w biegu) zastępuje uppercut Kaia; EX jest niewrażliwy do pierwszego ciosu i to jego jedyna ucieczka.'),
-       ('D174', 'Super Kaia podbija rywala przy każdym dotknięciu kuli; więcej trafień gracz zdobywa, utrzymując go nad nią.'),
+       ('D173', 'Blitz (214P, trzy ciosy w biegu) zastępuje uppercut Relu; EX jest niewrażliwy do pierwszego ciosu i to jego jedyna ucieczka.'),
+       ('D174', 'Super Relu podbija rywala przy każdym dotknięciu kuli; więcej trafień gracz zdobywa, utrzymując go nad nią.'),
        ('D175', 'knockback może być listą, po jednym na trafienie (Blitz: ostatni cios odpycha, w EX wyrzuca w górę).'),
        ('D176', 'Pocisk z rehit trafia w klatce dotknięcia, gdy minął odstęp; odlicza go pole Wait pocisku, nie Life.'),
        ('D177', 'Blitz nie ma limitu trafień w powietrzu (juggleLimit 99) i kończy combo; Spark sięga tylko z bliska.'),
-       ('D178', 'Stojące kopnięcia i ciężki cios z wyskoku Kaia sięgają energią z pięści, nie długą ręką; jLP jest krótki (22).'),
-       ('D179', 'Energia Kaia jest fioletowa, wielkości hitboxa i namalowana w sprite’ach (na razie 5LK, 5MK, 5HK, jHP), a nie rysowana w grze; atakujący jest rysowany z przodu.'),
-       ('D180', 'W powietrzu Kai ma krótki cios na LP i MP, mocny cios energią tylko na HP i kolano na każdym kopnięciu.'),
-       ('D181', '5MK Kaia to low z daleka, w stopy, a 5HK to high na wysokości głowy; stojącego overheada już nie ma.'),
-       ('D182', 'Te cztery ciosy to sierpowe ze zgiętą ręką, a trafia osobny łuk włókien nerwowych przed Kaiem, jak u Eda (art/arc.py).'),
+       ('D178', 'Stojące kopnięcia i ciężki cios z wyskoku Relu sięgają energią z pięści, nie długą ręką; jLP jest krótki (22).'),
+       ('D179', 'Energia Relu jest fioletowa, wielkości hitboxa i namalowana w sprite’ach (na razie 5LK, 5MK, 5HK, jHP), a nie rysowana w grze; atakujący jest rysowany z przodu.'),
+       ('D180', 'W powietrzu Relu ma krótki cios na LP i MP, mocny cios energią tylko na HP i kolano na każdym kopnięciu.'),
+       ('D181', '5MK Relu to low z daleka, w stopy, a 5HK to high na wysokości głowy; stojącego overheada już nie ma.'),
+       ('D182', 'Te cztery ciosy to sierpowe ze zgiętą ręką, a trafia osobny łuk włókien nerwowych przed Relu, jak u Eda (art/arc.py).'),
        ('D183', 'High da się zablokować także w kucki; blok w kucki przełamuje tylko overhead. Kucający bez bloku nadal unika higha.'),
-       ('D184', 'Flickery Kaia rzucają sieć neuronów z pięści, Blitz to trzy sierpowe w kroku, a pociski to namalowane sieci neuronów (art/web.py) jako sprite’y; snapshot niesie właściciela, ruch i zwrot pocisku.'),
+       ('D184', 'Flickery Relu rzucają sieć neuronów z pięści, Blitz to trzy sierpowe w kroku, a pociski to namalowane sieci neuronów (art/web.py) jako sprite’y; snapshot niesie właściciela, ruch i zwrot pocisku.'),
        ('D185', 'Wybór postaci pokazuje narysowaną twarz 48×48 (client/public/portraits/&lt;imię&gt;.png); postać bez pliku dostaje głowę ze sprite’a.'),
-       ('D186', 'Lekki Flicker Kaia ma 12 klatek startupu zamiast 14; przytrzymanie dalej sprawdzane w klatce 10.'),
+       ('D186', 'Lekki Flicker Relu ma 12 klatek startupu zamiast 14; przytrzymanie dalej sprawdzane w klatce 10.'),
        ('D187', 'Lekki Flicker ma własny zamach, żeby przeciwnik odróżnił go od średniego; ruch może zaczynać się od &lt;skąd&gt;_to_&lt;ruch&gt;, gdy wychodzi z innego ruchu; widok pamięta poprzedni tag.'),
-       ('D188', '5MK Kaia to mid na wysokości brzucha: sierpowy na korpus z łukiem energii; blokuje się go stojąc i w kucki.'),
-       ('D189', '5HK Kaia można anulować w specjale, nie tylko w supera.'),
-       ('D190', 'Strona sterowania dzieli ruchy na kategorie (special, super, target combo, universal) z opisem wybranego ruchu obok; Kai ma nazwy z sieci neuronowych (activation, backprop, gradient step, boost, dropout, forward pass, epoch, input/output layer, attention is all you need), tylko w Menu.tsx.'),
+       ('D188', '5MK Relu to mid na wysokości brzucha: sierpowy na korpus z łukiem energii; blokuje się go stojąc i w kucki.'),
+       ('D189', '5HK Relu można anulować w specjale, nie tylko w supera.'),
+       ('D190', 'Strona sterowania dzieli ruchy na kategorie (special, super, target combo, universal) z opisem wybranego ruchu obok; Relu ma nazwy z sieci neuronowych (activation, backprop, gradient step, boost, dropout, forward pass, epoch, input/output layer, attention is all you need), tylko w Menu.tsx.'),
        ('D191', 'Menu obsługuje się jak automat: tylko klawiszami graczy z ustawień (drążek, cios wybiera, kopnięcie cofa), bez myszy, Enter i spacji; Esc otwiera menu w meczu; legenda klawiszy na dole każdego ekranu.'),
-       ('D192', 'Hurtboxy ataków Kaia idą za narysowaną kończyną, zmierzoną ze sprite’a (bez energii) w pasie wysokości hitboxu, przez startup, active i recovery; chybiony cios da się ukarać.')]
+       ('D192', 'Hurtboxy ataków Relu idą za narysowaną kończyną, zmierzoną ze sprite’a (bez energii) w pasie wysokości hitboxu, przez startup, active i recovery; chybiony cios da się ukarać.'),
+       ('D193', 'Kai nazywa się teraz Relu (od funkcji aktywacji ReLU), jak jego ruchy z nazwami z sieci neuronowych; zmienia się tylko nazwa, sprite’y bez zmian.')]
 T([['Nr', 'Decyzja']] + [list(x) for x in DEC], [14, 156])
 P('Pełne uzasadnienia: vault, 00 Meta/Decision Log.md.')
 
