@@ -1,7 +1,7 @@
 import {Texture} from 'pixi.js'
 import {expect, test} from 'vitest'
 
-import {ATTACK, buildSheet, frameOf, missingTags, type SheetMeta} from './sprites'
+import {ATTACK, BLOCKSTUN, buildSheet, frameOf, missingTags, type SheetMeta} from './sprites'
 
 test('a run plays through, then cycles from loopFrom', () => {
   const at = (length: number, loopFrom: number) => [0, 1, 2, 3, 4, 5, 6].map((f) => frameOf(f, length, loopFrom))
@@ -51,4 +51,12 @@ test('a projectile draws its _shot run, or its _left run once its owner is in an
   expect(x(1, 0, false)).toBeUndefined() // its body still draws it
   expect(x(1, 0, true)).toBe(at.stay_left)
   expect(x(2, 0, true)).toBeUndefined()
+})
+
+test('a block out of a crouch draws blockstun_crouch, any other block blockstun', () => {
+  const {sheet, at} = sheetOf([], {blockstun_crouch: 1})
+  const x = (from: string) => sheet.texture(BLOCKSTUN, 0, -1, '', from, false, false).frame.x
+
+  expect(x('crouch')).toBe(at.blockstun_crouch)
+  expect(x('walk_b')).toBe(at.blockstun)
 })

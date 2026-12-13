@@ -47,6 +47,7 @@ export interface Sheet {
 }
 
 export const ATTACK = STATE_NAMES.indexOf('attack')
+export const BLOCKSTUN = STATE_NAMES.indexOf('blockstun')
 const THROWN = STATE_NAMES.indexOf('thrown')
 
 /** State to tag. */
@@ -140,6 +141,8 @@ export function buildSheet(meta: SheetMeta, base: Texture): Sheet {
       let tag = tagFor(meta, state, moveIndex, thrownBy)
       // A hit in the air has its own reaction, if the sheet has one (D153).
       if (tag === 'hitstun' && airborne && runs.has('hitstun_air')) tag = 'hitstun_air'
+      // A block out of a crouch is a low block and has its own run, if the sheet has one (D196).
+      if (tag === 'blockstun' && from === 'crouch' && runs.has('blockstun_crouch')) tag = 'blockstun_crouch'
       // A move that has not connected plays its `<tag>_whiff` run, if the sheet has one (D160).
       if (state === ATTACK && !hit && runs.has(`${tag}_whiff`)) tag = `${tag}_whiff`
       // A knockdown after a throw starts on the floor, because the throw drew the fall (D155).

@@ -116,6 +116,24 @@
     "h": 160
    },
    "duration": 50
+  },
+  {
+   "frame": {
+    "x": 4160,
+    "y": 0,
+    "w": 320,
+    "h": 160
+   },
+   "duration": 50
+  },
+  {
+   "frame": {
+    "x": 4480,
+    "y": 0,
+    "w": 320,
+    "h": 160
+   },
+   "duration": 50
   }
  ],
  "meta": {
@@ -124,7 +142,7 @@
    {
     "name": "knockdown",
     "from": 0,
-    "to": 12,
+    "to": 14,
     "direction": "forward"
    }
   ],
