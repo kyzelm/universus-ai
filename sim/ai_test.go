@@ -264,16 +264,34 @@ func TestAIUsesItsCommandGrab(t *testing.T) {
 		t.Errorf("plan %d with a command grab, want aiGrab %d", got, aiGrab)
 	}
 
-	s := facing(30)
-	for age := range int32(6) {
-		s.Advance([2]uint16{aiPress(aiGrab, age, s.Players[0].Facing), 0})
-	}
-	if got := s.Players[0].MoveIndex; got != 16 {
-		t.Errorf("aiGrab's presses gave move %d, want the command grab 16", got)
-	}
-
 	c.Moves[16].Motion = MotionNone
 	if got := decide(); got != aiThrow {
 		t.Errorf("plan %d without a command grab, want aiThrow %d", got, aiThrow)
+	}
+}
+
+// At the shipped cadence of 4 frames, the five-frame half-circle still finishes and the grab comes out.
+func TestAIGrabSurvivesTheDecisionCadence(t *testing.T) {
+	certain(t)
+	b := BalanceOf()
+	b.AIThrowPercent, b.AIDecisionFrames = 100, 4
+	LoadBalance(b)
+	c := char()
+	saved := *c
+	t.Cleanup(func() { *c = saved })
+	c.Moves[16].Button, c.Moves[2].Button = InLP, InHK
+
+	s := facing(30)
+	for s.Frame%4 != 0 {
+		s.Advance([2]uint16{0, 0})
+	}
+	plan := int32(aiNeutral)
+	for range 8 {
+		s.Players[0].State, s.Players[0].Stun = StateBlockstun, 2
+		in := aiStep(&s, 1, &plan, &s)
+		s.Advance([2]uint16{0, in})
+	}
+	if got := s.Players[1].MoveIndex; got != 16 || s.Players[1].State != StateAttack {
+		t.Errorf("AI seat is in move %d state %d, want the command grab 16", got, s.Players[1].State)
 	}
 }

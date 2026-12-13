@@ -57,8 +57,13 @@ func TestFlapsRunningGrabStops(t *testing.T) {
 		if s.Players[1].State != sim.StateThrown {
 			t.Errorf("%s from 50 apart never grabbed", id)
 		}
-		if s.Players[0].X >= s.Players[1].X {
-			t.Errorf("%s: Flap at %d ran past his victim at %d", id, s.Players[0].X, s.Players[1].X)
+		// Past the catch and its hitstop, where a run that kept going would have slid on.
+		caught := s.Players[0].X
+		for range 24 {
+			s.Advance([2]uint16{0, 0})
+		}
+		if s.Players[0].X != caught {
+			t.Errorf("%s: Flap slid from %d to %d after the catch", id, caught, s.Players[0].X)
 		}
 	}
 }

@@ -21,7 +21,8 @@ const (
 	aiAntiAir // the anti-air normal
 	aiShoot   // the second stage of its own fireball
 	aiEscape  // an invincible EX: the quarter-circle back on two punches
-	aiGrab    // the half-circle command grab, where the character has one
+	aiGrab    // the half-circle command grab's first four directions, where the character has one
+	aiGrabEnd // its last direction and the punch, forced as the next plan
 
 	aiPlanCount
 )
@@ -69,7 +70,11 @@ func aiStep(s *GameState, i int, plan *int32, r aiRandom) uint16 {
 		return 0 // an unloaded balance is a still opponent, not a random one
 	}
 	elapsed := int32(s.Frame % uint32(every))
-	if elapsed == 0 {
+	switch {
+	case elapsed != 0:
+	case *plan == aiGrab:
+		*plan = aiGrabEnd // the half-circle is longer than a decision
+	default:
 		*plan = aiDecide(s, i, r)
 	}
 	return aiPress(*plan, elapsed, s.Players[i].Facing)
@@ -117,9 +122,9 @@ func aiPress(plan, age int32, facing int32) uint16 {
 			return InDown
 		case 3:
 			return InDown | fwd
-		case 4:
-			return fwd | InLP
 		}
+	case aiGrabEnd:
+		return press(age, fwd|InLP)
 	case aiEscape:
 		switch age {
 		case 0:

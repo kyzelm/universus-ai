@@ -201,7 +201,7 @@ type Move struct {
 	// zero for the moves that do not cancel, which is the default and the majority.
 	CancelInto uint16
 
-	// Special marks a follow-up of a special, which counts as one though it has no motion.
+	// Special marks a move that counts as a special without a motion: a follow-up of one, or a two-of-a-kind press.
 	Special int32
 
 	// After makes the move a follow-up.
