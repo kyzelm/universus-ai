@@ -194,7 +194,7 @@ T([['Pojęcie', 'Znaczenie'],
    ['Hitstop', 'Kilka klatek zamrożenia całego meczu po trafieniu, żeby uderzenie było czytelne.'],
    ['SOCD', 'Jednoczesne przeciwne kierunki (lewo+prawo, góra+dół). Lewo+prawo daje neutral, góra wygrywa z dołem. Rozwiązywane w kliencie przed spakowaniem.'],
    ['Cancel', 'Przerwanie ruchu, który trafił, innym ruchem (np. normal w special), zanim skończy się jego recovery.'],
-   ['Motion', 'Sekwencja kierunków przed przyciskiem w notacji numpad: 236 (QCF) dla fireballa, 623 (DP) dla dragon puncha (dziś nikt w rosterze go nie ma), 214 (QCB), 63214 (HCB), 236236 dla supera.'],
+   ['Motion', 'Sekwencja kierunków przed przyciskiem w notacji numpad: 236 (QCF) dla fireballa, 623 (DP) dla dragon puncha (dziś nikt w rosterze go nie ma), 214 (QCB), 41236 (HCF), 236236 dla supera.'],
    ['Super meter', 'Jedyny zasób postaci (D122): 3 paski po 1000 jednostek. EX kosztuje 1 pasek, super 3 (D139).'],
    ['EX', 'Mocniejsza wersja specjala: ten sam motion i dowolne dwa ciosy (PP) albo dwa kopnięcia (KK). Osobny ruch z własnymi frame data.'],
    ['Super freeze', 'Po starcie supera cały mecz staje na 40 klatek (superFreeze), licznik GameState.Freeze (D126).'],
@@ -407,7 +407,7 @@ T([['Stała', 'Wartość', 'Gdzie', 'Znaczenie'],
    ['throwTechFrames', str(balance['throwTechFrames']), 'balance.json', 'Okno ucieczki z rzutu'],
    ], [30, 16, 26, 98])
 P('Rozpoznawanie motion skanuje historię <b>wstecz</b> i zwraca motion o najwyższym priorytecie: <b>236236 (podwójne QCF) → '
-  '63214 (HCB) → 623 (DP) → 236 (QCF) → 214 (QCB)</b>. DP musi wygrywać z QCF, bo ruch 6-2-3 zawiera w sobie 2-3, i bez tego '
+  '41236 (HCF) → 623 (DP) → 236 (QCF) → 214 (QCB)</b>. DP musi wygrywać z QCF, bo ruch 6-2-3 zawiera w sobie 2-3, i bez tego '
   'każdy DP byłby fireballem (test TestDPBeatsQCF). Prostszy motion może być spełniony przez bardziej złożony (satisfies). '
   'Wejście w ćwierćkole z chodu (→ ↓ ↘ →) czyta się jako DP, ale jeśli na danym przycisku nie ma DP, wychodzi ruch z QCF (D169). '
   'Kierunki są względne do strony, w którą patrzy postać (notacja numpad: 6 = do przodu).')
@@ -427,18 +427,18 @@ P('Ruch, który trafił (albo został zablokowany), otwiera okno cancel od pierw
   'Ruch na dwa lub trzy przyciski bez motion, który nie jest rzutem (lariat Flapa, PP), loader oznacza jako special: '
   'wychodzi z cancela jak special, daje chip i bonus metera.')
 H2('4.7 Combosy, ruchy wieloetapowe i wielokrotne trafienia')
-B('Target combo (5LP &gt; 5MP i 5MP &gt; 5HP u Relu, 5HP &gt; 5HP u Torva): kolejny cios to osobny ruch z polem "after". Wychodzi tylko w oknie '
+B('Target combo (5LP &gt; 5MP i 5MP &gt; 5HP u Relu, 5HP &gt; 5HP u Flapa): kolejny cios to osobny ruch z polem "after". Wychodzi tylko w oknie '
   'cancel poprzednika, a poza nim ten sam przycisk daje zwykły normal (D119).',
   'Drugi etap specjala (u Relu 236P wypala iskrę przy pięści, a 6+P posyła ją przez ekran): ruch z "after", "dir" (wymagany kierunek), "needsHit": false '
   '(może wyjść po chybieniu) i opcjonalnym "window" (zakres klatek poprzednika) (D121).',
   'Przytrzymanie: follow-up z "hold" nie czeka na nowe naciśnięcie, tylko sprawdza, czy przycisk jest wciśnięty w klatkach okna. Okno jednej klatki '
   'rozdziela więc krótkie i długie naciśnięcie (D162). U Relu: 236LK puszczone to szybki cios, trzymane przechodzi w 236K, który przyciąga.',
-  'Wiele trafień w jednym ruchu (np. 214HP Torva): keyframe z hitboxem ma "hitNum". Każdy numer trafia raz, a HasHit pamięta numer '
+  'Wiele trafień w jednym ruchu (np. 214HP Flapa): keyframe z hitboxem ma "hitNum". Każdy numer trafia raz, a HasHit pamięta numer '
   'ostatniego trafienia (D120).')
 H2('4.8 Super, EX i super freeze')
 B('Jeden super meter z 3 pasków, 3000 jednostek (superMax, D139). Drive i Burnout zostały usunięte (D122).',
   'EX: motion i dwa ciosy albo dwa kopnięcia, koszt 1000, czyli 1 pasek. Każdy EX to osobny ruch z własnymi frame data i tagiem sprite\'a.',
-  'Jeden super na postać, 236236 i dowolny przycisk swojego rodzaju: Relu 236236P, Torv 236236K, koszt 3000, czyli pełny meter (D123, D139).',
+  'Jeden super na postać, 236236 i dowolny przycisk swojego rodzaju: Relu 236236P, Flap 236236K, koszt 3000, czyli pełny meter (D123, D139).',
   'Start supera ustawia EventSuper; krok 8 ustawia Freeze = superFreeze (40). Widok błyska na tej samej fladze, tylko na potwierdzonych klatkach (D126).',
   'Chip (chipPercent = 12%) dotyczy zablokowanych specjali, ich follow-upów, EX i superów (Move.IsSpecial, D165) i może zabić, tak samo jak zmniejszone obrażenia przez pancerz (armorDamagePercent = 40%).')
 
@@ -582,7 +582,7 @@ T([['', chars[0]['name'], chars[1]['name']],
    ['Skok (prędkość) / grawitacja', f"{chars[0]['jumpVelocity']} / {chars[0]['gravity']}", f"{chars[1]['jumpVelocity']} / {chars[1]['gravity']}"],
    ['Ruchy', str(len(chars[0]['moves'])), str(len(chars[1]['moves']))],
    ['Super', '236236P, wolna sieć neuronowa: 2–4 trafienia po 600, do 5 (rehit 24), gdy gracz utrzyma rywala nad nią', '236236K, 2100 obrażeń, pancerz 2'],
-   ['Specjale', '236K Flicker (trzymany przyciąga), 236P Spark > 6P Shoot, 214P Blitz (trzy ciosy)', '63214 rzut komendowy, 214 atak z pancerzem'],
+   ['Specjale', '236K Flicker (trzymany przyciąga), 236P Spark > 6P Shoot, 214P Blitz (trzy ciosy)', '41236 rzut komendowy, 214 atak z pancerzem'],
    ], [46, 62, 62])
 
 
@@ -590,7 +590,7 @@ def frame_table(c):
     rows = [['Ruch', 'Wejście', 'Su', 'Ac', 'Re', 'Dmg', 'Hit', 'Blk', 'Poziom', 'Uwagi']]
     for m in c['moves']:
         inp = m.get('input', {})
-        motion = {'qcf': '236', 'qcb': '214', 'dp': '623', 'qcfx2': '236236', 'hcf': '63214', '': ''}[inp.get('motion', '')]
+        motion = {'qcf': '236', 'qcb': '214', 'dp': '623', 'qcfx2': '236236', 'hcf': '41236', '': ''}[inp.get('motion', '')]
         st = {'stand': '', 'crouch': '2', 'air': 'j.'}[inp.get('stance', 'stand')]
         notes = []
         if m.get('meter'):
@@ -630,7 +630,7 @@ def byid(c):
 k, t = byid(chars[0]), byid(chars[1])
 G(D.bar_chart('Przewaga na bloku normali [klatki]', normals, [[adv(k[n], 'blockstun') for n in normals], [adv(t[n], 'blockstun') for n in normals]],
               [chars[0]['name'], chars[1]['name']], -12, 6, 2, height=170, hline=0, hlabel='0 = równo'),
-  'Rys. 7. Relu nie ma normala z przewagą na bloku, więc z bliska nie utrzyma presji. Torv jest wolniejszy, ale bije mocniej.')
+  'Rys. 7. Relu nie ma normala z przewagą na bloku, więc z bliska nie utrzyma presji. Flap jest wolniejszy, ale bije mocniej.')
 G(D.bar_chart('Startup normali [klatki]', normals, [[k[n]['startup'] for n in normals], [t[n]['startup'] for n in normals]],
               [chars[0]['name'], chars[1]['name']], 0, 22, 2, height=150),
   'Rys. 8. Startup: im mniej, tym szybciej cios trafia. Najszybsze ciosy (4 klatki Relu) to narzędzia do przerywania presji.')
@@ -1630,7 +1630,7 @@ T([['Akcja', 'Gracz 1', 'Gracz 2'],
 P('Strona CONTROLS pokazuje ruchy jednej postaci, strzałki w lewo i prawo zmieniają postać. W menu pauzy są tylko postaci z '
   'bieżącego meczu. Pola tekstowe (logowanie w lobby) i otwarte menu nad meczem dostają klawisze, gra ich nie czyta.')
 P('Notacja ruchów: klawiatura numeryczna przy postaci patrzącej w prawo. 6 = do przodu, 4 = do tyłu, 2 = dół, 236 = QCF, 623 = DP, '
-  '214 = QCB, 63214 = HCB, 236236 = podwójne QCF (super).')
+  '214 = QCB, 41236 = HCF, 236236 = podwójne QCF (super).')
 
 # ==================================================================================================
 H1('15. Typowe zadania')
@@ -1650,7 +1650,7 @@ P('Krótko: płótno 230×192, stopy w (77, 182) zaznaczone slice\'em origin, po
   'potem python3 tools/sprites.py.')
 H3('Nowy projekt')
 B('File → New: szerokość 230, wysokość 192, Color Mode RGBA, tło przezroczyste. Plik .aseprite zapisz w art/&lt;postać&gt;/, gdzie '
-  'nazwa to pole name z JSON postaci małymi literami (art/relu/, art/torv/). Pliki .aseprite to źródła, commituj je obok eksportów.',
+  'nazwa to pole name z JSON postaci małymi literami (art/relu/, art/flap/). Pliki .aseprite to źródła, commituj je obok eksportów.',
   'Liczba plików jest dowolna (D118): jeden na animację (idle.aseprite, 5HP.aseprite), jeden na grupę (normals, specials) albo jeden '
   'na wszystko. Każdy plik może mieć własne płótno, np. szerokie dla knockdown. Generator wyrównuje je po stopach. Warunki: każdy '
   'plik ma własny slice origin, a każdy tag jest tylko w jednym pliku.',
@@ -1693,7 +1693,7 @@ B('W pętli: idle, walk_f, walk_b. Ostatnia klatka powinna przechodzić w pierws
 H3('Tagi (D113)')
 P('Zaznacz klatki na osi czasu, prawy przycisk → New Tag, nazwa dokładnie jak w tabeli, kierunek Forward. Tag stanu to nazwa stanu, '
   'tag ataku to id ruchu. Rzucany gra osobny tag dla każdego chwytu w rosterze, thrown_&lt;rzucający&gt;_&lt;id chwytu&gt; (np. '
-  'thrown_torv_63214HP), zsynchronizowany z animacją rzucającego; zwykły thrown to tech i zapas (D143). Literówka jest zgłaszana przez generator i ignorowana. Każdy nienarysowany tag zostaje szarym '
+  'thrown_flap_41236HP), zsynchronizowany z animacją rzucającego; zwykły thrown to tech i zapas (D143). Literówka jest zgłaszana przez generator i ignorowana. Każdy nienarysowany tag zostaje szarym '
   'placeholderem, więc gra działa na każdym etapie rysowania. Lista czytana z obecnych arkuszy:')
 _sheets = [(c['name'], json.loads((REPO / f"client/public/sprites/{c['name'].lower()}.json").read_text())) for c in chars]
 T([['Postać', 'Tagi (liczba klatek placeholdera)']] +

@@ -1,6 +1,6 @@
 {
   "id": 1,
-  "name": "Torv",
+  "name": "Flap",
 
   "_comment": "The second character, and the one that proves the system generalises (03 Game Design/Roster Plan.md). Slower on the ground in both directions: closing distance is the cost of everything it does. Bigger boxes in every dimension.",
 
@@ -52,7 +52,7 @@
     },
     {
       "_comment": "EX command throw.",
-      "id": "63214EX",
+      "id": "41236PP",
       "input": { "stance": "stand", "button": "PP", "motion": "hcf" },
       "meter": 1000,
       "throw": true,
@@ -98,7 +98,7 @@
     },
     {
       "_comment": "The command throw.",
-      "id": "63214LP",
+      "id": "41236LP",
       "input": { "stance": "stand", "button": "LP", "motion": "hcf" },
       "throw": true,
       "throwDistance": 40,
@@ -118,7 +118,7 @@
       ]
     },
     {
-      "id": "63214MP",
+      "id": "41236MP",
       "input": { "stance": "stand", "button": "MP", "motion": "hcf" },
       "throw": true,
       "throwDistance": 40,
@@ -138,7 +138,7 @@
       ]
     },
     {
-      "id": "63214HP",
+      "id": "41236HP",
       "input": { "stance": "stand", "button": "HP", "motion": "hcf" },
       "throw": true,
       "throwDistance": 40,

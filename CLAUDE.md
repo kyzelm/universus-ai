@@ -190,7 +190,7 @@ Since the refactor:
   `docs/superpowers/specs/2026-12-10-kai-moveset-design.md`. The sim rules it needed are data fields any
   character can use: `hold`, `blockPush`, projectile `rehit`, a `knockback` per hit, any-of buttons (`LP/MP`). His energy is
   painted into the sprites by `art/arc.py` (arcs) and `art/web.py` (neuron webs), never drawn by the view (D179, D182, D184). Projectiles are
-  sprites too, tags `<move>_shot` and `<move>_left`. A `<from>_to_<move>` tag is how a move opens when it comes out of that one (D187). Every move is drawn; only his poses in Torv's grabs are placeholders. Faces for character select are `client/public/portraits/<name>.png`, 48×48, and a fighter without one shows the head of its sprite (D185).
+  sprites too, tags `<move>_shot` and `<move>_left`. A `<from>_to_<move>` tag is how a move opens when it comes out of that one (D187). Every move is drawn; only his poses in Flap's grabs are placeholders. Faces for character select are `client/public/portraits/<name>.png`, 48×48, and a fighter without one shows the head of its sprite (D185).
 - **Projectiles clash** (D130): each has `durability` in data, every overlapping enemy pair costs
   both a hit per frame, resolved at the end of step 5 from all pairs at once. **They fly in two
   dimensions** (D131): `speedY` and `gravity` in data, gone at the floor, mirrored by the owner's

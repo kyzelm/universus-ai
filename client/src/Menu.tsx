@@ -279,9 +279,9 @@ const MOVES: Record<string, Record<string, Move[]>> = {
       ['output layer', 'MP, HP', 'Medium punch into a shove that puts them back at activation range.'],
     ],
   },
-  Torv: {
+  Flap: {
     special: [
-      ['grab', '→↘↓↙← + P', 'Command throw: it cannot be blocked.'],
+      ['grab', '←↙↓↘→ + P', 'Command throw: it cannot be blocked.'],
       ['advance', '↓↙← + P', 'An armoured step forward that takes a hit and keeps going. HP hits twice.'],
     ],
     super: [['super', '↓↘→↓↘→ + K', 'Three bars. The armoured advance at full power.']],

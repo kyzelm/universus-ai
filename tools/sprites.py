@@ -59,7 +59,7 @@ BODIES = {
         torso_top=74, torso_bot=44, leg_w=9, arm_w=7,
         fill=(214, 206, 188), shade=(150, 142, 126), tails=True,
     ),
-    "torv": dict(
+    "flap": dict(
         height=104, head_r=11, head_y=90, shoulder_w=58, hip_w=38,
         torso_top=84, torso_bot=48, leg_w=14, arm_w=12,
         fill=(196, 150, 118), shade=(134, 100, 78), tails=False,
@@ -177,7 +177,7 @@ def draw(d, body, p, ox, oy):
     # Front arm, which is the thing that extends on an attack.
     box(hw_s - aw, top - aw, hw_s + reach, top, fill)
 
-    # Head: sunk between Torv's shoulders, clear of Relu's.
+    # Head: sunk between Flap's shoulders, clear of Relu's.
     hr, hy = body["head_r"], body["head_y"]
     box(-hr, hy - hr, hr, hy + hr, fill)
 
@@ -410,7 +410,7 @@ def check(rosters):
     assert {"236LK", "236MK", "236HK", "236K", "214P", "prejump", "landing"} <= set(names)
 
     # Relu is thrown differently by each grab in the roster, his own included.
-    assert {"thrown_relu_LPLK", "thrown_torv_LPLK", "thrown_torv_63214HP"} <= set(names)
+    assert {"thrown_relu_LPLK", "thrown_flap_LPLK", "thrown_flap_41236HP"} <= set(names)
     assert "LPLK_whiff" in names and "5LP_whiff" not in names
     assert thrown[moves.index("LPLK")] == "thrown_relu_LPLK" and thrown[moves.index("5LP")] == ""
 
