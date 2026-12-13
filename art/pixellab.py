@@ -130,6 +130,9 @@ def main():
     p.add_argument("--travel", type=int, default=0,
                    help="pixels the sim slides the fighter over the clip at constant speed, negative for back "
                         "(a backdash): drawings on the floor keep their feet planted and the rest fly the distance")
+    p.add_argument("--before", default="",
+                   help="TAG:FRAMES of the character's installed art played first, comma-separated: a prejump's "
+                        "squat as the load of a hop")
     p.add_argument("--settle", action="store_true",
                    help="move every frame so the first kept one's feet sit on the base's: for a clip that "
                         "travels in its canvas (jump), as the sim already moves the fighter")
@@ -150,6 +153,11 @@ def main():
         frames = [cleaned(f) for f in frames]
     # PixelLab's west view is the better pose; the game wants right-facing art and mirrors it.
     frames = [f.transpose(Image.FLIP_LEFT_RIGHT) for f in frames]
+    if a.before:
+        tag, picks = a.before.split(":")
+        sheet = Image.open(ART / a.name / f"{tag}.png").convert("RGBA")
+        h = sheet.height
+        frames = [sheet.crop((int(n) * h, 0, int(n) * h + h, h)) for n in picks.split(",")] + frames
     if not frames:
         raise SystemExit(f"--frames {a.frames} keeps no frame")
     origin = (tuple(map(int, a.origin.split(","))) if a.origin
