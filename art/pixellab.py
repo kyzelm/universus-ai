@@ -127,6 +127,9 @@ def main():
     p.add_argument("--shift", type=int, default=0,
                    help="move every frame this many pixels forward, after --center: a throw's victim drawn "
                         "nearer the thrower than its own position (D156)")
+    p.add_argument("--travel", type=int, default=0,
+                   help="pixels the sim slides the fighter over the clip at constant speed, negative for back "
+                        "(a backdash): drawings on the floor keep their feet planted and the rest fly the distance")
     p.add_argument("--settle", action="store_true",
                    help="move every frame so the first kept one's feet sit on the base's: for a clip that "
                         "travels in its canvas (jump), as the sim already moves the fighter")
@@ -161,6 +164,16 @@ def main():
                   for f in frames]
     # Moving the feet back is moving every frame forward, and it cannot run out of canvas.
     origin = (origin[0] - a.shift, origin[1])
+    if a.travel:
+        # One drawing per game frame, each moved by where it should be less where the sim has put it.
+        frames, hold, pad = [f for f in frames for _ in range(a.hold)], a.hold, abs(a.travel)
+        a.hold, n = 1, len(frames)
+        air = [t for t, f in enumerate(frames) if f.getbbox()[3] < origin[1] - 2]
+        lo, hi = air[0], air[-1]
+        want = [0 if t < lo else a.travel if t > hi else a.travel * (t - lo + 1) // (hi - lo + 2) for t in range(n)]
+        frames = [settled(f.crop((-pad, 0, f.width + pad, f.height)), want[t] - a.travel * t // n, 0)
+                  for t, f in enumerate(frames)]
+        origin = (origin[0] + pad, origin[1])
     path, origin = export(frames, a.name, a.tag, a.hold, origin)
     print(f"{path.relative_to(ART.parent)}: {len(frames)} frames, {frames[0].size[0]}x{frames[0].size[1]}, "
           f"origin {origin}, {a.hold} game frames each")
