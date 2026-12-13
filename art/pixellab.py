@@ -156,7 +156,9 @@ def main():
         frames = [settled(f, origin[0] - own[0], origin[1] - own[1]) for f in frames]
     if a.center:
         mid = sum(base.transpose(Image.FLIP_LEFT_RIGHT).getbbox()[0::2]) // 2
-        frames = [settled(f, mid - sum(f.getbbox()[0::2]) // 2, 0) for f in frames]
+        # 64 px more canvas on the right for a lying heavyweight; tools/sprites.py trims it.
+        frames = [settled(f.crop((0, 0, f.width + 64, f.height)), mid - sum(f.getbbox()[0::2]) // 2, 0)
+                  for f in frames]
     # Moving the feet back is moving every frame forward, and it cannot run out of canvas.
     origin = (origin[0] - a.shift, origin[1])
     path, origin = export(frames, a.name, a.tag, a.hold, origin)
