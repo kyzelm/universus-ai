@@ -242,3 +242,38 @@ func TestAIEscapesWithWhatIsInvincible(t *testing.T) {
 		t.Error("escaped with nothing invincible")
 	}
 }
+
+// A character with a half-circle grab grabs with it where another would throw.
+func TestAIUsesItsCommandGrab(t *testing.T) {
+	certain(t)
+	b := BalanceOf()
+	b.AIThrowPercent = 100
+	LoadBalance(b)
+	c := char()
+	saved := *c
+	t.Cleanup(func() { *c = saved })
+	// The fixture's grab moves to LP, the AI's button, and its LP fireball, which a half-circle also completes, out of the way.
+	c.Moves[16].Button, c.Moves[2].Button = InLP, InHK
+
+	decide := func() int32 {
+		s := facing(30)
+		s.Players[0].State, s.Players[0].Stun = StateBlockstun, 2
+		return aiDecide(&s, 1, &s)
+	}
+	if got := decide(); got != aiGrab {
+		t.Errorf("plan %d with a command grab, want aiGrab %d", got, aiGrab)
+	}
+
+	s := facing(30)
+	for age := range int32(6) {
+		s.Advance([2]uint16{aiPress(aiGrab, age, s.Players[0].Facing), 0})
+	}
+	if got := s.Players[0].MoveIndex; got != 16 {
+		t.Errorf("aiGrab's presses gave move %d, want the command grab 16", got)
+	}
+
+	c.Moves[16].Motion = MotionNone
+	if got := decide(); got != aiThrow {
+		t.Errorf("plan %d without a command grab, want aiThrow %d", got, aiThrow)
+	}
+}

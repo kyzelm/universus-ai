@@ -21,6 +21,7 @@ const (
 	aiAntiAir // the anti-air normal
 	aiShoot   // the second stage of its own fireball
 	aiEscape  // an invincible EX: the quarter-circle back on two punches
+	aiGrab    // the half-circle command grab, where the character has one
 
 	aiPlanCount
 )
@@ -106,6 +107,19 @@ func aiPress(plan, age int32, facing int32) uint16 {
 		return press(age, InUp)
 	case aiShoot:
 		return press(age, fwd|InLP)
+	case aiGrab:
+		switch age {
+		case 0:
+			return back
+		case 1:
+			return InDown | back
+		case 2:
+			return InDown
+		case 3:
+			return InDown | fwd
+		case 4:
+			return fwd | InLP
+		}
 	case aiEscape:
 		switch age {
 		case 0:
@@ -185,6 +199,9 @@ func aiDecide(s *GameState, i int, r aiRandom) int32 {
 
 	// Close, and they are holding a block.
 	case o.State == StateBlockstun && aiRoll(r, balance.AIThrowPercent):
+		if aiHasCommandGrab(p.Char) {
+			return aiGrab
+		}
 		return aiThrow
 
 	// Close and nothing else applies.
@@ -199,6 +216,17 @@ func aiDecide(s *GameState, i int, r aiRandom) int32 {
 		}
 		return aiNeutral
 	}
+}
+
+// aiHasCommandGrab reports a throw on the half-circle.
+func aiHasCommandGrab(char int32) bool {
+	c := CharacterAt(char)
+	for i := int32(0); i < c.NumMoves; i++ {
+		if mv := &c.Moves[i]; mv.Throw != 0 && mv.Motion == MotionHCF {
+			return true
+		}
+	}
+	return false
 }
 
 // aiHasProjectile reports whether any of the character's moves spawns one.
