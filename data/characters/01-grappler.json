@@ -105,7 +105,7 @@
       "cancel": ["special", "super"],
       "boxes": [
         { "frame": 0, "hurt": [[-18, 0, 36, 52]] },
-        { "frame": 7, "hurt": [[-18, 0, 38, 52]], "hit": [[14, 28, 22, 14]] },
+        { "frame": 7, "hurt": [[-18, 0, 38, 52]], "hit": [[14, 28, 26, 14]] },
         { "frame": 10, "hurt": [[-18, 0, 36, 52]] }
       ]
     },
@@ -130,7 +130,7 @@
       ]
     },
     {
-      "_comment": "A knee up close.",
+      "_comment": "A rear-leg turning kick to the knee.",
       "id": "5LK",
       "input": { "stance": "stand", "button": "LK" },
       "startup": 5,
@@ -144,7 +144,7 @@
       "cancel": ["special", "super"],
       "boxes": [
         { "frame": 0, "hurt": [[-18, 0, 36, 52]] },
-        { "frame": 5, "hurt": [[-18, 0, 38, 52]], "hit": [[14, 14, 14, 16]] },
+        { "frame": 5, "hurt": [[-18, 0, 38, 52]], "hit": [[14, 8, 17, 14]] },
         { "frame": 8, "hurt": [[-18, 0, 36, 52]] }
       ]
     },
@@ -163,7 +163,7 @@
       "cancel": ["special", "super"],
       "boxes": [
         { "frame": 0, "hurt": [[-18, 0, 36, 52]] },
-        { "frame": 10, "hurt": [[-18, 0, 46, 52]], "hit": [[14, 16, 36, 14]] },
+        { "frame": 10, "hurt": [[-18, 0, 46, 52]], "hit": [[14, 16, 31, 14]] },
         { "frame": 13, "hurt": [[-18, 0, 36, 52]] }
       ]
     },
@@ -183,7 +183,7 @@
       "knockback": [3.4, 0],
       "boxes": [
         { "frame": 0, "hurt": [[-18, 0, 36, 52]] },
-        { "frame": 15, "hurt": [[-18, 0, 50, 52]], "hit": [[14, 28, 42, 14]] },
+        { "frame": 15, "hurt": [[-18, 0, 50, 52]], "hit": [[14, 28, 38, 14]] },
         { "frame": 19, "hurt": [[-18, 0, 36, 52]] }
       ]
     },
