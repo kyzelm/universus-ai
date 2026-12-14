@@ -376,7 +376,7 @@ func testCharacter() Character {
 		Startup: 5, Active: 3, Recovery: 20,
 		Damage: 400, Hitstun: 40, Hitstop: 8, ThrowDistance: FromInt(30),
 		Level: LevelMid, Stance: StanceStand, Button: InHP,
-		Motion:    MotionHCF,
+		Motion:    MotionHCB,
 		Throw:     1,
 		Knockdown: 1,
 		NumKeys:   2,

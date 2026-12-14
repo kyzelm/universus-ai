@@ -21,18 +21,18 @@ func flapMatch(t *testing.T, gap int) sim.GameState {
 	return s
 }
 
-// halfCircle walks Flap through ← ↙ ↓ ↘ → and presses button on the last frame.
+// halfCircle walks Flap through → ↘ ↓ ↙ ← and presses button on the last frame.
 func halfCircle(s *sim.GameState, button uint16) {
-	for _, in := range []uint16{sim.InLeft, sim.InLeft | sim.InDown, sim.InDown, sim.InDown | sim.InRight} {
+	for _, in := range []uint16{sim.InRight, sim.InRight | sim.InDown, sim.InDown, sim.InDown | sim.InLeft} {
 		s.Advance([2]uint16{in, 0})
 	}
-	s.Advance([2]uint16{sim.InRight | button, 0})
+	s.Advance([2]uint16{sim.InLeft | button, 0})
 }
 
 // A running grab stops at its stop frame when it misses, and in front of its victim when it lands.
 func TestFlapsRunningGrabStops(t *testing.T) {
 	cs := loadRoster(t)
-	for id, button := range map[string]uint16{"41236LK": sim.InLK, "41236MK": sim.InMK, "41236HK": sim.InHK, "41236KK": sim.InLK | sim.InMK} {
+	for id, button := range map[string]uint16{"63214LK": sim.InLK, "63214MK": sim.InMK, "63214HK": sim.InHK, "63214KK": sim.InLK | sim.InMK} {
 		mv := &cs[flap].Moves[moveNamed(t, "01-grappler.json", id)]
 
 		s := flapMatch(t, 140)

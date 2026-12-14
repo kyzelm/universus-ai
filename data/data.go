@@ -320,5 +320,5 @@ var stances = map[string]int32{
 
 var motions = map[string]sim.Motion{
 	"": sim.MotionNone, "qcf": sim.MotionQCF, "qcb": sim.MotionQCB, "dp": sim.MotionDP,
-	"qcfx2": sim.MotionQCFx2, "hcf": sim.MotionHCF,
+	"qcfx2": sim.MotionQCFx2, "hcb": sim.MotionHCB,
 }

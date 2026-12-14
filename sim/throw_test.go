@@ -183,12 +183,12 @@ const (
 	commandThrowInput = InHP
 )
 
-// hcf walks player 1 through ← ↙ ↓ ↘ → and then presses the button, one frame each.
-func hcf(s *GameState, button uint16) {
-	for _, in := range []uint16{InLeft, InLeft | InDown, InDown, InDown | InRight, InRight} {
+// hcb walks player 1 through → ↘ ↓ ↙ ← and then presses the button, one frame each.
+func hcb(s *GameState, button uint16) {
+	for _, in := range []uint16{InRight, InRight | InDown, InDown, InDown | InLeft, InLeft} {
 		s.Advance([2]uint16{in, 0})
 	}
-	s.Advance([2]uint16{InRight | button, 0})
+	s.Advance([2]uint16{InLeft | button, 0})
 }
 
 // A command throw cannot be teched.
@@ -196,7 +196,7 @@ func TestACommandThrowCannotBeTeched(t *testing.T) {
 	full := char().Health
 
 	s := facing(30)
-	hcf(&s, commandThrowInput)
+	hcb(&s, commandThrowInput)
 	if s.Players[0].MoveIndex != commandThrowIndex {
 		t.Fatalf("the command throw did not come out")
 	}
@@ -267,7 +267,7 @@ func TestAConnectingThrowStopsItsThrower(t *testing.T) {
 			s.Players[1].X = balance.StageHalfWidth
 			s.Players[0].X = s.Players[1].X - FromInt(60)
 		}
-		hcf(&s, commandThrowInput)
+		hcb(&s, commandThrowInput)
 		for s.Players[1].State != StateThrown && s.Players[0].State == StateAttack {
 			s.Advance([2]uint16{0, 0})
 		}

@@ -35,7 +35,7 @@ const (
 	// The super motion: the same quarter-circle twice.
 	MotionQCFx2 // ↓ ↘ → ↓ ↘ →
 
-	MotionHCF // ← ↙ ↓ ↘ → — the grappler's command throw
+	MotionHCB // → ↘ ↓ ↙ ← — the grappler's command throw
 )
 
 // satisfies reports whether a recognised motion also counts as a simpler one it contains.
@@ -46,10 +46,10 @@ func (m Motion) satisfies(want Motion) bool {
 	switch m {
 	case MotionQCFx2:
 		return want == MotionQCF
-	case MotionHCF:
-		// A half-circle forward ends in a quarter-circle forward, and this line is what keeps the
+	case MotionHCB:
+		// A half-circle back ends in a quarter-circle back, and this line is what keeps the
 		// table's new row from changing anything for a character that has no half-circle move.
-		return want == MotionQCF
+		return want == MotionQCB
 	}
 	return false
 }
@@ -66,7 +66,7 @@ var motions = []struct {
 	{MotionQCFx2, []uint8{DirDown, DirDownFwd, DirFwd, DirDown, DirDownFwd, DirFwd}, 26, false},
 	{MotionDP, []uint8{DirFwd, DirDown, DirDownFwd}, 13, false},
 	{MotionDP, []uint8{DirFwd, DirDown, DirFwd}, 13, true}, // the shortcut: no diagonal
-	{MotionHCF, []uint8{DirBack, DirDownBack, DirDown, DirDownFwd, DirFwd}, 20, false},
+	{MotionHCB, []uint8{DirFwd, DirDownFwd, DirDown, DirDownBack, DirBack}, 20, false},
 	{MotionQCB, []uint8{DirDown, DirDownBack, DirBack}, 13, false},
 	{MotionQCF, quarterCircle, 13, false},
 }

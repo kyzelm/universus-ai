@@ -409,8 +409,8 @@
     },
     {
       "_comment": "Leg Day Driver: the command throw. Light reaches furthest, heavy hits hardest.",
-      "id": "41236LP",
-      "input": { "stance": "stand", "button": "LP", "motion": "hcf" },
+      "id": "63214LP",
+      "input": { "stance": "stand", "button": "LP", "motion": "hcb" },
       "startup": 5,
       "active": 2,
       "recovery": 30,
@@ -429,8 +429,8 @@
       ]
     },
     {
-      "id": "41236MP",
-      "input": { "stance": "stand", "button": "MP", "motion": "hcf" },
+      "id": "63214MP",
+      "input": { "stance": "stand", "button": "MP", "motion": "hcb" },
       "startup": 6,
       "active": 2,
       "recovery": 34,
@@ -449,8 +449,8 @@
       ]
     },
     {
-      "id": "41236HP",
-      "input": { "stance": "stand", "button": "HP", "motion": "hcf" },
+      "id": "63214HP",
+      "input": { "stance": "stand", "button": "HP", "motion": "hcb" },
       "startup": 7,
       "active": 2,
       "recovery": 40,
@@ -470,8 +470,8 @@
     },
     {
       "_comment": "PR Attempt: the EX, fast, far and hard.",
-      "id": "41236PP",
-      "input": { "stance": "stand", "button": "PP", "motion": "hcf" },
+      "id": "63214PP",
+      "input": { "stance": "stand", "button": "PP", "motion": "hcb" },
       "startup": 4,
       "active": 3,
       "recovery": 34,
@@ -492,8 +492,8 @@
     },
     {
       "_comment": "Pre-Workout Rush: runs in and grabs anyone grounded in front, blocking or not; a miss runs out at `stop` and stumbles.",
-      "id": "41236LK",
-      "input": { "stance": "stand", "button": "LK", "motion": "hcf" },
+      "id": "63214LK",
+      "input": { "stance": "stand", "button": "LK", "motion": "hcb" },
       "startup": 12,
       "active": 10,
       "recovery": 26,
@@ -514,8 +514,8 @@
       ]
     },
     {
-      "id": "41236MK",
-      "input": { "stance": "stand", "button": "MK", "motion": "hcf" },
+      "id": "63214MK",
+      "input": { "stance": "stand", "button": "MK", "motion": "hcb" },
       "startup": 12,
       "active": 13,
       "recovery": 28,
@@ -537,8 +537,8 @@
     },
     {
       "_comment": "The heavy run absorbs one hit.",
-      "id": "41236HK",
-      "input": { "stance": "stand", "button": "HK", "motion": "hcf" },
+      "id": "63214HK",
+      "input": { "stance": "stand", "button": "HK", "motion": "hcb" },
       "startup": 12,
       "active": 16,
       "recovery": 30,
@@ -561,8 +561,8 @@
     },
     {
       "_comment": "Double Scoop: the EX, a fast long run that absorbs one hit.",
-      "id": "41236KK",
-      "input": { "stance": "stand", "button": "KK", "motion": "hcf" },
+      "id": "63214KK",
+      "input": { "stance": "stand", "button": "KK", "motion": "hcb" },
       "startup": 12,
       "active": 12,
       "recovery": 30,

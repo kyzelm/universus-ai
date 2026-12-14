@@ -281,8 +281,8 @@ const MOVES: Record<string, Record<string, Move[]>> = {
   },
   Flap: {
     special: [
-      ['leg day driver', '←↙↓↘→ + P', 'Command grab: no block, no tech. LP reaches furthest, HP hits hardest.'],
-      ['pre-workout rush', '←↙↓↘→ + K', 'Runs in and grabs, blocking or not. HK and EX take a hit. A miss stumbles.'],
+      ['leg day driver', '→↘↓↙← + P', 'Command grab: no block, no tech. LP reaches furthest, HP hits hardest.'],
+      ['pre-workout rush', '→↘↓↙← + K', 'Runs in and grabs, blocking or not. HK and EX take a hit. A miss stumbles.'],
       ['arm day', 'P P', 'Two punches: a spinning lariat, arms out on both sides. Beats a jump.'],
       ['pump cover off', 'P P P', 'All three punches, one bar: invincible until the arms are out.'],
     ],

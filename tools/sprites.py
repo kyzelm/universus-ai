@@ -411,7 +411,7 @@ def check(rosters):
     assert {"236LK", "236MK", "236HK", "236K", "214P", "prejump", "landing"} <= set(names)
 
     # Relu is thrown differently by each grab in the roster, his own included.
-    assert {"thrown_relu_LPLK", "thrown_flap_LPLK", "thrown_flap_41236HP"} <= set(names)
+    assert {"thrown_relu_LPLK", "thrown_flap_LPLK", "thrown_flap_63214HP"} <= set(names)
     assert "LPLK_whiff" in names and "5LP_whiff" not in names
     assert thrown[moves.index("LPLK")] == "thrown_relu_LPLK" and thrown[moves.index("5LP")] == ""
 

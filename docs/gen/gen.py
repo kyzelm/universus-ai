@@ -194,7 +194,7 @@ T([['Pojęcie', 'Znaczenie'],
    ['Hitstop', 'Kilka klatek zamrożenia całego meczu po trafieniu, żeby uderzenie było czytelne.'],
    ['SOCD', 'Jednoczesne przeciwne kierunki (lewo+prawo, góra+dół). Lewo+prawo daje neutral, góra wygrywa z dołem. Rozwiązywane w kliencie przed spakowaniem.'],
    ['Cancel', 'Przerwanie ruchu, który trafił, innym ruchem (np. normal w special), zanim skończy się jego recovery.'],
-   ['Motion', 'Sekwencja kierunków przed przyciskiem w notacji numpad: 236 (QCF) dla fireballa, 623 (DP) dla dragon puncha (dziś nikt w rosterze go nie ma), 214 (QCB), 41236 (HCF), 236236 dla supera.'],
+   ['Motion', 'Sekwencja kierunków przed przyciskiem w notacji numpad: 236 (QCF) dla fireballa, 623 (DP) dla dragon puncha (dziś nikt w rosterze go nie ma), 214 (QCB), 63214 (HCB), 236236 dla supera.'],
    ['Super meter', 'Jedyny zasób postaci (D122): 3 paski po 1000 jednostek. EX kosztuje 1 pasek, super 3 (D139).'],
    ['EX', 'Mocniejsza wersja specjala: ten sam motion i dowolne dwa ciosy (PP) albo dwa kopnięcia (KK). Osobny ruch z własnymi frame data.'],
    ['Super freeze', 'Po starcie supera cały mecz staje na 40 klatek (superFreeze), licznik GameState.Freeze (D126).'],
@@ -407,7 +407,7 @@ T([['Stała', 'Wartość', 'Gdzie', 'Znaczenie'],
    ['throwTechFrames', str(balance['throwTechFrames']), 'balance.json', 'Okno ucieczki z rzutu'],
    ], [30, 16, 26, 98])
 P('Rozpoznawanie motion skanuje historię <b>wstecz</b> i zwraca motion o najwyższym priorytecie: <b>236236 (podwójne QCF) → '
-  '41236 (HCF) → 623 (DP) → 236 (QCF) → 214 (QCB)</b>. DP musi wygrywać z QCF, bo ruch 6-2-3 zawiera w sobie 2-3, i bez tego '
+  '63214 (HCB) → 623 (DP) → 236 (QCF) → 214 (QCB)</b>. DP musi wygrywać z QCF, bo ruch 6-2-3 zawiera w sobie 2-3, i bez tego '
   'każdy DP byłby fireballem (test TestDPBeatsQCF). Prostszy motion może być spełniony przez bardziej złożony (satisfies). '
   'Wejście w ćwierćkole z chodu (→ ↓ ↘ →) czyta się jako DP, ale jeśli na danym przycisku nie ma DP, wychodzi ruch z QCF (D169). '
   'Kierunki są względne do strony, w którą patrzy postać (notacja numpad: 6 = do przodu).')
@@ -583,7 +583,7 @@ T([['', chars[0]['name'], chars[1]['name']],
    ['Skok (prędkość) / grawitacja', f"{chars[0]['jumpVelocity']} / {chars[0]['gravity']}", f"{chars[1]['jumpVelocity']} / {chars[1]['gravity']}"],
    ['Ruchy', str(len(chars[0]['moves'])), str(len(chars[1]['moves']))],
    ['Super', '236236P, wolna sieć neuronowa: 2–4 trafienia po 600, do 5 (rehit 24), gdy gracz utrzyma rywala nad nią', '236236K, chwyt z bliska, 3500 obrażeń, nietykalny na starcie'],
-   ['Specjale', '236K Flicker (trzymany przyciąga), 236P Spark > 6P Shoot, 214P Blitz (trzy ciosy)', '41236P chwyt komendowy, 41236K chwyt w biegu (stop), PP lariat, PPP EX lariat'],
+   ['Specjale', '236K Flicker (trzymany przyciąga), 236P Spark > 6P Shoot, 214P Blitz (trzy ciosy)', '63214P chwyt komendowy, 63214K chwyt w biegu (stop), PP lariat, PPP EX lariat'],
    ], [46, 62, 62])
 
 
@@ -591,7 +591,7 @@ def frame_table(c):
     rows = [['Ruch', 'Wejście', 'Su', 'Ac', 'Re', 'Dmg', 'Hit', 'Blk', 'Poziom', 'Uwagi']]
     for m in c['moves']:
         inp = m.get('input', {})
-        motion = {'qcf': '236', 'qcb': '214', 'dp': '623', 'qcfx2': '236236', 'hcf': '41236', '': ''}[inp.get('motion', '')]
+        motion = {'qcf': '236', 'qcb': '214', 'dp': '623', 'qcfx2': '236236', 'hcb': '63214', '': ''}[inp.get('motion', '')]
         st = {'stand': '', 'crouch': '2', 'air': 'j.'}[inp.get('stance', 'stand')]
         notes = []
         if m.get('meter'):
@@ -638,7 +638,7 @@ G(D.bar_chart('Startup normali [klatki]', normals, [[k[n]['startup'] for n in no
 H2('6.4 Pola ruchu')
 T([['Pole', 'Znaczenie'],
    ['id', 'Nazwa ruchu w notacji numpad, np. 5LP, 236MK, 236PP, 236236P, a follow-up dopisuje swój przycisk: 236K>KK. Jest też nazwą tagu animacji (D113).'],
-   ['input', 'stance (stand, crouch, air), button (LP…HK; P lub K = dowolny jeden; PP lub KK = dowolne dwa; PPP lub KKK = wszystkie trzy; LP/LK = jeden z wymienionych; LP+LK = oba naraz, rzut), motion (qcf, qcb, dp, qcfx2, hcf).'],
+   ['input', 'stance (stand, crouch, air), button (LP…HK; P lub K = dowolny jeden; PP lub KK = dowolne dwa; PPP lub KKK = wszystkie trzy; LP/LK = jeden z wymienionych; LP+LK = oba naraz, rzut), motion (qcf, qcb, dp, qcfx2, hcb).'],
    ['startup, active, recovery', 'Klatki do pierwszego trafienia, klatki z hitboxem, klatki powrotu.'],
    ['damage, hitstun, blockstun, hitstop', 'Obrażenia i czasy ogłuszenia oraz zamrożenia po trafieniu.'],
    ['attackLevel', 'mid, high, low, overhead. Low trzeba blokować w kucki, overhead na stojąco, mid i high dowolnie. High mija kucającego, który nie blokuje; overhead trafia każdego kucającego (D172, D183).'],
@@ -1631,7 +1631,7 @@ T([['Akcja', 'Gracz 1', 'Gracz 2'],
 P('Strona CONTROLS pokazuje ruchy jednej postaci, strzałki w lewo i prawo zmieniają postać. W menu pauzy są tylko postaci z '
   'bieżącego meczu. Pola tekstowe (logowanie w lobby) i otwarte menu nad meczem dostają klawisze, gra ich nie czyta.')
 P('Notacja ruchów: klawiatura numeryczna przy postaci patrzącej w prawo. 6 = do przodu, 4 = do tyłu, 2 = dół, 236 = QCF, 623 = DP, '
-  '214 = QCB, 41236 = HCF, 236236 = podwójne QCF (super).')
+  '214 = QCB, 63214 = HCB, 236236 = podwójne QCF (super).')
 
 # ==================================================================================================
 H1('15. Typowe zadania')
@@ -1694,7 +1694,7 @@ B('W pętli: idle, walk_f, walk_b. Ostatnia klatka powinna przechodzić w pierws
 H3('Tagi (D113)')
 P('Zaznacz klatki na osi czasu, prawy przycisk → New Tag, nazwa dokładnie jak w tabeli, kierunek Forward. Tag stanu to nazwa stanu, '
   'tag ataku to id ruchu. Rzucany gra osobny tag dla każdego chwytu w rosterze, thrown_&lt;rzucający&gt;_&lt;id chwytu&gt; (np. '
-  'thrown_flap_41236HP), zsynchronizowany z animacją rzucającego; zwykły thrown to tech i zapas (D143). Literówka jest zgłaszana przez generator i ignorowana. Każdy nienarysowany tag zostaje szarym '
+  'thrown_flap_63214HP), zsynchronizowany z animacją rzucającego; zwykły thrown to tech i zapas (D143). Literówka jest zgłaszana przez generator i ignorowana. Każdy nienarysowany tag zostaje szarym '
   'placeholderem, więc gra działa na każdym etapie rysowania. Lista czytana z obecnych arkuszy:')
 _sheets = [(c['name'], json.loads((REPO / f"client/public/sprites/{c['name'].lower()}.json").read_text())) for c in chars]
 T([['Postać', 'Tagi (liczba klatek placeholdera)']] +

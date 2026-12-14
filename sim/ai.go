@@ -115,16 +115,16 @@ func aiPress(plan, age int32, facing int32) uint16 {
 	case aiGrab:
 		switch age {
 		case 0:
-			return back
+			return fwd
 		case 1:
-			return InDown | back
+			return InDown | fwd
 		case 2:
 			return InDown
 		case 3:
-			return InDown | fwd
+			return InDown | back
 		}
 	case aiGrabEnd:
-		return press(age, fwd|InLP)
+		return press(age, back|InLP)
 	case aiEscape:
 		switch age {
 		case 0:
@@ -227,7 +227,7 @@ func aiDecide(s *GameState, i int, r aiRandom) int32 {
 func aiHasCommandGrab(char int32) bool {
 	c := CharacterAt(char)
 	for i := int32(0); i < c.NumMoves; i++ {
-		if mv := &c.Moves[i]; mv.Throw != 0 && mv.Motion == MotionHCF {
+		if mv := &c.Moves[i]; mv.Throw != 0 && mv.Motion == MotionHCB {
 			return true
 		}
 	}

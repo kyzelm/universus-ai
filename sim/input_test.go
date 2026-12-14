@@ -43,6 +43,7 @@ func TestMotionsAreRecognised(t *testing.T) {
 		{"QCF", []uint8{2, 3, 6}, MotionQCF},
 		{"QCB", []uint8{2, 1, 4}, MotionQCB},
 		{"DP", []uint8{6, 2, 3}, MotionDP},
+		{"HCB", []uint8{6, 3, 2, 1, 4}, MotionHCB},
 		{"nothing", []uint8{5, 5, 5}, MotionNone},
 		{"walking forward", []uint8{6, 6, 6, 6}, MotionNone},
 		{"crouching", []uint8{2, 2, 2, 2}, MotionNone},
