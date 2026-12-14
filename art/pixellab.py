@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """One PixelLab animation as an Aseprite-style export in art/<name>/, ready for tools/sprites.py.
 
-python3 art/pixellab.py <animate_image_pixminimax job id> <name> <tag> [--hold N] [--keep-first] [--frames A:B|i,j,k] [--settle] [--shift N] [--clean] [--center] [--reverse] [--origin X,Y]
+python3 art/pixellab.py <animate_image_pixminimax job id> <name> <tag> [--hold N] [--keep-first] [--frames A:B|i,j,k] [--settle] [--shift N] [--clean] [--center] [--reverse] [--origin X,Y] [--palette PNG]
 
 Art tooling only (D137): not part of the engine, not ported.
 """
@@ -45,6 +45,21 @@ def feet(img):
     far = lows[len(lows) // 2]
     xs = [x for y in range(far - 3, bottom + 1) for x in range(w) if a.getpixel((x, y))]
     return (min(xs) + max(xs)) // 2, (bottom + far) // 2 + 1
+
+
+def snapped(img, palette_png):
+    """img with every opaque pixel moved to the nearest colour of palette_png."""
+    pal = {p[:3] for p in Image.open(palette_png).convert("RGBA").get_flattened_data() if p[3] == 255}
+    near, out = {}, img.copy()
+    px = out.load()
+    for y in range(out.height):
+        for x in range(out.width):
+            c = px[x, y]
+            if c[3]:
+                if c[:3] not in near:
+                    near[c[:3]] = min(pal, key=lambda q: sum((u - v) ** 2 for u, v in zip(q, c)))
+                px[x, y] = near[c[:3]] + (c[3],)
+    return out
 
 
 def cleaned(img):
@@ -136,6 +151,8 @@ def main():
     p.add_argument("--settle", action="store_true",
                    help="move every frame so the first kept one's feet sit on the base's: for a clip that "
                         "travels in its canvas (jump), as the sim already moves the fighter")
+    p.add_argument("--palette", help="PNG whose colours every pixel snaps to: the base, for a clip built on a "
+                                     "redrawn pose whose palette drifted")
     a = p.parse_args()
 
     frames = frames_of(a.job)
@@ -151,6 +168,8 @@ def main():
         frames.reverse()
     if a.clean:
         frames = [cleaned(f) for f in frames]
+    if a.palette:
+        frames = [snapped(f, a.palette) for f in frames]
     # PixelLab's west view is the better pose; the game wants right-facing art and mirrors it.
     frames = [f.transpose(Image.FLIP_LEFT_RIGHT) for f in frames]
     if a.before:
