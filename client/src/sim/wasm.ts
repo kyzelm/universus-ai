@@ -36,8 +36,8 @@ const ONE = 65536
 /** Snapshot layout — the contract with sim/snapshot.go, which cannot check it from its side. */
 const MAX_BOXES = 4
 const BOX = 4 * 4
-const HIT_OFF = 68 + MAX_BOXES * BOX
-const PLAYER_SIZE = 12 * 4 + BOX + 2 * (4 + MAX_BOXES * BOX)
+const HIT_OFF = 72 + MAX_BOXES * BOX
+const PLAYER_SIZE = 13 * 4 + BOX + 2 * (4 + MAX_BOXES * BOX)
 const HEADER = 9 * 4
 const PROJ_OFF = HEADER + 2 * PLAYER_SIZE
 const PROJ_SIZE = BOX + 3 * 4
@@ -117,6 +117,7 @@ export interface PlayerSnapshot {
   actionable: number
   /** Hits the current move has landed; 0 for a move that has not connected. */
   hasHit: number
+  crouched: number
   pushbox: Box
   hurtboxes: Box[]
   hitboxes: Box[]
@@ -277,8 +278,9 @@ export function readSnapshot(): Snapshot {
         counter: v.getInt32(o + 36, true),
         actionable: v.getInt32(o + 40, true),
         hasHit: v.getInt32(o + 44, true),
-        pushbox: readBox(v, o + 48),
-        hurtboxes: readBoxList(v, o + 64),
+        crouched: v.getInt32(o + 48, true),
+        pushbox: readBox(v, o + 52),
+        hurtboxes: readBoxList(v, o + 68),
         hitboxes: readBoxList(v, o + HIT_OFF),
       }
     }),

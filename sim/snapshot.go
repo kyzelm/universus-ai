@@ -5,7 +5,7 @@ const (
 	boxSize = 4 * 4
 	// headerSize covers the match-level fields above.
 	headerSize         = 9 * 4
-	PlayerSnapshotSize = 12*4 + boxSize + 2*(4+MaxBoxes*boxSize)
+	PlayerSnapshotSize = 13*4 + boxSize + 2*(4+MaxBoxes*boxSize)
 	projOffset         = headerSize + 2*PlayerSnapshotSize
 	// A projectile is its box, its owner, the owner's move that fired it, and which way it faces.
 	projSize     = boxSize + 3*4
@@ -77,15 +77,17 @@ func (s *GameState) WriteSnapshot(b []byte) {
 		putI32(o[40:], b2i(Actionable(p.State)))
 		// How many hits the current move has landed; a throw with none has missed.
 		putI32(o[44:], p.HasHit)
-		putBox(o[48:], s.Pushbox(i))
+		// Whether the stun being served was taken crouching.
+		putI32(o[48:], p.Crouched)
+		putBox(o[52:], s.Pushbox(i))
 
 		n := s.Hurtboxes(i, &boxes)
-		putU32(o[64:], uint32(n))
+		putU32(o[68:], uint32(n))
 		for k := int32(0); k < n; k++ {
-			putBox(o[68+int(k)*boxSize:], boxes[k])
+			putBox(o[72+int(k)*boxSize:], boxes[k])
 		}
 
-		hitOff := 68 + MaxBoxes*boxSize
+		hitOff := 72 + MaxBoxes*boxSize
 		n = s.Hitboxes(i, &boxes)
 		putU32(o[hitOff:], uint32(n))
 		for k := int32(0); k < n; k++ {

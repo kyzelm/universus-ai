@@ -54,12 +54,12 @@ test('a projectile draws its _shot run, or its _left run once its owner is in an
   expect(x(2, 0, true)).toBeUndefined()
 })
 
-test('a block out of a crouch draws blockstun_crouch, any other block blockstun', () => {
+test('a block taken crouching draws blockstun_crouch, whatever came before it; any other block blockstun', () => {
   const {sheet, at} = sheetOf([], {blockstun_crouch: 1})
-  const x = (from: string) => sheet.texture(BLOCKSTUN, 0, -1, '', from, false, false).frame.x
+  const x = (from: string, crouched: boolean) => sheet.texture(BLOCKSTUN, 0, -1, '', from, false, false, crouched).frame.x
 
-  expect(x('crouch')).toBe(at.blockstun_crouch)
-  expect(x('walk_b')).toBe(at.blockstun)
+  expect(x('walk_b', true)).toBe(at.blockstun_crouch)
+  expect(x('crouch', false)).toBe(at.blockstun)
 })
 
 test('a crouching move recovers into the crouch loop, not the ease down from standing', () => {
@@ -67,5 +67,6 @@ test('a crouching move recovers into the crouch loop, not the ease down from sta
   const x = (from: string) => sheet.texture(STATE_NAMES.indexOf('crouch'), 0, -1, '', from, false, false).frame.x
 
   expect(x('2MK')).toBe(at.crouch_loop)
+  expect(x('blockstun')).toBe(at.crouch_loop)
   expect(x('idle')).toBe(at.crouch)
 })

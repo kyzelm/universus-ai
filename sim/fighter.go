@@ -63,6 +63,7 @@ func (p *PlayerState) enter(state int32) {
 	// The knockdown owed by the hit currently being served, cleared for the same reason and by the
 	// same rule.
 	p.Down = 0
+	p.Crouched = 0
 }
 
 // knockdown puts the player on the ground.
@@ -492,6 +493,9 @@ func (s *GameState) advanceState(i int) {
 			// it.
 			if p.Down != 0 {
 				p.knockdown()
+			} else if p.Crouched != 0 {
+				// Taken crouching, it recovers crouched; step 1 stands the player up next frame if down is let go.
+				p.enter(StateCrouch)
 			} else {
 				p.enter(StateIdle)
 			}
@@ -541,7 +545,7 @@ func (s *GameState) Hurtboxes(i int, out *[MaxBoxes]Box) int32 {
 	switch {
 	case p.Airborne():
 		local = c.AirHurt
-	case p.State == StateCrouch:
+	case p.State == StateCrouch || p.Crouched != 0:
 		local = c.CrouchHurt
 	default:
 		local = c.StandHurt
@@ -579,6 +583,13 @@ func (s *GameState) Pushbox(i int) Box {
 		return c.AirPushbox.World(p.X, p.Y, p.Facing)
 	}
 	return c.Pushbox.World(p.X, p.Y, p.Facing)
+}
+
+// crouching reports that a grounded player is down: crouched, in a crouching move, or holding down.
+func (s *GameState) crouching(i int) bool {
+	p := &s.Players[i]
+	own := p.move()
+	return !p.Airborne() && (p.State == StateCrouch || own != nil && own.Stance == StanceCrouch || p.at(s.Frame, 0)&InDown != 0)
 }
 
 // ducks reports that mv is a high going over a crouching player; one who holds a crouch block blocks it instead.

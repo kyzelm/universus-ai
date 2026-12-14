@@ -598,3 +598,39 @@ func TestACrouchingMoveRecoversCrouchedWhileDownIsHeld(t *testing.T) {
 		t.Errorf("state %d after the kick, want crouch", got)
 	}
 }
+
+// A block or hit taken crouching keeps the crouch: the crouch hurtbox through the stun, and no
+// standing frame when it runs out while down is held.
+func TestAStunTakenCrouchingRecoversCrouched(t *testing.T) {
+	for name, defend := range map[string]uint16{"crouch block": InDown | InRight, "crouching hit": InDown} {
+		s := facing(30)
+		s.Advance([2]uint16{0, defend})
+		s.Advance([2]uint16{InLP, defend})
+		var states []int32
+		var boxes [MaxBoxes]Box
+		stunned := false
+		for range char().Moves[0].Total() + 20 {
+			s.Advance([2]uint16{0, defend})
+			p := &s.Players[1]
+			states = append(states, p.State)
+			if p.State == StateBlockstun || p.State == StateHitstun {
+				stunned = true
+				s.Hurtboxes(1, &boxes)
+				if boxes[0].H != char().CrouchHurt.H {
+					t.Fatalf("%s: hurtbox %v in stun, want the crouch box", name, boxes[0])
+				}
+			}
+		}
+		if !stunned {
+			t.Fatalf("%s: the jab never connected (states %v)", name, states)
+		}
+		for f, st := range states {
+			if st == StateIdle {
+				t.Fatalf("%s: frame %d is idle (states %v): one standing frame while down is held", name, f+1, states)
+			}
+		}
+		if got := states[len(states)-1]; got != StateCrouch {
+			t.Errorf("%s: state %d after the stun, want crouch", name, got)
+		}
+	}
+}

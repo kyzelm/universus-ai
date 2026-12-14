@@ -29,11 +29,11 @@ export interface Sheet {
   /**
    * The texture a fighter in this state is on; `thrownBy` is the other fighter's `thrownTag`, `from`
    * the `tag` it was in before this one, `airborne` whether it is above the floor, `hit` whether its
-   * move has connected.
+   * move has connected, `crouched` whether the stun it is in was taken crouching.
    */
   texture(
     state: number, stateFrame: number, moveIndex: number, thrownBy: string, from: string, airborne: boolean,
-    hit: boolean,
+    hit: boolean, crouched?: boolean,
   ): Texture
   /** The tag of this state or move, before anything that depends on the other fighter. */
   tag(state: number, moveIndex: number): string
@@ -135,14 +135,14 @@ export function buildSheet(meta: SheetMeta, base: Texture): Sheet {
 
   return {
     anchor: {x: meta.meta.origin.x / cell.w, y: meta.meta.origin.y / cell.h},
-    texture(state, stateFrame, moveIndex, thrownBy, from, airborne, hit) {
+    texture(state, stateFrame, moveIndex, thrownBy, from, airborne, hit, crouched) {
       // Startup validation means every tag resolves, so the fallbacks below are for the two things
       // it cannot cover.
       let tag = tagFor(meta, state, moveIndex, thrownBy)
       // A hit in the air has its own reaction, if the sheet has one (D153).
       if (tag === 'hitstun' && airborne && runs.has('hitstun_air')) tag = 'hitstun_air'
-      // A block out of a crouch is a low block and has its own run, if the sheet has one (D196).
-      if (tag === 'blockstun' && from === 'crouch' && runs.has('blockstun_crouch')) tag = 'blockstun_crouch'
+      // A block taken crouching is a low block and has its own run, if the sheet has one (D196).
+      if (tag === 'blockstun' && crouched && runs.has('blockstun_crouch')) tag = 'blockstun_crouch'
       // A move that has not connected plays its `<tag>_whiff` run, if the sheet has one (D160).
       if (state === ATTACK && !hit && runs.has(`${tag}_whiff`)) tag = `${tag}_whiff`
       // A knockdown after a throw starts on the floor, because the throw drew the fall (D155).
@@ -150,8 +150,8 @@ export function buildSheet(meta: SheetMeta, base: Texture): Sheet {
       // Idle opens with the `<from>_end` run of what it came from (D151), a move with its `<from>_to_<move>` run (D187).
       const open = textures.get(tag === 'idle' ? `${from}_end` : `${from}_to_${tag}`)
       if (open && stateFrame < open.length) return open[Math.max(stateFrame, 0)]
-      // A crouching move recovers crouched (D200), so its crouch skips the ease down from standing.
-      if (tag === 'crouch' && meta.meta.moveTags.includes(from)) stateFrame += textures.get('crouch')!.length
+      // A crouching move or block recovers crouched (D200, D205), so its crouch skips the ease down from standing.
+      if (tag === 'crouch' && (meta.meta.moveTags.includes(from) || from === 'blockstun')) stateFrame += textures.get('crouch')!.length
       const {run, loopFrom} = runs.get(tag) ?? idle
       return run[frameOf(stateFrame, run.length, loopFrom)]
     },

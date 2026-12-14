@@ -67,6 +67,9 @@ type PlayerState struct {
 	// Down is 1 while this player owes a knockdown at the end of their current stun.
 	Down int32
 
+	// Crouched is 1 while the hitstun or blockstun being served was taken crouching.
+	Crouched int32
+
 	// Eaten is the newest frame whose button presses have already been spent, or -1.
 	Eaten int32
 
@@ -450,7 +453,9 @@ func (s *GameState) absorbHit(ap, dp *PlayerState, mv *Move) {
 // real hit stands until the next one.
 func (s *GameState) blockHit(attacker, defender int, mv *Move, hit int32) {
 	dp := &s.Players[defender]
+	crouched := s.crouching(defender)
 	dp.enter(StateBlockstun)
+	dp.Crouched = b2i(crouched)
 	dp.Stun = mv.Blockstun
 	dp.Events |= EventBlock
 
@@ -472,6 +477,7 @@ func (s *GameState) cleanHit(attacker, defender int, mv *Move, hit int32) {
 
 	// The counter class is read before anything is applied.
 	counter := s.counterClass(defender)
+	crouched := s.crouching(defender)
 
 	// The starter scales the whole combo, so it is captured on the hit that begins one and never
 	// recomputed.
@@ -482,6 +488,7 @@ func (s *GameState) cleanHit(attacker, defender int, mv *Move, hit int32) {
 	dp.Counter = counter
 
 	dp.enter(StateHitstun)
+	dp.Crouched = b2i(crouched)
 	dp.Stun = mv.Hitstun + counterHitstun(counter)
 	dp.Events |= EventHit
 
