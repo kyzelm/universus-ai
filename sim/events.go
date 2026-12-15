@@ -37,6 +37,9 @@ const (
 
 	// EventClash is a projectile meeting an enemy one, on its owner.
 	EventClash int32 = 1 << 11
+
+	// EventSlam is a thrown player hitting the floor while still held.
+	EventSlam int32 = 1 << 12
 )
 
 // clearEvents wipes both players' flags.

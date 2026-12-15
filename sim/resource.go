@@ -42,6 +42,8 @@ type Balance struct {
 	ThrowTechFrames   int32
 	ThrowTechRecovery int32
 	ThrowTechPush     int32
+	// How many frames before its victim is up a throw leaves the thrower free (D216).
+	ThrowAdvantage int32
 
 	// Knockback (knockback.go).
 	KnockbackHit   Fix
@@ -60,7 +62,9 @@ type Balance struct {
 	KnockdownFrames int32
 
 	// Half the stage and half the screen, in units.
-	StageHalfWidth  Fix
+	StageHalfWidth Fix
+	// How far from the wall a long slam holds its victim, the length of one lying down.
+	ThrowWallRoom   Fix
 	CameraHalfWidth Fix
 	CameraMargin    Fix
 	// How far from the centre each fighter starts a round.

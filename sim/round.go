@@ -31,7 +31,8 @@ func (s *GameState) updateRound() {
 	if s.Timer == balance.RoundFrames {
 		s.Players[0].Events |= EventFight
 	}
-	if s.Timer > 0 {
+	// The clock waits for a throw to land.
+	if s.Timer > 0 && s.holding(0) == nil && s.holding(1) == nil {
 		s.Timer--
 	}
 

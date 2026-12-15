@@ -29,7 +29,7 @@ func halfCircle(s *sim.GameState, button uint16) {
 	s.Advance([2]uint16{sim.InLeft | button, 0})
 }
 
-// A running grab stops at its stop frame when it misses, and in front of its victim when it lands.
+// A running grab stops at its stop frame when it misses, and carries its victim to the first slam when it lands.
 func TestFlapsRunningGrabStops(t *testing.T) {
 	cs := loadRoster(t)
 	for id, button := range map[string]uint16{"63214LK": sim.InLK, "63214MK": sim.InMK, "63214HK": sim.InHK, "63214KK": sim.InLK | sim.InMK} {
@@ -57,13 +57,13 @@ func TestFlapsRunningGrabStops(t *testing.T) {
 		if s.Players[1].State != sim.StateThrown {
 			t.Errorf("%s from 50 apart never grabbed", id)
 		}
-		// Past the catch and its hitstop, where a run that kept going would have slid on.
+		// He carries Relu to the first slam and no further.
 		caught := s.Players[0].X
-		for range 24 {
+		for s.Players[1].State == sim.StateThrown {
 			s.Advance([2]uint16{0, 0})
 		}
-		if s.Players[0].X != caught {
-			t.Errorf("%s: Flap slid from %d to %d after the catch", id, caught, s.Players[0].X)
+		if got, want := s.Players[0].X-caught, mv.LaunchVX*sim.Fix(mv.ThrowHits[0]); got != want {
+			t.Errorf("%s: carried %d after the catch, want launch × the first slam = %d", id, got, want)
 		}
 	}
 }

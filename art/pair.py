@@ -3,12 +3,12 @@
 
 Two clips generated apart never meet at the hands, so the pair is generated together (D157):
 
-python3 art/pair.py start <base west png> <out png> [--gap PX]
-    the base and, at --gap px in front of it, its mirror tinted green: the victim, told apart by colour
-python3 art/pair.py split <job> <name> <thrower tag> <victim tag> --total N --connect N --hitstun N
-                          [--grab I] [--hold N]
-    animate_image_pixminimax on that image, split by colour back into two Aseprite-style exports on
-    the sim's own clock: generated frame --grab on the connect, the rest --hold game frames apiece
+python3 art/pair.py start <thrower> <victim> <out dir> [--gap PX]
+    pair_start.png, the thrower's stance and, --gap px in front of it, the victim's tinted green, told
+    apart by colour; and pair_end.png, the thrower's stance over the victim as `knockdown_floor` opens
+
+animate_image_pixminimax runs between those two, and art/grabs.py splits the result by colour back into
+two Aseprite-style exports on the sim's own clock.
 
 Art tooling only (D137): not part of the engine, not ported.
 """
@@ -19,7 +19,6 @@ import pathlib
 
 from PIL import Image
 
-import pixellab
 
 ART = pathlib.Path(__file__).resolve().parent
 FRAME_MS = 1000 / 60
@@ -31,41 +30,93 @@ def tint(c):
     return int(r * 0.35), min(255, g + 25), int(b * 0.35)
 
 
-def start(base, out, gap):
-    b = Image.open(base).convert("RGBA")
-    v = b.transpose(Image.FLIP_LEFT_RIGHT)
-    v.putdata([(*tint(p), p[3]) if p[3] else p for p in v.getdata()])
-    # The thrower faces west with room behind it, and the victim stands to its left, facing it, with
-    # room behind for the fall.
-    fx = b.width - pixellab.feet(b.transpose(Image.FLIP_LEFT_RIGHT))[0]
-    w, thrower = 256, 256 - 56
-    img = Image.new("RGBA", (w, b.height))
-    img.alpha_composite(v, (thrower - gap - (b.width - fx), 0))
-    img.alpha_composite(b, (thrower - fx, 0))
-    img.save(out)
-    print(f"{out}: {w}x{b.height}, feet {gap} px apart ({gap / 2.4:.1f} units)")
+SIZE, FEET = 256, (202, 248)  # the pair's canvas, and the west-facing thrower's feet in it
+GAP = 77  # throwDistance 32
 
 
-def split(frame, palette):
-    """frame as (thrower, victim): a pixel is the victim's if it is green, which none of the base's
-    colours is (glasses, skin and blacks all have more red or blue than green) and every tinted one
+def green(img):
+    out = img.copy()
+    out.putdata([(*tint(p), p[3]) if p[3] else p for p in img.getdata()])
+    return out
+
+
+def still(name, tag):
+    """A character's drawing 0 of a tag, right-facing, and its feet."""
+    meta = json.loads((ART / name / f"{tag}.json").read_text())
+    r, o = meta["frames"][0]["frame"], meta["meta"]["slices"][0]["keys"][0]["bounds"]
+    img = Image.open(ART / name / f"{tag}.png").convert("RGBA")
+    return img.crop((r["x"], r["y"], r["x"] + r["w"], r["y"] + r["h"])), (o["x"], o["y"] + 1)
+
+
+def start(thrower, victim, out, gap):
+    t, (tx, ty) = still(thrower, "idle")
+    t, tx = t.transpose(Image.FLIP_LEFT_RIGHT), t.width - tx
+    for file, tag in (("pair_start", "idle"), ("pair_end", "knockdown_floor")):
+        v, (vx, vy) = still(victim, tag)
+        # Pasted on a wider canvas and cut back, so an export's empty margin may hang over the edge.
+        img = Image.new("RGBA", (3 * SIZE, 3 * SIZE))
+        img.paste(green(v), (SIZE + FEET[0] - gap - vx, SIZE + FEET[1] - vy))
+        img.alpha_composite(t, (SIZE + FEET[0] - tx, SIZE + FEET[1] - ty))
+        img.crop((SIZE, SIZE, 2 * SIZE, 2 * SIZE)).save(pathlib.Path(out) / f"{file}.png")
+    print(f"feet {gap} px apart: throwDistance {gap / 2.4:.1f} units")
+
+
+def split(frame, palette, victims, head=(0, 0, 0, 0), hands=(0, 0, 0, 0), sleeves=False):
+    """frame as (thrower, victim), of those two palettes: a pixel is the victim's if it is green, which no
+    base colour is (glasses, skin and blacks all have more red or blue than green) and every tinted one
     is, the darks included. Each is replaced by its nearest palette colour, so the victim comes back
-    to the base's colours."""
-    tinted = [tint(c) for c in palette]
+    to its own colours. PixelLab draws hair in the coat's greens and the coat's trim in skin's, so head, the
+    victim's head as a box, is where hair is brown, and outside it the only warm colour is a hand.
+    hands is a box whose warm pixels are all hand; sleeves darkens the arms of a drawing that bared them."""
+    tinted = {tint(c): c for c in victims}
+    cloth = {t: c for t, c in tinted.items() if c[0] - c[2] < 17}
+    hair = {t: c for t, c in tinted.items() if c[0] < 90 and c[0] - c[2] >= 17}
+    own = {c: c for c in palette}
+
     def nearest(c, pal):
-        return palette[min(range(len(pal)), key=lambda i: sum((x - y) ** 2 for x, y in zip(c, pal[i])))]
+        return pal[min(pal, key=lambda q: sum((x - y) ** 2 for x, y in zip(c, q)))]
     w, h = frame.size
     src = frame.load()
-    who = {(x, y): 1 if src[x, y][1] - max(src[x, y][0], src[x, y][2]) > 15 else 0
-           for y in range(h) for x in range(w) if src[x, y][3]}
-    # The victim's outline is too dark to keep much tint: specks of it the thrower took go back.
-    for blob in blobs({p for p, k in who.items() if k == 0}):
-        if len(blob) < 12:
+    # A streak or puff drawn apart from the bodies is an effect, not a fighter.
+    solid = {p for blob in blobs({(x, y) for y in range(h) for x in range(w) if src[x, y][3]})
+             if len(blob) >= 300 for p in blob}
+    who = {p: 1 if src[p][1] - max(src[p][0], src[p][2]) > 15 else 0 for p in solid}
+    # An outline is too dark to keep or refuse much tint: specks of it go back to the fighter around them.
+    for k in (1, 0):
+        for blob in blobs({p for p, o in who.items() if o == k}):
+            if len(blob) < 12:
+                who.update(dict.fromkeys(blob, 1 - k))
+    # PixelLab gives him a white shirt under the coat: as white as the thrower's glasses, but with green around it.
+    white = {p for p, o in who.items() if not o and min(src[p][:3]) > 150 and max(src[p][:3]) - min(src[p][:3]) < 30}
+    shirt = set()
+    for blob in blobs(white):
+        edge = {(x + dx, y + dy) for x, y in blob for dx in (-1, 0, 1) for dy in (-1, 0, 1)} - set(blob)
+        if 2 * sum(who.get(p, 0) for p in edge) > len(edge):
+            shirt |= set(blob)
             who.update(dict.fromkeys(blob, 1))
     layers = [Image.new("RGBA", frame.size), Image.new("RGBA", frame.size)]
     out = [l.load() for l in layers]
-    for (x, y), k in who.items():
-        out[k][x, y] = (*nearest(src[x, y][:3], tinted if k else palette), 255)
+    for p, k in who.items():
+        out[k][p] = (*nearest(src[p][:3], tinted if k else own), 255)
+    body = {p for p, k in who.items() if k and not (head[0] <= p[0] < head[2] and head[1] <= p[1] < head[3])}
+    for p, k in who.items():
+        if k and p not in body and 54 < src[p][1] < 95:
+            out[1][p] = (*nearest(src[p][:3], hair), 255)
+    for p in shirt:
+        out[1][p] = (*nearest([v * 0.14 for v in src[p][:3]], cloth), 255)  # his T-shirt is black
+    body -= shirt
+    body = {p for p in body if not (hands[0] <= p[0] < hands[2] and hands[1] <= p[1] < hands[3])}
+    for p in body if sleeves else ():
+        if src[p][1] > 110:
+            out[1][p] = (*nearest([v * 0.55 for v in src[p][:3]], cloth), 255)
+    around = [(dx, dy) for dx in (-1, 0, 1) for dy in (-1, 0, 1)]
+    for blob in blobs({p for p in body if out[1][p][0] - out[1][p][2] >= 50}):
+        inside = set(blob)
+        if any(all((x + dx, y + dy) in inside for dx, dy in around) for x, y in blob):
+            body -= inside
+    for p in body:
+        if out[1][p][0] - out[1][p][2] >= 17:
+            out[1][p] = (*nearest(src[p][:3], cloth), 255)
     return layers
 
 
@@ -115,44 +166,13 @@ def export(frames, clock, name, tag, origin):
 
 def main():
     p = argparse.ArgumentParser()
-    sub = p.add_subparsers(dest="cmd", required=True)
-    s = sub.add_parser("start")
-    s.add_argument("base")
-    s.add_argument("out")
-    s.add_argument("--gap", type=int, default=72, help="px between the two pairs of feet")
-    t = sub.add_parser("split")
-    t.add_argument("job")
-    t.add_argument("name")
-    t.add_argument("thrower")
-    t.add_argument("victim")
-    t.add_argument("--total", type=int, required=True, help="the throw move's startup + active + recovery")
-    t.add_argument("--connect", type=int, required=True, help="the move's frame the throw lands on (its startup)")
-    t.add_argument("--hitstun", type=int, required=True, help="the victim's frames in the thrown state")
-    t.add_argument("--grab", type=int, default=1, help="the generated frame of the hands on the collar")
-    t.add_argument("--hold", type=int, default=2, help="game frames each later generated frame is shown")
+    p.add_argument("cmd", choices=["start"])
+    p.add_argument("thrower")
+    p.add_argument("victim")
+    p.add_argument("out")
+    p.add_argument("--gap", type=int, default=GAP, help="px between the two pairs of feet")
     a = p.parse_args()
-
-    if a.cmd == "start":
-        start(a.base, a.out, a.gap)
-        return
-
-    frames = pixellab.frames_of(a.job)
-    base = Image.open(ART / a.name / "pixellab" / f"{a.name}_160_west.png").convert("RGBA")
-    palette = sorted({c[:3] for c in base.getdata() if c[3]})
-    layers = [split(f, palette) for f in frames]
-    # The thrower faces west and is flipped like every other clip; the victim already faces east.
-    thrower = [l[0].transpose(Image.FLIP_LEFT_RIGHT) for l in layers]
-    victim = [l[1] for l in layers]
-
-    # The game clock: the input frame until the reach, the grab on the connect, then the rest.
-    clock = [min(a.grab, f * a.grab // max(a.connect - 1, 1)) if f < a.connect else
-             min(len(frames) - 1, a.grab + 1 + (f - a.connect - 1) // a.hold) if f > a.connect else a.grab
-             for f in range(a.total)]
-    export(thrower, clock, a.name, a.thrower, pixellab.feet(thrower[0]))
-    export(victim, [clock[min(a.connect + v, a.total - 1)] for v in range(a.hitstun)], a.name, a.victim,
-           pixellab.feet(victim[0]))
-    gap = pixellab.feet(thrower[0])[0], frames[0].width - pixellab.feet(victim[0])[0]
-    print(f"feet {gap[1] - gap[0]} px apart: throwDistance {(gap[1] - gap[0]) / 2.4:.1f} units")
+    start(a.thrower, a.victim, a.out, a.gap)
 
 
 if __name__ == "__main__":

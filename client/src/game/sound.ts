@@ -10,6 +10,7 @@ import {
   EVENT_KNOCKDOWN,
   EVENT_KO,
   EVENT_LAND,
+  EVENT_SLAM,
   EVENT_SUPER,
   EVENT_THROWN,
 } from '../sim/wasm'
@@ -20,6 +21,7 @@ const EVENTS: readonly (readonly [number, Clip])[] = [
   [EVENT_BLOCK, 'block'],
   [EVENT_THROWN, 'throw'],
   [EVENT_KNOCKDOWN, 'knockdown'],
+  [EVENT_SLAM, 'knockdown'],
   [EVENT_SUPER, 'super'],
   [EVENT_ATTACK, 'swing'],
   [EVENT_FIREBALL, 'fireball'],

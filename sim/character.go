@@ -186,6 +186,11 @@ type Move struct {
 	Throw int32
 	// ThrowDistance is where a throw holds its victim, in front of the thrower's feet (D156).
 	ThrowDistance Fix
+	// ThrowTime is how many frames longer both fighters are in a throw that connected, so a long slam leaves the
+	// advantage alone, and ThrowHits the frames after the catch on which the victim hits the floor, each taking its
+	// share of the damage; none takes it all on the catch (D213).
+	ThrowTime int32
+	ThrowHits [MaxThrowHits]int32
 
 	// Meter is the move's cost in super meter units: an EX special or a super.
 	Meter int32

@@ -272,7 +272,9 @@ def build(key, rosters, art=None, out=None):
     shots = [f"{mv['id']}_{kind}" for mv in rosters[key]["moves"] if mv.get("projectile") for kind in ("shot", "left")]
     # Nor has `<from>_to_<move>`, how a follow-up opens when it comes out of that move (D187).
     opens = [f"{src}_to_{mv['id']}" for mv in rosters[key]["moves"] for src in mv.get("after", [])]
-    tags += [(name, "special") for name in shots + opens if name in have]
+    # Nor has `<super>_freeze`, what a super plays while it freezes the match (D214).
+    freezes = [f"{mv['id']}_freeze" for mv in rosters[key]["moves"] if mv.get("super")]
+    tags += [(name, "special") for name in shots + opens + freezes if name in have]
 
     # A drawn tag the roster never asks for is almost always a typo, and a
     # typo'd tag is silently a placeholder forever.

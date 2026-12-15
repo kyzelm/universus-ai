@@ -44,6 +44,8 @@ export interface Sheet {
    * drawing shows has a `<tag>_left` run instead, for when its owner has `left` the move.
    */
   shot(moveIndex: number, frame: number, left: boolean): Texture | null
+  /** This move's drawing with `left` frames of its super freeze to go, from its `<tag>_freeze` run (D214), or null. */
+  freeze(moveIndex: number, left: number): Texture | null
 }
 
 export const ATTACK = STATE_NAMES.indexOf('attack')
@@ -159,6 +161,10 @@ export function buildSheet(meta: SheetMeta, base: Texture): Sheet {
       const tag = meta.meta.moveTags[moveIndex]
       const run = textures.get(`${tag}_shot`) ?? (left ? textures.get(`${tag}_left`) : undefined)
       return run ? run[frame % run.length] : null
+    },
+    freeze(moveIndex, left) {
+      const run = textures.get(`${meta.meta.moveTags[moveIndex]}_freeze`)
+      return run && left > 0 ? run[Math.max(run.length - left, 0)] : null
     },
     tag: (state, moveIndex) => tagFor(meta, state, moveIndex),
     thrownTag(state, moveIndex) {

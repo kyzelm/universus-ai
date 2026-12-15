@@ -4,7 +4,7 @@ package sim
 const (
 	boxSize = 4 * 4
 	// headerSize covers the match-level fields above.
-	headerSize         = 9 * 4
+	headerSize         = 10 * 4
 	PlayerSnapshotSize = 13*4 + boxSize + 2*(4+MaxBoxes*boxSize)
 	projOffset         = headerSize + 2*PlayerSnapshotSize
 	// A projectile is its box, its owner, the owner's move that fired it, and which way it faces.
@@ -55,6 +55,7 @@ func (s *GameState) WriteSnapshot(b []byte) {
 	putI32(b[24:], s.Wins[1])
 	putI32(b[28:], s.RoundWinner)
 	putI32(b[32:], s.Winner)
+	putI32(b[36:], s.Freeze)
 
 	var boxes [MaxBoxes]Box
 	for i := range s.Players {

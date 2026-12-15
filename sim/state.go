@@ -64,7 +64,8 @@ type PlayerState struct {
 	// Landing is the recovery this player owes the moment they touch down.
 	Landing int32
 
-	// Down is 1 while this player owes a knockdown at the end of their current stun.
+	// Down is 1 while this player owes a knockdown at the end of their current stun, DownSlammed if a throw has
+	// already put them on the floor.
 	Down int32
 
 	// Crouched is 1 while the hitstun or blockstun being served was taken crouching.
@@ -233,6 +234,9 @@ func (s *GameState) Advance(in [2]uint16) {
 	for i := range s.Players {
 		s.integrate(i)
 	}
+	for i := range s.Players {
+		s.carry(i, 1-i)
+	}
 
 	// 4. Pushboxes and stage bounds, then turn to face the opponent.
 	s.separate()
@@ -316,6 +320,7 @@ func (s *GameState) detectHits() [2]contact {
 // resolveHits is step 7.
 func (s *GameState) resolveHits(c [2]contact, in [2]uint16) {
 	for i := range c {
+		s.slam(i, 1-i)
 		if c[i].hit {
 			s.resolveHit(i, 1-i, c[i].mv, c[i].num, in[1-i])
 		}

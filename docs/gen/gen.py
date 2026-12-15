@@ -151,7 +151,7 @@ P('Przeglądarkowa bijatyka 2D z deterministyczną symulacją i rollback netcode
 story.append(Spacer(1, 30 * mm))
 P('Co robi każda część kodu, dlaczego istnieje, jak wygląda w bajtach, jak ją zmierzyć, przepisać i uruchomić.', small)
 story.append(Spacer(1, 4 * mm))
-P('Stan repozytorium: 10 grudnia 2026 (Decision Log do D177)', small)
+P('Stan repozytorium: 15 grudnia 2026 (Decision Log do D217)', small)
 
 story.append(PageBreak())
 P('Spis treści', ParagraphStyle('toch', parent=h1))
@@ -185,7 +185,7 @@ T([['Pojęcie', 'Znaczenie'],
    ['Opóźnienie wejścia', 'Własne wejście jest stosowane 2 klatki później, niż zostało wciśnięte. Daje to pakietowi czas na dotarcie i zmniejsza liczbę rollbacków.'],
    ['Fixed-point 16.16', 'Liczby z przecinkiem zapisane jako int32: 16 bitów części całkowitej, 16 ułamkowej. 1.0 = 65536. Zastępują float, bo float może dawać różne wyniki na różnych platformach.'],
    ['GameState', 'Jedna płaska struktura z całym stanem gry: 712 bajtów. Zapis i odczyt stanu to zwykła kopia bajtów (saved := s).'],
-   ['RenderSnapshot', 'Binarny obraz stanu dla widoku (560 bajtów), zapisywany w pamięci WASM i czytany przez jeden DataView.'],
+   ['RenderSnapshot', 'Binarny obraz stanu dla widoku (564 bajty), zapisywany w pamięci WASM i czytany przez jeden DataView.'],
    ['Checksum', 'Skrót FNV-1a liczony z bajtów stanu. Dwie maszyny porównują checksumy co 30 klatek i tak wykrywają rozjazd (desync).'],
    ['Desync', 'Dwie maszyny mają inny stan dla tej samej klatki. Zawsze błąd: stan poza GameState, float, kolejność albo nierówne wejścia.'],
    ['Frame data', 'Liczby opisujące ruch: startup (klatki do trafienia), active (klatki z hitboxem), recovery (klatki powrotu), hitstun, blockstun.'],
@@ -318,14 +318,14 @@ T([['Plik', 'Co robi', 'Dlaczego jest potrzebny'],
    ['damage.go', 'Skalowanie obrażeń: starter, numer trafienia w combo, minimum, counter hit i punish.', 'Bez skalowania zapętlone combo zabija. Kolejność działań jest częścią specyfikacji.'],
    ['knockback.go', 'Odrzut obrońcy, juggle, rosnąca grawitacja przy kolejnych trafieniach w powietrzu, korekta przy ścianie.', 'Combo w powietrzu samo się kończy, zamiast trwać w nieskończoność.'],
    ['projectile.go', 'Pociski w GameState (maks. 4): lot 2D z grawitacją, wytrzymałość, zderzenia pocisków, trafienia.', 'Fireball żyje dłużej niż ruch, który go wystrzelił, więc musi być stanem.'],
-   ['throw.go', 'Rzuty i tech (ucieczka z rzutu: wciśnięcie w 10 klatkach do chwili trafienia rzutu, D154).', 'Bez rzutu blok wygrywa ze wszystkim.'],
+   ['throw.go', 'Rzuty i tech (ucieczka z rzutu: wciśnięcie w 10 klatkach do chwili trafienia rzutu, D154), trzymanie ofiary, uderzenia o ziemię w trakcie długiego rzutu (D213), odskok po rzucie (D216).', 'Bez rzutu blok wygrywa ze wszystkim.'],
    ['resource.go', 'Super meter (3000 jednostek, 3 paski), przyrost, tryb treningowy z pełnymi zasobami; struktura Balance.', 'Płaci za EX i super (D122). Wartości z balance.json.'],
    ['round.go', 'Rundy: do dwóch wygranych, 99 s, KO, czas, fazy przejściowe, zwycięzca meczu.', 'Przejścia rund to stan symulacji, więc też się cofają.'],
    ['events.go', '12 flag zdarzeń w stanie (bity 0–11 na gracza).', 'Bez tego dźwięk trafienia zagrałby 8 razy podczas rollbacku.'],
    ['rand.go', 'Generator xorshift32 ze stanem w GameState.', 'Losowość musi się cofać i powtarzać tak samo jak reszta stanu.'],
    ['checksum.go', 'FNV-1a nad bajtami stanu.', 'Wykrywanie desync.'],
    ['rollback.go', 'Session: pierścień 12 stanów, pierścień 64 zdarzeń, Rewind do 8 klatek wstecz.', 'Mechanizm rollbacku po stronie symulacji, alokowany raz.'],
-   ['snapshot.go', 'RenderSnapshot: 560 bajtów little-endian.', 'GameState nigdy nie przechodzi przez granicę WASM.'],
+   ['snapshot.go', 'RenderSnapshot: 564 bajty little-endian.', 'GameState nigdy nie przechodzi przez granicę WASM.'],
    ['ai.go', 'Jeden przeciwnik skryptowy (D124): reguły w kolejności priorytetu, plan co 4 klatki, opóźnienie reakcji 10 klatek, low blokowany w kucki, drugi etap własnego pocisku, ucieczka niewrażliwym EX-em na 214 (D168, D173) i chwyt komendowy na półkole zamiast zwykłego rzutu, jeśli postać go ma (Flap, D195).', 'AI generuje tylko bitfield wejścia, dokładnie jak gracz.'],
    ['dump.go', 'Wypisanie każdego pola stanu.', 'Diagnostyka: pokazuje, które pole się różni.'],
    ['replaylog/log.go', 'Format logu wejść: 16-bajtowy nagłówek UNIV, potem pary uint16.', 'Wspólny dla klienta, narzędzia replay, weryfikatora i powtórek.'],
@@ -483,6 +483,7 @@ T([['Bit', 'Flaga', 'Na kim', 'Bit', 'Flaga', 'Na kim'],
    ['3', 'EventKnockdown', 'powalony', '9', 'EventKO', 'pokonany'],
    ['4', 'EventSuper', 'używający supera', '10', 'EventFight', 'gracz 0 (start rundy)'],
    ['5', 'EventAttack', 'atakujący', '11', 'EventClash', 'właściciel pocisku'],
+   ['12', 'EventSlam', 'rzucany (uderzenie o ziemię)', '', '', ''],
    ], [10, 30, 45, 10, 30, 45])
 P('Session trzyma pierścień 64 klatek zdarzeń (EventsAt), spakowanych po 16 bitów na gracza. Klient odpala efekt dopiero wtedy, '
   'gdy klatka jest potwierdzona (oba wejścia znane), więc rollback nie powtarza dźwięku (test TestReplayingAFrameDoesNotRepeatItsEvents).')
@@ -517,19 +518,20 @@ T([['Funkcja JS', 'Argumenty → wynik', 'Działanie'],
    ], [44, 44, 82], mono_cols=(0, 1))
 N('Pamięć Go w WASM może urosnąć, a wtedy każdy ArrayBuffer zostaje odłączony. wasm.ts tworzy DataView raz i odtwarza go, gdy '
   'zmieni się wasmMemory.buffer.byteLength. Bez tego widok czyta zera po pierwszym wzroście pamięci.')
-H2('5.1 RenderSnapshot (560 B, little-endian)')
-G(D.layout_bar('RenderSnapshot', [('nagłówek', 36, D.GREY), ('gracz 1', 204, D.BLUE), ('gracz 2', 204, D.BLUE), ('pociski', 116, D.AMBER)], 560))
+H2('5.1 RenderSnapshot (564 B, little-endian)')
+G(D.layout_bar('RenderSnapshot', [('nagłówek', 40, D.GREY), ('gracz 1', 204, D.BLUE), ('gracz 2', 204, D.BLUE), ('pociski', 116, D.AMBER)], 564))
 T([['Offset', 'Pole', 'Uwagi'],
    ['0', 'Frame', 'uint32'],
    ['4', 'CamX', 'Fix'],
    ['8', 'Hitstop', ''],
    ['12', 'Phase, Timer', 'Timer w klatkach; widok dzieli przez 60, bo tylko widok może mieć liczbę niecałkowitą'],
    ['20', 'Wins[0], Wins[1], RoundWinner, Winner', ''],
-   ['36 + 204·i', 'gracz i: X, Y, Facing, MoveIndex, State, StateFrame, Health, Super, Combo, Counter, Actionable, HasHit, Crouched', '13 × int32 (52 B); Actionable to predykat sim, nie lista stanów w widoku; HasHit = 0 to chybiony ruch (D160); Crouched wybiera blockstun_crouch (D205)'],
+   ['36', 'Freeze', 'Klatki super freeze do końca; widok dobiera do nich &lt;id&gt;_freeze (D214)'],
+   ['40 + 204·i', 'gracz i: X, Y, Facing, MoveIndex, State, StateFrame, Health, Super, Combo, Counter, Actionable, HasHit, Crouched', '13 × int32 (52 B); Actionable to predykat sim, nie lista stanów w widoku; HasHit = 0 to chybiony ruch (D160); Crouched wybiera blockstun_crouch (D205)'],
    ['+52', 'Pushbox', 'Box: x, y, w, h (16 B), w świecie'],
    ['+68', 'liczba hurtboxów, 4 × Box', '4 + 64 B'],
    ['+136', 'liczba hitboxów, 4 × Box', '4 + 64 B'],
-   ['444', 'liczba pocisków, 4 × (Box, Owner, Move, Facing)', '4 + 4 · 28 B. Spakowane od początku, nie po slotach; widok wybiera sprite po właścicielu i ruchu (D184)'],
+   ['448', 'liczba pocisków, 4 × (Box, Owner, Move, Facing)', '4 + 4 · 28 B. Spakowane od początku, nie po slotach; widok wybiera sprite po właścicielu i ruchu (D184)'],
    ], [22, 76, 72], mono_cols=(1,))
 P('Offsety w wasm.ts muszą zgadzać się z snapshot.go; pilnuje tego test TestSnapshotLayout po stronie Go i wasm.test.ts, który '
   'ładuje prawdziwy WASM, nie atrapę.')
@@ -649,6 +651,7 @@ T([['Pole', 'Znaczenie'],
    ['stop', 'Klatka ruchu, od której atakujący na ziemi stoi w miejscu mimo launch (bieg Flapa kończy się potknięciem); 0 to nigdy.'],
    ['blockPush', 'Własny odrzut przy bloku zamiast knockbackBlock; ujemny przyciąga (D163).'],
    ['invuln, landing, knockdown, throw', 'Okno nietykalności [od, do), recovery po wylądowaniu, powalenie, rzut.'],
+   ['throwDistance, throwTime, throwHits', 'Gdzie rzucający trzyma ofiarę (D156), o ile klatek dłużej trwa trafiony rzut dla obu, klatki (do 4), w których ofiara uderza o ziemię; na nie dzielą się obrażenia (D213).'],
    ['projectile', 'Pocisk: speed, speedY, gravity, life, spawn [x, y], box, durability, rehit (odstęp między trafieniami, D164).'],
    ['after, needsHit, dir, window, hold', 'Follow-upy: po jakich ruchach (zapisanych wcześniej w pliku), czy wymagają trafienia, wymagany kierunek (dół jest pomijany, więc skos też się liczy), okno klatek, czy przycisk ma być trzymany (D162).'],
    ['_comment', 'Komentarz dla człowieka, ignorowany przez loader.'],
@@ -656,7 +659,7 @@ T([['Pole', 'Znaczenie'],
 H2('6.5 balance.json')
 P('Płaska lista wartości wspólnych dla wszystkich postaci, z kluczami równymi polom sim.Balance:')
 groups = [('Rundy', ['roundSeconds', 'roundsToWin', 'maxRounds', 'koFreeze', 'roundEndHold', 'introFrames']),
-          ('Wejście, rzut', ['pairFrames', 'throwTechFrames', 'throwTechRecovery', 'throwTechPush']),
+          ('Wejście, rzut', ['pairFrames', 'throwTechFrames', 'throwTechRecovery', 'throwTechPush', 'throwAdvantage', 'throwWallRoom']),
           ('Scena', ['stageHalfWidth', 'cameraHalfWidth', 'cameraMargin', 'startX']),
           ('Powalenie, odrzut, juggle', ['knockdownFrames', 'knockbackHit', 'knockbackBlock', 'knockbackDecay', 'juggleLimit', 'juggleGravityPercent']),
           ('Obrażenia', ['starterLight', 'starterMedium', 'starterHeavy', 'minDamagePercent', 'counterHitPercent', 'counterHitstun', 'punishHitstun', 'chipPercent', 'armorDamagePercent']),
@@ -706,7 +709,7 @@ B('Hitboxy są tylko w keyframe\'ach. Keyframe z hit zaczyna się na frame = sta
   'więc rozjazd daje ruch, który działa inaczej, niż mówi tabela. Test TestBoxesFollowTheFrameData sprawdza to tylko dla pierwszego ruchu; '
   'resztę sprawdź w ?training&amp;boxes.',
   'Jedno okno active trafia raz. Ruch wielotrafieniowy to kolejne keyframe\'y z hitNum 1, 2, 3 (D120).',
-  'Rzut ma hitbox jak cios (to zasięg chwytu), throw: true, throwDistance (gdzie trzyma ofiarę, D156) i blockstun 0; nie da się go zablokować. Złapanie zatrzymuje rzucającego, więc rzut w biegu nie przejeżdża przez ofiarę.',
+  'Rzut ma hitbox jak cios (to zasięg chwytu), throw: true, throwDistance (gdzie trzyma ofiarę, D156) i blockstun 0; nie da się go zablokować. Złapanie zatrzymuje rzucającego, a rzut w biegu niesie ofiarę do pierwszego uderzenia o ziemię (throwHits). Po rzucie z powaleniem rzucający sam odskakuje backdashem i jest wolny throwAdvantage klatek przed ofiarą (D216), więc recovery liczy się tylko przy pudle.',
   'Pocisk ma własny box w projectile.box, względem pozycji pocisku, a punkt startu w projectile.spawn [x, y] względem stóp. Keyframe '
   'ruchu pocisku nie ma hit, to tylko poza rzutu.')
 H3('Przeliczanie z rysunku')
@@ -1240,7 +1243,7 @@ T([['Kontrakt', 'Gdzie jest zdefiniowany', 'Kto go czyta', 'Co się psuje po zmi
    ['Kolejność, typy i liczba pól GameState, PlayerState, Projectile (same pola 4-bajtowe, 712 B)', 'sim/state.go, sim/projectile.go', 'Checksum, Dump, diff z referencją', 'każdy checksum, choć gra działa tak samo'],
    ['data/*.json bajt w bajt; klucze JSON = nazwy pól struktur (D128); nieznany klucz odrzucany', 'data/', 'data.go, Version(), tools/sprites.py', 'handshake online, diff z referencją, tabela tagów'],
    ['Bitfield wejścia uint16: bit 0 góra, 1 dół, 2 lewo, 3 prawo, 4 LP, 5 MP, 6 HP, 8 LK, 9 MK, 10 HK (7 i 11 wolne)', 'sim/input.go, game/input.ts', 'sim, sieć, log, serwer', 'wszystko naraz'],
-   ['RenderSnapshot: 560 B, little-endian (rozdział 5.1)', 'sim/snapshot.go', 'client/src/sim/wasm.ts', 'widok czyta śmieci; TestSnapshotLayout i wasm.test.ts'],
+   ['RenderSnapshot: 564 B, little-endian (rozdział 5.1)', 'sim/snapshot.go', 'client/src/sim/wasm.ts', 'widok czyta śmieci; TestSnapshotLayout i wasm.test.ts'],
    ['Log wejść: nagłówek 16 B + pary uint16 (rozdział 5.2)', 'sim/replaylog/log.go', 'tools/replay, game/log.ts, server/verify.go', 'korpus się nie wczytuje, weryfikacja odrzuca mecze'],
    ['Pakiet: [uint8 typ][uint32 startFrame][uint8 count][uint16 × count], typy 1 wejścia, 2 checksum, 3 ping, 4 kontrola', 'net/packet.ts', 'netplay.ts po obu stronach', 'gra online'],
    ['Eksporty WASM na globalThis.sim: advance, reset, aiPress, rewind, eventsAt, numCharacters, stageHalfWidth, cameraHalfWidth, limits, characterName, dataVersion, dump, frame, checksum, snapshotPtr, snapshotLen, noop, quit', 'sim/wasm/main.go', 'sim/wasm.ts, tools/wasm-*.mjs, bench.mjs', 'klient i bramka determinizmu'],
@@ -1754,7 +1757,7 @@ B('M0–M3 gotowe w kodzie: symulacja, rollback, netcode, trening, AI, harness b
   'Grafika: część inżynierska gotowa; w grze są placeholdery.',
   'Pozostało: ręczne przepisanie, pomiary M-A, M-B, M-C i sesja na dwóch komputerach (na przepisanym kodzie, zaraz po etapie 6, rozdział 13), rysunki i tekst pracy. '
   '<b>Kod do początku stycznia 2027, tekst do końca stycznia 2027.</b>')
-P('Źródłem prawdy o tym, co i dlaczego budować, jest vault Obsidian (/home/kyzelm/Obsidian/Universus/): Decision Log (D1–D131), '
+P('Źródłem prawdy o tym, co i dlaczego budować, jest vault Obsidian (/home/kyzelm/Obsidian/Universus/): Decision Log (D1–D217), '
   'dziennik implementacji (z niego powstaje rozdział 5 pracy), plan refaktoryzacji, Port Guide, tablica zadań, metodologia pomiarów '
   'i notatki architektury.')
 
@@ -1799,7 +1802,7 @@ FUNCS = [
     ('projectile.go', [('advanceProjectiles', 'Krok 5: lot, wygaśnięcie, nowe pociski, zderzenia'), ('clashProjectiles', 'Wszystkie pary wrogich pocisków tracą po trafieniu (D130)'),
                        ('spawn, spec', 'Nowy pocisk w pierwszym wolnym slocie; dane ruchu, który go wystrzelił'), ('resolveProjectiles', 'Trafienia pocisków (kroki 6–7)'),
                        ('ProjectileBox', 'Hitbox pocisku w świecie')]),
-    ('throw.go', [('throwable, techFrame', 'Czy obrońcę można rzucić; czy wcisnął tech w oknie'), ('throwOf, applyThrow, tech', 'Zwykły rzut postaci, skutek rzutu (ofiara ustawiona w throwDistance, D156, rzucający staje), ucieczka: obaj odsuwają się płynnie (D152)')]),
+    ('throw.go', [('throwable, techFrame', 'Czy obrońcę można rzucić; czy wcisnął tech w oknie'), ('throwOf, applyThrow, tech', 'Zwykły rzut postaci, skutek rzutu (ofiara ustawiona w throwDistance, D156, rzucający staje), ucieczka: obaj odsuwają się płynnie (D152)'), ('holding, carry', 'Rzut, w którym postać trzyma drugą; ofiara przy rękach, para z dala od ściany (D215, D216)'), ('slam, throwDamage', 'Uderzenia o ziemię i ich część obrażeń; zabija tylko ostatnie (D213)'), ('moveLength', 'Długość ruchu; rzut z powaleniem kończy się odskokiem (D216)')]),
     ('resource.go', [('LoadBalance, BalanceOf', 'Instalacja i odczyt tunables'), ('updateResources, anyoneStunned, gainSuper, earnSuper', 'Krok 8: zasoby, trening, przyrost meter z limitem; super nie daje meter atakującemu')]),
     ('round.go', [('updateRound, aheadOnHealth, endRound', 'KO i koniec czasu, zwycięzca rundy'), ('enterPhase, phaseLength, advancePhase', 'Fazy przejściowe'),
                   ('matchWinner, startRound', 'Koniec meczu; reset postaci na następną rundę')]),
@@ -1809,7 +1812,7 @@ FUNCS = [
                ('NewAIDevice, Press, RandN', 'Urządzenie AI z własnym ziarnem dla bota i replay bot')]),
     ('rollback.go', [('NewSession, NewSessionOf', 'Sesja z pierścieniami'), ('Advance, Rewind, EventsAt', 'Klatka z zapisem, cofnięcie, zdarzenia'),
                      ('State, Frame, Checksum', 'Odczyt')]),
-    ('snapshot.go', [('WriteSnapshot', 'Pakowanie RenderSnapshot (560 B) do bufora')]),
+    ('snapshot.go', [('WriteSnapshot', 'Pakowanie RenderSnapshot (564 B) do bufora')]),
     ('dump.go', [('Dump', 'Każde pole stanu w kolejności deklaracji, linia po linii')]),
     ('replaylog/log.go', [('Encode, Decode', 'Zapis i odczyt logu; Decode odrzuca wszystko, czego nie odtworzy wiernie')]),
     ('wasm/main.go', [('main', 'Ładuje dane, rejestruje obiekt sim z 17 funkcjami, czeka')]),
@@ -1865,6 +1868,13 @@ DEC = [('D6', 'Symulacja w Go, kompilowana do WASM dla przeglądarki.'), ('D15',
        ('D205', 'Stun przyjęty w kucki (Crouched = 1: Crouch, kucany ruch albo trzymany dół w chwili trafienia) ma hurtbox kucania i kończy się w Crouch, nie w Idle; RenderSnapshot niesie Crouched, więc widok wybiera blockstun_crouch bez zgadywania z poprzedniej klatki.'),
        ('D209', 'Lariaty Flapa stoją w miejscu i sięgają tyle, co rysunek: PP 42 → 28 jednostek z przodu. EX ma własną animację, jeden obrót w 14 klatek i hitbox idący za rękami; wczesne trafienia nie odpychają.'),
        ('D210', 'Wzmocniony Flap czerwienieje: EX lariat i trzymany 5HP. Kolor jest namalowany w sprite’ach (art/pump.py), widok go nie rysuje.'),
+       ('D211', 'Trafiony rzut gra od pierwszej klatki active, niezależnie od tego, jak późno złapał.'),
+       ('D212', 'Widok oddala się do 0,8, gdy ktoś jest rzucany, aż ofiara wstanie.'),
+       ('D213', 'Długie rzuty: throwTime wydłuża je dla obu, throwHits to klatki uderzeń o ziemię (do 4) z częścią obrażeń; zabija tylko ostatnie, zegar rundy czeka, a trzymającego nie da się trafić.'),
+       ('D214', 'Super może mieć własne rysunki na czas super freeze, tag &lt;id&gt;_freeze; snapshot niesie pozostałe klatki Freeze.'),
+       ('D215', 'Długi rzut odsuwa się od ściany o throwWallRoom, żeby nie grał poza ekranem.'),
+       ('D216', 'Po każdym rzucie z powaleniem rzucający odskakuje backdashem i jest wolny 4 klatki przed ofiarą: najszybszy kolejny chwyt wchodzi 11–12 klatek po jej wstaniu.'),
+       ('D217', 'Chwyty Flapa biją mocniej (super 3500 → 6000), bo trudno je wykonać; zwykły rzut bez zmian.'),
        ('D155', 'Knockdown po rzucie zaczyna się od leżenia (knockdown_floor): upadek rysuje animacja rzucanego.'),
        ('D156', 'Rzut ustawia ofiarę w throwDistance przed rzucającym, niezależnie od zasięgu, z którego chwycił (Relu 30 jednostek).'),
        ('D157', 'Rzut i rzucany generowani jako jedna animacja dwóch postaci (ofiara na zielono), rozdzielana kolorem na dwa eksporty (art/pair.py).'),

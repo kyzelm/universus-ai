@@ -38,7 +38,7 @@ const MAX_BOXES = 4
 const BOX = 4 * 4
 const HIT_OFF = 72 + MAX_BOXES * BOX
 const PLAYER_SIZE = 13 * 4 + BOX + 2 * (4 + MAX_BOXES * BOX)
-const HEADER = 9 * 4
+const HEADER = 10 * 4
 const PROJ_OFF = HEADER + 2 * PLAYER_SIZE
 const PROJ_SIZE = BOX + 3 * 4
 
@@ -89,6 +89,7 @@ export const EVENT_LAND = 1 << 8
 export const EVENT_KO = 1 << 9
 export const EVENT_FIGHT = 1 << 10
 export const EVENT_CLASH = 1 << 11
+export const EVENT_SLAM = 1 << 12
 
 /** How many frames of events the sim keeps, mirroring sim/rollback.go. */
 export const EVENT_RING = 64
@@ -135,6 +136,8 @@ export interface Snapshot {
   frame: number
   camX: number
   hitstop: number
+  /** Frames of super freeze left. */
+  freeze: number
   /** Round phase — one of the PHASE_* constants. */
   phase: number
   /** The round clock, in frames. */
@@ -263,6 +266,7 @@ export function readSnapshot(): Snapshot {
     wins: [v.getInt32(20, true), v.getInt32(24, true)],
     roundWinner: v.getInt32(28, true),
     winner: v.getInt32(32, true),
+    freeze: v.getInt32(36, true),
     players: [0, 1].map((i) => {
       const o = HEADER + i * PLAYER_SIZE
       return {

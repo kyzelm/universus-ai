@@ -223,6 +223,11 @@ func (j *move) convert() (sim.Move, error) {
 	if j.Throw && m.ThrowDistance <= 0 {
 		return m, fmt.Errorf("a throw needs a throwDistance, where it holds its victim (D156)")
 	}
+	for i, at := range m.ThrowHits {
+		if at != 0 && (at >= m.Hitstun+m.ThrowTime || i > 0 && at <= m.ThrowHits[i-1]) {
+			return m, fmt.Errorf("throwHits %v do not rise inside the %d frames the victim is held", m.ThrowHits, m.Hitstun+m.ThrowTime)
+		}
+	}
 	// Two or three of a kind with no motion are a special press, like Flap's lariat.
 	if m.Motion == sim.MotionNone && m.Need >= 2 && !j.Throw {
 		m.Special = 1

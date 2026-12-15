@@ -33,6 +33,7 @@ func testBalance() Balance {
 		// Wider than the screen, so the screen-edge walls are reachable without the stage ends
 		// getting there first.
 		StageHalfWidth:  FromInt(320),
+		ThrowWallRoom:   FromInt(48),
 		CameraHalfWidth: FromInt(200),
 		CameraMargin:    FromInt(60),
 		StartX:          FromInt(60),
@@ -63,6 +64,7 @@ func testBalance() Balance {
 		ThrowTechFrames:   5,
 		ThrowTechRecovery: 15,
 		ThrowTechPush:     20,
+		ThrowAdvantage:    4,
 
 		// A knockdown of 30 frames: long enough to be an oki window, short enough that a test can
 		// sit through one.

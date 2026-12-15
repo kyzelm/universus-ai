@@ -68,9 +68,11 @@ func (p *PlayerState) enter(state int32) {
 
 // knockdown puts the player on the ground.
 func (p *PlayerState) knockdown() {
+	if p.Down != DownSlammed {
+		p.Events |= EventKnockdown
+	}
 	p.enter(StateKnockdown)
 	p.Stun = balance.KnockdownFrames
-	p.Events |= EventKnockdown
 }
 
 // land ends an airborne action on touchdown, owing n frames of recovery.
@@ -410,7 +412,16 @@ func (s *GameState) advanceState(i int) {
 	switch {
 	case p.State == StateAttack:
 		// Keeps whatever enterMove handed it, up to the move's stop frame.
-		if mv := p.move(); mv != nil && mv.Stop > 0 && p.StateFrame >= mv.Stop && !p.Airborne() {
+		mv := p.move()
+		if mv == nil {
+			break
+		}
+		stop := mv.Stop
+		// A running throw carries its victim to the first slam.
+		if mv.IsThrow() && p.HasHit != 0 {
+			stop = mv.Startup + mv.ThrowHits[0]
+		}
+		if stop > 0 && p.StateFrame >= stop && !p.Airborne() {
 			p.VX = 0
 		}
 
@@ -461,7 +472,7 @@ func (s *GameState) advanceState(i int) {
 
 	case StateAttack:
 		mv := p.move()
-		if mv == nil || p.StateFrame >= mv.Total() {
+		if mv == nil || p.StateFrame >= p.moveLength(mv) {
 			// A move that runs out while the character is still off the ground hands over to
 			// StateAir, not to idle.
 			if p.Y > GroundY {
@@ -474,6 +485,11 @@ func (s *GameState) advanceState(i int) {
 			// A crouching move recovers crouched; step 1 stands the player up next frame if down is let go.
 			if mv != nil && mv.Stance == StanceCrouch {
 				p.enter(StateCrouch)
+				return
+			}
+			// A throw that floored its victim hops back, so nobody stands over them (D216).
+			if mv != nil && mv.IsThrow() && p.HasHit != 0 && mv.KnocksDown() {
+				p.enter(StateBackdash)
 				return
 			}
 			p.enter(StateIdle)
@@ -530,7 +546,7 @@ func (s *GameState) Hurtboxes(i int, out *[MaxBoxes]Box) int32 {
 
 	if mv := p.move(); mv != nil {
 		// An invulnerable frame has no hurtboxes at all, which is the whole mechanism.
-		if mv.Invulnerable(p.StateFrame) {
+		if mv.Invulnerable(p.StateFrame) || s.holding(i) != nil {
 			return 0
 		}
 		if k := mv.BoxesAt(p.StateFrame); k != nil {

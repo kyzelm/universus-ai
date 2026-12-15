@@ -1,5 +1,14 @@
 package sim
 
+// MaxThrowHits is how many times one throw can hit the floor with its victim.
+const MaxThrowHits = 4
+
+// throwBackOff is how far a throw too near a wall moves away from it each frame.
+const throwBackOff = 3 * One
+
+// DownSlammed is PlayerState.Down for a victim a throw has already put on the floor.
+const DownSlammed int32 = 2
+
 // Throws and throw tech (03 Game Design/Movement and Defense.md).
 
 // throwable reports whether the defender can be thrown at all, by any throw; a backdash cannot (D159).
@@ -40,28 +49,21 @@ func (s *GameState) applyThrow(attacker, defender int, mv *Move, now uint32) {
 		return
 	}
 
-	// The victim is held where the thrower's hands are, whatever range the throw caught them at
-	// (D156); the walls have their say in step 4.
-	dp.X = ap.X + ap.forward(mv.ThrowDistance)
-	ap.VX = 0 // a running throw stops where it catches
+	ap.StateFrame = mv.Startup // plays the same throw from here, however late it caught (D211)
+	ap.HasHit = 1
 	dp.enter(StateThrown)
-	dp.Stun = mv.Hitstun
+	dp.Stun = mv.Hitstun + mv.ThrowTime
 	dp.Events |= EventThrown
+	dp.Counter = CounterNone
 	// A throw ends on the floor if its data says so, which is the whole of what changed when
 	// knockdowns arrived.
 	if mv.KnocksDown() {
 		dp.Down = 1
 	}
-
-	// Through the same damage pipeline as everything else, so the scaling order has one
-	// implementation (D79).
-	dp.ComboStarter = starterScale(mv)
-	dp.Combo++
-	dp.Counter = CounterNone
-
-	before := dp.Health
-	dp.hurt(scaledDamage(mv, dp.ComboStarter, dp.Combo, CounterNone))
-	s.Dealt[attacker] += before - dp.Health
+	s.carry(attacker, defender)
+	if mv.ThrowHits[0] == 0 {
+		s.throwDamage(attacker, defender, mv, 0, 1)
+	}
 
 	ap.earnSuper(mv, mv.Damage*balance.SuperDealtPercent/100)
 	dp.gainSuper(mv.Damage * balance.SuperTakenPercent / 100)
@@ -69,7 +71,98 @@ func (s *GameState) applyThrow(attacker, defender int, mv *Move, now uint32) {
 	if mv.Hitstop > s.Hitstop {
 		s.Hitstop = mv.Hitstop
 	}
-	ap.HasHit = 1
+}
+
+// holding is the throw player i has caught the other in, or nil.
+func (s *GameState) holding(i int) *Move {
+	mv := s.Players[i].move()
+	if mv == nil || !mv.IsThrow() || s.Players[i].HasHit == 0 || s.Players[1-i].State != StateThrown {
+		return nil
+	}
+	return mv
+}
+
+// carry holds a thrown victim where the thrower's hands are, whatever range the throw caught them at (D156); the
+// walls have their say in step 4.
+func (s *GameState) carry(attacker, defender int) {
+	mv := s.holding(attacker)
+	if mv == nil {
+		return
+	}
+	ap := &s.Players[attacker]
+	x := ap.X + ap.forward(mv.ThrowDistance)
+	// How far the pair is past where the throw still fits: in front, the victim lying down clear of the wall, where the
+	// screen ends (D215); behind, the thrower's hop back (D216).
+	front, back := Fix(0), Fix(0)
+	if mv.ThrowTime > 0 {
+		front = max(ap.forward(x)-(balance.StageHalfWidth-balance.ThrowWallRoom), 0)
+	}
+	if mv.KnocksDown() {
+		room := CharacterAt(ap.Char).BackdashDistance + s.Pushbox(attacker).W/2
+		back = max(room-balance.StageHalfWidth-ap.forward(ap.X), 0)
+	}
+	if front > 0 {
+		ap.VX = 0
+	}
+	over := ap.forward(min(max(front-back, -throwBackOff), throwBackOff))
+	ap.X -= over
+	x -= over
+	s.Players[defender].X = x
+}
+
+// moveLength is how many frames the player's move lasts. A throw that puts its victim on the floor ends in a hop
+// back, timed to leave the thrower free ThrowAdvantage frames before the victim is up (D216).
+func (p *PlayerState) moveLength(mv *Move) int32 {
+	switch {
+	case !mv.IsThrow() || p.HasHit == 0:
+		return mv.Total()
+	case mv.KnocksDown():
+		return mv.Startup + mv.Hitstun + mv.ThrowTime + balance.KnockdownFrames - balance.ThrowAdvantage -
+			CharacterAt(p.Char).BackdashFrames - 2
+	}
+	return mv.Total() + mv.ThrowTime
+}
+
+// slam lands the throw's hit that falls on this frame, if any (D213).
+func (s *GameState) slam(attacker, defender int) {
+	mv := s.holding(attacker)
+	if mv == nil {
+		return
+	}
+	hits := int32(0)
+	for hits < MaxThrowHits && mv.ThrowHits[hits] > 0 {
+		hits++
+	}
+	for n := range hits {
+		if s.Players[attacker].StateFrame != mv.Startup+mv.ThrowHits[n] {
+			continue
+		}
+		s.throwDamage(attacker, defender, mv, n, hits)
+		dp := &s.Players[defender]
+		dp.Events |= EventSlam
+		if dp.Down != 0 {
+			dp.Down = DownSlammed
+		}
+		// Only the last slam stops the match for the move's full hitstop.
+		s.Hitstop = mv.Hitstop
+		if n < hits-1 {
+			s.Hitstop /= 2
+		}
+	}
+}
+
+// throwDamage deals hit n of a throw's hits, through the same pipeline as everything else so the scaling order
+// has one implementation (D79). The last one takes the rounding, and only it can kill.
+func (s *GameState) throwDamage(attacker, defender int, mv *Move, n, hits int32) {
+	dp := &s.Players[defender]
+	total := scaledDamage(mv, starterScale(mv), 1, CounterNone)
+	d := min(total/hits, dp.Health-1)
+	if n == hits-1 {
+		d = total - total/hits*(hits-1)
+	}
+	before := dp.Health
+	dp.hurt(d)
+	s.Dealt[attacker] += before - dp.Health
 }
 
 // tech is the escape: both players slide apart, neither takes damage, and both owe the same

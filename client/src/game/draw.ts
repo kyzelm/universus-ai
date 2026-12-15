@@ -7,6 +7,7 @@ import {
   EVENT_BLOCK,
   EVENT_HIT,
   EVENT_KNOCKDOWN,
+  EVENT_SLAM,
   EVENT_SUPER,
   EVENT_THROWN,
   type Limits,
@@ -106,6 +107,8 @@ export function createScene(
   // The zoom eases toward its target; zoomAt 0 makes the next draw jump straight there.
   let zoom = 1
   let zoomAt = 0
+  // How far a slam still jolts the screen, in px: it starts at the slam's hitstop, so a heavier one shakes harder (D213).
+  let shake = 0
   app.stage.addChild(world)
 
   world.addChild(new Graphics().rect(-2000, FLOOR_BACK_PX, 4000, 200).fill(0x2a2f38))
@@ -193,6 +196,7 @@ export function createScene(
         if (bits & bit) sparks.push({x: p.x, y: p.y, life: SPARK_FRAMES, color})
       }
       if (bits & EVENT_SUPER) flashLife = FLASH_FRAMES
+      if (bits & EVENT_SLAM) shake = snap.hitstop
     },
 
     setHud(text) {
@@ -204,17 +208,19 @@ export function createScene(
       cameFrom.fill('')
       sparks.length = 0
       flashLife = 0
+      shake = 0
       zoomAt = 0
       lim = sim.limits()
       cast(pair)
     },
 
     draw(snap, {net, banner, lab}) {
-      // The sim's camera, zoomed out about the ground line when a fighter is high or the two are far apart.
+      // The sim's camera, zoomed out about the ground line when a fighter is high, held up or floored by a throw (D212), or the two are far apart.
       const [a, b] = snap.players
       const fitH = (GROUND_PX - TOP_PX) / ((Math.max(a.y, b.y) + HEAD_ROOM) * SCALE)
       const fitW = VIEW_W / ((Math.abs(a.x - b.x) + 2 * SIDE_ROOM) * SCALE)
-      const target = Math.max(ZOOM_MIN, Math.min(1, fitH, fitW))
+      const thrown = inTag.some((tag, i) => tag === 'thrown' || (tag === 'knockdown' && cameFrom[i] === 'thrown'))
+      const target = thrown ? ZOOM_MIN : Math.max(ZOOM_MIN, Math.min(1, fitH, fitW))
       // Eased in time, not per draw, so a 120 Hz screen zooms no faster than a 60 Hz one.
       const now = performance.now()
       zoom += (target - zoom) * (1 - Math.exp(-(now - zoomAt) / ZOOM_EASE_MS))
@@ -227,7 +233,10 @@ export function createScene(
       // Rounded to device pixels: whole game pixels made the scaled ground saw up and down while zooming.
       const r = app.renderer.resolution
       const snapPx = (v: number) => Math.round(v * r) / r
-      world.position.set(snapPx(VIEW_W / 2 - cx * SCALE * z), snapPx(GROUND_PX * (1 - z)))
+      // Downwards only: above the ground there is stage to show, under the screen there is none.
+      const jolt = shake % 2 ? 0 : shake / 2
+      if (shake > 0) shake--
+      world.position.set(snapPx(VIEW_W / 2 - cx * SCALE * z), snapPx(GROUND_PX * (1 - z) + jolt))
 
       flash.alpha = (0.6 * flashLife) / FLASH_FRAMES
       if (flashLife > 0) flashLife--
@@ -251,7 +260,7 @@ export function createScene(
         // A thrown fighter plays the victim half of whichever grab the other fighter is in (D143).
         const o = snap.players[1 - i]
         const thrownBy = seats[1 - i].thrownTag(o.state, o.moveIndex)
-        f.texture = seats[i].texture(p.state, p.stateFrame, p.moveIndex, thrownBy, cameFrom[i], p.y > 0, p.hasHit > 0, p.crouched > 0)
+        f.texture = seats[i].freeze(p.moveIndex, snap.freeze) ?? seats[i].texture(p.state, p.stateFrame, p.moveIndex, thrownBy, cameFrom[i], p.y > 0, p.hasHit > 0, p.crouched > 0)
         f.position.set(Math.round(p.x * SCALE), Math.round(GROUND_PX - p.y * SCALE))
         // Facing is the sim's, and it flips the sprite rather than the data.
         f.scale.set(p.facing, 1)

@@ -13,8 +13,10 @@
   "throwTechFrames": 10,
   "throwTechRecovery": 20,
   "throwTechPush": 24,
+  "throwAdvantage": 4,
 
   "stageHalfWidth": 320,
+  "throwWallRoom": 48,
   "cameraHalfWidth": 83,
   "cameraMargin": 28,
   "startX": 60,
