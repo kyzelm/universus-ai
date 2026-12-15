@@ -27,7 +27,7 @@
 
   "moves": [
     {
-      "_comment": "Arm Day: a spinning double lariat on two punches, arms out on both sides, but one high box: at the shoulders, forward and a little behind (as in SF6), so a crouch goes under it. Listed first so two punches beat a single one.",
+      "_comment": "Arm Day: a spinning double lariat on two punches, both biceps flexed, one high box at the elbows, both sides (as in SF6), so a crouch goes under it. Listed first so two punches beat a single one.",
       "id": "PP",
       "input": { "stance": "stand", "button": "PP" },
       "startup": 6,
@@ -38,21 +38,21 @@
       "blockstun": 14,
       "hitstop": 8,
       "attackLevel": "high",
-      "knockback": [2.0, 2.0],
+      "knockback": [[0, 2.0], [2.0, 2.0]],
       "boxes": [
         { "frame": 0, "hurt": [[-18, 0, 36, 52]] },
-        { "frame": 6, "hurt": [[-18, 0, 36, 52]], "hit": [[-22, 30, 64, 30]] },
-        { "frame": 10, "hurt": [[-18, 0, 36, 52]], "hit": [[-22, 30, 64, 30]], "hitNum": 2 },
+        { "frame": 6, "hurt": [[-18, 0, 36, 52]], "hit": [[-22, 30, 50, 30]] },
+        { "frame": 10, "hurt": [[-18, 0, 36, 52]], "hit": [[-22, 30, 50, 30]], "hitNum": 2 },
         { "frame": 14, "hurt": [[-18, 0, 36, 52]] }
       ]
     },
     {
-      "_comment": "Pump Cover Off: the EX lariat, his reversal, invincible until the arms are out.",
+      "_comment": "Pump Cover Off: the EX lariat, his reversal, invincible until the arms are out. One full turn: the box is wide while the arms are, narrow while he is side-on.",
       "id": "PPP",
       "input": { "stance": "stand", "button": "PPP" },
       "startup": 5,
-      "active": 9,
-      "recovery": 26,
+      "active": 17,
+      "recovery": 34,
       "damage": 400,
       "hitstun": 22,
       "blockstun": 14,
@@ -61,14 +61,16 @@
       "meter": 1000,
       "invuln": [0, 7],
       "knockdown": true,
-      "knockback": [[1.0, 2.0], [1.0, 2.0], [2.5, 4.0]],
+      "knockback": [[0, 2.0], [0, 2.0], [2.5, 4.0]],
       "juggleLimit": 99,
       "boxes": [
         { "frame": 0, "hurt": [[-18, 0, 36, 52]] },
-        { "frame": 5, "hurt": [[-18, 0, 36, 52]], "hit": [[-24, 28, 68, 32]] },
-        { "frame": 8, "hurt": [[-18, 0, 36, 52]], "hit": [[-24, 28, 68, 32]], "hitNum": 2 },
-        { "frame": 11, "hurt": [[-18, 0, 36, 52]], "hit": [[-24, 28, 68, 32]], "hitNum": 3 },
-        { "frame": 14, "hurt": [[-18, 0, 36, 52]] }
+        { "frame": 5, "hurt": [[-18, 0, 36, 52]], "hit": [[-24, 28, 57, 32]] },
+        { "frame": 8, "hurt": [[-18, 0, 36, 52]], "hit": [[-18, 28, 38, 32]] },
+        { "frame": 12, "hurt": [[-18, 0, 36, 52]], "hit": [[-24, 28, 57, 32]], "hitNum": 2 },
+        { "frame": 15, "hurt": [[-18, 0, 36, 52]], "hit": [[-18, 28, 38, 32]], "hitNum": 2 },
+        { "frame": 19, "hurt": [[-18, 0, 36, 52]], "hit": [[-24, 28, 57, 32]], "hitNum": 3 },
+        { "frame": 22, "hurt": [[-18, 0, 36, 52]] }
       ]
     },
     {

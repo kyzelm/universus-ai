@@ -434,7 +434,7 @@ B('Target combo (5LP &gt; 5MP i 5MP &gt; 5HP u Relu): kolejny cios to osobny ruc
   'Przytrzymanie: follow-up z "hold" nie czeka na nowe naciśnięcie, tylko sprawdza, czy przycisk jest wciśnięty w klatkach okna. Okno jednej klatki '
   'rozdziela więc krótkie i długie naciśnięcie (D162). U Relu: 236LK puszczone to szybki cios, trzymane przechodzi w 236K, który przyciąga. '
   'U Flapa: 5HP trzymane do 8. klatki przechodzi w 5HP&gt;HP, który ma pancerz na jedno trafienie (D195).',
-  'Wiele trafień w jednym ruchu (np. lariat PP Flapa, dwa obroty; jeden hitbox na wysokości barków, daleko z przodu, z tyłu tylko trochę, jak w SF6; atak high, więc kucający przechodzi pod nim): keyframe z hitboxem ma "hitNum". Każdy numer trafia raz, a HasHit pamięta numer '
+  'Wiele trafień w jednym ruchu (np. lariat PP Flapa, dwa trafienia w jednym obrocie; jeden hitbox na wysokości łokci, po obu stronach, jak w SF6; w EX lariacie hitbox idzie za rękami, D209; atak high, więc kucający przechodzi pod nim): keyframe z hitboxem ma "hitNum". Każdy numer trafia raz, a HasHit pamięta numer '
   'ostatniego trafienia (D120).')
 H2('4.8 Super, EX i super freeze')
 B('Jeden super meter z 3 pasków, 3000 jednostek (superMax, D139). Drive i Burnout zostały usunięte (D122).',
@@ -1863,6 +1863,8 @@ DEC = [('D6', 'Symulacja w Go, kompilowana do WASM dla przeglądarki.'), ('D15',
        ('D203', 'Pushbox Flapa 28 → 36 jednostek szerokości, jak hurtbox (także w powietrzu): z bliska nie wchodzi już rysunkiem w przeciwnika; zasięg chwytów bez zmian.'),
        ('D204', 'Hurtboxy Relu dopasowane do rysunku: w kucki 32 → 40 jednostek (2MK 44, 2HK 35), w powietrzu 4–44 → 3–37 (jHP 3–41); szerokość bez zmian.'),
        ('D205', 'Stun przyjęty w kucki (Crouched = 1: Crouch, kucany ruch albo trzymany dół w chwili trafienia) ma hurtbox kucania i kończy się w Crouch, nie w Idle; RenderSnapshot niesie Crouched, więc widok wybiera blockstun_crouch bez zgadywania z poprzedniej klatki.'),
+       ('D209', 'Lariaty Flapa stoją w miejscu i sięgają tyle, co rysunek: PP 42 → 28 jednostek z przodu. EX ma własną animację, jeden obrót w 14 klatek i hitbox idący za rękami; wczesne trafienia nie odpychają.'),
+       ('D210', 'Wzmocniony Flap czerwienieje: EX lariat i trzymany 5HP. Kolor jest namalowany w sprite’ach (art/pump.py), widok go nie rysuje.'),
        ('D155', 'Knockdown po rzucie zaczyna się od leżenia (knockdown_floor): upadek rysuje animacja rzucanego.'),
        ('D156', 'Rzut ustawia ofiarę w throwDistance przed rzucającym, niezależnie od zasięgu, z którego chwycił (Relu 30 jednostek).'),
        ('D157', 'Rzut i rzucany generowani jako jedna animacja dwóch postaci (ofiara na zielono), rozdzielana kolorem na dwa eksporty (art/pair.py).'),

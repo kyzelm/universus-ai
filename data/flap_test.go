@@ -141,6 +141,25 @@ func TestFlapsLariatBeatsAJumpIn(t *testing.T) {
 	}
 }
 
+// Every hit of a lariat lands on an opponent in touch: the early ones do not push him out of the box.
+func TestFlapsLariatLandsAllItsHits(t *testing.T) {
+	for press, want := range map[uint16]int{sim.InMP | sim.InHP: 2, sim.InLP | sim.InMP | sim.InHP: 3} {
+		s := flapMatch(t, 36)
+		s.Players[0].Super = 3000
+		hits, health := 0, s.Players[1].Health
+		s.Advance([2]uint16{press, 0})
+		for range 40 {
+			s.Advance([2]uint16{0, 0})
+			if s.Players[1].Health < health {
+				hits, health = hits+1, s.Players[1].Health
+			}
+		}
+		if hits != want {
+			t.Errorf("press %#x landed %d hits, want %d", press, hits, want)
+		}
+	}
+}
+
 // The lariat's rear arm is drawn but barely hits: an opponent a body length behind is safe.
 func TestFlapsLariatReachesLittleBehind(t *testing.T) {
 	cs := loadRoster(t)
