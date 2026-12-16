@@ -225,3 +225,43 @@ func TestNormalThrowsReachTheSame(t *testing.T) {
 		}
 	}
 }
+
+// A whiffed big boot leaves the leg out, and a punch that cannot reach his body still punishes it.
+func TestFlapsWhiffedBootIsPunishable(t *testing.T) {
+	s := flapMatch(t, 70)
+	full := [2]int32{s.Players[0].Health, s.Players[1].Health}
+	for f := range 45 {
+		in := [2]uint16{}
+		if f == 0 {
+			in[0] = sim.InHK
+		}
+		if f == 20 {
+			in[1] = sim.InHP
+		}
+		s.Advance(in)
+	}
+	if s.Players[1].Health != full[1] {
+		t.Fatal("the boot connected; the gap is too short to test a whiff")
+	}
+	if s.Players[0].Health == full[0] {
+		t.Error("Relu's 5HP did not reach the leg of a whiffed 5HK")
+	}
+}
+
+// Every grounded normal of Flap's still hits a crouching Relu in touch.
+func TestFlapsNormalsHitACroucher(t *testing.T) {
+	for _, stance := range []uint16{0, sim.InDown} {
+		for _, button := range []uint16{sim.InLP, sim.InMP, sim.InHP, sim.InLK, sim.InMK, sim.InHK} {
+			s := flapMatch(t, 32)
+			full := s.Players[1].Health
+			s.Advance([2]uint16{stance, sim.InDown})
+			s.Advance([2]uint16{stance | button, sim.InDown})
+			for range 20 {
+				s.Advance([2]uint16{stance, sim.InDown})
+			}
+			if s.Players[1].Health == full {
+				t.Errorf("stance %d button %d went over a crouching Relu", stance, button)
+			}
+		}
+	}
+}

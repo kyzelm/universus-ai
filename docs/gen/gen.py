@@ -151,7 +151,7 @@ P('Przeglądarkowa bijatyka 2D z deterministyczną symulacją i rollback netcode
 story.append(Spacer(1, 30 * mm))
 P('Co robi każda część kodu, dlaczego istnieje, jak wygląda w bajtach, jak ją zmierzyć, przepisać i uruchomić.', small)
 story.append(Spacer(1, 4 * mm))
-P('Stan repozytorium: 16 grudnia 2026 (Decision Log do D222)', small)
+P('Stan repozytorium: 16 grudnia 2026 (Decision Log do D223)', small)
 
 story.append(PageBreak())
 P('Spis treści', ParagraphStyle('toch', parent=h1))
@@ -1758,7 +1758,7 @@ B('M0–M3 gotowe w kodzie: symulacja, rollback, netcode, trening, AI, harness b
   'Grafika: część inżynierska gotowa; obie postacie są narysowane w całości, sceny to placeholdery.',
   'Pozostało: ręczne przepisanie, pomiary M-A, M-B, M-C i sesja na dwóch komputerach (na przepisanym kodzie, zaraz po etapie 6, rozdział 13), rysunki i tekst pracy. '
   '<b>Kod do początku stycznia 2027, tekst do końca stycznia 2027.</b>')
-P('Źródłem prawdy o tym, co i dlaczego budować, jest vault Obsidian (/home/kyzelm/Obsidian/Universus/): Decision Log (D1–D222), '
+P('Źródłem prawdy o tym, co i dlaczego budować, jest vault Obsidian (/home/kyzelm/Obsidian/Universus/): Decision Log (D1–D223), '
   'dziennik implementacji (z niego powstaje rozdział 5 pracy), plan refaktoryzacji, Port Guide, tablica zadań, metodologia pomiarów '
   'i notatki architektury.')
 
@@ -1881,6 +1881,7 @@ DEC = [('D6', 'Symulacja w Go, kompilowana do WASM dla przeglądarki.'), ('D15',
        ('D220', 'Super Flapa sięga 46 jednostek zamiast 26, najdalej z jego chwytów.'),
        ('D221', 'Zwykły rzut każdej postaci sięga tak samo: 18 jednostek za własny pushbox (Flap 42 → 36, Relu 38 → 30).'),
        ('D222', '63214MP i 63214HP sięgają trochę dalej: 34 → 37 i 28 → 32 jednostki.'),
+       ('D223', 'Hurtboxy ataków Flapa idą za narysowaną kończyną (jak u Relu, D192), a hitboxy leżą na niej; jHP obejmuje całe ciało bez ramion. Relu: poprawione boxy LPLK, 2LP i 2HP.'),
        ('D155', 'Knockdown po rzucie zaczyna się od leżenia (knockdown_floor): upadek rysuje animacja rzucanego.'),
        ('D156', 'Rzut ustawia ofiarę w throwDistance przed rzucającym, niezależnie od zasięgu, z którego chwycił (Relu 30 jednostek).'),
        ('D157', 'Rzut i rzucany generowani jako jedna animacja dwóch postaci (ofiara na zielono), rozdzielana kolorem na dwa eksporty (art/pair.py).'),
