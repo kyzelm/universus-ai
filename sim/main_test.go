@@ -62,6 +62,7 @@ func testBalance() Balance {
 
 		// The design's own five-frame tech window.
 		ThrowTechFrames:   5,
+		ThrowSafeFrames:   6,
 		ThrowTechRecovery: 15,
 		ThrowTechPush:     20,
 		ThrowAdvantage:    4,

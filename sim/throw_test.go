@@ -464,3 +464,29 @@ func TestAHeldVictimDoesNotPushTheThrower(t *testing.T) {
 		}
 	}
 }
+
+// A player just out of a stun cannot be thrown for ThrowSafeFrames, the frame the stun ends included (D224).
+func TestThrowSafeAfterAStun(t *testing.T) {
+	for _, state := range []int32{StateHitstun, StateBlockstun, StateKnockdown} {
+		s := facing(30)
+		dp := &s.Players[1]
+		dp.State, dp.Stun = state, 3
+		safe := int32(0)
+		for range 40 {
+			s.Advance([2]uint16{})
+			if stunned(dp.State) {
+				if s.throwable(1) {
+					t.Fatalf("state %d can be thrown while it lasts", state)
+				}
+				continue
+			}
+			if s.throwable(1) {
+				break
+			}
+			safe++
+		}
+		if safe != balance.ThrowSafeFrames {
+			t.Errorf("after state %d: safe from throws for %d frames, want %d", state, safe, balance.ThrowSafeFrames)
+		}
+	}
+}

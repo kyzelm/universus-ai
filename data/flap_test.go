@@ -265,3 +265,131 @@ func TestFlapsNormalsHitACroucher(t *testing.T) {
 		}
 	}
 }
+
+// No timing of a grab after a blocked or landed normal beats a victim who holds up through the stun (D224).
+func TestEveryTickGrabCanBeJumped(t *testing.T) {
+	start := flapMatch(t, 32)
+	start.Players[0].Super = 3000
+	half := func(button uint16) []uint16 {
+		return []uint16{sim.InRight, sim.InRight | sim.InDown, sim.InDown, sim.InDown | sim.InLeft, sim.InLeft | button}
+	}
+	quarter := []uint16{sim.InDown, sim.InDown | sim.InRight, sim.InRight}
+	grabs := map[string][]uint16{
+		"throw": {sim.InLP | sim.InLK}, "63214LP": half(sim.InLP), "63214HP": half(sim.InHP),
+		"super": {quarter[0], quarter[1], quarter[2], quarter[0], quarter[1], quarter[2] | sim.InLK},
+	}
+	normals := map[string]uint16{
+		"5LP": sim.InLP, "5MP": sim.InMP, "5LK": sim.InLK, "5MK": sim.InMK,
+		"2LP": sim.InDown | sim.InLP, "2MP": sim.InDown | sim.InMP, "2LK": sim.InDown | sim.InLK, "2MK": sim.InDown | sim.InMK,
+	}
+	// tick presses the normal and, wait frames later, the grab; it reports whether the grab caught.
+	tick := func(normal uint16, grab []uint16, wait int, guard uint16, jump bool) bool {
+		s, touched := start, false
+		for f := range 110 {
+			in, foe := uint16(0), guard
+			if f == 0 {
+				in = normal
+			} else if k := f - 1 - wait; k >= 0 && k < len(grab) {
+				in = grab[k]
+			}
+			if touched && jump {
+				foe = sim.InUp
+			}
+			s.Advance([2]uint16{in, foe})
+			switch s.Players[1].State {
+			case sim.StateThrown:
+				// A light taken back for the throw never touched, so that is a plain throw.
+				return touched
+			case sim.StateHitstun, sim.StateBlockstun:
+				touched = true
+			}
+		}
+		return false
+	}
+
+	for _, guard := range []uint16{sim.InDown | sim.InRight, sim.InDown} {
+		for name, normal := range normals {
+			for id, grab := range grabs {
+				caught := 0
+				for wait := range 50 {
+					if tick(normal, grab, wait, guard, true) {
+						t.Errorf("%s then %s after %d frames caught a victim holding up (guard %d)", name, id, wait, guard)
+					}
+					if tick(normal, grab, wait, guard, false) {
+						caught++
+					}
+				}
+				// Still a threat to a victim who only blocks.
+				if caught == 0 {
+					t.Errorf("%s then %s never catches a victim who stands still (guard %d)", name, id, guard)
+				}
+			}
+		}
+	}
+}
+
+// linked plays player 0's presses, each wait frames after the one before, and returns the hits of the combo.
+func linked(t *testing.T, char int32, gap int, steps []press) int32 {
+	t.Helper()
+	s := sim.NewMatch(char, 1-char)
+	s.Players[0].X, s.Players[1].X = -sim.FromInt(gap/2), sim.FromInt(gap-gap/2)
+	best := int32(0)
+	for _, p := range append(steps, press{0, 60}) {
+		for range p.wait {
+			s.Advance([2]uint16{0, sim.InDown})
+			best = max(best, s.Players[1].Combo)
+		}
+		s.Advance([2]uint16{p.in, sim.InDown})
+		best = max(best, s.Players[1].Combo)
+	}
+	return best
+}
+
+// press is a button and how many empty frames come before it.
+type press struct {
+	in   uint16
+	wait int
+}
+
+// The links both characters are built on land for at least two different waits each (D224).
+func TestTheLinksLand(t *testing.T) {
+	if err := Install(); err != nil {
+		t.Fatal(err)
+	}
+	const pp = sim.InLP | sim.InMP
+	for _, c := range []struct {
+		name   string
+		char   int32
+		gap    int
+		first  uint16
+		second uint16
+	}{
+		{"Relu 5MP, 5LP", relu, 32, sim.InMP, sim.InLP},
+		{"Relu 2LK, 5LP", relu, 32, sim.InDown | sim.InLK, sim.InLP},
+		{"Relu 2LP, 5LP", relu, 32, sim.InDown | sim.InLP, sim.InLP},
+		{"Flap 5MP, 5LP", flap, 32, sim.InMP, sim.InLP},
+		{"Flap 5LP, PP", flap, 44, sim.InLP, pp},
+		{"Flap 5MP, PP", flap, 44, sim.InMP, pp},
+		{"Flap 5HP, PP", flap, 32, sim.InHP, pp},
+	} {
+		works := 0
+		for wait := range 45 {
+			if linked(t, c.char, c.gap, []press{{c.first, 0}, {c.second, wait}}) >= 2 {
+				works++
+			}
+		}
+		if works < 2 {
+			t.Errorf("%s lands for %d waits, want at least 2", c.name, works)
+		}
+	}
+}
+
+// Flap's super is a throw and cannot follow a hit, so no normal of his may spend the meter on it (D224).
+func TestFlapsNormalsDoNotCancelIntoHisSuper(t *testing.T) {
+	c := &loadRoster(t)[flap]
+	for m := range c.NumMoves {
+		if mv := &c.Moves[m]; mv.Super == 0 && mv.CancelInto&sim.CancelSuper != 0 {
+			t.Errorf("move %d cancels into the super", m)
+		}
+	}
+}

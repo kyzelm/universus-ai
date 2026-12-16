@@ -71,6 +71,9 @@ type PlayerState struct {
 	// Crouched is 1 while the hitstun or blockstun being served was taken crouching.
 	Crouched int32
 
+	// ThrowSafe is how many more frames no throw can take this player, set by the stun just served (D224).
+	ThrowSafe int32
+
 	// Eaten is the newest frame whose button presses have already been spent, or -1.
 	Eaten int32
 

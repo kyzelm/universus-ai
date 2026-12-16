@@ -11,10 +11,11 @@ const DownSlammed int32 = 2
 
 // Throws and throw tech (03 Game Design/Movement and Defense.md).
 
-// throwable reports whether the defender can be thrown at all, by any throw; a backdash cannot (D159).
+// throwable reports whether the defender can be thrown at all, by any throw; a backdash cannot (D159),
+// nor a player only just out of a stun (D224).
 func (s *GameState) throwable(i int) bool {
 	p := &s.Players[i]
-	return !p.Airborne() && !stunned(p.State) && p.State != StateBackdash
+	return !p.Airborne() && !stunned(p.State) && p.State != StateBackdash && p.ThrowSafe == 0
 }
 
 // techFrame is the frame on which the defender pressed throw inside the tech window, or -1 for no

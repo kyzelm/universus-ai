@@ -406,6 +406,14 @@ func (s *GameState) advanceState(i int) {
 	p := &s.Players[i]
 	c := CharacterAt(p.Char)
 
+	// The frame a stun runs out still counts as stunned here, so a throw cannot land before the first free input.
+	switch p.State {
+	case StateHitstun, StateBlockstun, StateKnockdown:
+		p.ThrowSafe = balance.ThrowSafeFrames
+	default:
+		p.ThrowSafe = max(p.ThrowSafe-1, 0)
+	}
+
 	// Every state below sets its velocity from scratch each frame — except an attack, which was
 	// handed its velocity when it started and keeps it (that is what makes a launch an arc rather
 	// than one frame of movement), and stun, which keeps the pushback the hit gave it.

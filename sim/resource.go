@@ -40,6 +40,7 @@ type Balance struct {
 
 	// Throws (03 Game Design/Movement and Defense.md).
 	ThrowTechFrames   int32
+	ThrowSafeFrames   int32
 	ThrowTechRecovery int32
 	ThrowTechPush     int32
 	// How many frames before its victim is up a throw leaves the thrower free (D216).

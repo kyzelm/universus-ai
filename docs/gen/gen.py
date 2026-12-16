@@ -151,7 +151,7 @@ P('Przeglądarkowa bijatyka 2D z deterministyczną symulacją i rollback netcode
 story.append(Spacer(1, 30 * mm))
 P('Co robi każda część kodu, dlaczego istnieje, jak wygląda w bajtach, jak ją zmierzyć, przepisać i uruchomić.', small)
 story.append(Spacer(1, 4 * mm))
-P('Stan repozytorium: 16 grudnia 2026 (Decision Log do D223)', small)
+P('Stan repozytorium: 16 grudnia 2026 (Decision Log do D224)', small)
 
 story.append(PageBreak())
 P('Spis treści', ParagraphStyle('toch', parent=h1))
@@ -184,7 +184,7 @@ T([['Pojęcie', 'Znaczenie'],
    ['Rollback', 'Gra nie czeka na wejście przeciwnika: przewiduje je (powtarza ostatnie), a gdy prawdziwe wejście przychodzi i różni się, cofa stan i odgrywa klatki ponownie.'],
    ['Opóźnienie wejścia', 'Własne wejście jest stosowane 2 klatki później, niż zostało wciśnięte. Daje to pakietowi czas na dotarcie i zmniejsza liczbę rollbacków.'],
    ['Fixed-point 16.16', 'Liczby z przecinkiem zapisane jako int32: 16 bitów części całkowitej, 16 ułamkowej. 1.0 = 65536. Zastępują float, bo float może dawać różne wyniki na różnych platformach.'],
-   ['GameState', 'Jedna płaska struktura z całym stanem gry: 712 bajtów. Zapis i odczyt stanu to zwykła kopia bajtów (saved := s).'],
+   ['GameState', 'Jedna płaska struktura z całym stanem gry: 720 bajtów. Zapis i odczyt stanu to zwykła kopia bajtów (saved := s).'],
    ['RenderSnapshot', 'Binarny obraz stanu dla widoku (564 bajty), zapisywany w pamięci WASM i czytany przez jeden DataView.'],
    ['Checksum', 'Skrót FNV-1a liczony z bajtów stanu. Dwie maszyny porównują checksumy co 30 klatek i tak wykrywają rozjazd (desync).'],
    ['Desync', 'Dwie maszyny mają inny stan dla tej samej klatki. Zawsze błąd: stan poza GameState, float, kolejność albo nierówne wejścia.'],
@@ -344,9 +344,9 @@ B('Flagi zdarzeń są czyszczone <b>przed</b> sprawdzeniem hitstopu i freeze, wi
   'Krok 6 sprawdza P1 → P2, potem P2 → P1, ale <b>oba trafienia są rozstrzygane w kroku 7</b>, więc wymiana ciosów (trade) jest symetryczna.',
   'Pociski rozstrzygają zderzenia na końcu kroku 5, zanim mogą kogokolwiek trafić w kroku 6.')
 
-H2('4.2 GameState: cały stan w 712 bajtach')
-G(D.layout_bar('GameState (712 B, wszystkie pola 4-bajtowe, bez paddingu)',
-               [('nagłówek meczu', 64, D.GREY), ('Players[0]', 236, D.BLUE), ('Players[1]', 236, D.BLUE), ('Projectiles[4]', 176, D.AMBER)], 712))
+H2('4.2 GameState: cały stan w 720 bajtach')
+G(D.layout_bar('GameState (720 B, wszystkie pola 4-bajtowe, bez paddingu)',
+               [('nagłówek meczu', 64, D.GREY), ('Players[0]', 240, D.BLUE), ('Players[1]', 240, D.BLUE), ('Projectiles[4]', 176, D.AMBER)], 720))
 P('Struktura nie ma wskaźników, slice\'ów ani map, więc zapis to saved := s, a checksum to hash zakresu bajtów. Test '
   'TestGameStateIsFlatAndFixedSize pilnuje limitu 2 KB, a TestGameStateHasNoImplicitPadding braku dziur. Kolejność pól to układ '
   'bajtów, więc przy przepisywaniu <b>struktury trzeba przepisać w całości od razu</b> (rozdział 13).')
@@ -362,20 +362,20 @@ T([['Offset', 'Pole', 'Typ', 'Znaczenie'],
    ['44', 'RoundWinner, Winner', '2×int32', 'Zwycięzca rundy i meczu'],
    ['52', 'Dealt[2]', '2×int32', 'Łączne zadane obrażenia (statystyka)'],
    ['60', 'CamX', 'Fix', 'Środek kamery (kamera też jest stanem)'],
-   ['64', 'Players[2]', '2×232 B', 'Dwie postacie, patrz niżej'],
-   ['528', 'Projectiles[4]', '4×44 B', 'Active, Owner, Move, X, Y, VX, VY, Facing, Life, Hits, Wait'],
+   ['64', 'Players[2]', '2×240 B', 'Dwie postacie, patrz niżej'],
+   ['544', 'Projectiles[4]', '4×44 B', 'Active, Owner, Move, X, Y, VX, VY, Facing, Life, Hits, Wait'],
    ], [14, 38, 20, 98], mono_cols=(1,))
-H3('PlayerState (236 B)')
+H3('PlayerState (240 B)')
 T([['Offset', 'Pola', 'Znaczenie'],
    ['0', 'X, Y, VX, VY (Fix)', 'Pozycja i prędkość w 16.16'],
    ['16', 'Facing, Char, Health, Super', '+1/−1, indeks w rosterze, życie, meter w jednostkach'],
    ['32', 'Combo, ComboStarter, Counter', 'Liczba trafień w combo, mnożnik startera, klasa counter hit'],
    ['44', 'State, StateFrame, MoveIndex', 'Stan maszyny, klatka w stanie, aktywny ruch (−1 gdy brak)'],
-   ['56', 'HasHit, Armor, Stun, Landing, Down, Crouched', 'Ostatni trafiony hitNum, pochłonięte trafienia, pozostały stun, dług lądowania, powalenie, stun przyjęty w kucki (D205)'],
-   ['80', 'Eaten, Events, Juggle', 'Ostatnia zużyta klatka wciśnięć, flagi zdarzeń, licznik juggle'],
-   ['92', 'JumpVX, JumpHeld', 'Prędkość pozioma skoku, czy góra jest nadal trzymana'],
-   ['100', 'AI, AIPlan', 'Czy AI steruje miejscem, plan z ostatniej decyzji'],
-   ['108', 'Inputs[32] (uint32)', 'Pierścień historii wejść: Inputs[Frame % 32]'],
+   ['56', 'HasHit, Armor, Stun, Landing, Down, Crouched, ThrowSafe', 'Ostatni trafiony hitNum, pochłonięte trafienia, pozostały stun, dług lądowania, powalenie, stun przyjęty w kucki (D205), klatki ochrony przed rzutem (D224)'],
+   ['84', 'Eaten, Events, Juggle', 'Ostatnia zużyta klatka wciśnięć, flagi zdarzeń, licznik juggle'],
+   ['96', 'JumpVX, JumpHeld', 'Prędkość pozioma skoku, czy góra jest nadal trzymana'],
+   ['104', 'AI, AIPlan', 'Czy AI steruje miejscem, plan z ostatniej decyzji'],
+   ['112', 'Inputs[32] (uint32)', 'Pierścień historii wejść: Inputs[Frame % 32]'],
    ], [14, 60, 96], mono_cols=(1,))
 
 H2('4.3 Maszyna stanów postaci')
@@ -405,6 +405,7 @@ T([['Stała', 'Wartość', 'Gdzie', 'Znaczenie'],
    ['dashWindow', '10', 'fighter.go', 'Okno na dwa stuknięcia dla dasha'],
    ['pairFrames', str(balance['pairFrames']), 'balance.json', 'Ile klatek może się spóźnić drugi przycisk pary (rzut, EX) (D94)'],
    ['throwTechFrames', str(balance['throwTechFrames']), 'balance.json', 'Okno ucieczki z rzutu'],
+   ['throwSafeFrames', str(balance['throwSafeFrames']), 'balance.json', 'Po stunie i powaleniu nie da się rzucić (D224)'],
    ], [30, 16, 26, 98])
 P('Rozpoznawanie motion skanuje historię <b>wstecz</b> i zwraca motion o najwyższym priorytecie: <b>236236 (podwójne QCF) → '
   '63214 (HCB) → 623 (DP) → 236 (QCF) → 214 (QCB)</b>. DP musi wygrywać z QCF, bo ruch 6-2-3 zawiera w sobie 2-3, i bez tego '
@@ -633,7 +634,7 @@ def byid(c):
 k, t = byid(chars[0]), byid(chars[1])
 G(D.bar_chart('Przewaga na bloku normali [klatki]', normals, [[adv(k[n], 'blockstun') for n in normals], [adv(t[n], 'blockstun') for n in normals]],
               [chars[0]['name'], chars[1]['name']], -12, 6, 2, height=170, hline=0, hlabel='0 = równo'),
-  'Rys. 7. Relu nie ma normala z przewagą na bloku, więc z bliska nie utrzyma presji. Flap jest wolniejszy, ale bije mocniej.')
+  'Rys. 7. Relu nie ma normala z przewagą na bloku, więc z bliska nie utrzyma presji. Flap ma ją tylko na 5LP, żeby zagrozić chwytem (D224).')
 G(D.bar_chart('Startup normali [klatki]', normals, [[k[n]['startup'] for n in normals], [t[n]['startup'] for n in normals]],
               [chars[0]['name'], chars[1]['name']], 0, 22, 2, height=150),
   'Rys. 8. Startup: im mniej, tym szybciej cios trafia. Najszybsze ciosy (4 klatki Relu) to narzędzia do przerywania presji.')
@@ -659,7 +660,7 @@ T([['Pole', 'Znaczenie'],
 H2('6.5 balance.json')
 P('Płaska lista wartości wspólnych dla wszystkich postaci, z kluczami równymi polom sim.Balance:')
 groups = [('Rundy', ['roundSeconds', 'roundsToWin', 'maxRounds', 'koFreeze', 'roundEndHold', 'introFrames']),
-          ('Wejście, rzut', ['pairFrames', 'throwTechFrames', 'throwTechRecovery', 'throwTechPush', 'throwAdvantage', 'throwWallRoom']),
+          ('Wejście, rzut', ['pairFrames', 'throwTechFrames', 'throwSafeFrames', 'throwTechRecovery', 'throwTechPush', 'throwAdvantage', 'throwWallRoom']),
           ('Scena', ['stageHalfWidth', 'cameraHalfWidth', 'cameraMargin', 'startX']),
           ('Powalenie, odrzut, juggle', ['knockdownFrames', 'knockbackHit', 'knockbackBlock', 'knockbackDecay', 'juggleLimit', 'juggleGravityPercent']),
           ('Obrażenia', ['starterLight', 'starterMedium', 'starterHeavy', 'minDamagePercent', 'counterHitPercent', 'counterHitstun', 'punishHitstun', 'chipPercent', 'armorDamagePercent']),
@@ -1240,7 +1241,7 @@ H2('13.4 Kontrakty, których nie wolno zmienić')
 P('Wszystko poniżej jest czytane przez więcej niż jedną stronę: drugi język, drugi proces, plik na dysku albo checksum. Zmiana któregoś '
   'kontraktu nie wywołuje błędu kompilacji. Wychodzi dopiero jako niezgodny checksum, śmieci w widoku albo odrzucony handshake.')
 T([['Kontrakt', 'Gdzie jest zdefiniowany', 'Kto go czyta', 'Co się psuje po zmianie'],
-   ['Kolejność, typy i liczba pól GameState, PlayerState, Projectile (same pola 4-bajtowe, 712 B)', 'sim/state.go, sim/projectile.go', 'Checksum, Dump, diff z referencją', 'każdy checksum, choć gra działa tak samo'],
+   ['Kolejność, typy i liczba pól GameState, PlayerState, Projectile (same pola 4-bajtowe, 720 B)', 'sim/state.go, sim/projectile.go', 'Checksum, Dump, diff z referencją', 'każdy checksum, choć gra działa tak samo'],
    ['data/*.json bajt w bajt; klucze JSON = nazwy pól struktur (D128); nieznany klucz odrzucany', 'data/', 'data.go, Version(), tools/sprites.py', 'handshake online, diff z referencją, tabela tagów'],
    ['Bitfield wejścia uint16: bit 0 góra, 1 dół, 2 lewo, 3 prawo, 4 LP, 5 MP, 6 HP, 8 LK, 9 MK, 10 HK (7 i 11 wolne)', 'sim/input.go, game/input.ts', 'sim, sieć, log, serwer', 'wszystko naraz'],
    ['RenderSnapshot: 564 B, little-endian (rozdział 5.1)', 'sim/snapshot.go', 'client/src/sim/wasm.ts', 'widok czyta śmieci; TestSnapshotLayout i wasm.test.ts'],
@@ -1284,7 +1285,7 @@ H3(f'Etap 1: fixed-point, stan, checksum (~{hours(stage_hours["1"])} h)')
 P('<b>Cel:</b> typ Fix, generator losowy, checksum i pełny kształt stanu, zanim cokolwiek go wypełni.')
 B('<b>Same pola 4-bajtowe</b> w GameState, PlayerState i Projectile: int32, uint32, Fix i tablice z nich. Bez uint64, bool, int, '
   'uint8. Pole innej szerokości wprowadza padding, a padding to niezainicjowane bajty w checksumie: oba komputery zgodne co do każdego '
-  'pola, a checksum inny. Referencja ma 712 B (rozdział 4.2), a unsafe.Sizeof(sim.GameState{}) w porcie musi dać to samo.',
+  'pola, a checksum inny. Referencja ma 720 B (rozdział 4.2), a unsafe.Sizeof(sim.GameState{}) w porcie musi dać to samo.',
   '<b>Kolejność pól jest formatem.</b> Checksum liczy się z surowej pamięci, więc zamiana dwóch pól zmienia każdy checksum, choć gra '
   'działa identycznie, i diff z referencją przestaje cokolwiek mówić. Przepisywać pola dokładnie w kolejności referencji, razem z '
   'polami, które wypełnią dopiero późniejsze etapy (AI, AIPlan, Freeze, zdarzenia, VY i Hits pocisku).',
@@ -1758,7 +1759,7 @@ B('M0–M3 gotowe w kodzie: symulacja, rollback, netcode, trening, AI, harness b
   'Grafika: część inżynierska gotowa; obie postacie są narysowane w całości, sceny to placeholdery.',
   'Pozostało: ręczne przepisanie, pomiary M-A, M-B, M-C i sesja na dwóch komputerach (na przepisanym kodzie, zaraz po etapie 6, rozdział 13), rysunki i tekst pracy. '
   '<b>Kod do początku stycznia 2027, tekst do końca stycznia 2027.</b>')
-P('Źródłem prawdy o tym, co i dlaczego budować, jest vault Obsidian (/home/kyzelm/Obsidian/Universus/): Decision Log (D1–D223), '
+P('Źródłem prawdy o tym, co i dlaczego budować, jest vault Obsidian (/home/kyzelm/Obsidian/Universus/): Decision Log (D1–D224), '
   'dziennik implementacji (z niego powstaje rozdział 5 pracy), plan refaktoryzacji, Port Guide, tablica zadań, metodologia pomiarów '
   'i notatki architektury.')
 
@@ -1882,6 +1883,7 @@ DEC = [('D6', 'Symulacja w Go, kompilowana do WASM dla przeglądarki.'), ('D15',
        ('D221', 'Zwykły rzut każdej postaci sięga tak samo: 18 jednostek za własny pushbox (Flap 42 → 36, Relu 38 → 30).'),
        ('D222', '63214MP i 63214HP sięgają trochę dalej: 34 → 37 i 28 → 32 jednostki.'),
        ('D223', 'Hurtboxy ataków Flapa idą za narysowaną kończyną (jak u Relu, D192), a hitboxy leżą na niej; jHP obejmuje całe ciało bez ramion. Relu: poprawione boxy LPLK, 2LP i 2HP.'),
+       ('D224', 'Normale łączą się w combo: więcej hitstunu na 5MP i lekkich, 5HP wchodzi w specjale, PP Flapa rusza do przodu, a jego super nie jest już cancelem. Po stunie i powaleniu przez 6 klatek nie da się rzucić (throwSafeFrames), więc chwyt po zablokowanym ciosie nigdy nie jest gwarantowany.'),
        ('D155', 'Knockdown po rzucie zaczyna się od leżenia (knockdown_floor): upadek rysuje animacja rzucanego.'),
        ('D156', 'Rzut ustawia ofiarę w throwDistance przed rzucającym, niezależnie od zasięgu, z którego chwycił (Relu 30 jednostek).'),
        ('D157', 'Rzut i rzucany generowani jako jedna animacja dwóch postaci (ofiara na zielono), rozdzielana kolorem na dwa eksporty (art/pair.py).'),

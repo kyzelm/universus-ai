@@ -11,6 +11,7 @@
   "pairFrames": 4,
 
   "throwTechFrames": 10,
+  "throwSafeFrames": 6,
   "throwTechRecovery": 20,
   "throwTechPush": 24,
   "throwAdvantage": 4,
