@@ -175,14 +175,13 @@ function Select({mode, roster, scale, onStart, onBack}: SelectProps) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.repeat) return
-      for (const seat of [0, 1]) {
-        const key = menuKey(e.code, [options.keys[seat]])
-        // One row of fighters: up and down do nothing here.
-        if (key && key !== 'ArrowUp' && key !== 'ArrowDown') {
-          e.preventDefault()
-          return act(seat, key)
-        }
-      }
+      const key = menuKey(e.code)
+      // One row of fighters: up and down do nothing here.
+      if (!key || key === 'ArrowUp' || key === 'ArrowDown') return
+      e.preventDefault()
+      const seat = options.keys.findIndex((b) => Object.values(b).includes(e.code))
+      // Enter is nobody's key: it picks for the first seat still open.
+      act(seat < 0 ? Number(locked[0]) : seat, key)
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)

@@ -19,7 +19,7 @@ function menu() {
   return heard
 }
 
-test("a seat's stick moves, a punch picks and a kick backs out; Enter and unbound keys do nothing", () => {
+test("a seat's stick moves, a punch picks and a kick backs out; Enter picks, unbound keys do nothing", () => {
   setOptions(DEFAULTS)
   const heard = menu()
   document.querySelector('button')!.focus()
@@ -27,7 +27,17 @@ test("a seat's stick moves, a punch picks and a kick backs out; Enter and unboun
   press('Numpad7', '7')
   press('KeyJ', 'j')
   press('Enter')
-  expect(heard).toEqual(['a ArrowDown', 'a click', 'a Escape'])
+  press('Space', ' ')
+  expect(heard).toEqual(['a ArrowDown', 'a click', 'a Escape', 'a click'])
+})
+
+test('Enter bound to a kick backs out instead of picking', () => {
+  setOptions(rebind(DEFAULTS, 1, 'lk', 'Enter'))
+  const heard = menu()
+  document.querySelector('button')!.focus()
+  press('Enter')
+  expect(heard).toEqual(['a Escape'])
+  setOptions(DEFAULTS)
 })
 
 test('a rebound key works and the old one stops', () => {

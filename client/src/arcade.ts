@@ -1,7 +1,7 @@
 import {useEffect, useState} from 'react'
 import {play} from './audio'
 import {VIEW_H, VIEW_W} from './game/draw'
-import {options, type Bindings} from './options'
+import {options} from './options'
 
 /** As large as fits the window, aspect kept; the match renders at the next whole scale and is shrunk to this. */
 export function fitScale() {
@@ -62,9 +62,9 @@ export function gridNav(e: React.KeyboardEvent<HTMLElement>, onBack?: () => void
   }
 }
 
-/** A key in a menu, from these seats' bindings, both unless given (D127): its stick moves, a punch picks, a kick backs out. */
-export function menuKey(code: string, seats: readonly Bindings[] = options.keys): string | null {
-  for (const b of seats) {
+/** A key in a menu, from both seats' bindings (D127): a stick moves, a punch picks, a kick backs out. Enter picks too unless bound (D225). */
+export function menuKey(code: string): string | null {
+  for (const b of options.keys) {
     if (code === b.up) return 'ArrowUp'
     if (code === b.down) return 'ArrowDown'
     if (code === b.left) return 'ArrowLeft'
@@ -72,10 +72,10 @@ export function menuKey(code: string, seats: readonly Bindings[] = options.keys)
     if ([b.lp, b.mp, b.hp].includes(code)) return 'Enter'
     if ([b.lk, b.mk, b.hk].includes(code)) return 'Escape'
   }
-  return null
+  return code === 'Enter' ? 'Enter' : null
 }
 
-/** Plays every menu from the seats' bindings alone, like a cabinet, and keeps a cell focused for them. */
+/** Plays every menu from the seats' bindings and Enter, like a cabinet, and keeps a cell focused for them. */
 export function arcadeKeys() {
   // The pointer hides after two still seconds, not the moment it enters, so it can still reach other tabs.
   let still = 0
