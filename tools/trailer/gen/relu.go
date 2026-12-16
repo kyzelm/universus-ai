@@ -7,7 +7,7 @@ import (
 	"universus/sim"
 )
 
-func script(r *run) {
+func relu(r *run) {
 	// Jab, hook, Blitz up close.
 	r.play("normals", func() {
 		r.approach(28)
@@ -91,8 +91,7 @@ func script(r *run) {
 	for _, d := range dmg {
 		total += d
 	}
-	// Any of the Blitz's four punches may be the KO.
-	last := dmg[len(dmg)-1] + dmg[len(dmg)-2] + dmg[len(dmg)-3] + dmg[len(dmg)-4]
+	last := dmg[len(dmg)-1]
 	fmt.Println("finale hits", len(dmg), "damage", total, "last", last, "hp", r.s.Players[1].Health, "meter", r.s.Players[0].Super)
 	// Off camera: jabs bring the opponent down into the window.
 	for i := 0; i < 20 && r.s.Players[1].Health > total; i++ {

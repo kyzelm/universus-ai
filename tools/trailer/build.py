@@ -1,6 +1,6 @@
-"""Cuts the captured frames into the 30 s trailer. usage: build.py <work dir>
+"""Cuts the captured frames into a trailer. usage: build.py <work dir> relu|flap
 
-The frame numbers below are the segments gen/script.go prints."""
+The frame numbers below are the segments gen prints."""
 import json
 import os
 import subprocess
@@ -10,45 +10,107 @@ import wave
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-HERE = sys.argv[1]
+HERE, NAME = sys.argv[1:3]
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "../.."))
 W, H, FPS = 1920, 1080, 60
-TITLE, END, TOTAL = 180, 1530, 1800  # frames: 3 s title, end card from 25.5 s (bars 2 and 17 at 160 BPM)
-VIOLET, WHITE, BG = (180, 140, 255), (240, 240, 240), (14, 10, 20)
+WHITE, BG = (240, 240, 240), (14, 10, 20)
 FONT = f"{REPO}/client/public/fonts/PressStart2P.ttf"
 font = lambda size: ImageFont.truetype(FONT, size)
+BEAT = 29  # frames a beat of phonk.py, the gap between two slams of Flap's super
 
-meta = json.load(open(f"{HERE}/relu.json"))
+
+def on(hit, before, after):
+    """A cut that puts source frame `hit` on a beat, with whole beats on either side."""
+    return hit - before * BEAT, hit + after * BEAT, (before + after) * BEAT
+
+
+# title and end: where the fights start and stop; name: when the fighter appears, all in frames.
+# cuts: (first source frame, the one after the last, frames it is shown for).
+TRAILERS = {
+    "relu": dict(
+        color=(180, 140, 255), title=180, name=90, end=1530, total=1800,  # bars 2 and 17 at 160 BPM
+        cuts=[
+            (1, 146, 145),  # jab > hook > Blitz
+            (270, 381, 111),  # Spark > Shoot
+            (413, 561, 148),  # charged Flicker > EX Blitz
+            (3274, 3327, 53),  # light Flicker
+            (3340, 3429, 89),  # Flicker step > punch
+            (3518, 3590, 72),  # High Flicker
+            (673, 838, 165),  # jump-in kick > standing HP
+            (3140, 3242, 102),  # throw
+            (2486, 2559, 73),  # charged Flicker >
+            (2559, 2609, 100),  # the super's flash at half speed
+            (2609, 2901, 292),  # > Spark > 2HP, K.O.
+        ],
+    ),
+    "flap": dict(
+        color=(255, 84, 60), title=8 * BEAT, name=4 * BEAT, end=58 * BEAT, total=70 * BEAT,
+        cuts=[
+            on(124, 3, 3),  # belly flop over a Spark > chop > lariat
+            on(396, 3, 1),  # Leg Day Driver
+            on(2381, 3, 3),  # Double Scoop
+            on(3667, 1, 3),  # Rest-Pause through a punch > chop > lariat
+            on(562, 1, 2),  # EX lariat against a jump
+            on(1970, 3, 1),  # Pre-Workout Rush through a block
+            on(1103, 2, 3),  # PR Attempt
+            (4081, 4197, 4 * BEAT),  # a blocked kick, the walk in
+            (4197, 4237, 80),  # the kebab at half speed
+            (4237, 4270, 4 * BEAT - 80),  # the grab
+            (4270, 4328, 2 * BEAT),  # the slams, one a beat
+            (4328, 4419, 4 * BEAT),  # the lift, slowed
+            (4419, 4419 + 4 * BEAT, 4 * BEAT),  # K.O.
+        ],
+    ),
+}
+T = TRAILERS[NAME]
+TITLE, END, TOTAL, COLOR = T["title"], T["end"], T["total"], T["color"]
+
+meta = json.load(open(f"{HERE}/{NAME}.json"))
 cues = {}
 for c in meta["cues"]:
     cues.setdefault(c["frame"], []).append(c["clip"])
 
-# (first, last, {source frame: repeats}); the super's flash plays at half speed.
-slow = {f: 2 for f in range(2529, 2579)}
-SEGMENTS = [
-    (1, 145, {}),  # jab > hook > Blitz
-    (270, 380, {}),  # Spark > Shoot
-    (416, 563, {}),  # charged Flicker > EX Blitz
-    (3270, 3322, {}),  # light Flicker
-    (3340, 3428, {}),  # Flicker step > punch
-    (3520, 3591, {}),  # High Flicker
-    (676, 840, {}),  # jump-in kick > standing HP
-    (3110, 3211, {}),  # throw
-    (2456, 2870, slow),  # charged Flicker > super > Spark > 2HP > Blitz, K.O.
-]
-
 # The game part of the timeline: (source frame, first time this frame is shown).
 game = []
-for first, last, rep in SEGMENTS:
-    for f in range(first, last + 1):
-        for k in range(rep.get(f, 1)):
-            game.append((f, k == 0))
+for first, stop, n in T["cuts"]:
+    last = None
+    for k in range(n):
+        f = first + k * (stop - first) // n
+        game.append((f, f != last))
+        last = f
 need = END - TITLE
 assert len(game) <= need, f"{len(game)} game frames, room for {need}"
+held = need - len(game)
 # Hold the last frame (the round won) to fill up to the end card.
-game += [(game[-1][0], False)] * (need - len(game))
+game += [(game[-1][0], False)] * held
 
-portrait = Image.open(f"{REPO}/client/public/portraits/relu.png").convert("RGBA")
+sheet = json.load(open(f"{REPO}/client/public/sprites/{NAME}.json"))
+atlas = Image.open(f"{REPO}/client/public/sprites/{NAME}.png").convert("RGBA")
+tags = {t["name"]: (t["from"], t["to"]) for t in sheet["meta"]["frameTags"]}
+feet = sheet["frames"][tags["idle"][0]]["spriteSourceSize"]
+
+
+def sprite(d, im, tag, i, scale, y):
+    """One frame of a tag, its feet at y and its idle stance centred; a tag loops at half speed."""
+    a, b = tags[tag]
+    fr = sheet["frames"][a + i // 2 % (b - a + 1)]
+    f, at = fr["frame"], fr["spriteSourceSize"]
+    s = atlas.crop((f["x"], f["y"], f["x"] + f["w"], f["y"] + f["h"])).resize((f["w"] * scale, f["h"] * scale), Image.NEAREST)
+    x0, y0 = feet["x"] + feet["w"] // 2, feet["y"] + feet["h"]
+    im.paste(s, (W // 2 + (at["x"] - x0) * scale, y + (at["y"] - y0) * scale), s)
+
+
+def fighter(d, im, i, final):
+    """Relu's portrait, or Flap in full: a lariat on the title, his kebab on the end card."""
+    if NAME == "relu":
+        p = Image.open(f"{REPO}/client/public/portraits/relu.png").convert("RGBA")
+        size, y = (288, 200) if final else (384, 380)
+        p = p.resize((size, size), Image.NEAREST)
+        im.paste(p, (W // 2 - size // 2, y), p)
+    elif final:
+        sprite(d, im, "236236K_freeze", min(i, 33), 3, 520)
+    else:
+        sprite(d, im, "PP", min(i, 40), 4, 800)
 
 
 def text(d, xy, s, size, fill, anchor="mm", stroke=0):
@@ -60,15 +122,15 @@ def card(i, final):
     d = ImageDraw.Draw(im)
     if not final:
         if i >= 24:
-            text(d, (W // 2, 300), "A NEW CHALLENGER", 40, WHITE)
-        if i >= 90:
-            im.paste(p := portrait.resize((384, 384), Image.NEAREST), (W // 2 - 192, 380), p)
-            text(d, (W // 2, 880), "RELU", 120, VIOLET)
-        if 90 <= i < 94:
+            text(d, (W // 2, 300 if NAME == "relu" else 160), "A NEW CHALLENGER", 40, WHITE)
+        if i >= T["name"]:
+            fighter(d, im, i - T["name"], False)
+            text(d, (W // 2, 880 if NAME == "relu" else 920), NAME.upper(), 120, COLOR)
+        if T["name"] <= i < T["name"] + 4:
             im = Image.new("RGB", (W, H), (255, 255, 255))
         return im
-    im.paste(p := portrait.resize((288, 288), Image.NEAREST), (W // 2 - 144, 200), p)
-    text(d, (W // 2, 600), "RELU", 110, VIOLET)
+    fighter(d, im, i, True)
+    text(d, (W // 2, 600), NAME.upper(), 110, COLOR)
     if i >= 30:
         text(d, (W // 2, 760), "UNIVERSUS", 48, WHITE)
     if i >= 60:
@@ -118,4 +180,4 @@ with wave.open(f"{HERE}/sfx.wav", "wb") as w:
     w.setsampwidth(2)
     w.setframerate(SR)
     w.writeframes((mix * 32767).astype(np.int16).tobytes())
-print(len(times), "sounds;", sum(1 for g in game if g[1]), "source frames;", need - sum(rep.get(f, 1) for a, b, rep in SEGMENTS for f in range(a, b + 1)), "held")
+print(len(times), "sounds;", len(game) - held, "game frames;", held, "held")

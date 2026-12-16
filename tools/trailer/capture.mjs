@@ -1,9 +1,9 @@
 // Plays an input log through the client on :5199 in headless Chrome, one sim frame per screenshot.
-// usage: node capture.mjs <log> <outdir> <lastFrame>
+// usage: node capture.mjs <log> <outdir> <lastFrame> [stage 0-1]
 import {spawn} from 'node:child_process'
 import {mkdirSync, writeFileSync} from 'node:fs'
 
-const [log, out, last] = process.argv.slice(2)
+const [log, out, last, stage = '0.75'] = process.argv.slice(2)
 const LAST = Number(last)
 mkdirSync(out, {recursive: true})
 const PORT = 9337
@@ -47,14 +47,14 @@ const evaluate = async (expression) =>
 await send('Page.enable')
 await send('Runtime.enable')
 await send('Emulation.setDeviceMetricsOverride', {width: 398, height: 224, deviceScaleFactor: 1, mobile: false})
-// The page's clock only moves when __step is called; dusk is STAGES[1].
+// The page's clock only moves when __step is called; Math.random picks from STAGES: 0.75 is dusk, 0.25 hall.
 await send('Page.addScriptToEvaluateOnNewDocument', {source: `(() => {
   let fake = 0, queue = []
   performance.now = () => fake
   window.requestAnimationFrame = (cb) => (queue.push(cb), queue.length)
   window.cancelAnimationFrame = () => {}
   window.__step = () => { fake += 1000 / 60; const q = queue; queue = []; for (const cb of q) cb(fake); return q.length }
-  Math.random = () => 0.75
+  Math.random = () => ${Number(stage)}
 })()`})
 await send('Page.navigate', {url: 'http://localhost:5199/'})
 
@@ -74,7 +74,8 @@ const {root} = await send('DOM.getDocument')
 const {nodeId} = await send('DOM.querySelector', {nodeId: root.nodeId, selector: 'input[type=file]'})
 await send('DOM.setFileInputFiles', {nodeId, files: [log]})
 await until(`!!window.universus`, 'the match')
-await evaluate(`document.head.insertAdjacentHTML('beforeend', '<style>.hint{display:none!important}</style>')`)
+// At one screen pixel per game row the scanlines would darken the whole picture.
+await evaluate(`document.head.insertAdjacentHTML('beforeend', '<style>.hint,.stage::after{display:none!important}</style>')`)
 // Let the stage and sheets settle on screen before frame 0.
 for (let i = 0; i < 3; i++) await sleep(300)
 

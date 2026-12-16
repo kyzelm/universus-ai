@@ -1,6 +1,6 @@
-// Command gen scripts Relu against an idle Relu, checks every hit in the native sim, and writes
+// Command gen scripts a fighter against a Relu dummy, checks every hit in the native sim, and writes
 // the input log, the segment frame ranges and the sound cues the trailer is cut from. Run from the
-// repo root through tools/trailer/run.sh.
+// repo root through tools/trailer/run.sh. usage: gen relu|flap <out prefix>
 package main
 
 import (
@@ -26,6 +26,7 @@ var clips = []struct {
 	{sim.EventKnockdown, "knockdown"}, {sim.EventSuper, "super"}, {sim.EventAttack, "swing"},
 	{sim.EventFireball, "fireball"}, {sim.EventJump, "jump"}, {sim.EventLand, "land"},
 	{sim.EventKO, "ko"}, {sim.EventFight, "fight"}, {sim.EventClash, "block"},
+	{sim.EventSlam, "knockdown"},
 }
 
 type cue struct {
@@ -45,6 +46,16 @@ type run struct {
 	cues  []cue
 	segs  []seg
 	moves []string
+}
+
+// trailers is who each trailer is about: the first seat's index in data/characters, and its script.
+var trailers = map[string]struct {
+	char   int32
+	file   string
+	script func(*run)
+}{
+	"relu": {0, "00-shoto", relu},
+	"flap": {1, "01-grappler", flap},
 }
 
 func (r *run) frame() int { return len(r.in) }
@@ -104,7 +115,7 @@ func (r *run) place(x0, x1 int) {
 	}
 }
 
-// approach walks Relu forward until the gap is at most g.
+// approach walks the first seat forward until the gap is at most g.
 func (r *run) approach(g int) {
 	for i := 0; i < 300 && r.gap() > g; i++ {
 		r.step(1, R, 0)
@@ -132,6 +143,10 @@ func (r *run) watch(n int, p1 uint16) int32 {
 }
 
 func main() {
+	t, ok := trailers[os.Args[1]]
+	if !ok {
+		panic("no trailer for " + os.Args[1])
+	}
 	if err := data.Install(); err != nil {
 		panic(err)
 	}
@@ -140,11 +155,11 @@ func main() {
 			ID string `json:"id"`
 		} `json:"moves"`
 	}
-	b, _ := os.ReadFile("data/characters/00-shoto.json")
+	b, _ := os.ReadFile("data/characters/" + t.file + ".json")
 	if err := json.Unmarshal(b, &j); err != nil {
 		panic(err)
 	}
-	u := sim.Setup{Chars: [2]int32{0, 0}}
+	u := sim.Setup{Chars: [2]int32{t.char, 0}}
 	r := &run{s: sim.NewStateOf(u)}
 	for _, m := range j.Moves {
 		r.moves = append(r.moves, m.ID)
@@ -155,13 +170,13 @@ func main() {
 	}
 	fmt.Println("fight at", r.frame())
 
-	script(r)
+	t.script(r)
 
 	v, err := data.Version()
 	if err != nil {
 		panic(err)
 	}
-	out := os.Args[1]
+	out := os.Args[2]
 	if err := os.WriteFile(out+".inputs", replaylog.Encode(u, v, r.in), 0o644); err != nil {
 		panic(err)
 	}

@@ -906,7 +906,7 @@ T([['Narzędzie', 'Co robi', 'Dlaczego'],
    ['tools/bench.mjs', 'Mierzy przejście granicy, krok i klatkę z rollbackiem 8 w WASM (partie po 500/100, rozgrzewka JIT, percentyle).', 'Regresja wydajności: progi M0 0,5 ms i 4 ms.'],
    ['tools/sprites.py', 'Zastępcze arkusze sprite\'ów, tabela indeks ruchu → tag i tło sceny; nakłada rysunki z art/ tag po tagu; przycina każdy rysunek do jego pikseli i pakuje je w rzędy (D149).', 'Arkusz zawsze pasuje do rostera.'],
    ['tools/sounds.py', 'Syntezuje dźwięki i pętle muzyczne; nagranie z art/sounds/ wygrywa (numpy, lame, espeak-ng).', 'Dźwięk nie blokuje pracy.'],
-   ['tools/trailer/', 'run.sh: gen skryptuje ruchy Relu przeciw stojącemu Relu i sprawdza każde trafienie natywnie, capture.mjs gra ten log w prawdziwym kliencie (headless Chrome, sztuczny zegar, zrzut co klatkę symulacji), music.py syntezuje muzykę, build.py tnie 30 s z dźwiękami gry; wynik docs/relu-trailer.mp4.', 'Zwiastun na prezentację, odtwarzalny po każdej zmianie grafiki.'],
+   ['tools/trailer/', 'run.sh relu|flap: gen skryptuje ruchy postaci przeciw Relu i sprawdza każde trafienie natywnie, capture.mjs gra ten log w prawdziwym kliencie (headless Chrome, sztuczny zegar, zrzut co klatkę symulacji), music.py (Relu) i phonk.py (Flap, brazylijski phonk na brzmieniach układu z automatu) syntezują muzykę, build.py tnie całość z dźwiękami gry, u Flapa każde cięcie w takcie; wynik docs/relu-trailer.mp4 i docs/flap-trailer.mp4.', 'Zwiastuny na prezentację, odtwarzalne po każdej zmianie grafiki.'],
    ['tools/dev.sh', 'Dzieli kartę kitty: Postgres z compose, pnpm dev, go run ./server, lazydocker.', 'Jedno polecenie na pętlę deweloperską.'],
    ], [34, 90, 46])
 T([['Log w testdata/', 'Skąd', 'Co pokrywa'],
