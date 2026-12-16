@@ -624,7 +624,7 @@ def frame_table(c):
 
 H2(f"6.2 Frame data: {chars[0]['name']}")
 P('Su/Ac/Re: startup, active, recovery w klatkach. Hit/Blk: przewaga po trafieniu i bloku na pierwszej aktywnej klatce, '
-  'liczona jak Move.OnHit/OnBlock: stun − (active − 1 + recovery). Wartości ujemne na bloku oznaczają ruch do ukarania.')
+  'liczona jako stun − (active − 1 + recovery). Wartości ujemne na bloku oznaczają ruch do ukarania.')
 frame_table(chars[0])
 H2(f"6.3 Frame data: {chars[1]['name']}")
 frame_table(chars[1])
@@ -1614,7 +1614,7 @@ T([['Parametr', 'Działanie'],
    ['?rtt=200&amp;loss=5&amp;jitter=15', 'Sztuczne warunki sieci (ms, %, ms).'],
    ['?bot', 'Zamiast klawiatury deterministyczny bot wejść (do pomiarów).'],
    ['?boxes', 'Nakładka hitboxów i hurtboxów poza treningiem.'],
-   ['?debug', 'Teksty HUD debug, pasek rollbacku i przyciski warunków sieci.'],
+   ['?debug', 'Teksty HUD debug, pasek rollbacku i przyciski warunków sieci. Koszt klatki na HUD to ostatnie 10 s; pełną sesję podaje universus().'],
    ['?sweep', 'Strona pomiarowa: czas klatki przy rollbacku 0–8 (M-A).'],
    ['?bench', 'Pozostawia symulację nietkniętą dla zewnętrznego narzędzia pomiarowego.'],
    ], [50, 120], mono_cols=(0,))
@@ -1772,9 +1772,9 @@ FUNCS = [
     ('rand.go', [('Rand, RandN, xorshift, scale', 'Następna wartość xorshift32 i wartość z [0, n); stan w GameState.RNG, ten sam krok dla urządzenia AI')]),
     ('checksum.go', [('Checksum, fnv1a', 'FNV-1a nad surowymi bajtami GameState')]),
     ('state.go', [('New, NewMatch, NewStateOf', 'Konstruktory stanu; NewStateOf(Setup) to ogólny przypadek, także dla treningu i AI'),
-                  ('Advance', 'Jedna klatka: zdarzenia, AI, historia, hitstop/freeze, fazy, potem 9 kroków'),
+                  ('Advance, fight', 'Jedna klatka: zdarzenia, AI, historia, potem hitstop, freeze, faza albo kroki 1–8 (fight); na końcu krok 9'),
                   ('integrate', 'Krok 3: grawitacja, prędkość, lądowanie'), ('detectHits', 'Krok 6: P1 → P2, potem P2 → P1'),
-                  ('resolveHits, resolveHit', 'Krok 7: rozstrzygnięcie obu kontaktów'), ('updateTimers', 'Krok 8: zasoby, runda, freeze'),
+                  ('resolveHits', 'Krok 7: rozstrzygnięcie obu kontaktów'), ('updateTimers', 'Krok 8: zasoby, runda, freeze'),
                   ('connects', 'Czy hitboxy atakującego nachodzą na hurtboxy obrońcy (z juggle i nietykalnością)'),
                   ('hitNum', 'Numer trafienia hitboxów w bieżącej klatce ruchu'),
                   ('applyHit', 'Część kontaktu po stronie obrońcy: pancerz, blok albo czyste trafienie'),
@@ -1783,8 +1783,8 @@ FUNCS = [
                   ('cleanHit', 'Trafienie: stun, obrażenia, meter, odrzut, w tej kolejności'),
                   ('separate, clampToStage, wallCorrection', 'Krok 4: rozsunięcie pushboxów (po połowie, albo całe na gracza w powietrzu, D146; nie w trakcie trzymania w rzucie, D219) i ściany'),
                   ('updateFacing', 'Obrót postaci do siebie'), ('centreCamera, updateCamera, clampCamera', 'Kamera: środek między graczami, ruch tylko gdy trzeba, w granicach sceny')]),
-    ('input.go', [('direction', 'Bitfield → kierunek numpad względem strony'), ('at, latest', 'Odczyt historii z pierścienia'),
-                  ('Motion, MotionAt, matches, scan, satisfies', 'Rozpoznanie motion o najwyższym priorytecie, skan wstecz'),
+    ('input.go', [('direction', 'Bitfield → kierunek numpad względem strony'), ('at', 'Odczyt historii z pierścienia'),
+                  ('MotionAt, scan, satisfies', 'Rozpoznanie motion o najwyższym priorytecie, skan wstecz'),
                   ('pressed, held, count', 'Krawędź wciśnięcia i liczba wciśniętych przycisków zbioru'),
                   ('pressFrame, pressWithin', 'Najnowsza klatka świeżego wciśnięcia w oknie bufora')]),
     ('fighter.go', [('Actionable, stunned, Airborne', 'Predykaty stanu'), ('enter, stay, knockdown, land, hurt, forward', 'Zmiana stanu, powalenie, lądowanie z recovery, obrażenia, kierunek'),
@@ -1794,8 +1794,8 @@ FUNCS = [
                     ('advanceState', 'Krok 2: zegar stanu i prędkość'), ('move, absorbs', 'Bieżący ruch; czy pancerz pochłonie trafienie'),
                     ('Hurtboxes, Hitboxes, Pushbox', 'Boxy w świecie dla klatki'), ('blocking', 'Czy gracz blokuje dany poziom ataku (do tyłu, kucanie dla low)')]),
     ('character.go', [('Box: UnmarshalJSON, Empty, World, Overlaps', 'Box z JSON, pusty box, przeniesienie do świata z lustrzanym odbiciem, przecięcie'),
-                      ('Move: IsThrow, KnocksDown, Armored, Launches, Invulnerable, Category, presses', 'Właściwości ruchu z danych'),
-                      ('Move: Total, OnHit, OnBlock', 'Długość ruchu i przewaga klatek, liczone'), ('Move: BoxesAt, HitNumber', 'Keyframe obowiązujący w klatce ruchu'),
+                      ('Move: IsSpecial, Armored, Launches, Invulnerable, Category, presses', 'Właściwości ruchu z danych'),
+                      ('Move: Total', 'Długość ruchu, liczona'), ('Character.find', 'Pierwszy ruch postaci spełniający warunek'), ('Move: BoxesAt, HitNumber', 'Keyframe obowiązujący w klatce ruchu'),
                       ('ProjectileSpec.Exists', 'Czy ruch wystrzeliwuje pocisk'), ('LoadCharacters, CharacterAt, NumCharacters', 'Roster globalny, ładowany raz')]),
     ('damage.go', [('counterClass', 'Rodzaj trafienia: zwykły, counter, punish'), ('starterScale, comboScale', 'Mnożniki startera i n-tego trafienia'),
                    ('scaledDamage', 'Pełny wzór obrażeń w stałej kolejności'), ('counterHitstun', 'Dodatkowy hitstun counter/punish')]),
@@ -1810,7 +1810,7 @@ FUNCS = [
                   ('matchWinner, startRound', 'Koniec meczu; reset postaci na następną rundę')]),
     ('events.go', [('clearEvents, packEvents', 'Czyszczenie flag; obie postacie w jednym słowie')]),
     ('ai.go', [('aiInput, aiStep, aiDecide', 'Wejście AI na klatkę (plan w stanie albo w urządzeniu); lista reguł w kolejności priorytetu'), ('aiPress, press', 'Plan → przyciski'), ('aiCanShoot, aiCanEscape, aiHasCommandGrab', 'Czy otwarty jest drugi etap pocisku; czy stać go na niewrażliwy EX na 214; czy postać ma chwyt na półkole'),
-               ('aiSeen, aiIncoming, aiRecovering, aiDistance', 'Percepcja z opóźnieniem reakcji'), ('aiRoll, aiHasMotion, aiHasProjectile', 'Losowanie z RNG stanu, możliwości postaci'),
+               ('aiSeen, aiIncoming, aiRecovering, aiDistance', 'Percepcja z opóźnieniem reakcji'), ('aiRoll, aiHasProjectile, aiProjectileUp', 'Losowanie z RNG stanu; czy postać ma pocisk i czy jej pocisk już leci'),
                ('NewAIDevice, Press, RandN', 'Urządzenie AI z własnym ziarnem dla bota i replay bot')]),
     ('rollback.go', [('NewSession, NewSessionOf', 'Sesja z pierścieniami'), ('Advance, Rewind, EventsAt', 'Klatka z zapisem, cofnięcie, zdarzenia'),
                      ('State, Frame, Checksum', 'Odczyt')]),

@@ -35,20 +35,18 @@ type character struct {
 
 type move struct {
 	sim.Move
-	ID                      string
-	Comment                 string `json:"_comment"`
-	Input                   struct{ Stance, Button, Motion string }
-	AttackLevel             string
-	Super, Knockdown, Throw bool
-	Hold                    bool
-	NeedsHit                *bool
-	Dir                     string
-	Invuln, Window          [2]int32
-	Launch                  [2]sim.Fix
-	Knockback               knockbacks
-	Cancel, After           []string
-	Boxes                   []keyframe
-	Projectile              *struct {
+	ID             string
+	Comment        string `json:"_comment"`
+	Input          struct{ Stance, Button, Motion string }
+	AttackLevel    string
+	NeedsHit       *bool
+	Dir            string
+	Invuln, Window [2]int32
+	Launch         [2]sim.Fix
+	Knockback      knockbacks
+	Cancel, After  []string
+	Boxes          []keyframe
+	Projectile     *struct {
 		sim.ProjectileSpec
 		Spawn [2]sim.Fix
 	}
@@ -191,7 +189,7 @@ func (j *character) convert() (sim.Character, error) {
 			c.Moves[i].After |= 1 << uint32(src)
 			c.Moves[src].CancelInto |= sim.CancelTarget
 			if c.Moves[src].IsSpecial() {
-				c.Moves[i].Special = 1
+				c.Moves[i].Special = true
 			}
 		}
 	}
@@ -219,8 +217,7 @@ func (j *move) convert() (sim.Move, error) {
 		m.CancelInto |= bit
 	}
 
-	m.Super, m.Knockdown, m.Throw, m.Hold = flag(j.Super), flag(j.Knockdown), flag(j.Throw), flag(j.Hold)
-	if j.Throw && m.ThrowDistance <= 0 {
+	if m.Throw && m.ThrowDistance <= 0 {
 		return m, fmt.Errorf("a throw needs a throwDistance, where it holds its victim (D156)")
 	}
 	for i, at := range m.ThrowHits {
@@ -229,12 +226,10 @@ func (j *move) convert() (sim.Move, error) {
 		}
 	}
 	// Two or three of a kind with no motion are a special press, like Flap's lariat.
-	if m.Motion == sim.MotionNone && m.Need >= 2 && !j.Throw {
-		m.Special = 1
+	if m.Motion == sim.MotionNone && m.Need >= 2 && !m.Throw {
+		m.Special = true
 	}
-	if j.NeedsHit != nil && !*j.NeedsHit {
-		m.Whiff = 1
-	}
+	m.Whiff = j.NeedsHit != nil && !*j.NeedsHit
 	if j.Dir != "" {
 		m.Dir = j.Dir[0] - '0'
 	}
@@ -264,13 +259,6 @@ func (j *move) convert() (sim.Move, error) {
 	}
 	m.NumKeys = int32(len(j.Boxes))
 	return m, nil
-}
-
-func flag(b bool) int32 {
-	if b {
-		return 1
-	}
-	return 0
 }
 
 var buttons = map[string]uint16{

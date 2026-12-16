@@ -1,18 +1,15 @@
 import {useEffect, useState} from 'react'
 import {play} from './audio'
-import {options} from './options'
-
-/** The menu's resolution, the match canvas's too: 398x224, as near 16:9 as whole pixels get at the CPS3 board's height (D138, D142). */
-const SCREEN_W = 398
-const SCREEN_H = 224
+import {VIEW_H, VIEW_W} from './game/draw'
+import {options, type Bindings} from './options'
 
 /** As large as fits the window, aspect kept; the match renders at the next whole scale and is shrunk to this. */
-export function fitScale(w = SCREEN_W, h = SCREEN_H) {
-  return Math.min(innerWidth / w, innerHeight / h)
+export function fitScale() {
+  return Math.min(innerWidth / VIEW_W, innerHeight / VIEW_H)
 }
 
 export function useScreenScale() {
-  const [scale, setScale] = useState(() => fitScale())
+  const [scale, setScale] = useState(fitScale)
   useEffect(() => {
     const onResize = () => setScale(fitScale())
     window.addEventListener('resize', onResize)
@@ -65,9 +62,9 @@ export function gridNav(e: React.KeyboardEvent<HTMLElement>, onBack?: () => void
   }
 }
 
-/** A key in a menu, from either seat's bindings (D127): its stick moves, a punch picks, a kick backs out. */
-export function menuKey(code: string): string | null {
-  for (const b of options.keys) {
+/** A key in a menu, from these seats' bindings, both unless given (D127): its stick moves, a punch picks, a kick backs out. */
+export function menuKey(code: string, seats: readonly Bindings[] = options.keys): string | null {
+  for (const b of seats) {
     if (code === b.up) return 'ArrowUp'
     if (code === b.down) return 'ArrowDown'
     if (code === b.left) return 'ArrowLeft'

@@ -259,7 +259,7 @@ func testCharacter() Character {
 		Startup: 6, Active: 3, Recovery: 12,
 		Damage: 400, Hitstun: 20, Blockstun: 14, Hitstop: 8,
 		Level: LevelMid, Stance: StanceStand, Button: InLP | InMP | InHP, Need: 1, Motion: MotionQCFx2,
-		Super:   1,
+		Super:   true,
 		Meter:   BarUnits,
 		NumKeys: 3,
 	}
@@ -278,8 +278,8 @@ func testCharacter() Character {
 		Startup: 5, Active: 3, Recovery: 20,
 		Damage: 400, Hitstun: 40, Hitstop: 8, ThrowDistance: FromInt(30),
 		Level: LevelMid, Stance: StanceStand, Button: InLP | InLK,
-		Throw:     1,
-		Knockdown: 1,
+		Throw:     true,
+		Knockdown: true,
 		NumKeys:   2,
 	}
 	c.Moves[10].Keys[0] = Keyframe{Frame: 0, NumHurt: 1}
@@ -293,7 +293,7 @@ func testCharacter() Character {
 		Startup: 5, Active: 2, Recovery: 9,
 		Damage: 80, Hitstun: 12, Blockstun: 9, Hitstop: 5,
 		Level: LevelLow, Stance: StanceCrouch, Button: InHK,
-		Knockdown: 1,
+		Knockdown: true,
 		NumKeys:   2,
 	}
 	c.Moves[11].Keys[0] = Keyframe{Frame: 0, NumHurt: 1}
@@ -327,7 +327,7 @@ func testCharacter() Character {
 		Level: LevelMid, Stance: StanceStand, Button: InHP | InHK,
 		Meter:     400,
 		Armor:     1,
-		Knockdown: 1,
+		Knockdown: true,
 		NumKeys:   3,
 	}
 	c.Moves[13].Keys[0] = Keyframe{Frame: 0, NumHurt: 1}
@@ -364,7 +364,7 @@ func testCharacter() Character {
 		Level: LevelMid, Stance: StanceStand, Button: InLP,
 		Motion:      MotionDP,
 		InvulnStart: 0, InvulnEnd: 8,
-		Knockdown: 1,
+		Knockdown: true,
 		LaunchVX:  FromInt(2), LaunchVY: FromInt(8),
 		NumKeys: 2,
 	}
@@ -380,8 +380,8 @@ func testCharacter() Character {
 		Damage: 400, Hitstun: 40, Hitstop: 8, ThrowDistance: FromInt(30),
 		Level: LevelMid, Stance: StanceStand, Button: InHP,
 		Motion:    MotionHCB,
-		Throw:     1,
-		Knockdown: 1,
+		Throw:     true,
+		Knockdown: true,
 		NumKeys:   2,
 	}
 	c.Moves[16].Keys[0] = Keyframe{Frame: 0, NumHurt: 1}

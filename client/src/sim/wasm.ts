@@ -63,7 +63,6 @@ export const STATE_NAMES = [
 /** Round phases, mirroring sim/round.go. */
 export const PHASE_FIGHT = 0
 export const PHASE_KO = 1
-export const PHASE_ROUND_END = 2
 export const PHASE_INTRO = 3
 export const PHASE_MATCH_END = 4
 

@@ -24,6 +24,9 @@ import {fitScale} from '../arcade'
 /** Displayed frames between HUD refreshes, counted off the display and not off the sim frame. */
 const HUD_EVERY = 30
 
+/** Samples behind the HUD's cost line, ten seconds: sorting a whole session for it would slow the frames being measured. */
+const HUD_WINDOW = 600
+
 /** Frames between pings. */
 const PING_EVERY = 30
 
@@ -117,7 +120,7 @@ export async function startGame(parent: HTMLElement, o: GameOptions = {}): Promi
   // Sharp bilinear: drawn at the next whole number of device pixels per game pixel, so every pixel
   // is the same size, then shrunk smoothly by the browser to fill the window.
   const fit = () => {
-    const k = fitScale(VIEW_W, VIEW_H)
+    const k = fitScale()
     app.canvas.style.width = `${VIEW_W * k}px`
     app.canvas.style.height = `${VIEW_H * k}px`
     parent.style.setProperty('--row', `${k}px`)
@@ -136,9 +139,11 @@ export async function startGame(parent: HTMLElement, o: GameOptions = {}): Promi
   const input = createInput()
   const clock = createClock()
   let stepCost = createSamples()
+  let stepRecent = createSamples(HUD_WINDOW)
 
   // Wall-clock time between displayed frames.
   let frameCost = createSamples()
+  let frameRecent = createSamples(HUD_WINDOW)
   let longFrames = 0
 
   let net: Netplay | null = null
@@ -200,6 +205,7 @@ export async function startGame(parent: HTMLElement, o: GameOptions = {}): Promi
 
   app.ticker.add((ticker) => {
     frameCost.push(ticker.deltaMS)
+    frameRecent.push(ticker.deltaMS)
     // A frame that took longer than one and a half steps is one the display did not get.
     if (ticker.deltaMS > STEP_MS * 1.5) longFrames++
 
@@ -228,7 +234,9 @@ export async function startGame(parent: HTMLElement, o: GameOptions = {}): Promi
         // What the sim was fed, dummy included.
         recorded.push(p1, p2in)
       }
-      stepCost.push(performance.now() - t0)
+      const ms = performance.now() - t0
+      stepCost.push(ms)
+      stepRecent.push(ms)
 
       // Per simulated frame, not per displayed one.
       lab?.step(readSnapshot(), [p1, p2in])
@@ -277,7 +285,7 @@ export async function startGame(parent: HTMLElement, o: GameOptions = {}): Promi
     // ponytail: no interpolation.
     if (debug && hudTicks++ % HUD_EVERY === 0) {
       const top = net ? netHud(net, link, uploadStatus) : localHud(snap)
-      scene.setHud(`${top}\n${costHud(stepCost, frameCost, longFrames)}`)
+      scene.setHud(`${top}\n${costHud(stepRecent, frameRecent, longFrames)}`)
     }
   })
 
@@ -374,7 +382,9 @@ export async function startGame(parent: HTMLElement, o: GameOptions = {}): Promi
       link?.set(cfg)
       // The cost numbers belong to the condition that produced them.
       stepCost = createSamples()
+      stepRecent = createSamples(HUD_WINDOW)
       frameCost = createSamples()
+      frameRecent = createSamples(HUD_WINDOW)
       longFrames = 0
       net?.resetStats()
     },

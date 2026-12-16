@@ -179,11 +179,11 @@ type Move struct {
 	InvulnStart, InvulnEnd int32
 
 	// Knockdown marks a move that puts the defender on the floor when its hitstun runs out.
-	Knockdown int32
+	Knockdown bool
 
 	// Throw marks a throw: unblockable, refused against anyone airborne, in stun or backdashing, and escapable
 	// by teching (03 Game Design/Movement and Defense.md).
-	Throw int32
+	Throw bool
 	// ThrowDistance is where a throw holds its victim, in front of the thrower's feet (D156).
 	ThrowDistance Fix
 	// ThrowTime is how many frames longer both fighters are in a throw that connected, so a long slam leaves the
@@ -199,24 +199,24 @@ type Move struct {
 	// ponytail: armour covers startup and the active frames, and the recovery is exposed.
 	Armor int32
 
-	// Super is 1 for the character's super.
-	Super int32
+	// Super marks the character's super.
+	Super bool
 
 	// CancelInto is the set of categories this move may be cancelled into once it has connected —
 	// zero for the moves that do not cancel, which is the default and the majority.
 	CancelInto uint16
 
 	// Special marks a move that counts as a special without a motion: a follow-up of one, or a two-of-a-kind press.
-	Special int32
+	Special bool
 
 	// After makes the move a follow-up.
 	After uint32
 
 	// Whiff lets the follow-up come out whether or not the source connected.
-	Whiff int32
+	Whiff bool
 
 	// Hold makes the follow-up ask for its buttons to be down rather than freshly pressed.
-	Hold int32
+	Hold bool
 
 	// WindowStart and WindowEnd bound the source frames the follow-up may come out on, half-open.
 	WindowStart, WindowEnd int32
@@ -234,13 +234,7 @@ type Move struct {
 }
 
 // IsSpecial reports a special, EX or super, or a follow-up of one.
-func (m *Move) IsSpecial() bool { return m.Motion != MotionNone || m.Special != 0 }
-
-// IsThrow reports a throw.
-func (m *Move) IsThrow() bool { return m.Throw != 0 }
-
-// KnocksDown reports a move that ends with the defender on the ground.
-func (m *Move) KnocksDown() bool { return m.Knockdown != 0 }
+func (m *Move) IsSpecial() bool { return m.Motion != MotionNone || m.Special }
 
 // presses is how many of Button's bits must be down.
 func (m *Move) presses() int32 {
@@ -258,7 +252,7 @@ func (m *Move) Category() uint16 {
 	if m.After != 0 {
 		return CancelTarget
 	}
-	if m.Super != 0 {
+	if m.Super {
 		return CancelSuper
 	}
 	if m.IsSpecial() {
@@ -277,14 +271,6 @@ func (m *Move) Invulnerable(frame int32) bool {
 
 // Total is the move's full duration in frames.
 func (m *Move) Total() int32 { return m.Startup + m.Active + m.Recovery }
-
-// Advantage values are computed, never authored.
-
-// OnHit is the frame advantage when the move connects on its first active frame.
-func (m *Move) OnHit() int32 { return m.Hitstun - (m.Active - 1 + m.Recovery) }
-
-// OnBlock is the same for a blocked hit.
-func (m *Move) OnBlock() int32 { return m.Blockstun - (m.Active - 1 + m.Recovery) }
 
 // BoxesAt returns the box set in effect on the given frame of the move.
 func (m *Move) BoxesAt(frame int32) *Keyframe {
@@ -325,6 +311,16 @@ type Character struct {
 
 	NumMoves int32
 	Moves    [MaxMoves]Move
+}
+
+// find is the character's first move that ok accepts, or nil.
+func (c *Character) find(ok func(*Move) bool) *Move {
+	for i := range c.Moves[:c.NumMoves] {
+		if ok(&c.Moves[i]) {
+			return &c.Moves[i]
+		}
+	}
+	return nil
 }
 
 // The loaded roster.

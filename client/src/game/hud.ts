@@ -76,7 +76,7 @@ export function costByDepth(step: Samples, net: Netplay | null) {
   return rows
 }
 
-/** The cost line, shown in both modes. */
+/** The cost line, shown in both modes, over the last HUD_WINDOW samples; measure() has the whole session. */
 export function costHud(stepCost: Samples, frameCost: Samples, longFrames: number): string {
   const sim = (p: number) => stepCost.percentile(p).toFixed(3)
   const frame = (p: number) => frameCost.percentile(p).toFixed(1)

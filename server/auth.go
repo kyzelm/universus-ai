@@ -5,7 +5,6 @@ package main
 import (
 	"context"
 	"crypto/rand"
-	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"log"
@@ -52,15 +51,8 @@ func jwtSecret(fromEnv string) []byte {
 		return []byte(fromEnv)
 	}
 
-	key := make([]byte, 32)
-	if _, err := rand.Read(key); err != nil {
-		// The process cannot sign anything without this, and carrying on with a predictable key is
-		// the one outcome worse than not starting.
-		log.Fatalf("no UNIVERSUS_JWT_SECRET and no system randomness: %v", err)
-	}
-	log.Printf("UNIVERSUS_JWT_SECRET is unset: signing with a random key (%s…), "+
-		"so every session ends when this process does", hex.EncodeToString(key[:4]))
-	return key
+	log.Print("UNIVERSUS_JWT_SECRET is unset: signing with a random key, so every session ends when this process does")
+	return []byte(rand.Text())
 }
 
 // routes registers the endpoints.
@@ -212,13 +204,9 @@ func (a *auth) issue(w http.ResponseWriter, u User) {
 // requireUser is the middleware: a bearer token, verified, resolved to the user it names.
 func (a *auth) requireUser(h func(http.ResponseWriter, *http.Request, User)) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
-		id, err := a.userID(r.Header.Get("Authorization"))
-		if err != nil {
-			httpError(w, http.StatusUnauthorized, "sign in first")
-			return
-		}
-		u, err := a.users.userByID(r.Context(), id)
-		if err != nil {
+		token, ok := strings.CutPrefix(r.Header.Get("Authorization"), "Bearer ")
+		u, err := a.userOf(r.Context(), token)
+		if !ok || err != nil {
 			// A token for an account that has since been deleted is not an error worth explaining.
 			httpError(w, http.StatusUnauthorized, "sign in first")
 			return
@@ -227,21 +215,13 @@ func (a *auth) requireUser(h func(http.ResponseWriter, *http.Request, User)) htt
 	}
 }
 
-func (a *auth) userID(header string) (int64, error) {
-	raw, found := strings.CutPrefix(header, "Bearer ")
-	if !found {
-		return 0, errors.New("no bearer token")
-	}
-	return a.subjectOf(raw)
-}
-
 // userOf resolves a bare token — no Bearer prefix — to the account it names.
-func (a *auth) userOf(token string) (User, error) {
+func (a *auth) userOf(ctx context.Context, token string) (User, error) {
 	id, err := a.subjectOf(token)
 	if err != nil {
 		return User{}, err
 	}
-	return a.users.userByID(context.Background(), id)
+	return a.users.userByID(ctx, id)
 }
 
 func (a *auth) subjectOf(raw string) (int64, error) {

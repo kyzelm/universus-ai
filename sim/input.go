@@ -98,21 +98,7 @@ func (p *PlayerState) at(now, back uint32) uint16 {
 	return uint16(p.Inputs[(now-back)%InputHistory])
 }
 
-// Every query below comes in two forms, and the difference is not cosmetic.
-
-// latest is the newest recorded frame, from outside Advance.
-func (s *GameState) latest() uint32 {
-	if s.Frame == 0 {
-		return 0
-	}
-	return s.Frame - 1
-}
-
-// Motion returns the highest-priority motion the player has just completed, or MotionNone.
-func (s *GameState) Motion(player int) Motion {
-	return s.MotionAt(player, s.latest())
-}
-
+// MotionAt returns the highest-priority motion the player had just completed on frame now, or MotionNone.
 func (s *GameState) MotionAt(player int, now uint32) Motion {
 	p := &s.Players[player]
 	for _, m := range motions {

@@ -20,7 +20,7 @@ import {ATTACK, THROWN, type Sheet} from './sprites'
 
 /** Everything Pixi draws: the scene, built once, and one draw per displayed frame. */
 
-/** 398x224, as near 16:9 as whole pixels get at the CPS3 board's height (D138, D142): one sprite pixel is one screen pixel at rest. */
+/** 398x224, the match's size and the menu's, as near 16:9 as whole pixels get at the CPS3 board's height (D138, D142): one sprite pixel is one screen pixel at rest. */
 export const VIEW_W = 398
 export const VIEW_H = 224
 
@@ -398,37 +398,20 @@ function drawBars(g: Graphics, p: PlayerSnapshot, seat: number, wins: number, li
   const w = BAR_W * clamp01(p.health / lim.health[seat])
   g.rect(seat === 0 ? x + BAR_W - w : x, 5, w, 7).fill(HEALTH_COLOR)
 
-  drawGauge(g, x, 14, 4, seat, p.super, lim.superMax / BAR_UNITS, SUPER_COLOR)
+  // The gauge, one segment per bar, filling away from the outside edge of the screen like health.
+  const bars = lim.superMax / BAR_UNITS
+  const segW = (BAR_W - (bars - 1)) / bars
+  for (let i = 0; i < bars; i++) {
+    const sx = x + (seat === 0 ? bars - 1 - i : i) * (segW + 1)
+    const filled = clamp01(p.super / BAR_UNITS - i) * segW
+    g.rect(sx, 14, segW, 4).fill(EMPTY_COLOR)
+    g.rect(seat === 0 ? sx + segW - filled : sx, 14, filled, 4).fill(SUPER_COLOR)
+  }
 
   // Round wins, as pips beside the health bar.
   for (let i = 0; i < lim.roundsToWin; i++) {
     const px = seat === 0 ? x + BAR_W + 4 + i * 6 : x - 4 - i * 6
     g.circle(px, 8.5, 2).fill(i < wins ? WIN_COLOR : EMPTY_COLOR)
-  }
-}
-
-/** One segmented gauge. */
-function drawGauge(
-  g: Graphics,
-  x: number,
-  y: number,
-  h: number,
-  seat: number,
-  value: number,
-  bars: number,
-  color: number,
-): void {
-  const gap = 1
-  const segW = (BAR_W - gap * (bars - 1)) / bars
-
-  for (let i = 0; i < bars; i++) {
-    // Fills away from the outside edge of the screen, like health.
-    const index = seat === 0 ? bars - 1 - i : i
-    const sx = x + index * (segW + gap)
-    const filled = clamp01(value / BAR_UNITS - i) * segW
-
-    g.rect(sx, y, segW, h).fill(EMPTY_COLOR)
-    g.rect(seat === 0 ? sx + segW - filled : sx, y, filled, h).fill(color)
   }
 }
 

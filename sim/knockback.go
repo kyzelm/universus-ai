@@ -56,9 +56,6 @@ func pushedIntoWall(p *PlayerState, d Fix) bool {
 
 // juggled reports a move that must refuse to connect.
 func (s *GameState) juggled(defender int, mv *Move) bool {
-	if mv == nil {
-		return false
-	}
 	p := &s.Players[defender]
 	return p.Airborne() && p.Juggle >= mv.JuggleLimitOf()
 }

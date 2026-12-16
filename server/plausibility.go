@@ -2,9 +2,10 @@
 package main
 
 import (
+	"cmp"
 	"fmt"
 	"math"
-	"sort"
+	"slices"
 
 	"universus/sim"
 	"universus/sim/replaylog"
@@ -53,11 +54,8 @@ func plausibility(parsed replaylog.Log) []anomaly {
 	out = append(out, replayAnomalies(parsed)...)
 
 	// Stable order, so two runs over the same match produce the same record.
-	sort.Slice(out, func(i, j int) bool {
-		if out[i].Seat != out[j].Seat {
-			return out[i].Seat < out[j].Seat
-		}
-		return out[i].Kind < out[j].Kind
+	slices.SortFunc(out, func(a, b anomaly) int {
+		return cmp.Or(cmp.Compare(a.Seat, b.Seat), cmp.Compare(a.Kind, b.Kind))
 	})
 	return out
 }
@@ -191,8 +189,7 @@ func holdingAway(bits uint16, facing int32) bool {
 }
 
 func median(xs []int) float64 {
-	sorted := append([]int(nil), xs...)
-	sort.Ints(sorted)
+	sorted := slices.Sorted(slices.Values(xs))
 	mid := len(sorted) / 2
 	if len(sorted)%2 == 1 {
 		return float64(sorted[mid])

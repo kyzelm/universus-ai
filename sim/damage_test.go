@@ -71,9 +71,9 @@ func TestStarterScaleIsDerived(t *testing.T) {
 		{"either light", Move{Button: InLP | InLK, Need: 1}, b.StarterLight},
 		{"medium or heavy punch", Move{Button: InMP | InHP, Need: 1}, b.StarterHeavy},
 		{"medium or heavy kick", Move{Button: InMK | InHK, Need: 1}, b.StarterHeavy},
-		{"the throw", Move{Button: InLP | InLK, Throw: 1}, b.StarterHeavy},
-		{"a special's follow-up", Move{Button: InLP, Special: 1}, b.StarterHeavy},
-		{"a light-button super", Move{Button: InLP, Motion: MotionQCFx2, Super: 1}, b.StarterHeavy},
+		{"the throw", Move{Button: InLP | InLK, Throw: true}, b.StarterHeavy},
+		{"a special's follow-up", Move{Button: InLP, Special: true}, b.StarterHeavy},
+		{"a light-button super", Move{Button: InLP, Motion: MotionQCFx2, Super: true}, b.StarterHeavy},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			if got := starterScale(&tc.m); got != tc.want {

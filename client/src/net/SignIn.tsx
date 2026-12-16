@@ -1,9 +1,8 @@
 import {useState} from 'react'
-import {account, signIn, signOut, type Account} from './account'
+import {signIn, signOut, type Account} from './account'
 
 /** Sign in or register, in the net panel where the thing that needs an account is. */
-export default function SignIn({onChange}: {onChange(a: Account | null): void}) {
-  const [who, setWho] = useState<Account | null>(account)
+export default function SignIn({who, onChange}: {who: Account | null; onChange(a: Account | null): void}) {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [displayName, setDisplayName] = useState('')
@@ -11,17 +10,12 @@ export default function SignIn({onChange}: {onChange(a: Account | null): void}) 
   const [status, setStatus] = useState('')
   const [busy, setBusy] = useState(false)
 
-  function done(a: Account | null) {
-    setWho(a)
-    onChange(a)
-  }
-
   async function submit(e: React.FormEvent) {
     e.preventDefault()
     setBusy(true)
     setStatus('')
     try {
-      done(await signIn(email, password, registering ? displayName : undefined))
+      onChange(await signIn(email, password, registering ? displayName : undefined))
       setPassword('')
     } catch (err) {
       // The server's own words: it says "wrong email or password" for three different situations on
@@ -40,7 +34,7 @@ export default function SignIn({onChange}: {onChange(a: Account | null): void}) 
           type="button"
           onClick={() => {
             signOut()
-            done(null)
+            onChange(null)
           }}
         >
           sign out

@@ -126,7 +126,7 @@ func (p *PlayerState) gainSuper(n int32) {
 
 // earnSuper is gainSuper for the attacker, who gets nothing back from a super.
 func (p *PlayerState) earnSuper(mv *Move, n int32) {
-	if mv.Super == 0 {
+	if !mv.Super {
 		p.gainSuper(n)
 	}
 }

@@ -113,7 +113,7 @@ func (p *PlayerState) enterMove(index int32, now uint32) {
 
 	// The meter is spent here, on the frame the move starts, and nowhere else.
 	p.Super -= mv.Meter
-	if mv.Super != 0 {
+	if mv.Super {
 		p.Events |= EventSuper
 	}
 
@@ -281,13 +281,13 @@ func (p *PlayerState) followOpen(mv *Move) bool {
 	if src == nil || mv.After&(1<<uint32(p.MoveIndex)) == 0 {
 		return false
 	}
-	if mv.Whiff == 0 && p.HasHit == 0 {
+	if !mv.Whiff && p.HasHit == 0 {
 		return false
 	}
 	start, end := mv.WindowStart, mv.WindowEnd
 	if end == 0 {
 		start, end = src.Startup, src.Total()
-		if mv.Whiff != 0 {
+		if mv.Whiff {
 			start = src.Startup + src.Active
 		}
 	}
@@ -331,7 +331,7 @@ func (s *GameState) moveFor(i int, stance int32, now uint32, cancel uint16) int3
 		}
 
 		f := p.pressFrame(now, mv.Button, mv.presses())
-		if mv.Hold != 0 {
+		if mv.Hold {
 			// Holding counts as a press on this frame, the original one being spent already.
 			f = -1
 			if held(mv.Button, mv.presses(), p.at(now, 0)) {
@@ -371,13 +371,13 @@ const tiers = 10
 
 func tierOf(m *Move) int32 {
 	switch {
-	case m.Super != 0:
+	case m.Super:
 		return 4
 	case m.Meter > 0:
 		return 3
 	case m.Motion != MotionNone:
 		return 2
-	case m.IsThrow():
+	case m.Throw:
 		return 1
 	default:
 		return 0
@@ -426,7 +426,7 @@ func (s *GameState) advanceState(i int) {
 		}
 		stop := mv.Stop
 		// A running throw carries its victim to the first slam.
-		if mv.IsThrow() && p.HasHit != 0 {
+		if mv.Throw && p.HasHit != 0 {
 			stop = mv.Startup + mv.ThrowHits[0]
 		}
 		if stop > 0 && p.StateFrame >= stop && !p.Airborne() {
@@ -496,7 +496,7 @@ func (s *GameState) advanceState(i int) {
 				return
 			}
 			// A throw that floored its victim hops back, so nobody stands over them (D216).
-			if mv != nil && mv.IsThrow() && p.HasHit != 0 && mv.KnocksDown() {
+			if mv != nil && mv.Throw && p.HasHit != 0 && mv.Knockdown {
 				p.enter(StateBackdash)
 				return
 			}
@@ -621,7 +621,7 @@ func (s *GameState) ducks(i int, mv *Move) bool {
 	p := &s.Players[i]
 	own := p.move()
 	crouched := p.State == StateCrouch || own != nil && own.Stance == StanceCrouch
-	return mv != nil && mv.Level == LevelHigh && crouched && !s.blocking(i, p.at(s.Frame, 0), LevelLow)
+	return mv.Level == LevelHigh && crouched && !s.blocking(i, p.at(s.Frame, 0), LevelLow)
 }
 
 // Blocking reports whether the player is holding away from the opponent and is therefore blocking,

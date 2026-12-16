@@ -407,7 +407,7 @@ func withSecondStage(t *testing.T) int32 {
 	c.Moves[f] = c.Moves[2]
 	c.Moves[f].Motion = MotionNone
 	c.Moves[f].After = 1 << 2
-	c.Moves[f].Whiff = 1
+	c.Moves[f].Whiff = true
 	c.Moves[f].Dir = DirFwd
 	c.Moves[2].CancelInto |= CancelTarget
 	c.NumMoves++
@@ -498,14 +498,14 @@ func TestAMultiHitMoveHitsOncePerNumber(t *testing.T) {
 
 // A special's second stage ignores stance like any special; a plain follow-up does not.
 func TestASpecialFollowUpIgnoresStance(t *testing.T) {
-	for _, special := range []int32{0, 1} {
+	for _, special := range []bool{false, true} {
 		f := withSecondStage(t)
 		char().Moves[f].Dir, char().Moves[f].Special = 0, special
 
 		s := fireballRecovery(t)
 		s.Advance([2]uint16{InDown | InLP, 0})
-		if got := s.Players[0].MoveIndex == f; got != (special == 1) {
-			t.Errorf("special %d: the crouching follow-up came out = %v", special, got)
+		if got := s.Players[0].MoveIndex == f; got != special {
+			t.Errorf("special %v: the crouching follow-up came out = %v", special, got)
 		}
 	}
 }
@@ -514,7 +514,7 @@ func TestASpecialFollowUpIgnoresStance(t *testing.T) {
 func TestAHeldButtonBranchesTheMove(t *testing.T) {
 	f := withTargetCombo(t)
 	mv := &char().Moves[f]
-	mv.Hold, mv.Whiff, mv.WindowStart, mv.WindowEnd = 1, 1, 3, 4
+	mv.Hold, mv.Whiff, mv.WindowStart, mv.WindowEnd = true, true, 3, 4
 	for _, held := range []bool{false, true} {
 		s := facing(200)
 		for i := range 6 {
@@ -568,7 +568,7 @@ func TestASpecialFlaggedMoveIsCancelledIntoAsSpecial(t *testing.T) {
 	t.Cleanup(func() { *c = saved })
 	lariat := c.NumMoves
 	c.Moves[lariat] = c.Moves[0]
-	c.Moves[lariat].Button, c.Moves[lariat].Need, c.Moves[lariat].Special = InMP|InHP, 2, 1
+	c.Moves[lariat].Button, c.Moves[lariat].Need, c.Moves[lariat].Special = InMP|InHP, 2, true
 	c.NumMoves++
 
 	s := cancelWindow(t, 30)

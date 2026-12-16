@@ -191,28 +191,18 @@ func recordDisconnect(ctx context.Context, tx pgx.Tx, r matchRow, winnerSeat int
 func applyLadder(ctx context.Context, tx pgx.Tx, r matchRow, winnerSeat int) (int, int, error) {
 	winner, loser := r.players(winnerSeat)
 
-	// Locked in a fixed order — lowest id first.
-	first, second := winner, loser
-	if second < first {
-		first, second = second, first
-	}
-	lp := map[int64]int{}
-	rows, err := tx.Query(ctx,
+	// Locked in a fixed order, lowest id first.
+	rows, _ := tx.Query(ctx,
 		`SELECT user_id, lp FROM ratings WHERE user_id IN ($1, $2) ORDER BY user_id FOR UPDATE`,
-		first, second)
-	if err != nil {
-		return 0, 0, err
-	}
-	for rows.Next() {
-		var id, points int
-		if err := rows.Scan(&id, &points); err != nil {
-			rows.Close()
-			return 0, 0, err
-		}
-		lp[int64(id)] = points
-	}
-	rows.Close()
-	if err := rows.Err(); err != nil {
+		winner, loser)
+	lp := map[int64]int{}
+	var id int64
+	var points int
+	// A failed query is reported here too.
+	if _, err := pgx.ForEachRow(rows, []any{&id, &points}, func() error {
+		lp[id] = points
+		return nil
+	}); err != nil {
 		return 0, 0, err
 	}
 
@@ -270,16 +260,21 @@ func (m matchStore) standing(ctx context.Context, id, user int64) (string, int, 
 	return "settled", *change, nil
 }
 
+// readError answers for a match or replay that is not there for this player, or that could not be read.
+func readError(w http.ResponseWriter, what string, id int64, err error) {
+	if errors.Is(err, errNoMatch) {
+		httpError(w, http.StatusNotFound, "no such "+what)
+		return
+	}
+	log.Printf("reading %s %d: %v", what, id, err)
+	httpError(w, http.StatusInternalServerError, "could not read the "+what)
+}
+
 func (a *auth) matchResult(w http.ResponseWriter, r *http.Request, u User) {
 	id, _ := strconv.ParseInt(r.PathValue("id"), 10, 64)
 	status, change, err := a.matches.standing(r.Context(), id, u.ID)
-	if errors.Is(err, errNoMatch) {
-		httpError(w, http.StatusNotFound, "no such match")
-		return
-	}
 	if err != nil {
-		log.Printf("reading match %d: %v", id, err)
-		httpError(w, http.StatusInternalServerError, "could not read the match")
+		readError(w, "match", id, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, map[string]any{"status": status, "lpChange": change})
@@ -359,13 +354,8 @@ func (m matchStore) replay(ctx context.Context, id, user int64) ([]byte, error) 
 func (a *auth) serveReplay(w http.ResponseWriter, r *http.Request, u User) {
 	id, _ := strconv.ParseInt(r.PathValue("id"), 10, 64)
 	b, err := a.matches.replay(r.Context(), id, u.ID)
-	if errors.Is(err, errNoMatch) {
-		httpError(w, http.StatusNotFound, "no such replay")
-		return
-	}
 	if err != nil {
-		log.Printf("reading replay %d: %v", id, err)
-		httpError(w, http.StatusInternalServerError, "could not read the replay")
+		readError(w, "replay", id, err)
 		return
 	}
 	w.Header().Set("Content-Type", "application/octet-stream")
@@ -403,13 +393,11 @@ func (a *auth) submitResult(w http.ResponseWriter, r *http.Request, u User) {
 
 	ctx := r.Context()
 	match, err := a.matches.byID(ctx, id)
-	if err != nil {
-		// A match that does not exist and one somebody else played are the same answer.
-		httpError(w, http.StatusNotFound, "no such match")
-		return
+	if err == nil && u.ID != match.p1 && u.ID != match.p2 {
+		err = errNoMatch // the same answer as one that does not exist
 	}
-	if u.ID != match.p1 && u.ID != match.p2 {
-		httpError(w, http.StatusNotFound, "no such match")
+	if err != nil {
+		readError(w, "match", id, err)
 		return
 	}
 	if match.winner != nil {

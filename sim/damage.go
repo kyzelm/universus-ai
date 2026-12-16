@@ -30,7 +30,7 @@ func (s *GameState) counterClass(defender int) int32 {
 // starterScale is the multiplier the move that *begins* a combo applies to the whole of it.
 func starterScale(m *Move) int32 {
 	switch {
-	case m.IsSpecial() || m.IsThrow() || m.Button&(InHP|InHK) != 0:
+	case m.IsSpecial() || m.Throw || m.Button&(InHP|InHK) != 0:
 		return balance.StarterHeavy
 	case m.Button&(InMP|InMK) != 0:
 		return balance.StarterMedium
@@ -41,26 +41,18 @@ func starterScale(m *Move) int32 {
 
 // comboScale is the multiplier for the nth hit of a combo, 1-based.
 func comboScale(n int32) int32 {
-	if n < 1 {
-		n = 1
-	}
-	if n > ComboScaleSteps {
-		n = ComboScaleSteps
-	}
-	return balance.ComboScale[n-1]
+	return balance.ComboScale[min(max(n, 1), ComboScaleSteps)-1]
 }
 
-// scaledDamage runs the formula above for a hit landing on the defender.
+// scaledDamage is base × starter × combo, floored, × counter, every division after its multiplication.
 func scaledDamage(m *Move, starter, hit, counter int32) int32 {
 	d := m.Damage
 	d = d * starter / 100
 	d = d * comboScale(hit) / 100
 
 	// The floor is per-move and proportional.
-	// ponytail: one global percentage rather than a minDamage field on all twenty-four moves.
-	if lo := m.Damage * balance.MinDamagePercent / 100; d < lo {
-		d = lo
-	}
+	// ponytail: one global percentage rather than a minDamage field on every move.
+	d = max(d, m.Damage*balance.MinDamagePercent/100)
 
 	if counter != CounterNone {
 		d = d * balance.CounterHitPercent / 100

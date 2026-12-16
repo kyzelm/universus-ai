@@ -107,7 +107,7 @@ export default function NetPanel({game, onFound}: {game: Game | null; onFound(ch
   if (!session) {
     return (
       <section className="net">
-        <SignIn onChange={setWho} />
+        <SignIn who={who} onChange={setWho} />
 
         {/* Ranked and casual are the same socket and the same negotiation; what differs is how wide the skill bands open while you wait (D43, D44). */}
         {who && (

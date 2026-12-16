@@ -388,7 +388,7 @@ func TestTheLinksLand(t *testing.T) {
 func TestFlapsNormalsDoNotCancelIntoHisSuper(t *testing.T) {
 	c := &loadRoster(t)[flap]
 	for m := range c.NumMoves {
-		if mv := &c.Moves[m]; mv.Super == 0 && mv.CancelInto&sim.CancelSuper != 0 {
+		if mv := &c.Moves[m]; !mv.Super && mv.CancelInto&sim.CancelSuper != 0 {
 			t.Errorf("move %d cancels into the super", m)
 		}
 	}

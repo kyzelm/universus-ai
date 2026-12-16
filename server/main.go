@@ -116,7 +116,7 @@ func (s *hub) accept(w http.ResponseWriter, req *http.Request) (*websocket.Conn,
 		return conn, nil, true // no accounts on this server: nothing to check
 	}
 
-	u, err := s.auth.userOf(string(data))
+	u, err := s.auth.userOf(ctx, string(data))
 	if err != nil {
 		// D104: a private match by code needs an account exactly as a ranked one does.
 		conn.Close(websocket.StatusPolicyViolation, "sign in first")

@@ -2,7 +2,7 @@ import {Fragment, useEffect, useRef, useState} from 'react'
 import {play} from './audio'
 import {decodeLog} from './game/log'
 import {sheetMeta, type SheetMeta} from './game/sprites'
-import {gridNav, useScreenScale} from './arcade'
+import {gridNav, menuKey, useScreenScale} from './arcade'
 import Legend from './Legend'
 import {account, matchHistory, replayLog, type PlayedMatch} from './net/account'
 import {options} from './options'
@@ -104,18 +104,6 @@ function Icon({name}: {name: string}) {
   )
 }
 
-type SelectAction = 'left' | 'right' | 'ok' | 'back'
-
-/** What a key does on the select screen for one seat, from that seat's bindings (D127). */
-function seatAction(seat: number, code: string): SelectAction | null {
-  const b = options.keys[seat]
-  if (code === b.left) return 'left'
-  if (code === b.right) return 'right'
-  if ([b.lp, b.mp, b.hp].includes(code)) return 'ok'
-  if ([b.lk, b.mk, b.hk].includes(code)) return 'back'
-  return null
-}
-
 interface SelectProps {
   mode: Mode
   roster: {index: number; name: string}[]
@@ -152,10 +140,10 @@ function Select({mode, roster, scale, onStart, onBack}: SelectProps) {
     // Nothing else changes once both seats lock, so these never restart the timer.
   }, [done, mode, online, roster, cursors, stageAt, onStart])
 
-  function act(seat: number, a: SelectAction) {
+  function act(seat: number, key: string) {
     if (done) return
     if (solo) seat = locked[0] ? 1 : 0
-    if (a === 'back') {
+    if (key === 'Escape') {
       const undo = locked[seat] ? seat : solo && locked[0] ? 0 : -1
       play('back')
       if (undo >= 0) return setLocked((l) => (undo === 0 ? [false, l[1]] : [l[0], false]))
@@ -163,19 +151,19 @@ function Select({mode, roster, scale, onStart, onBack}: SelectProps) {
       return
     }
     if (picking) {
-      if (a === 'ok') {
+      if (key === 'Enter') {
         play('confirm')
         return setStageLocked(true)
       }
       play('select')
-      return setStageAt((i) => (i + (a === 'right' ? 1 : -1) + STAGES.length) % STAGES.length)
+      return setStageAt((i) => (i + (key === 'ArrowRight' ? 1 : -1) + STAGES.length) % STAGES.length)
     }
     if (locked[seat]) return
-    if (a === 'ok') {
+    if (key === 'Enter') {
       play('confirm')
       return setLocked((l) => (seat === 0 ? [true, l[1]] : [l[0], true]))
     }
-    const d = a === 'right' ? 1 : -1
+    const d = key === 'ArrowRight' ? 1 : -1
     play('select')
     setCursors((c) => {
       const next: [number, number] = [c[0], c[1]]
@@ -188,10 +176,11 @@ function Select({mode, roster, scale, onStart, onBack}: SelectProps) {
     const onKey = (e: KeyboardEvent) => {
       if (e.repeat) return
       for (const seat of [0, 1]) {
-        const a = seatAction(seat, e.code)
-        if (a) {
+        const key = menuKey(e.code, [options.keys[seat]])
+        // One row of fighters: up and down do nothing here.
+        if (key && key !== 'ArrowUp' && key !== 'ArrowDown') {
           e.preventDefault()
-          return act(seat, a)
+          return act(seat, key)
         }
       }
     }

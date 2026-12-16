@@ -198,7 +198,7 @@ func TestAnExpiredTokenIsRefused(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if _, err := a.userID("Bearer " + stale); err == nil {
+	if _, err := a.subjectOf(stale); err == nil {
 		t.Error("an expired token was accepted")
 	}
 
@@ -208,7 +208,7 @@ func TestAnExpiredTokenIsRefused(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if _, err := a.userID("Bearer " + forever); err == nil {
+	if _, err := a.subjectOf(forever); err == nil {
 		t.Error("a token with no expiry was accepted")
 	}
 }

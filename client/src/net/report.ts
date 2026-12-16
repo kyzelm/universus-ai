@@ -18,16 +18,6 @@ export interface MatchReport {
   checksums: Uint8Array
 }
 
-function base64(bytes: Uint8Array): string {
-  // Chunked: String.fromCharCode(...bytes) on a 20 KB log is an argument list long enough to blow
-  // the call stack on some engines.
-  let out = ''
-  for (let i = 0; i < bytes.length; i += 0x8000) {
-    out += String.fromCharCode(...bytes.subarray(i, i + 0x8000))
-  }
-  return btoa(out)
-}
-
 /** Sends the report. */
 export async function uploadResult(matchID: number, r: MatchReport): Promise<string> {
   try {
@@ -35,7 +25,7 @@ export async function uploadResult(matchID: number, r: MatchReport): Promise<str
       method: 'POST',
       headers: {'Content-Type': 'application/json', Authorization: `Bearer ${token()}`},
       // A field left out is the server's zero, which is what each optional one means.
-      body: JSON.stringify({...r, inputLog: base64(r.inputLog), checksums: base64(r.checksums)}),
+      body: JSON.stringify({...r, inputLog: r.inputLog.toBase64(), checksums: r.checksums.toBase64()}),
     })
     const body = (await res.json().catch(() => ({}))) as {status?: string; error?: string}
     return body.status ?? body.error ?? `upload failed (${res.status})`

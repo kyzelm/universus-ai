@@ -6,6 +6,7 @@ import (
 	"log"
 	"math"
 	"net/http"
+	"slices"
 	"sync"
 	"time"
 
@@ -97,13 +98,7 @@ func (m *matchmaker) leave(mode string, w *waiting) {
 }
 
 func (m *matchmaker) remove(mode string, w *waiting) {
-	q := m.modes[mode]
-	for i, x := range q {
-		if x == w {
-			m.modes[mode] = append(q[:i], q[i+1:]...)
-			return
-		}
-	}
+	m.modes[mode] = slices.DeleteFunc(m.modes[mode], func(x *waiting) bool { return x == w })
 }
 
 // sweep pairs everyone it can, oldest waiter first.
@@ -176,10 +171,7 @@ func (m *matchmaker) bestPair(mode string, now time.Time) (*waiting, *waiting) {
 
 func lpGap(a, b *waiting) int {
 	gap := a.c.lp - b.c.lp
-	if gap < 0 {
-		return -gap
-	}
-	return gap
+	return max(gap, -gap)
 }
 
 // acceptable applies the band the longer waiter has earned.

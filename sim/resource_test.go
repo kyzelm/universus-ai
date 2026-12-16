@@ -103,7 +103,7 @@ func TestASpecialFollowUpChips(t *testing.T) {
 	c := char()
 	saved := *c
 	t.Cleanup(func() { *c = saved })
-	c.Moves[0].Special = 1
+	c.Moves[0].Special = true
 
 	s := facing(30)
 	full := s.Players[1].Health

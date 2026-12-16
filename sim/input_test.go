@@ -258,8 +258,19 @@ func TestASecondButtonLandingLateStillMakesThePair(t *testing.T) {
 		}
 		s.Advance([2]uint16{throwInput, 0})
 
-		if mv := s.Players[0].move(); mv == nil || !mv.IsThrow() {
+		if mv := s.Players[0].move(); mv == nil || !mv.Throw {
 			t.Errorf("LK %d frames after LP: the jab came out, want the throw", skew)
 		}
 	}
 }
+
+// latest is the newest recorded frame, from outside Advance.
+func (s *GameState) latest() uint32 {
+	if s.Frame == 0 {
+		return 0
+	}
+	return s.Frame - 1
+}
+
+// Motion is the motion the player has just completed, from outside Advance.
+func (s *GameState) Motion(player int) Motion { return s.MotionAt(player, s.latest()) }

@@ -20,32 +20,26 @@ func (s *GameState) throwable(i int) bool {
 
 // techFrame is the frame on which the defender pressed throw inside the tech window, or -1 for no
 // escape.
-func (s *GameState) techFrame(defender int, now uint32) int32 {
+func (s *GameState) techFrame(defender int) int32 {
 	mv := throwOf(s.Players[defender].Char)
 	if mv == nil {
 		return -1
 	}
-	return s.Players[defender].pressWithin(now, mv.Button, mv.presses(), uint32(balance.ThrowTechFrames))
+	return s.Players[defender].pressWithin(s.Frame, mv.Button, mv.presses(), uint32(balance.ThrowTechFrames))
 }
 
 // throwOf is the character's *ordinary* throw.
 func throwOf(char int32) *Move {
-	c := CharacterAt(char)
-	for i := int32(0); i < c.NumMoves; i++ {
-		if c.Moves[i].IsThrow() && c.Moves[i].Motion == MotionNone {
-			return &c.Moves[i]
-		}
-	}
-	return nil
+	return CharacterAt(char).find(func(m *Move) bool { return m.Throw && m.Motion == MotionNone })
 }
 
 // applyThrow resolves a throw that has connected.
-func (s *GameState) applyThrow(attacker, defender int, mv *Move, now uint32) {
+func (s *GameState) applyThrow(attacker, defender int, mv *Move) {
 	ap, dp := &s.Players[attacker], &s.Players[defender]
 
 	// A command throw cannot be teched, which is the genre's own rule and the whole reason a
 	// grappler is frightening.
-	if mv.Motion == MotionNone && s.techFrame(defender, now) >= 0 {
+	if mv.Motion == MotionNone && s.techFrame(defender) >= 0 {
 		s.tech(attacker, defender)
 		return
 	}
@@ -58,7 +52,7 @@ func (s *GameState) applyThrow(attacker, defender int, mv *Move, now uint32) {
 	dp.Counter = CounterNone
 	// A throw ends on the floor if its data says so, which is the whole of what changed when
 	// knockdowns arrived.
-	if mv.KnocksDown() {
+	if mv.Knockdown {
 		dp.Down = 1
 	}
 	s.carry(attacker, defender)
@@ -77,7 +71,7 @@ func (s *GameState) applyThrow(attacker, defender int, mv *Move, now uint32) {
 // holding is the throw player i has caught the other in, or nil.
 func (s *GameState) holding(i int) *Move {
 	mv := s.Players[i].move()
-	if mv == nil || !mv.IsThrow() || s.Players[i].HasHit == 0 || s.Players[1-i].State != StateThrown {
+	if mv == nil || !mv.Throw || s.Players[i].HasHit == 0 || s.Players[1-i].State != StateThrown {
 		return nil
 	}
 	return mv
@@ -98,7 +92,7 @@ func (s *GameState) carry(attacker, defender int) {
 	if mv.ThrowTime > 0 {
 		front = max(ap.forward(x)-(balance.StageHalfWidth-balance.ThrowWallRoom), 0)
 	}
-	if mv.KnocksDown() {
+	if mv.Knockdown {
 		room := CharacterAt(ap.Char).BackdashDistance + s.Pushbox(attacker).W/2
 		back = max(room-balance.StageHalfWidth-ap.forward(ap.X), 0)
 	}
@@ -115,9 +109,9 @@ func (s *GameState) carry(attacker, defender int) {
 // back, timed to leave the thrower free ThrowAdvantage frames before the victim is up (D216).
 func (p *PlayerState) moveLength(mv *Move) int32 {
 	switch {
-	case !mv.IsThrow() || p.HasHit == 0:
+	case !mv.Throw || p.HasHit == 0:
 		return mv.Total()
-	case mv.KnocksDown():
+	case mv.Knockdown:
 		return mv.Startup + mv.Hitstun + mv.ThrowTime + balance.KnockdownFrames - balance.ThrowAdvantage -
 			CharacterAt(p.Char).BackdashFrames - 2
 	}

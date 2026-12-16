@@ -194,7 +194,7 @@ func aiDecide(s *GameState, i int, r aiRandom) int32 {
 		return aiEscape
 
 	// Fireball at range, and only with the screen clear of its own.
-	case dist > balance.AIMidRange && aiHasProjectile(p.Char) && !s.aiHasProjectile(i) &&
+	case dist > balance.AIMidRange && aiHasProjectile(p.Char) && !s.aiProjectileUp(i) &&
 		aiRoll(r, balance.AIProjectilePercent):
 		return aiFireball
 
@@ -225,46 +225,26 @@ func aiDecide(s *GameState, i int, r aiRandom) int32 {
 
 // aiHasCommandGrab reports a throw on the half-circle.
 func aiHasCommandGrab(char int32) bool {
-	c := CharacterAt(char)
-	for i := int32(0); i < c.NumMoves; i++ {
-		if mv := &c.Moves[i]; mv.Throw != 0 && mv.Motion == MotionHCB {
-			return true
-		}
-	}
-	return false
+	return CharacterAt(char).find(func(m *Move) bool { return m.Throw && m.Motion == MotionHCB }) != nil
 }
 
 // aiHasProjectile reports whether any of the character's moves spawns one.
 func aiHasProjectile(char int32) bool {
-	c := CharacterAt(char)
-	for i := int32(0); i < c.NumMoves; i++ {
-		if c.Moves[i].Proj.Exists() {
-			return true
-		}
-	}
-	return false
+	return CharacterAt(char).find(func(m *Move) bool { return m.Proj.Exists() }) != nil
 }
 
 // aiCanShoot reports an open follow-up that fires a projectile, hit or not.
 func aiCanShoot(p *PlayerState) bool {
-	c := CharacterAt(p.Char)
-	for i := int32(0); i < c.NumMoves; i++ {
-		if mv := &c.Moves[i]; mv.Whiff != 0 && mv.Proj.Exists() && p.followOpen(mv) {
-			return true
-		}
-	}
-	return false
+	return CharacterAt(p.Char).find(func(m *Move) bool {
+		return m.Whiff && m.Proj.Exists() && p.followOpen(m)
+	}) != nil
 }
 
 // aiCanEscape reports an invincible quarter-circle back that the player can pay for.
 func aiCanEscape(p *PlayerState) bool {
-	c := CharacterAt(p.Char)
-	for i := int32(0); i < c.NumMoves; i++ {
-		if mv := &c.Moves[i]; mv.Motion == MotionQCB && mv.InvulnEnd > 0 && mv.Meter <= p.Super {
-			return true
-		}
-	}
-	return false
+	return CharacterAt(p.Char).find(func(m *Move) bool {
+		return m.Motion == MotionQCB && m.InvulnEnd > 0 && m.Meter <= p.Super
+	}) != nil
 }
 
 // aiRoll is a percentage chance.
@@ -293,8 +273,8 @@ func aiRecovering(o *PlayerState) bool {
 // aiDistance is the gap between the two fighters, always positive.
 func (s *GameState) aiDistance(i int) Fix { return (s.Players[1-i].X - s.Players[i].X).Abs() }
 
-// aiHasProjectile reports whether this player already has one on screen.
-func (s *GameState) aiHasProjectile(i int) bool {
+// aiProjectileUp reports whether this player already has one on screen.
+func (s *GameState) aiProjectileUp(i int) bool {
 	for k := range s.Projectiles {
 		if s.Projectiles[k].Active != 0 && s.Projectiles[k].Owner == int32(i) {
 			return true

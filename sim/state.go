@@ -202,27 +202,26 @@ func (s *GameState) Advance(in [2]uint16) {
 		s.Players[i].Inputs[s.Frame%InputHistory] = uint32(in[i])
 	}
 
+	switch {
 	// Hitstop freezes the whole match: no input, no movement, no new hits.
-	if s.Hitstop > 0 {
+	case s.Hitstop > 0:
 		s.Hitstop--
-		s.Frame++
-		return
-	}
-
 	// Super freeze stops the match the same way.
-	if s.Freeze > 0 {
+	case s.Freeze > 0:
 		s.Freeze--
-		s.Frame++
-		return
-	}
-
 	// Between rounds nothing moves.
-	if s.Phase != PhaseFight {
+	case s.Phase != PhaseFight:
 		s.advancePhase()
-		s.Frame++
-		return
+	default:
+		s.fight(in)
 	}
 
+	// 9. Increment frame.
+	s.Frame++
+}
+
+// fight is steps 1 to 8, on a frame nothing has stopped.
+func (s *GameState) fight(in [2]uint16) {
 	// 1. Resolve inputs.
 	for i := range s.Players {
 		s.resolveInputs(i, in[i])
@@ -259,9 +258,6 @@ func (s *GameState) Advance(in [2]uint16) {
 
 	// 8. Timers, resources, round state.
 	s.updateTimers()
-
-	// 9. Increment frame.
-	s.Frame++
 }
 
 // integrate is step 3 for one player: gravity, velocity, and the landing.
@@ -324,8 +320,14 @@ func (s *GameState) detectHits() [2]contact {
 func (s *GameState) resolveHits(c [2]contact, in [2]uint16) {
 	for i := range c {
 		s.slam(i, 1-i)
-		if c[i].hit {
-			s.resolveHit(i, 1-i, c[i].mv, c[i].num, in[1-i])
+		switch mv := c[i].mv; {
+		case !c[i].hit:
+		// A throw is resolved whole, by its own path.
+		case mv.Throw:
+			s.applyThrow(i, 1-i, mv)
+		default:
+			s.Players[i].HasHit = c[i].num
+			s.applyHit(i, 1-i, mv, c[i].num, in[1-i])
 		}
 	}
 
@@ -359,13 +361,13 @@ func (s *GameState) updateTimers() {
 
 // connects reports whether attacker's hitboxes overlap defender's hurtboxes.
 func (s *GameState) connects(attacker, defender int) bool {
-	// A throw refuses a defender it is not allowed to take, and it refuses them
-	if mv := s.Players[attacker].move(); mv != nil && mv.IsThrow() && !s.throwable(defender) {
+	mv := s.Players[attacker].move()
+	if mv == nil {
 		return false
 	}
 
-	// The juggle limit refuses the connect rather than softening it, and so does ducking a high.
-	if mv := s.Players[attacker].move(); s.juggled(defender, mv) || s.ducks(defender, mv) {
+	// Refused rather than softened: a throw on someone it may not take, a full juggle, a high over a crouch.
+	if mv.Throw && !s.throwable(defender) || s.juggled(defender, mv) || s.ducks(defender, mv) {
 		return false
 	}
 
@@ -384,23 +386,6 @@ func (s *GameState) connects(attacker, defender int) bool {
 		}
 	}
 	return false
-}
-
-// resolveHit applies one connect.
-func (s *GameState) resolveHit(attacker, defender int, mv *Move, hit int32, defenderIn uint16) {
-	ap := &s.Players[attacker]
-
-	if mv == nil {
-		return
-	}
-	// A throw is resolved whole, by its own path.
-	if mv.IsThrow() {
-		s.applyThrow(attacker, defender, mv, s.Frame)
-		return
-	}
-
-	ap.HasHit = hit
-	s.applyHit(attacker, defender, mv, hit, defenderIn)
 }
 
 // hitNum is the HitNum of the hitboxes the player's move has on this frame, or 0 when it has none.
@@ -502,7 +487,7 @@ func (s *GameState) cleanHit(attacker, defender int, mv *Move, hit int32) {
 
 	// Owed after the hitstun, not instead of it, and set after enter because entering a state is
 	// what clears the previous debt.
-	if mv.KnocksDown() {
+	if mv.Knockdown {
 		dp.Down = 1
 	}
 

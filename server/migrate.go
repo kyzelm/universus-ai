@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"io/fs"
 	"regexp"
+	"slices"
 	"strconv"
 
 	"github.com/jackc/pgx/v5"
@@ -75,27 +76,15 @@ func migrate(ctx context.Context, pool *pgxpool.Pool, dir fs.FS) (int, error) {
 		return 0, fmt.Errorf("creating schema_migrations: %w", err)
 	}
 
-	applied := map[int]bool{}
-	rows, err := pool.Query(ctx, `SELECT version FROM schema_migrations`)
+	rows, _ := pool.Query(ctx, `SELECT version FROM schema_migrations`)
+	applied, err := pgx.CollectRows(rows, pgx.RowTo[int]) // a failed query is reported here too
 	if err != nil {
 		return 0, fmt.Errorf("reading schema_migrations: %w", err)
-	}
-	for rows.Next() {
-		var v int
-		if err := rows.Scan(&v); err != nil {
-			rows.Close()
-			return 0, err
-		}
-		applied[v] = true
-	}
-	rows.Close()
-	if err := rows.Err(); err != nil {
-		return 0, err
 	}
 
 	run := 0
 	for _, m := range ms {
-		if applied[m.version] {
+		if slices.Contains(applied, m.version) {
 			continue
 		}
 		if err := applyOne(ctx, pool, m); err != nil {
@@ -117,7 +106,7 @@ func applyOne(ctx context.Context, pool *pgxpool.Pool, m migration) error {
 	})
 }
 
-// openDB connects and migrates.
+// openDB connects, or returns nil when there is no URL to connect to.
 func openDB(ctx context.Context, url string) (*pgxpool.Pool, error) {
 	if url == "" {
 		return nil, nil

@@ -3,7 +3,7 @@ package sim
 // The render snapshot: everything the view needs to draw a frame, and nothing else.
 const (
 	boxSize = 4 * 4
-	// headerSize covers the match-level fields above.
+	// headerSize covers the match-level fields, the frame to the super freeze.
 	headerSize         = 10 * 4
 	PlayerSnapshotSize = 13*4 + boxSize + 2*(4+MaxBoxes*boxSize)
 	projOffset         = headerSize + 2*PlayerSnapshotSize

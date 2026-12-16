@@ -52,7 +52,7 @@ func TestEmbeddedRosterLoads(t *testing.T) {
 	// numbers rather than on a field.
 	for m := int32(0); m < cs[0].NumMoves; m++ {
 		mv := &cs[0].Moves[m]
-		if adv := mv.OnBlock(); adv > 3 {
+		if adv := mv.Blockstun - (mv.Active - 1 + mv.Recovery); adv > 3 {
 			t.Errorf("move %d is %+d on block", m, adv)
 		}
 	}
@@ -196,7 +196,7 @@ func TestEXMovesTakeAnyTwoOfAKind(t *testing.T) {
 	for i := range cs {
 		for m := int32(0); m < cs[i].NumMoves; m++ {
 			mv := &cs[i].Moves[m]
-			if mv.Meter == 0 || mv.Super > 0 {
+			if mv.Meter == 0 || mv.Super {
 				continue
 			}
 			n++
@@ -259,11 +259,11 @@ func TestAnyOfButtons(t *testing.T) {
 // A follow-up of a special is a special; a target combo is not.
 func TestFollowUpsOfSpecialsAreSpecial(t *testing.T) {
 	cs := loadRoster(t)
-	if got := cs[0].Moves[moveNamed(t, "00-shoto.json", "236P>6P")].Special; got != 1 {
-		t.Errorf("236P>6P: Special = %d, want 1", got)
+	if got := cs[0].Moves[moveNamed(t, "00-shoto.json", "236P>6P")].Special; !got {
+		t.Error("236P>6P is not a special")
 	}
-	if got := cs[0].Moves[moveNamed(t, "00-shoto.json", "5LP>5MP")].Special; got != 0 {
-		t.Errorf("5LP>5MP: Special = %d, want 0", got)
+	if got := cs[0].Moves[moveNamed(t, "00-shoto.json", "5LP>5MP")].Special; got {
+		t.Error("5LP>5MP is a special")
 	}
 }
 
@@ -297,12 +297,12 @@ func TestThreeOfAKind(t *testing.T) {
 func TestTwoButtonMovesAreSpecial(t *testing.T) {
 	for _, tc := range []struct {
 		raw  string
-		want int32
+		want bool
 	}{
-		{`{"input": {"stance": "stand", "button": "PP"}, "attackLevel": "mid"}`, 1},
-		{`{"input": {"stance": "stand", "button": "PPP"}, "attackLevel": "mid"}`, 1},
-		{`{"input": {"stance": "stand", "button": "LP+LK"}, "attackLevel": "mid", "throw": true, "throwDistance": 40}`, 0},
-		{`{"input": {"stance": "stand", "button": "HP"}, "attackLevel": "mid"}`, 0},
+		{`{"input": {"stance": "stand", "button": "PP"}, "attackLevel": "mid"}`, true},
+		{`{"input": {"stance": "stand", "button": "PPP"}, "attackLevel": "mid"}`, true},
+		{`{"input": {"stance": "stand", "button": "LP+LK"}, "attackLevel": "mid", "throw": true, "throwDistance": 40}`, false},
+		{`{"input": {"stance": "stand", "button": "HP"}, "attackLevel": "mid"}`, false},
 	} {
 		var j move
 		if err := json.Unmarshal([]byte(tc.raw), &j); err != nil {
@@ -310,7 +310,7 @@ func TestTwoButtonMovesAreSpecial(t *testing.T) {
 		}
 		m, err := j.convert()
 		if err != nil || m.Special != tc.want {
-			t.Errorf("%s: Special = %d, %v, want %d", tc.raw, m.Special, err, tc.want)
+			t.Errorf("%s: Special = %v, %v, want %v", tc.raw, m.Special, err, tc.want)
 		}
 	}
 }
