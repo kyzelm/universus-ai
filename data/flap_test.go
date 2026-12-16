@@ -195,3 +195,33 @@ func TestFlapsLariatGoesOverACrouch(t *testing.T) {
 		}
 	}
 }
+
+// Every normal throw catches across the same gap, whoever throws whom (D221).
+func TestNormalThrowsReachTheSame(t *testing.T) {
+	loadRoster(t)
+	reach := func(thrower, victim int32) sim.Fix {
+		s := sim.NewMatch(thrower, victim)
+		touching := (s.Pushbox(0).W + s.Pushbox(1).W) / 2
+		far := sim.Fix(0)
+		for gap := sim.Fix(0); gap < sim.FromInt(40); gap += sim.One {
+			s := sim.NewMatch(thrower, victim)
+			s.Players[0].X, s.Players[1].X = 0, touching+gap
+			for i := 0; i < 12; i++ {
+				s.Advance([2]uint16{sim.InLP | sim.InLK, 0})
+			}
+			if s.Players[1].State == sim.StateThrown {
+				far = gap
+			}
+		}
+		return far
+	}
+	want := reach(flap, relu)
+	if want == 0 {
+		t.Fatal("Flap's throw never caught Relu")
+	}
+	for _, pair := range [][2]int32{{flap, flap}, {relu, flap}, {relu, relu}} {
+		if got := reach(pair[0], pair[1]); got != want {
+			t.Errorf("%d throwing %d catches across %d, want %d", pair[0], pair[1], got>>sim.FracBits, want>>sim.FracBits)
+		}
+	}
+}
