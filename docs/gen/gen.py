@@ -151,7 +151,7 @@ P('Przeglądarkowa bijatyka 2D z deterministyczną symulacją i rollback netcode
 story.append(Spacer(1, 30 * mm))
 P('Co robi każda część kodu, dlaczego istnieje, jak wygląda w bajtach, jak ją zmierzyć, przepisać i uruchomić.', small)
 story.append(Spacer(1, 4 * mm))
-P('Stan repozytorium: 15 grudnia 2026 (Decision Log do D217)', small)
+P('Stan repozytorium: 16 grudnia 2026 (Decision Log do D220)', small)
 
 story.append(PageBreak())
 P('Spis treści', ParagraphStyle('toch', parent=h1))
@@ -584,7 +584,7 @@ T([['', chars[0]['name'], chars[1]['name']],
    ['Chód przód / tył', f"{chars[0]['walkForward']} / {chars[0]['walkBack']}", f"{chars[1]['walkForward']} / {chars[1]['walkBack']}"],
    ['Skok (prędkość) / grawitacja', f"{chars[0]['jumpVelocity']} / {chars[0]['gravity']}", f"{chars[1]['jumpVelocity']} / {chars[1]['gravity']}"],
    ['Ruchy', str(len(chars[0]['moves'])), str(len(chars[1]['moves']))],
-   ['Super', '236236P, wolna sieć neuronowa: 2–4 trafienia po 600, do 5 (rehit 24), gdy gracz utrzyma rywala nad nią', '236236K, chwyt z bliska, 3500 obrażeń, nietykalny na starcie'],
+   ['Super', '236236P, wolna sieć neuronowa: 2–4 trafienia po 600, do 5 (rehit 24), gdy gracz utrzyma rywala nad nią', '236236K, chwyt o najdłuższym zasięgu z jego chwytów (D220), 6000 obrażeń, nietykalny na starcie'],
    ['Specjale', '236K Flicker (trzymany przyciąga), 236P Spark > 6P Shoot, 214P Blitz (trzy ciosy)', '63214P chwyt komendowy, 63214K chwyt w biegu (stop), PP lariat, PPP EX lariat'],
    ], [46, 62, 62])
 
@@ -1754,10 +1754,10 @@ B('M0–M3 gotowe w kodzie: symulacja, rollback, netcode, trening, AI, harness b
   'Po refaktoryzacji: historia meczów i powtórki (D129), zderzenia pocisków (D130), pociski 2D (D131), powłoka arcade.',
   'Zmierzone progi M0: krok p99 0,023 ms, rollback 8 klatek p99 0,540 ms, 10 001 identycznych checksumów, stałe 60 fps przy rollbacku.',
   'Otwarty punkt: RTT przez prawdziwą sieć między dwoma komputerami. Kod jest gotowy, potrzebny jest partner i tunel.',
-  'Grafika: część inżynierska gotowa; w grze są placeholdery.',
+  'Grafika: część inżynierska gotowa; obie postacie są narysowane w całości, sceny to placeholdery.',
   'Pozostało: ręczne przepisanie, pomiary M-A, M-B, M-C i sesja na dwóch komputerach (na przepisanym kodzie, zaraz po etapie 6, rozdział 13), rysunki i tekst pracy. '
   '<b>Kod do początku stycznia 2027, tekst do końca stycznia 2027.</b>')
-P('Źródłem prawdy o tym, co i dlaczego budować, jest vault Obsidian (/home/kyzelm/Obsidian/Universus/): Decision Log (D1–D217), '
+P('Źródłem prawdy o tym, co i dlaczego budować, jest vault Obsidian (/home/kyzelm/Obsidian/Universus/): Decision Log (D1–D220), '
   'dziennik implementacji (z niego powstaje rozdział 5 pracy), plan refaktoryzacji, Port Guide, tablica zadań, metodologia pomiarów '
   'i notatki architektury.')
 
@@ -1779,7 +1779,7 @@ FUNCS = [
                   ('absorbHit', 'Trafienie pochłonięte przez pancerz: zmniejszone obrażenia, bez stunu'),
                   ('blockHit', 'Blok: blockstun, chip, odrzut; nie zaczyna ani nie kończy combo'),
                   ('cleanHit', 'Trafienie: stun, obrażenia, meter, odrzut, w tej kolejności'),
-                  ('separate, clampToStage, wallCorrection', 'Krok 4: rozsunięcie pushboxów (po połowie, albo całe na gracza w powietrzu, D146) i ściany'),
+                  ('separate, clampToStage, wallCorrection', 'Krok 4: rozsunięcie pushboxów (po połowie, albo całe na gracza w powietrzu, D146; nie w trakcie trzymania w rzucie, D219) i ściany'),
                   ('updateFacing', 'Obrót postaci do siebie'), ('centreCamera, updateCamera, clampCamera', 'Kamera: środek między graczami, ruch tylko gdy trzeba, w granicach sceny')]),
     ('input.go', [('direction', 'Bitfield → kierunek numpad względem strony'), ('at, latest', 'Odczyt historii z pierścienia'),
                   ('Motion, MotionAt, matches, scan, satisfies', 'Rozpoznanie motion o najwyższym priorytecie, skan wstecz'),
@@ -1875,6 +1875,9 @@ DEC = [('D6', 'Symulacja w Go, kompilowana do WASM dla przeglądarki.'), ('D15',
        ('D215', 'Długi rzut odsuwa się od ściany o throwWallRoom, żeby nie grał poza ekranem.'),
        ('D216', 'Po każdym rzucie z powaleniem rzucający odskakuje backdashem i jest wolny 4 klatki przed ofiarą: najszybszy kolejny chwyt wchodzi 11–12 klatek po jej wstaniu.'),
        ('D217', 'Chwyty Flapa biją mocniej (super 3500 → 6000), bo trudno je wykonać; zwykły rzut bez zmian.'),
+       ('D218', 'Flap jako ofiara rzutu jest animowany osobno, w swoich proporcjach, i rysowany przed rzucającym, z wyciętymi ramionami rzucającego (art/caught.py).'),
+       ('D219', 'Pushboxy nie rozpychają, gdy rzut trzyma ofiarę: rzucający nie jest już odpychany przez trzymanego Flapa.'),
+       ('D220', 'Super Flapa sięga 46 jednostek zamiast 26, najdalej z jego chwytów.'),
        ('D155', 'Knockdown po rzucie zaczyna się od leżenia (knockdown_floor): upadek rysuje animacja rzucanego.'),
        ('D156', 'Rzut ustawia ofiarę w throwDistance przed rzucającym, niezależnie od zasięgu, z którego chwycił (Relu 30 jednostek).'),
        ('D157', 'Rzut i rzucany generowani jako jedna animacja dwóch postaci (ofiara na zielono), rozdzielana kolorem na dwa eksporty (art/pair.py).'),

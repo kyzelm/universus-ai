@@ -605,7 +605,7 @@
       "meter": 1000
     },
     {
-      "_comment": "Where Is My Protein?!: a point-blank grab super, invincible through its startup; the freeze pose bites a kebab.",
+      "_comment": "Where Is My Protein?!: a long-reaching grab super, invincible through its startup; the freeze pose bites a kebab.",
       "id": "236236K",
       "input": { "stance": "stand", "button": "K", "motion": "qcfx2" },
       "startup": 4,
@@ -626,7 +626,7 @@
       "invuln": [0, 4],
       "boxes": [
         { "frame": 0, "hurt": [[-18, 0, 36, 52]] },
-        { "frame": 4, "hurt": [[-18, 0, 36, 52]], "hit": [[12, 6, 14, 40]] },
+        { "frame": 4, "hurt": [[-18, 0, 36, 52]], "hit": [[12, 6, 34, 40]] },
         { "frame": 7, "hurt": [[-18, 0, 36, 52]] }
       ]
     }

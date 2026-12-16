@@ -7,7 +7,7 @@
     "w": 376,
     "h": 386
    },
-   "duration": 50
+   "duration": 67
   },
   {
    "frame": {
@@ -16,7 +16,7 @@
     "w": 376,
     "h": 386
    },
-   "duration": 50
+   "duration": 67
   },
   {
    "frame": {
@@ -160,7 +160,7 @@
     "w": 376,
     "h": 386
    },
-   "duration": 33
+   "duration": 17
   },
   {
    "frame": {
@@ -178,7 +178,7 @@
     "w": 376,
     "h": 386
    },
-   "duration": 17
+   "duration": 33
   },
   {
    "frame": {
@@ -196,7 +196,7 @@
     "w": 376,
     "h": 386
    },
-   "duration": 33
+   "duration": 17
   },
   {
    "frame": {
@@ -232,7 +232,7 @@
     "w": 376,
     "h": 386
    },
-   "duration": 17
+   "duration": 33
   },
   {
    "frame": {
@@ -250,7 +250,7 @@
     "w": 376,
     "h": 386
    },
-   "duration": 33
+   "duration": 17
   },
   {
    "frame": {
@@ -268,7 +268,7 @@
     "w": 376,
     "h": 386
    },
-   "duration": 17
+   "duration": 33
   },
   {
    "frame": {
@@ -286,7 +286,7 @@
     "w": 376,
     "h": 386
    },
-   "duration": 33
+   "duration": 167
   },
   {
    "frame": {
@@ -295,20 +295,11 @@
     "w": 376,
     "h": 386
    },
-   "duration": 167
-  },
-  {
-   "frame": {
-    "x": 12408,
-    "y": 0,
-    "w": 376,
-    "h": 386
-   },
    "duration": 83
   },
   {
    "frame": {
-    "x": 12784,
+    "x": 12408,
     "y": 0,
     "w": 376,
     "h": 386
@@ -322,7 +313,7 @@
    {
     "name": "thrown_flap_63214HK",
     "from": 0,
-    "to": 34,
+    "to": 33,
     "direction": "forward"
    }
   ],

@@ -16,7 +16,7 @@ import {
   stageGeometry,
 } from '../sim/wasm'
 import {seconds} from './hud'
-import {ATTACK, type Sheet} from './sprites'
+import {ATTACK, THROWN, type Sheet} from './sprites'
 
 /** Everything Pixi draws: the scene, built once, and one draw per displayed frame. */
 
@@ -265,7 +265,8 @@ export function createScene(
         // Facing is the sim's, and it flips the sprite rather than the data.
         f.scale.set(p.facing, 1)
         // The attacker is in front, so the energy off his fist lands on the opponent and not behind them.
-        f.zIndex = p.state === ATTACK ? 1 : 0
+        // A held victim is in front of him, its drawing already cut where the thrower's arms go round it (D218).
+        f.zIndex = p.state === ATTACK ? 1 : thrownBy && p.state === THROWN ? 2 : 0
       }
 
       for (const s of shots.children) s.visible = false

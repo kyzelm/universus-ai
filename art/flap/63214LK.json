@@ -7,7 +7,7 @@
     "w": 376,
     "h": 386
    },
-   "duration": 250
+   "duration": 267
   },
   {
    "frame": {
@@ -16,7 +16,7 @@
     "w": 376,
     "h": 386
    },
-   "duration": 50
+   "duration": 67
   },
   {
    "frame": {
@@ -160,7 +160,7 @@
     "w": 376,
     "h": 386
    },
-   "duration": 33
+   "duration": 17
   },
   {
    "frame": {
@@ -232,7 +232,7 @@
     "w": 376,
     "h": 386
    },
-   "duration": 17
+   "duration": 33
   },
   {
    "frame": {
@@ -268,7 +268,7 @@
     "w": 376,
     "h": 386
    },
-   "duration": 33
+   "duration": 167
   },
   {
    "frame": {
@@ -277,7 +277,7 @@
     "w": 376,
     "h": 386
    },
-   "duration": 167
+   "duration": 67
   },
   {
    "frame": {
@@ -286,7 +286,7 @@
     "w": 376,
     "h": 386
    },
-   "duration": 67
+   "duration": 50
   },
   {
    "frame": {
@@ -332,15 +332,6 @@
     "h": 386
    },
    "duration": 50
-  },
-  {
-   "frame": {
-    "x": 13912,
-    "y": 0,
-    "w": 376,
-    "h": 386
-   },
-   "duration": 50
   }
  ],
  "meta": {
@@ -349,7 +340,7 @@
    {
     "name": "63214LK",
     "from": 0,
-    "to": 37,
+    "to": 36,
     "direction": "forward"
    }
   ],

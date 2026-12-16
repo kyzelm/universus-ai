@@ -50,7 +50,7 @@ export interface Sheet {
 
 export const ATTACK = STATE_NAMES.indexOf('attack')
 export const BLOCKSTUN = STATE_NAMES.indexOf('blockstun')
-const THROWN = STATE_NAMES.indexOf('thrown')
+export const THROWN = STATE_NAMES.indexOf('thrown')
 
 /** State to tag. */
 const STATE_TAG: Record<string, string> = {

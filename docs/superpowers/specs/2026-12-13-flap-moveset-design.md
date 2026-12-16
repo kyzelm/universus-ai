@@ -152,8 +152,8 @@ grounded and throwable in front of him. On a miss he stumbles: a slow recovery d
 
 ### Super: Where Is My Protein?! (1, user)
 
-`236236K`, three bars, a command grab (`throw`), so it can't be broken. Point blank (reach about 26),
-invincible through its startup, about 3 500 damage: the biggest single hit in the game (user). Freeze
+`236236K`, three bars, a command grab (`throw`), so it can't be broken. The longest reach of his grabs (46, D220),
+invincible through its startup, 6 000 damage (D217): the biggest single hit in the game (user). Freeze
 pose: biting the kebab. One big slam. It cannot grab an airborne or stunned opponent, so it is not a
 combo ender: it is a read, or a punish.
 

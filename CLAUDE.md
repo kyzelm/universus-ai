@@ -8,7 +8,7 @@ version that works. The design vault is the source of truth for *what* to build 
 ```
 /home/kyzelm/Obsidian/Universus/
   Universus.md                  home map, locked stack
-  00 Meta/Decision Log.md       D1–D217, every locked decision + reason
+  00 Meta/Decision Log.md       D1–D220, every locked decision + reason
   01 Thesis/Implementation Log.md  dated problems and fixes — chapter 5 is written from it
   06 Roadmap/Refactor Plan.md   the plan since 2026-11-13: cut, simplify, add, then the hand-port
   06 Roadmap/Task Board.md      what was built (M0–M3) and the checklist of what is left
@@ -154,7 +154,7 @@ results chapter and they are painful to retrofit.
 AI, bot-vs-bot harness, and the whole backend spine: auth, Postgres with embedded migrations, ranked
 and casual queues, match results, the ladder, disconnect handling, verification by re-simulation,
 all three anti-cheat checks, match history with replays, menus, character select, options and a
-result screen. Decision Log runs to **D217**.
+result screen. Decision Log runs to **D220**.
 
 What the refactor changed, so old notes and old habits do not bring it back:
 
@@ -190,11 +190,11 @@ Since the refactor:
   `docs/superpowers/specs/2026-12-10-kai-moveset-design.md`. The sim rules it needed are data fields any
   character can use: `hold`, `blockPush`, projectile `rehit`, a `knockback` per hit, any-of buttons (`LP/MP`). His energy is
   painted into the sprites by `art/arc.py` (arcs) and `art/web.py` (neuron webs), never drawn by the view (D179, D182, D184). Projectiles are
-  sprites too, tags `<move>_shot` and `<move>_left`. A `<from>_to_<move>` tag is how a move opens when it comes out of that one (D187). Every tag of his is drawn. Flap's come from the same pipeline; only his poses as the victim of a throw are placeholders. Faces for character select are `client/public/portraits/<name>.png`, 48×48, and a fighter without one shows the head of its sprite (D185).
-- **Throws are long and make space** (D211–D217): `throwTime` and `throwHits` in data play a landed throw out over
+  sprites too, tags `<move>_shot` and `<move>_left`. A `<from>_to_<move>` tag is how a move opens when it comes out of that one (D187). Every tag of his is drawn. Flap's are all drawn too, from the same pipeline. Faces for character select are `client/public/portraits/<name>.png`, 48×48, and a fighter without one shows the head of its sprite (D185).
+- **Throws are long and make space** (D211–D220): `throwTime` and `throwHits` in data play a landed throw out over
   one to four slams, each with its share of the damage; a throw that floors its victim ends in the thrower's own
   backdash, free `throwAdvantage` frames before the victim is up, so throws do not loop. Flap's grabs are pair clips
-  with Relu, assembled by `art/grabs.py`; a super may have a `<move>_freeze` run for the super freeze.
+  with Relu, assembled by `art/grabs.py`, and Flap as the victim is placed into them by `art/caught.py` (D218); a super may have a `<move>_freeze` run for the super freeze.
 - **Projectiles clash** (D130): each has `durability` in data, every overlapping enemy pair costs
   both a hit per frame, resolved at the end of step 5 from all pairs at once. **They fly in two
   dimensions** (D131): `speedY` and `gravity` in data, gone at the floor, mirrored by the owner's

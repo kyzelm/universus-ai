@@ -449,3 +449,18 @@ func TestAThrowLeavesSpace(t *testing.T) {
 		}
 	}
 }
+
+// A pair held closer than their pushboxes allow is not pushed apart: the thrower stays where he threw.
+func TestAHeldVictimDoesNotPushTheThrower(t *testing.T) {
+	box := char().Pushbox
+	t.Cleanup(func() { char().Pushbox = box })
+	s, mv := slamThrow(t)
+	char().Pushbox = Box{X: -mv.ThrowDistance, W: 2 * mv.ThrowDistance, H: box.H}
+	x := s.Players[0].X
+	for s.Players[1].State == StateThrown {
+		s.Advance([2]uint16{0, 0})
+		if s.Players[1].State == StateThrown && s.Players[0].X != x {
+			t.Fatalf("the thrower was pushed from %d to %d", x, s.Players[0].X)
+		}
+	}
+}

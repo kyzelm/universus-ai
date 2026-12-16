@@ -7,7 +7,7 @@
     "w": 224,
     "h": 160
    },
-   "duration": 50
+   "duration": 33
   },
   {
    "frame": {
@@ -16,7 +16,7 @@
     "w": 224,
     "h": 160
    },
-   "duration": 33
+   "duration": 17
   },
   {
    "frame": {
@@ -25,7 +25,7 @@
     "w": 224,
     "h": 160
    },
-   "duration": 50
+   "duration": 17
   },
   {
    "frame": {
@@ -34,7 +34,7 @@
     "w": 224,
     "h": 160
    },
-   "duration": 33
+   "duration": 17
   },
   {
    "frame": {
@@ -43,7 +43,7 @@
     "w": 224,
     "h": 160
    },
-   "duration": 33
+   "duration": 17
   },
   {
    "frame": {
@@ -52,7 +52,7 @@
     "w": 224,
     "h": 160
    },
-   "duration": 50
+   "duration": 17
   },
   {
    "frame": {
@@ -61,7 +61,7 @@
     "w": 224,
     "h": 160
    },
-   "duration": 33
+   "duration": 17
   },
   {
    "frame": {
@@ -70,7 +70,7 @@
     "w": 224,
     "h": 160
    },
-   "duration": 50
+   "duration": 33
   },
   {
    "frame": {
@@ -88,7 +88,7 @@
     "w": 224,
     "h": 160
    },
-   "duration": 33
+   "duration": 50
   },
   {
    "frame": {
@@ -97,7 +97,7 @@
     "w": 224,
     "h": 160
    },
-   "duration": 50
+   "duration": 33
   },
   {
    "frame": {
@@ -106,7 +106,7 @@
     "w": 224,
     "h": 160
    },
-   "duration": 33
+   "duration": 50
   },
   {
    "frame": {
@@ -133,7 +133,7 @@
     "w": 224,
     "h": 160
    },
-   "duration": 33
+   "duration": 50
   },
   {
    "frame": {
@@ -160,7 +160,7 @@
     "w": 224,
     "h": 160
    },
-   "duration": 50
+   "duration": 33
   },
   {
    "frame": {
@@ -196,7 +196,7 @@
     "w": 224,
     "h": 160
    },
-   "duration": 33
+   "duration": 17
   },
   {
    "frame": {
@@ -214,6 +214,69 @@
     "w": 224,
     "h": 160
    },
+   "duration": 17
+  },
+  {
+   "frame": {
+    "x": 5376,
+    "y": 0,
+    "w": 224,
+    "h": 160
+   },
+   "duration": 17
+  },
+  {
+   "frame": {
+    "x": 5600,
+    "y": 0,
+    "w": 224,
+    "h": 160
+   },
+   "duration": 33
+  },
+  {
+   "frame": {
+    "x": 5824,
+    "y": 0,
+    "w": 224,
+    "h": 160
+   },
+   "duration": 33
+  },
+  {
+   "frame": {
+    "x": 6048,
+    "y": 0,
+    "w": 224,
+    "h": 160
+   },
+   "duration": 17
+  },
+  {
+   "frame": {
+    "x": 6272,
+    "y": 0,
+    "w": 224,
+    "h": 160
+   },
+   "duration": 17
+  },
+  {
+   "frame": {
+    "x": 6496,
+    "y": 0,
+    "w": 224,
+    "h": 160
+   },
+   "duration": 33
+  },
+  {
+   "frame": {
+    "x": 6720,
+    "y": 0,
+    "w": 224,
+    "h": 160
+   },
    "duration": 33
   }
  ],
@@ -223,7 +286,7 @@
    {
     "name": "63214KK_whiff",
     "from": 0,
-    "to": 23,
+    "to": 30,
     "direction": "forward"
    }
   ],

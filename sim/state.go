@@ -521,6 +521,11 @@ func (s *GameState) cleanHit(attacker, defender int, mv *Move, hit int32) {
 // separate pushes overlapping pushboxes apart, half the overlap each, or all of it onto the one in
 // the air when the other stands (D146); the stage clamp runs after.
 func (s *GameState) separate() {
+	// A throw holds its victim closer than two wide fighters can stand (D219).
+	if s.holding(0) != nil || s.holding(1) != nil {
+		return
+	}
+
 	a, b := s.Pushbox(0), s.Pushbox(1)
 
 	// Vertical miss: one player is cleanly above the other, so they pass.

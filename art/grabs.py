@@ -108,7 +108,7 @@ def leap(text, frames, height):
 
 SPIN = " w1 w2 w3 w4 w5 w14 w15 w16"
 HOIST = seq("d3*2 d4*2 d5*2 d6*3 d8*3")
-SCOOP = seq("r3*3 r4*3 r5*2 c2*2 c3*2 c4*2 c5*2")
+SCOOP = seq("r3*4 r4*4 c7*2 c8*2 c9*2 c10*2")
 STRIDE = seq("c6*2 c7*2 c8*2 c9*2 c10*2")
 DIVE = "v0 v1 v2 v3 v4 v5 v6 v7"
 SIDES = "l1*2 l2*2 ", "l12*4 l14 l15*2 l16*2 l17*2 l18*2 l19*2 l20*2 ", "~l1*2 ~l2*2 ", \
@@ -198,6 +198,14 @@ def pairs():
                 if c[3] and not (x0 <= p[0] < x1 and y0 <= p[1] < y1):
                     layer.putpixel(p, c)
         loose(*out[name])
+    # A speck of the thrower that only Relu joins to him goes with Relu: no other victim would hold it (D218).
+    for name in HEADS.keys() & out.keys():
+        thrower, victim = out[name]
+        for blob in pair.blobs({(x, y) for y in range(pair.SIZE) for x in range(pair.SIZE) if thrower.getpixel((x, y))[3]}):
+            if len(blob) < 40:
+                for p in blob:
+                    victim.putpixel(p, thrower.getpixel(p))
+                    thrower.putpixel(p, (0, 0, 0, 0))
     # Flat on the floor he is the drawing `knockdown_floor` opens on, so the two states meet unseen.
     lying, (x, y) = pair.still("relu", "knockdown_floor")
     floor = Image.new("RGBA", (pair.SIZE, pair.SIZE))
@@ -229,44 +237,62 @@ def install(images, clock, *where):
     pair.export([images(n) for n in names], [names.index(n) for n in clock], *where)
 
 
+def landed(move, mv):
+    """A landed grab from the catch on: the drawing and its height per game frame, and how many of them hold the victim."""
+    clips, flat, rise, *_ = GRABS[move]
+    held = mv["hitstun"] + mv["throwTime"]
+    clock, hits = [], []
+    for clip in clips:
+        clock += clip
+        hits.append(len(clock))
+    if hits != mv["throwHits"] or round(mv["throwDistance"] * 2.4) != pair.GAP:
+        raise SystemExit(f"{move}: throwHits {mv['throwHits']} but the clip lands on {hits}, or throwDistance is off")
+    clock += seq(flat)
+    clock += spread(seq(rise), mv["active"] + mv["recovery"] + mv["throwTime"] - len(clock))
+    if clock[held - 1][0] in HEADS:
+        raise SystemExit(f"{move}: the victim is let go in {clock[held - 1]}, which is not lying down")
+    return clock, held
+
+
 def main():
     drawn, moves = pairs(), {m["id"]: m for m in json.loads(DATA.read_text())["moves"]}
     flip = lambda f: f.transpose(Image.FLIP_LEFT_RIGHT)
     # Cleaning takes the kebab in flight for a speck.
     alone = {f"{k}{i}": flip(f if k == "q" and 7 < i < 12 else pixellab.cleaned(f))
              for k, (job, _) in ALONE.items() for i, f in enumerate(pixellab.frames_of(job))}
-    for move, (clips, flat, rise, startup, reach, miss) in GRABS.items():
+    # The kebab's drawings came back a shade dark, the lunge's last one aside (D218).
+    for i in range(16):
+        alone[f"q{i}"].putdata([pump.evened(c) for c in alone[f"q{i}"].get_flattened_data()])
+    rules = json.loads((DATA.parents[1] / "balance.json").read_text())
+    hop = rules["knockdownFrames"] - rules["throwAdvantage"] - json.loads(DATA.read_text())["backdashFrames"] - 2
+    for move, (_, _, _, startup, reach, miss) in GRABS.items():
         mv = moves[move]
-        before, held = mv["startup"], mv["hitstun"] + mv["throwTime"]
-        clock, hits = [], []
-        for clip in clips:
-            clock += clip
-            hits.append(len(clock))
-        if hits != mv["throwHits"] or round(mv["throwDistance"] * 2.4) != pair.GAP:
-            raise SystemExit(f"{move}: throwHits {mv['throwHits']} but the clip lands on {hits}, or throwDistance is off")
-        clock += seq(flat)
-        clock += spread(seq(rise), mv["active"] + mv["recovery"] + mv["throwTime"] - len(clock))
-        if clock[held - 1][0] in HEADS:
-            raise SystemExit(f"{move}: the victim is let go in {clock[held - 1]}, which is not lying down")
-        # An EX flushes red (D210).
-        red = flushed if mv["input"]["button"] in ("PP", "KK") else lambda f: f
+        before, (clock, held) = mv["startup"], landed(move, mv)
+        ex = mv["input"]["button"] in ("PP", "KK")
 
         def half(k):
             return lambda at: placed(drawn[at[0].strip("~")][k], *at)
+
+        def red(images, clock, end):
+            """An EX flushes red over its startup and pales again by its last frame (D210, D218)."""
+            levels = [ex * min(6, 1 + 6 * i // min(before, 8), (end - i) // 3) / 6 for i in range(len(clock))]
+            return lambda at: flushed(images(at[0]), max(at[1], 0)), list(zip(clock, levels))
         feet = SIDE + pair.FEET[0], LEAP + pair.FEET[1]
-        install(lambda at: red(flip(half(0)(at))), clock[:1] * before + clock, "flap", move,
+        install(*red(lambda at: flip(half(0)(at)), clock[:1] * before + clock, before + held + hop), "flap", move,
                 (pair.SIZE + 2 * SIDE - feet[0], feet[1]))
         install(half(1), clock[:held], "relu", f"thrown_flap_{move}", (feet[0] - pair.GAP, feet[1]))
         clock = (spread(startup.split(), before) + spread(reach.split(), mv["active"])
                  + spread(miss.split(), mv["recovery"]))
         origin = ALONE[clock[-1][0]][1], 145
-        install(lambda n: red(alone[n]), clock, "flap", f"{move}_whiff", origin)
+        install(*red(alone.get, clock, len(clock)), "flap", f"{move}_whiff", origin)
     install(lambda at: alone[at[0]], FREEZE, "flap", "236236K_freeze", (ALONE["q"][1], 145))
 
 
-def flushed(img):
+def flushed(img, level):
+    if not level:
+        return img
     out = img.copy()
-    out.putdata([pump.flushed(c, 1) for c in img.get_flattened_data()])
+    out.putdata([pump.flushed(c, level) for c in img.get_flattened_data()])
     return out
 
 
