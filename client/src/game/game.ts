@@ -386,7 +386,8 @@ export async function startGame(parent: HTMLElement, o: GameOptions = {}): Promi
       // The Go runtime keeps running: quit() cannot be undone and loadSim is cached, so a remount
       // would have no sim.
       removeEventListener('resize', fit)
-      app.destroy(true, {children: true})
+      // Not `true`: that also empties Pixi's global pools, under any other game still running (StrictMode's second mount).
+      app.destroy({removeView: true}, {children: true})
     },
   }
 }
