@@ -1,0 +1,31 @@
+\begin{figure}[H]
+  \centering
+  \small
+  \begin{plantuml}
+    @startuml
+    skinparam defaultFontName Times New Roman
+    participant "Gospodarz" as A
+    participant "Serwer" as S
+    participant "Gość" as B
+    A -> S : WebSocket /ws?room=KOD
+    B -> S : WebSocket /ws?room=KOD
+    S -> A : jesteś gospodarzem
+    S -> B : jesteś gościem
+    A -> S : oferta SDP
+    S -> B : oferta SDP
+    B -> S : odpowiedź SDP + wybór postaci
+    S -> A : odpowiedź SDP + wybór postaci
+    A <-> B : ICE (STUN), kanał danych WebRTC
+    alt kanał otwarty w ciągu 5 s
+      A -> S : p2p 0,1
+      S -> B : p2p 0,1
+    else przekroczony czas
+      A -> S : relay 0,1
+      S -> B : relay 0,1
+    end
+    A <-> B : pakiety wejść od klatki 0
+    @enduml
+  \end{plantuml}
+  \caption{Nawiązywanie połączenia między graczami}
+  \label{fig:polaczenie}
+\end{figure}

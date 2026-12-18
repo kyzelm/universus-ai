@@ -1,0 +1,317 @@
+\chapter{TESTOWANIE ORAZ ANALIZA DZIAŁANIA APLIKACJI}\label{ch:testy}
+
+Determinizmu nie da się sprawdzić przeglądem kodu. Jedna niedeterministyczna operacja powoduje
+rozbieżność, która ujawnia się kilka minut później, na cudzym komputerze, raz. Jedyną obroną
+jest automatyczny test różnicowy, uruchamiany przy każdej zmianie. Rozdział opisuje strategię
+testowania, poszczególne rodzaje testów, ciągłą integrację, wyniki pomiarów wydajności
+i~zachowania sieciowego oraz pomiary, które pozostają do wykonania.
+
+\section{Strategia testowania}\label{sec:strategia}
+
+Testy podzielono na pięć poziomów, od najtańszego do najdroższego:
+\begin{enumerate}
+  \item testy jednostkowe reguł, których poprawność jest wzorem (arytmetyka, obrażenia,
+        rozpoznawanie ruchów),
+  \item testy scenariuszowe symulacji, w~których skrypt wejść prowadzi mecz i~sprawdza
+        konkretny skutek,
+  \item bramka determinizmu, porównująca kod natywny i~WebAssembly klatka po klatce,
+  \item testy techniki rollback: test poprawności cofnięć i~test sieciowy dwóch przeciwników
+        komputerowych,
+  \item pomiary wydajności i~zachowania sieciowego, w~przeglądarce i~w~Node.js.
+\end{enumerate}
+
+Każda gra testowa jest zapisywana jako zapis wejść, a~każdy znaleziony błąd rozbieżności trafia
+do korpusu w~katalogu \texttt{testdata/} jako test regresyjny.
+
+\section{Testy jednostkowe i~scenariuszowe}\label{sec:jednostkowe}
+
+Kod Go zawiera 276 funkcji testowych w~pakietach symulacji, danych, serwera i~narzędzi, a~klient
+139 przypadków testowych Vitest. Testy jednostkowe obejmują:
+\begin{itemize}
+  \item arytmetykę stałoprzecinkową: mnożenie, dzielenie, zaokrąglanie liczb ujemnych,
+        parsowanie liczb dziesiętnych bez liczb zmiennoprzecinkowych,
+  \item kolejność działań przy liczeniu obrażeń, zgodnie z~równaniem~\eqref{eq:obrazenia},
+  \item rozpoznawanie każdego ruchu i~każdej kombinacji kierunków sprzecznych, w~tym
+        przypadek DP kontra ćwierćkole oraz przypadek wejścia w~ćwierćkole z~marszu,
+  \item przecięcia prostokątów: styk krawędzi, zawieranie, prostokąty zerowe,
+  \item progi poziomów rankingu i~ochronę przed spadkiem poniżej progu,
+  \item układ struktury \texttt{GameState}: brak niejawnych bajtów wyrównania, brak typów
+        zmiennoprzecinkowych, rozmiar poniżej 2~KB,
+  \item format zapisu meczu i~pakietu sieciowego, sprawdzany w~Go i~w~TypeScript
+        z~tymi samymi przesunięciami.
+\end{itemize}
+
+Testy scenariuszowe prowadzą symulację skryptem wejść i~sprawdzają skutek, który da się
+nazwać: przeskoczona postać może blokować, cios wychodzi z~bufora w~pierwszej możliwej klatce,
+rzut po ogłuszeniu jest niemożliwy przez sześć klatek, ekran nie przesuwa się, gdy jeden gracz
+się cofa. Ważną zasadą okazało się sprawdzanie konkretnego skutku, a~nie ogólnego: test
+\enquote{wyszedł jakiś cios} przechodził, gdy wychodził zły cios (podrozdział~\ref{sec:problemy}).
+
+Testy serwera korzystają z~prawdziwej bazy PostgreSQL uruchamianej w~CI jako usługa
+i~obejmują migracje, rejestrację, kolejkę, naliczanie punktów, ponowną symulację i~każde
+z~trzech sprawdzeń wiarygodności.
+
+\section{Bramka determinizmu}\label{sec:bramka}
+
+Najważniejszym testem projektu jest bramka determinizmu, realizowana przez skrypt
+\texttt{tools/determinism.sh}. Dla każdego zapisu meczu w~korpusie:
+\begin{enumerate}
+  \item uruchamia natywną kompilację symulacji i~zapisuje sumę kontrolną każdej klatki,
+  \item kompiluje symulację do WebAssembly i~uruchamia ją w~Node.js na tym samym zapisie,
+  \item porównuje sumy kontrolne klatka po klatce,
+  \item przy pierwszej różnicy kończy się błędem i~wypisuje numer klatki oraz różnicę stanów.
+\end{enumerate}
+
+Różnica stanów jest kluczowa dla diagnozy: sama suma kontrolna mówi, że stany się różnią, ale
+nie mówi, czym. Funkcja \texttt{GameState.Dump} wypisuje każde pole struktury w~kolejności
+deklaracji, korzystając z~refleksji, więc pole dodane do struktury pojawia się w~zrzucie bez
+żadnej zmiany kodu. Mechanizm sprawdzono na prawdziwej rozbieżności: celowa zmiana działająca
+tylko w~kompilacji WebAssembly sprawiła, że bramka wskazała pole i~obie wartości w~pierwszej
+złej klatce.
+
+Bramka sprawdza też sama siebie w~inny sposób: każdy zapis zawiera w~nagłówku wersję danych,
+z~którymi został nagrany, a~narzędzie ostrzega, gdy wersja różni się od bieżącej. Taki zapis
+nadal testuje determinizm, choć nie odtwarza już dokładnie rozegranego meczu.
+Tabela~\ref{tab:korpus} przedstawia korpus i~wynik ostatniego uruchomienia.
+
+\begin{table}[H]
+  \centering
+  \caption{Korpus zapisów meczów i~wynik bramki determinizmu (18.12.2026)}
+  \label{tab:korpus}
+  \footnotesize
+  \begin{tblr}{
+    width=\textwidth,
+    hlines, vlines,
+    colspec={X[1.4,l]X[2.2,l]X[0.8,r]X[0.8,c]},
+    row{1}={font=\bfseries}
+  }
+    Zapis & Pochodzenie & Klatki & Wynik \\
+    \texttt{m0-10k.inputs} & losowe wejścia z~ziarnem & 10\,001 & zgodne \\
+    \texttt{playtest.inputs} & gra testowa dwóch osób & 5\,555 & zgodne \\
+    \texttt{botmatch.inputs} & przeciwnik komputerowy przeciw sobie, mecz do rozstrzygnięcia & 4\,995 & zgodne \\
+    \texttt{playtest-m1.inputs} & gra testowa z~etapu M1 & 1\,681 & zgodne \\
+    \texttt{flap-playtest.inputs} & gra testowa postacią Flap & 890 & zgodne \\
+    \texttt{relu-combo-hard.inputs} & trudna seria ciosów postaci Relu & 501 & zgodne \\
+    \texttt{relu-combo.inputs} & seria ciosów postaci Relu & 450 & zgodne \\
+    Razem & 7 zapisów & 24\,073 & 0 różnic \\
+  \end{tblr}
+\end{table}
+
+Skład korpusu ma znaczenie. Losowe wejścia nie wygrywają rund, więc zapis 10\,001 klatek nigdy
+nie dochodził do nokautu, przejścia między rundami ani końca meczu: bramka porównywała kod
+natywny i~WebAssembly z~pominięciem całego przebiegu rund. Dopiero zapis meczu przeciwnika
+komputerowego z~samym sobą, z~dwoma nokautami i~końcem meczu, objął te ścieżki.
+
+\section{Test poprawności techniki rollback}\label{sec:test-rollback}
+
+Test \texttt{TestRollbackReplayMatchesStraightRun} wykonuje 100 klatek z~ustalonymi wejściami
+i~zapisuje sumę kontrolną. Następnie wykonuje te same wejścia w~nowej sesji, wymuszając po
+ósmej klatce co czwartą klatkę cofnięcie o~głębokości od 1 do 8 i~ponowne wykonanie klatek.
+Końcowa suma kontrolna musi być identyczna. Jeżeli jakikolwiek stan żyje poza
+\texttt{GameState}, test od razu zawodzi. Drugi test sprawdza, że cofnięcie z~\emph{poprawionym}
+wejściem rzeczywiście je stosuje, bo cofnięcie z~tymi samymi wejściami nic nie zmienia
+i~przeszłoby nawet wtedy, gdyby wejście było ignorowane.
+
+\section{Test sieciowy dwóch przeciwników komputerowych}\label{sec:botmatch}
+
+Test w~pliku \texttt{botmatch.test.ts} uruchamia w~Node.js dwie instancje zbudowanego pliku
+WebAssembly, dwa sterowniki techniki rollback i~warstwę zakłóceń o~parametrach 100~ms
+opóźnienia, 15~ms wahań i~5\% utraty pakietów. Obiema stronami gra przeciwnik komputerowy
+z~osobnym generatorem po każdej stronie, więc żadna strona nie zna wejść drugiej z~góry
+i~przewidywania naprawdę się mylą. Test kończy się błędem, jeżeli strony nie zgadzają się co
+do sumy kontrolnej którejkolwiek klatki zasymulowanej przez obie, jeżeli korekta przyszła za
+późno, by ją zastosować, albo jeżeli nie nastąpiło ani jedno cofnięcie. Ostatni warunek
+odrzuca test, który na jednym komputerze bez zakłóceń przeszedłby bez sprawdzenia czegokolwiek.
+
+Środowisko uruchomieniowe Go publikuje swoje funkcje w~obiekcie globalnym, więc druga instancja
+nadpisuje pierwszą. Test przechwytuje każdą instancję od razu po utworzeniu i~sprawdza, że
+są to rzeczywiście dwie osobne symulacje, bo w~przeciwnym razie wszystkie pozostałe asercje
+przechodziłyby z~najgorszego możliwego powodu.
+
+\section{Ciągła integracja}\label{sec:ci}
+
+Każda zmiana w~gałęzi głównej uruchamia w~GitHub Actions jeden przebieg:
+\begin{enumerate}
+  \item \texttt{go vet} i~zakaz liczb zmiennoprzecinkowych: wyszukanie w~katalogu
+        \texttt{sim/} wyrażenia \texttt{float32|float64|"math"} kończy przebieg błędem,
+  \item ponowne wygenerowanie tablicy animacji i~porównanie z~repozytorium,
+  \item \texttt{go test ./...}, w~tym test poprawności techniki rollback i~testy serwera
+        z~bazą PostgreSQL,
+  \item bramka determinizmu na całym korpusie,
+  \item test regresji wydajności (\texttt{tools/bench.mjs}),
+  \item instalacja zależności, oxlint i~kompilacja WebAssembly klienta,
+  \item testy klienta, w~tym test sieciowy dwóch przeciwników komputerowych,
+  \item zbudowanie pakietu klienta.
+\end{enumerate}
+Cały przebieg trwa kilka minut. Zakaz liczb zmiennoprzecinkowych jest jedną linią, a~zamyka
+najpoważniejsze źródło niedeterminizmu na stałe.
+
+\section{Wyniki pomiarów}\label{sec:wyniki}
+
+Wszystkie pomiary podają rozkład (medianę, 99. percentyl i~maksimum), a~nie samą średnią,
+bo bijatykę psuje najgorsza klatka, a~nie przeciętna. Pomiary wykonano na komputerze z~procesorem
+AMD Ryzen 7 5800H (16 wątków), 32~GB pamięci, w~systemie Linux. Laptop z~zapasem cieplnym nie
+jest środowiskiem kontrolowanym; marginesy są jednak na tyle duże, że wniosek od tego nie zależy.
+
+W~przeglądarce te same percentyle pokazuje na bieżąco wyświetlacz diagnostyczny
+(rysunek~\ref{fig:diagnostyka}), włączany parametrem \texttt{?debug}: mediana i~99. percentyl
+czasu kroku symulacji oraz czasu między wyświetlonymi klatkami, liczba klatek dłuższych niż
+budżet i~stan obu postaci.
+
+\input{figures/diagnostyka}
+
+\subsection{Czas kroku symulacji i~cofnięcia}
+
+Skrypt \texttt{tools/bench.mjs} uruchamia plik WebAssembly w~Node.js. Pojedyncze wywołanie
+trwa znacznie krócej niż rozdzielczość zegara, więc każda próbka mierzy partię 500 wywołań
+(100 dla cofnięcia) i~dzieli wynik. Przed pomiarem wykonywanych jest 5 partii rozgrzewających
+kompilator JIT. Przypadek cofnięcia jest przypadkiem najgorszym: jedna klatka, cofnięcie
+o~8 klatek i~ich ponowne wykonanie, czyli 9 kroków symulacji i~10 przejść przez granicę
+WebAssembly, sterowanych z~JavaScriptu tak samo jak w~grze. Wyniki zawiera
+tabela~\ref{tab:bench}.
+
+\begin{table}[H]
+  \centering
+  \caption{Czas operacji symulacji w~WebAssembly (Node.js v26.15.1, 200 próbek, ms)}
+  \label{tab:bench}
+  \footnotesize
+  \begin{tblr}{
+    width=\textwidth,
+    hlines, vlines,
+    colspec={X[2,l]X[c]X[c]X[c]X[c]X[c]},
+    row{1}={font=\bfseries}
+  }
+    Operacja & Mediana & 99. percentyl & Maksimum & Próg & Wynik \\
+    Przejście przez granicę (pusta funkcja) & 0,0113 & 0,0181 & 0,1263 & -- & -- \\
+    Krok symulacji & 0,0127 & 0,0261 & 0,1197 & $<$ 0,5 & spełnione \\
+    Klatka z~cofnięciem o~8 klatek & 0,1400 & 0,5247 & 0,5462 & $<$ 4 & spełnione \\
+  \end{tblr}
+\end{table}
+
+Krok symulacji jest około 19 razy szybszy od progu, a~najgorszy przypadek cofnięcia około
+7,6 razy. W~99. percentylu najgorszy przypadek zużywa około 3,1\% budżetu 16,6~ms. Wyniki
+z~etapu wstępnego (sierpień 2026), uzyskane na symulacji z~zaledwie dwiema pozycjami
+i~dwiema prędkościami, wynosiły 0,023~ms i~0,540~ms; pełna symulacja z~dwiema postaciami,
+pociskami i~przeciwnikiem komputerowym jest praktycznie równie szybka.
+
+Ciekawy jest podział kosztów: przejście przez granicę WebAssembly trwa mniej więcej tyle co
+cały krok symulacji. Koszt cofnięcia jest więc w~przybliżeniu liniowy względem liczby przejść,
+a~nie względem pracy symulacji. Przy obecnych marginesach nie ma potrzeby przenosić pętli
+ponownego wykonania do wnętrza WebAssembly, ale pomiar wskazuje, gdzie szukać zysku, gdyby
+był potrzebny.
+
+\subsection{Zachowanie pod rzeczywistymi cofnięciami}
+
+Pomiar wykonano na dwóch przeglądarkach z~prawdziwym kanałem WebRTC, a~opóźnienie i~utratę
+pakietów wprowadzała warstwa zakłóceń. Obiema stronami grało urządzenie wejściowe z~ziarnem,
+a~nie człowiek, bo cofnięcie następuje tylko przy błędnym przewidywaniu: drążek trzymany
+nieruchomo nigdy nie powoduje błędnego przewidywania, niezależnie od jakości łącza, więc
+pomiar z~nieaktywnymi graczami mierzyłby koszt, którego gra nigdy nie ponosi. Każda komórka
+to 30-sekundowy mecz (komórka 100~ms/5\% to 60 sekund). Wyniki zawiera
+tabela~\ref{tab:siec}.
+
+\begin{table}[H]
+  \centering
+  \caption{Zachowanie techniki rollback w~zależności od opóźnienia i~utraty pakietów
+    (dwie przeglądarki na jednym komputerze, wrzesień 2026)}
+  \label{tab:siec}
+  \scriptsize
+  \begin{tblr}{
+    width=\textwidth,
+    hlines, vlines,
+    colspec={X[0.8,c]X[0.7,c]X[1.3,c]X[0.9,c]X[0.8,c]X[0.9,c]X[0.7,c]X[1.2,c]X[1.1,c]},
+    row{1}={font=\bfseries}
+  }
+    RTT zadane & Utrata & RTT zmierzone p50/p99 [ms] & Klatki z~cofnięciem & Głębokość p99 & Błędne przewid. & Pominięte & Czas obrazu p50/p99 [ms] & Sumy zgodne / różne \\
+    0 & 0\% & 8 / 11 & 0,0\% & 0 & 0,0\% & 0 & 16,7 / 16,8 & 112 / 0 \\
+    0 & 2\% & 8 / 45 & 0,0\% & 0 & 0,0\% & 0 & 16,7 / 16,8 & 104 / 0 \\
+    50 & 0\% & 58 / 79 & 6,1\% & 3 & 6,5\% & 3 & 16,7 / 16,8 & 64 / 0 \\
+    50 & 2\% & 65 / 94 & 6,4\% & 2 & 6,7\% & 2 & 16,7 / 16,8 & 107 / 0 \\
+    100 & 0\% & 112 / 162 & 13,9\% & 3 & 15,3\% & 2 & 16,7 / 16,8 & 108 / 0 \\
+    100 & 5\% & 110 / 143 & 14,1\% & 3 & 16,0\% & 34 & 16,7 / 16,8 & 106 / 0 \\
+    200 & 2\% & 212 / 284 & 13,6\% & 7 & 15,3\% & 17 & 16,7 / 16,8 & 101 / 0 \\
+    200 & 5\% & 224 / 242 & 13,7\% & 7 & 15,4\% & 14 & 16,7 / 16,8 & 100 / 0 \\
+  \end{tblr}
+\end{table}
+
+Z~tabeli wynikają następujące wnioski:
+\begin{itemize}
+  \item \textbf{Budżet klatki nigdy nie jest problemem.} W~każdej komórce czas między
+        wyświetlonymi klatkami wynosi 16,7~ms w~medianie i~16,8~ms w~99. percentylu, czyli
+        dokładnie jedną klatkę monitora, choć cofnięcie zachodzi nawet w~co siódmej klatce.
+  \item \textbf{Głębokość cofnięcia rośnie z~opóźnieniem.} Przy 50~ms wynosi 2--3 klatki,
+        przy 200~ms 7, czyli o~jedną mniej niż okno. Przy około 200~ms parametry przestają
+        wystarczać, co wynika wprost z~projektu, a~nie jest zaskoczeniem.
+  \item \textbf{Synchronizacja czasu zastępuje zatrzymania.} Żadna komórka nie ma ani jednego
+        zatrzymania, za to przy 200~ms pominięto 14--17 klatek. Pominięta klatka to jedna
+        klatka spowolnienia, której nikt nie widzi; zatrzymanie to zacięcie widoczne dla każdego.
+  \item \textbf{Zero niezgodności sum kontrolnych w~około 800 porównaniach}, po usunięciu
+        błędu, który znalazła pierwsza sesja dwóch przeglądarek (podrozdział~\ref{sec:problemy}).
+\end{itemize}
+
+Ograniczenia metody: oba końce działały na jednym komputerze, w~osobnych oknach, a~opóźnienie
+wprowadzała warstwa zakłóceń, a~nie sieć. Jest to właściwy sposób uzyskania \emph{macierzy}
+pomiarów, bo warunki są powtarzalne i~identyczne po obu stronach, ale nie zastępuje pomiaru
+między dwoma komputerami. Nie wszystkie z~15 zaplanowanych komórek zostały ukończone;
+brakujące przepadły przez wyścig dwóch uruchamianych przeglądarek w~skrypcie pomiarowym,
+a~nie z~powodu gry, i~są w~tabeli pominięte, a~nie szacowane.
+
+\subsection{Transport}
+
+Połączenie peer-to-peer przez serwer sygnalizacyjny raportuje po obu stronach transport
+\texttt{p2p} i~RTT 1,1~ms na interfejsie lokalnym. Przekaźnik zapasowy sprawdzono, a~nie
+założono: parametr \texttt{?ice=off} ustawia politykę ICE, przy której bez serwera TURN
+przeglądarka nie zbiera żadnych kandydatów i~naprawdę nie może się połączyć. Para przechodzi
+wtedy na przekaźnik WebSocket po przewidzianych 5 sekundach. Zmierzono 1156 klatek przy
+60 klatkach/s przez przekaźnik, RTT 8,2~ms i~zero rozbieżności.
+
+\section{Pomiary do wykonania}\label{sec:do-pomiaru}
+
+Wyniki z~poprzedniego podrozdziału pochodzą z~implementacji referencyjnej. Poniższe pomiary
+zostaną wykonane na ostatecznej wersji kodu, zgodnie z~zaplanowaną metodyką.
+
+\textbf{M-A: czas klatki w~zależności od głębokości cofnięcia, w~przeglądarce.} Klient
+uruchomiony z~parametrem \texttt{?sweep} wymusza każdą głębokość od 0 do 8 na strumieniu
+wejść z~ziarnem i~wypisuje dla każdej kwartyle, 99. percentyl i~maksimum oraz plik CSV
+z~nazwą przeglądarki i~liczbą prób. Pomiar musi być wykonany w~zbudowanym kliencie,
+w~karcie na pierwszym planie; strona sama oznacza wynik jako nieważny, jeżeli karta była
+ukryta. Wynik: tabela i~wykres pudełkowy czasu klatki według głębokości na tle budżetu
+16,6~ms. \dopomiaru
+
+\textbf{M-B: częstość i~głębokość cofnięć w~zależności od RTT.} Pełna macierz warunków:
+opóźnienie 0, 50, 100, 150 i~200~ms oraz utrata 0, 2 i~5\% pakietów, z~częstością cofnięć, rozkładem głębokości, częstością błędnych
+przewidywań i~zatrzymań. Oczekiwany kształt: głębokość rośnie mniej więcej liniowo z~RTT aż do
+ograniczenia ośmiu klatek, po czym zaczynają się zatrzymania. Wyznaczenie RTT, przy którym
+zaczynają się zatrzymania, określa zakres grywalności implementacji. \dopomiaru
+
+\textbf{M-C: opóźnienie od wciśnięcia przycisku do zmiany obrazu, offline i~online.} Kamera
+240 klatek/s filmuje jednocześnie klawiaturę i~ekran; liczba klatek filmu od widocznego
+wciśnięcia do pierwszej zmiany na ekranie, pomnożona przez 4,17~ms, daje opóźnienie. Warunki:
+gra lokalna, online przy małym RTT, online przy około 100~ms, online przez przekaźnik; co
+najmniej 30 prób w~każdym, z~medianą i~rozstępem. Punktem odniesienia jest gra lokalna tego
+samego programu na tym samym sprzęcie, więc jedyną zmienną jest warstwa sieciowa. Oczekiwany
+wynik: różnica między grą lokalną a~online przy małym RTT równa opóźnieniu wejścia, czyli
+około 33~ms. \dopomiaru
+
+\textbf{Sesja na dwóch komputerach.} RTT, częstość cofnięć i~zgodność sum kontrolnych przez
+prawdziwą sieć między dwoma komputerami, z~serwerem udostępnionym przez tunel. Jest to jedyny
+pomiar z~etapu wstępnego, który wymaga drugiej osoby i~drugiego komputera, a~nie kodu.
+\dopomiaru
+
+\textbf{Przepustowość weryfikacji.} Czas ponownej symulacji pełnego meczu na serwerze
+i~liczba meczów weryfikowanych na sekundę przez dwóch pracowników. \dopomiaru
+
+\section{Wnioski z~testów}\label{sec:wnioski-testy}
+
+Testy potwierdzają trzy właściwości, na których opiera się architektura. Symulacja jest
+deterministyczna między kodem natywnym a~WebAssembly na całym korpusie 24\,073 klatek, w~tym na
+pełnym meczu z~przejściami między rundami. Technika rollback daje stan identyczny ze stanem bez
+cofnięć, a~dwie przeglądarki przez prawdziwy kanał WebRTC zgadzają się co do sum kontrolnych
+przy opóźnieniu do 200~ms i~utracie do 5\% pakietów. Wydajność ma zapas: najgorszy przypadek
+cofnięcia zużywa około 3\% budżetu klatki, a~obraz utrzymuje 60 klatek/s przy cofnięciach
+w~co siódmej klatce.
+
+Najcenniejsze okazały się jednak błędy, które testy znalazły w~samych testach: rozbieżność
+podłożona przez stanowisko testowe, korpus, który nie obejmował przebiegu rund, wyświetlacz
+spowalniający mierzone klatki. Narzędzie pomiarowe, które raportuje warunki, w~jakich działało,
+może się mylić jawnie; takie, które tego nie robi, jest obdarzane zaufaniem bez podstaw.

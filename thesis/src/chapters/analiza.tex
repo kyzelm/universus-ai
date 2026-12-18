@@ -1,0 +1,140 @@
+\chapter{ANALIZA ISTNIEJĄCYCH GIER PRZEGLĄDARKOWYCH}\label{ch:analiza}
+
+Rozdział przedstawia, jak bijatyki trafiały do przeglądarek w~kolejnych okresach rozwoju
+technologii webowych, jakie rozwiązania istnieją dziś i~czego im brakuje. Analiza obejmuje
+gry, biblioteki sieciowe oraz rozwiązania pośrednie, takie jak emulatory i~granie w~chmurze.
+Na końcu rozdziału zebrano wnioski, które wyznaczyły wymagania projektu.
+
+\section{Okres technologii Flash}\label{sec:flash}
+
+Przez pierwszą dekadę XXI wieku głównym środowiskiem gier przeglądarkowych była wtyczka
+Adobe Flash Player. Najbardziej znanym przykładem bijatyki z~tego okresu jest
+\textit{Super Smash Flash}, fanowska gra wzorowana na serii \textit{Super Smash Bros.},
+wydana w~2006 roku i~wykonana przez jedną osobę w~ciągu miesiąca~\cite{ssf}. Jej następca,
+\textit{Super Smash Flash~2}, rozwijany przez zespół od 2007 roku, był grywalny w~przeglądarce
+w~wersjach testowych, a~po wycofaniu wtyczek przeglądarkowych przeniesiono go na platformę
+samodzielną~\cite{ssf}.
+
+Gry tego okresu miały wspólne cechy:
+\begin{itemize}
+  \item rozgrywka lokalna, najczęściej dwóch graczy przy jednej klawiaturze lub gracz
+        przeciwko komputerowi,
+  \item brak rozgrywki sieciowej albo rozgrywka sieciowa oparta na opóźnieniu wejścia, bez
+        mechanizmów korekty,
+  \item obliczenia na liczbach zmiennoprzecinkowych maszyny wirtualnej ActionScript, bez
+        gwarancji identycznych wyników na różnych komputerach,
+  \item zamknięty kod źródłowy i~zależność od jednej wtyczki jednego producenta.
+\end{itemize}
+
+Ostatnia cecha okazała się decydująca. Adobe zakończyło wsparcie wtyczki Flash Player
+31 grudnia 2020 roku, a~przeglądarki usunęły ją ze swoich wydań~\cite{flasheol}. Gry, które
+nie zostały przeniesione na inną platformę, przestały działać; część z~nich można dziś
+uruchomić wyłącznie przez emulatory Flasha.
+
+\section{Gry w~technologiach HTML5}\label{sec:html5}
+
+Po upadku Flasha gry przeglądarkowe przeniosły się na standardowe interfejsy przeglądarki:
+element \texttt{canvas}, WebGL i~język JavaScript. Przykładem bijatyki w~tej technologii jest
+projekt \textit{mk.js} Minko Gecheva~\cite{mkjs}: otwartoźródłowa implementacja prostej
+bijatyki w~elemencie \texttt{canvas}, inspirowana serią \textit{Mortal Kombat}. Projekt ma trzy
+tryby: jednoosobowy, lokalny dla dwóch graczy i~sieciowy. W~trybie sieciowym obie
+przeglądarki łączą się z~serwerem Node.js przez WebSocket, a~serwer pośredniczy w~wymianie
+zdarzeń.
+
+\textit{mk.js} dobrze pokazuje typowe kompromisy gier tej klasy. Przesyłanie zdarzeń przez
+serwer oznacza, że opóźnienie sieciowe dodaje się wprost do opóźnienia sterowania, a~transport
+TCP, na którym opiera się WebSocket, wstrzymuje wszystkie kolejne komunikaty do czasu
+retransmisji jednego zgubionego pakietu. Symulacja działa na liczbach zmiennoprzecinkowych
+języka JavaScript, więc dwie przeglądarki nie mają gwarancji identycznego stanu. Projekt jest
+cenny jako demonstracja możliwości elementu \texttt{canvas}, ale nie rozwiązuje problemu
+rozgrywki sieciowej na poziomie wymaganym przez gatunek.
+
+Podobne cechy mają liczne bijatyki publikowane w~serwisach z~grami przeglądarkowymi. Są to
+zwykle gry lokalne albo gry z~rozgrywką sieciową przez serwer, projektowane z~myślą
+o~rozrywce okazjonalnej, a~nie o~dokładności klatkowej.
+
+\section{Biblioteki sieciowe z~techniką rollback dla przeglądarki}\label{sec:biblioteki}
+
+W~ostatnich latach pojawiły się biblioteki przenoszące technikę \textit{rollback}, znaną
+z~komercyjnych bijatyk (rozdział~\ref{ch:zagadnienia}), do przeglądarki.
+
+\textbf{NetplayJS}~\cite{netplayjs} to biblioteka w~języku TypeScript do tworzenia gier
+przeglądarkowych dla wielu graczy w~modelu peer-to-peer. Łączy technikę rollback
+z~kanałem danych WebRTC i~udostępnia też wariant \textit{lockstep} dla gier, których stanu nie
+da się zapisać i~odtworzyć. Biblioteka jest ogólna: nie narzuca arytmetyki ani modelu stanu,
+więc odpowiedzialność za determinizm symulacji spoczywa na autorze gry, który pisze ją
+w~JavaScripcie, czyli na liczbach zmiennoprzecinkowych podwójnej precyzji.
+
+\textbf{GGRS}~\cite{ggrs} to biblioteka w~języku Rust realizująca model sieciowy GGPO,
+a~\textbf{Matchbox}~\cite{matchbox} dostarcza do niej gniazdo WebRTC i~serwer sygnalizacyjny.
+Razem pozwalają skompilować grę w~Ruście do WebAssembly i~uruchomić ją w~przeglądarce
+z~rozgrywką typu rollback. Dokumentacja GGRS wprost wymaga, by gra była deterministyczna,
+i~zostawia to zadanie autorowi gry. Dostępne przykłady to proste demonstracje techniki,
+a~nie kompletne bijatyki.
+
+Obie biblioteki rozwiązują warstwę sieciową, ale żadna nie dostarcza reszty systemu: symulacji
+bijatyki, kont graczy, rankingu ani weryfikacji wyników. Żadna też nie rozwiązuje problemu
+zaufania w~modelu peer-to-peer, w~którym nie ma strony, mogącej rozstrzygnąć spór o~wynik.
+
+\section{Rozwiązania pośrednie}\label{sec:posrednie}
+
+Dwa popularne sposoby gry w~bijatyki przez sieć nie są grami przeglądarkowymi, ale pokazują,
+czego oczekują gracze.
+
+Pierwszym są \textbf{klienty emulatorów z~techniką rollback}, takie jak Fightcade, które
+uruchamiają klasyczne gry automatowe w~emulatorze i~synchronizują je biblioteką GGPO~\cite{ggpo}.
+Emulator jest z~natury deterministyczny, ponieważ odtwarza sprzęt cyfrowy, więc technika
+rollback działa w~nim bez zmian w~samej grze. Rozwiązanie wymaga jednak instalacji programu na
+komputerze i~nie działa w~przeglądarce.
+
+Drugim jest \textbf{granie w~chmurze}, w~którym gra działa na serwerze, a~do przeglądarki
+przesyłany jest strumień wideo. Rozwiązanie to działa w~przeglądarce, ale każde wciśnięcie
+przycisku musi dotrzeć do serwera, a~klatka obrazu wrócić, więc opóźnienie sieciowe w~obie
+strony dodaje się do opóźnienia sterowania. Badania wpływu opóźnienia na graczy pokazują, że
+gatunki wymagające precyzyjnych reakcji są na nie najbardziej wrażliwe~\cite{claypool2006}.
+
+\section{Porównanie i~wnioski}\label{sec:porownanie}
+
+Tabela~\ref{tab:porownanie} zestawia omówione rozwiązania pod kątem cech istotnych dla
+projektu.
+
+\begin{table}[H]
+  \centering
+  \caption{Porównanie istniejących rozwiązań}
+  \label{tab:porownanie}
+  \footnotesize
+  \begin{tblr}{
+    width=\textwidth,
+    hlines, vlines,
+    colspec={X[2,l]X[c]X[c]X[c]X[c]X[c]},
+    row{1}={font=\bfseries}
+  }
+    Rozwiązanie & Przeglądarka & Rollback & Determinizm & Ranking i~konta & Weryfikacja wyników \\
+    Gry Flash (np. Super Smash Flash) & tak (do 2020) & nie & nie & nie & nie \\
+    mk.js & tak & nie & nie & nie & nie \\
+    NetplayJS & tak & tak & po stronie autora & nie & nie \\
+    GGRS + Matchbox & tak (WASM) & tak & po stronie autora & nie & nie \\
+    Fightcade (emulator + GGPO) & nie & tak & tak (emulacja) & częściowo & nie \\
+    Granie w~chmurze & tak & nie dotyczy & nie dotyczy & zależnie od usługi & nie dotyczy \\
+    Universus (niniejsza praca) & tak & tak & tak, sprawdzany w~CI & tak & tak \\
+  \end{tblr}
+\end{table}
+
+Z~analizy wynikają trzy wnioski, które wyznaczyły kształt projektu:
+\begin{enumerate}
+  \item \textbf{Brakuje kompletnego systemu.} Istnieją gry przeglądarkowe bez dobrej
+        rozgrywki sieciowej oraz biblioteki sieciowe bez gier. Nie znaleziono otwartego
+        rozwiązania, które łączy w~przeglądarce deterministyczną symulację bijatyki, technikę
+        rollback, konta graczy, ranking i~weryfikację wyników.
+  \item \textbf{Determinizm jest zawsze problemem autora gry.} Każda z~bibliotek zakłada
+        deterministyczną symulację, ale żadna jej nie dostarcza ani nie sprawdza. W~projekcie
+        determinizm musi być więc właściwością zaprojektowaną i~weryfikowaną automatycznie,
+        a~nie założeniem.
+  \item \textbf{Model peer-to-peer wymaga rozstrzygania sporów.} Jeżeli wynik meczu
+        rankingowego ma mieć znaczenie, ktoś musi móc go sprawdzić. Deterministyczna
+        symulacja, która działa także na serwerze, pozwala odtworzyć mecz z~samych wejść
+        i~sprawdzić zgłoszony wynik.
+\end{enumerate}
+
+Wnioski te prowadzą wprost do wymagań przedstawionych w~rozdziale~\ref{ch:projekt}
+i~do wyboru narzędzi uzasadnionego w~rozdziale~\ref{ch:narzedzia}.

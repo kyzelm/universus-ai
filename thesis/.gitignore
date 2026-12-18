@@ -1,0 +1,30 @@
+# Build output (latexmk -outdir)
+out/
+
+# PlantUML temp files (written next to main.tex)
+*-plantuml.*
+
+# LaTeX auxiliary files, in case something is compiled outside out/
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.log
+*.lot
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+*.bcf-SAVE-ERROR
+*.bbl-SAVE-ERROR
+
+# IDE (WebStorm / JetBrains)
+.idea/
+
+# Editor and OS clutter
+*~
+*.swp
+.DS_Store

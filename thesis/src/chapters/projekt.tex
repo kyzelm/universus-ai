@@ -1,0 +1,535 @@
+\chapter{PROJEKT GRY PRZEGLĄDARKOWEJ}\label{ch:projekt}
+
+Rozdział przedstawia projekt systemu: wymagania, architekturę, model stanu gry, model walki
+i~wejścia, projekt warstwy sieciowej, serwera i~bazy danych oraz mechanizm weryfikacji
+wyników. Decyzje projektowe opisano razem z~ich uzasadnieniem, a~odrzucone alternatywy
+narzędziowe omawia rozdział~\ref{ch:narzedzia}.
+
+\section{Wymagania}\label{sec:wymagania}
+
+\subsection{Wymagania funkcjonalne}
+
+Tytuł pracy zobowiązuje do wielu trybów pracy, które są osią zarówno systemu, jak i~tekstu.
+System udostępnia pięć trybów:
+\begin{enumerate}
+  \item \textbf{Trening.} Jeden gracz przeciwko manekinowi o~wybieralnym zachowaniu
+        (stanie, kucanie, skok, blok, kontratak). Nakładka pokazuje prostokąty kolizji, licznik
+        klatek, przewagę klatkową, historię wejść oraz obrażenia i~liczbę trafień w~serii.
+        Zdrowie i~wskaźnik odnawiają się, czas rundy nie płynie.
+  \item \textbf{Gra lokalna.} Dwóch graczy na jednym komputerze, każdy z~własnym zestawem
+        klawiszy lub kontrolerem.
+  \item \textbf{Gra z~komputerem.} Gracz przeciwko przeciwnikowi sterowanemu przez
+        skryptowany automat regułowy.
+  \item \textbf{Gra sieciowa rekreacyjna.} Mecz przez internet z~szerokim zakresem
+        dobierania przeciwników, bez zmian rankingu i~bez weryfikacji.
+  \item \textbf{Gra sieciowa rankingowa.} Mecz przez internet z~wąskim zakresem dobierania,
+        zmianą punktów rankingowych i~weryfikacją wyniku przez serwer.
+\end{enumerate}
+
+Wspólne dla wszystkich trybów są: wybór postaci i~areny, mecz do dwóch wygranych rund po
+99 sekund, ekran wyniku, menu opcji z~głośnością i~przypisaniem klawiszy obu graczy.
+W~trybach sieciowych dochodzą rejestracja i~logowanie, profil z~historią ostatnich meczów,
+odtwarzanie zapisu meczu oraz możliwość gry z~konkretną osobą przez wspólny kod pokoju.
+
+Tabela~\ref{tab:tryby} pokazuje, których części systemu wymaga każdy tryb. Pierwsze trzy nie
+potrzebują serwera ani konta, co jest celową właściwością: przy awarii serwera trzy z~pięciu
+trybów działają nadal z~samego zbudowanego klienta.
+
+Rysunek~\ref{fig:trening} przedstawia tryb treningowy. Nakładka czyni widocznym niewidzialny
+model symulacji: zielone prostokąty to obszary, w~których postać może zostać trafiona, a~tekst
+w~lewym górnym rogu pokazuje stan każdej postaci, numer klatki i~przewagę klatkową ostatniej
+wymiany. Dla osoby, która nie zna gatunku, jest to najkrótsza droga do zrozumienia, co liczy
+symulacja.
+
+\input{figures/trening}
+
+\begin{table}[H]
+  \centering
+  \caption{Tryby gry i~wymagane przez nie części systemu}
+  \label{tab:tryby}
+  \footnotesize
+  \begin{tblr}{
+    width=0.85\textwidth,
+    hlines, vlines,
+    colspec={X[2,l]X[c]X[c]X[c]X[c]},
+    row{1}={font=\bfseries}
+  }
+    Tryb & Konto & Sieć & Symulacja & Weryfikacja \\
+    Trening & nie & nie & tak & nie \\
+    Gra lokalna & nie & nie & tak & nie \\
+    Gra z~komputerem & nie & nie & tak & nie \\
+    Sieciowa rekreacyjna & tak & tak & tak & nie \\
+    Sieciowa rankingowa & tak & tak & tak & tak \\
+  \end{tblr}
+\end{table}
+
+\subsection{Wymagania niefunkcjonalne}
+
+Wymagania niefunkcjonalne mają wartości liczbowe, bo tylko takie można sprawdzić pomiarem
+w~rozdziale~\ref{ch:testy}. Zestawia je tabela~\ref{tab:niefunkcjonalne}.
+
+\begin{table}[H]
+  \centering
+  \caption{Wymagania niefunkcjonalne}
+  \label{tab:niefunkcjonalne}
+  \footnotesize
+  \begin{tblr}{
+    width=\textwidth,
+    hlines, vlines,
+    colspec={X[2,l]X[1,l]},
+    row{1}={font=\bfseries}
+  }
+    Wymaganie & Wartość docelowa \\
+    Krok symulacji w~WebAssembly, 99. percentyl & poniżej 0,5~ms \\
+    Klatka z~cofnięciem o~8 klatek, 99. percentyl & poniżej 4~ms \\
+    Częstotliwość obrazu przy ciągłych cofnięciach & stałe 60 klatek/s \\
+    Zgodność kodu natywnego i~WebAssembly & identyczne sumy kontrolne w~każdej klatce \\
+    Rozbieżności stanu między graczami & zero w~testowanych meczach \\
+    Opóźnienie sterowania online względem offline & nie więcej niż opóźnienie wejścia (2 klatki) \\
+    Rozmiar stanu gry & poniżej 2~KB \\
+    Nawiązanie połączenia lub przejście na przekaźnik & do 5~s \\
+  \end{tblr}
+\end{table}
+
+Wartości progowe kroku symulacji i~cofnięcia wynikają z~budżetu klatki: przy 0,5~ms na krok
+cofnięcie o~8 klatek zajmuje 4,5~ms, czyli około jednej czwartej budżetu, a~reszta zostaje na
+rysowanie i~obsługę sieci.
+
+\section{Architektura systemu}\label{sec:architektura}
+
+Architekturę systemu przedstawia rysunek~\ref{fig:architektura}. Cały projekt podporządkowany
+jest jednej regule: \emph{symulacja jest właścicielem całego stanu rozgrywki; widok go czyta
+i~nigdy nie zapisuje; nic poza symulacją nie może wpłynąć na wynik rozgrywki}. Każdy błąd
+techniki rollback, każda rozbieżność stanu i~każda luka w~weryfikacji wyników w~projektach tego
+typu wynika z~naruszenia tej reguły. Jest ona egzekwowana strukturalnie: symulacja jest
+osobnym pakietem bez zależności, który nie wie o~istnieniu widoku.
+
+\input{graphs/architektura}
+
+System składa się z~następujących komponentów:
+\begin{itemize}
+  \item \textbf{Symulacja} (Go $\rightarrow$ WebAssembly) -- czysta funkcja
+        $(\text{stan}, \text{wejścia}) \rightarrow \text{stan}'$, bez wejścia-wyjścia, bez
+        zegara i~bez losowości spoza stanu. Ten sam kod jest kompilowany do WebAssembly dla
+        klienta i~natywnie dla serwera.
+  \item \textbf{Widok} (TypeScript, PixiJS, React) -- rysuje mecz na podstawie migawki stanu,
+        odtwarza dźwięki, obsługuje menu. Może interpolować obraz, ale niczego nie przekazuje
+        z~powrotem do symulacji.
+  \item \textbf{Warstwa sieciowa} (TypeScript) -- transport, protokół wymiany wejść,
+        technika rollback i~synchronizacja czasu. Steruje symulacją przez cztery operacje:
+        krok, cofnięcie, odczyt sumy kontrolnej i~odczyt zdarzeń.
+  \item \textbf{Serwer} (Go) -- konta, dobieranie przeciwników, sygnalizacja WebRTC,
+        przekaźnik zapasowy, ranking, weryfikacja wyników. Importuje symulację jako zwykły
+        pakiet Go.
+  \item \textbf{Baza danych} (PostgreSQL) -- konta, ranking, mecze, zapisy wejść
+        i~kolejka weryfikacji.
+\end{itemize}
+
+\section{Model stanu gry}\label{sec:stan}
+
+Cały stan rozgrywki przechowuje jedna płaska struktura \texttt{GameState} o~stałym rozmiarze:
+bez wskaźników, bez wycinków o~zmiennej długości i~bez map. Zawiera numer klatki, stan
+generatora liczb pseudolosowych, stan obu postaci, stałą pulę pocisków, stan kamery, liczniki
+rundy i~meczu, historię wejść potrzebną do rozpoznawania ruchów, stan przeciwnika
+komputerowego oraz znacznik trybu treningowego. Jeżeli coś wpływa na rozgrywkę, a~nie ma tego
+w~strukturze, nie zostanie cofnięte, więc jest to błąd.
+
+Stały rozmiar daje trzy korzyści naraz: zapis stanu jest kopiowaniem bloku pamięci, odczyt
+również, a~suma kontrolna jest funkcją skrótu nad zakresem bajtów. Wszystkie trzy operacje
+leżą na gorącej ścieżce techniki rollback. Wymaganiem było zmieszczenie stanu w~2~KB;
+zrealizowana struktura zajmuje 720 bajtów, a~bufor 12 zapisanych stanów mniej niż 9~KB.
+
+Wszystkie pola mają szerokość 32 bitów lub mniej i~są ułożone tak, by kompilator nie wstawiał
+niejawnych bajtów wyrównania. Ma to znaczenie, ponieważ suma kontrolna obejmuje pamięć
+struktury: jeden niezainicjowany bajt wyrównania oznaczałby, że dwa komputery zgodne co do
+każdego pola różnią się sumą kontrolną.
+
+Sumę kontrolną liczy się funkcją FNV-1a~\cite{fnv} w~każdej klatce. Funkcja jest szybka
+i~prosta, a~do wykrywania rozbieżności nie potrzeba skrótu kryptograficznego. Suma służy trzem
+celom: testowi różnicowemu kodu natywnego i~WebAssembly, wykrywaniu rozbieżności między
+graczami w~trakcie meczu oraz weryfikacji wyniku przez serwer.
+
+Od stanu gry oddzielona jest migawka dla widoku (\texttt{RenderSnapshot}): zawiera tylko to,
+czego potrzebuje rysowanie, czyli pozycje, kierunek, stan i~klatkę animacji, zdrowie,
+wskaźniki, czas rundy i~znaczniki zdarzeń. Stan gry nigdy nie przekracza granicy WebAssembly.
+Migawka może zmieniać kształt bez wpływu na determinizm, a~widok nie uzależnia się od
+wewnętrznej budowy symulacji.
+
+\section{Kolejność kroków symulacji}\label{sec:kolejnosc}
+
+Kolejność, w~jakiej symulacja wykonuje swoje kroki w~każdej klatce, jest częścią specyfikacji.
+Jest stała, udokumentowana i~nie może być zmieniana bez potrzeby. Przedstawia ją
+rysunek~\ref{fig:kolejnosc}.
+
+\input{graphs/kolejnosc}
+
+Szczególne znaczenie ma krok szósty. Gdy obaj gracze trafiają się w~tej samej klatce
+(wymiana ciosów), wynik musi być identyczny na obu komputerach. Dlatego wykrywanie najpierw
+sprawdza prostokąty trafienia gracza~1 przeciw prostokątom gracza~2, potem odwrotnie,
+a~rozstrzygnięcie w~kroku siódmym następuje dopiero po wykryciu wszystkich trafień. Wykrywanie
+czyta stan obu graczy, a~dopiero rozstrzyganie go zapisuje.
+
+\section{Model walki}\label{sec:walka}
+
+\subsection{Automat stanów postaci}
+
+W~każdej klatce postać jest w~dokładnie jednym stanie: stanie, chodzie, kucaniu, zrywie,
+skoku, ataku, bloku, ogłuszeniu, powaleniu lub rzucie. Stan i~licznik klatek w~stanie
+wyznaczają wszystko: animację, aktywne prostokąty i~akceptowane wejścia. Przejścia między
+stanami rozstrzyga wyłącznie symulacja.
+
+Ruch obejmuje chód w~przód i~w~tył, zryw i~odskok, kucanie oraz trzy łuki skoku. Nie ma biegu,
+podwójnego skoku ani sterowania w~powietrzu. Brak sterowania w~powietrzu sprawia, że skok jest
+zobowiązaniem, a~to nadaje sens ciosom przeciwlotniczym. Obrona obejmuje blok (stojący
+blokuje wszystko poza ciosami niskimi, kucający wszystko poza ciosami z~góry), ucieczkę
+z~rzutu przez wciśnięcie rzutu w~oknie 10 klatek oraz kontratak z~nietykalnością na
+początku.
+
+\subsection{Dane postaci}
+
+Żadna wartość rozgrywki nie jest zapisana w~kodzie. Parametry ruchu, ciosy z~ich liczbami
+klatek, obrażeniami i~prostokątami kolizji, koszty i~prędkości znajdują się w~plikach JSON
+postaci, a~wartości globalne w~pliku \texttt{balance.json}. Pliki są wbudowywane w~plik
+wykonywalny symulacji podczas kompilacji, a~skrót ich bajtów tworzy wersję danych.
+Wersja jest sprawdzana przy nawiązywaniu meczu: dwa klienty z~różnymi danymi odmówią gry,
+zamiast rozjechać się w~trzeciej rundzie z~niejasnej przyczyny.
+
+Gra zawiera dwie postacie. Relu to postać uniwersalna z~pociskami i~ciosem przeciwlotniczym,
+z~kompletem 32 ruchów i~10\,000 punktów życia. Flap to zapaśnik nastawiony na chwyty, z~28
+ruchami i~11\,000 punktów życia. Każda postać ma jeden cios super, uruchamiany podwójnym
+ćwierćkolem, który zużywa cały wskaźnik i~zatrzymuje mecz na 40 klatek.
+
+\subsection{Obrażenia}
+
+Obrażenia liczone są wyłącznie na liczbach całkowitych, a~każde dzielenie następuje po
+mnożeniu. Kolejność działań jest stała:
+\begin{equation}
+  d = \max\!\left(\left\lfloor\frac{\left\lfloor\frac{b \cdot s}{100}\right\rfloor \cdot
+  c_n}{100}\right\rfloor,\ d_{\min}\right), \qquad
+  d_{\text{CH}} = \left\lfloor \frac{d \cdot 125}{100} \right\rfloor,
+  \label{eq:obrazenia}
+\end{equation}
+gdzie:\\
+$b$ -- bazowe obrażenia ciosu,\\
+$s$ -- mnożnik ciosu otwierającego serię: 80 dla lekkiego, 90 dla średniego, 100 dla
+ciężkiego,\\
+$c_n$ -- mnożnik dla $n$-tego trafienia w~serii,\\
+$d_{\min}$ -- obrażenia minimalne, 15\% wartości bazowej,\\
+$d_{\text{CH}}$ -- obrażenia przy trafieniu w~fazie startowej ciosu przeciwnika
+(\textit{counter hit}).\\
+Mnożniki $c_n$ zawiera tabela~\ref{tab:skalowanie}. Dolny próg 10\% sprawia, że każde
+trafienie coś znaczy, a~nieskończenie długa seria i~tak w~końcu kończy rundę.
+
+\begin{table}[H]
+  \centering
+  \caption{Mnożnik obrażeń w~zależności od numeru trafienia w~serii}
+  \label{tab:skalowanie}
+  \footnotesize
+  \begin{tblr}{
+    hlines, vlines,
+    colspec={lcccccccccc},
+    row{1}={font=\bfseries}
+  }
+    Trafienie & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10+ \\
+    $c_n$ [\%] & 100 & 100 & 80 & 70 & 60 & 50 & 40 & 30 & 20 & 10 \\
+  \end{tblr}
+\end{table}
+
+Zablokowany cios specjalny lub super zadaje 12\% obrażeń (\textit{chip damage}), które mogą
+zakończyć rundę. Zmiana kolejności działań zmieniłaby wynik o~kilka punktów, a~gdyby klient
+i~serwer liczyły inaczej, weryfikacja uznałaby uczciwy mecz za sfałszowany.
+
+\subsection{Zasoby}
+
+Jedynym zasobem jest wskaźnik super o~pojemności 3000 jednostek, czyli trzech pasków po 1000.
+Rośnie o~30\% zadanych i~15\% otrzymanych obrażeń oraz o~100 za trafienie ciosem specjalnym,
+przechodzi między rundami i~nigdy się nie odnawia samoczynnie. Wersja wzmocniona ciosu
+specjalnego (\textit{EX}) kosztuje jeden pasek i~wymaga dwóch przycisków ciosu tego samego
+rodzaju, a~cios super kosztuje cały wskaźnik. Wskaźnik jest liczbą całkowitą w~tysięcznych
+częściach paska, więc żaden koszt nie wymaga ułamka.
+
+Pierwotny projekt zakładał dwa wskaźniki, wzorem gry \textit{Street Fighter~6}, wraz z~pięcioma
+mechanikami z~nimi związanymi. Zostały zaimplementowane i~przetestowane, a~następnie usunięte,
+bo każda wymagała osobnej animacji dla każdej postaci, a~drugi wskaźnik po tych cięciach
+służył tylko jednej rzeczy.
+
+\subsection{Rundy}
+
+Mecz toczy się do dwóch wygranych rund po 99 sekund, czyli 5940 klatek. Runda kończy się,
+gdy zdrowie jednego z~graczy spadnie do zera albo skończy się czas; wtedy wygrywa gracz
+z~wyższym \emph{procentem} zdrowia, bo postacie mają różne maksymalne zdrowie. Remis nie daje
+punktu żadnej stronie. By wykluczyć teoretycznie nieskończony mecz, liczba rund jest
+ograniczona do pięciu, a~mecz nierozstrzygnięty po nich wygrywa gracz, który zadał więcej
+obrażeń, a~przy równości gracz~1. Ostatnia reguła jest arbitralna, ale deterministyczna
+i~udokumentowana, a~tylko to ma znaczenie dla zgodności klientów i~serwera.
+
+Przejścia między rundami (zatrzymanie po nokaucie, wyświetlenie wyniku, wprowadzenie
+następnej rundy) mają stałe długości w~klatkach i~są częścią stanu symulacji, bo wyznaczają
+chwilę, w~której wejście znowu działa.
+
+\section{Model wejścia}\label{sec:model-wejscia}
+
+Wejście gracza w~danej klatce to jedna 16-bitowa liczba bez znaku. Układ bitów przedstawia
+tabela~\ref{tab:bity}. Te same bajty trafiają do symulacji, do sieci, do zapisu meczu i~na
+serwer.
+
+\begin{table}[H]
+  \centering
+  \caption{Układ pola bitowego wejścia}
+  \label{tab:bity}
+  \footnotesize
+  \begin{tblr}{
+    width=0.85\textwidth,
+    hlines, vlines,
+    colspec={cX[l]cX[l]},
+    row{1}={font=\bfseries}
+  }
+    Bit & Znaczenie & Bit & Znaczenie \\
+    0 & góra & 6 & ciężki cios ręką (HP) \\
+    1 & dół & 7 & zarezerwowany \\
+    2 & lewo & 8 & lekki kopniak (LK) \\
+    3 & prawo & 9 & średni kopniak (MK) \\
+    4 & lekki cios ręką (LP) & 10 & ciężki kopniak (HK) \\
+    5 & średni cios ręką (MP) & 11--15 & zarezerwowane \\
+  \end{tblr}
+\end{table}
+
+Przetwarzanie wejścia przebiega następująco: zdarzenia klawiatury i~kontrolera są
+próbkowane raz na klatkę, konflikt kierunków jest rozstrzygany (lewo+prawo daje neutralny,
+góra+dół daje górę), przypisanie klawiszy z~ustawień użytkownika jest stosowane, a~wynik jest
+pakowany do pola bitowego. Dalsze kroki należą do symulacji: zapis do historii wejść,
+rozpoznanie ruchu przez przeszukanie historii wstecz, wybór ciosu i~buforowanie.
+
+Ogólna reguła brzmi: \emph{każde ustawienie użytkownika musi być rozstrzygnięte przed
+zbudowaniem pola bitowego; nic, co czyta symulacja, nie może zależeć od ustawienia
+lokalnego}. Dwóch graczy z~różnymi ustawieniami musi z~identycznych pól bitowych otrzymać
+identyczne symulacje. Inaczej jest z~regułami tolerancji, na przykład z~oknem czterech klatek,
+w~którym dwa przyciski rzutu mogą zostać wciśnięte jeden po drugim: to reguła rozgrywki, więc
+należy do symulacji, bo dwa komputery niezgodne co do tego, czy rzut wyszedł, mają różne stany.
+
+Rozpoznawanie ruchów sprawdza sekwencje w~ustalonej kolejności: cios super przed ciosem
+DP, DP przed ćwierćkolem. Koszt we wskaźniku jest sprawdzany przy wyborze ciosu, więc przy
+pustym wskaźniku to samo wejście daje tańszy cios zamiast niczego.
+
+\section{Projekt warstwy sieciowej}\label{sec:projekt-sieci}
+
+\subsection{Parametry}
+
+Warstwa sieciowa realizuje technikę rollback z~parametrami zestawionymi
+w~tabeli~\ref{tab:parametry}.
+
+\begin{table}[H]
+  \centering
+  \caption{Parametry techniki rollback}
+  \label{tab:parametry}
+  \footnotesize
+  \begin{tblr}{
+    width=\textwidth,
+    hlines, vlines,
+    colspec={X[1.2,l]X[0.6,c]X[2,l]},
+    row{1}={font=\bfseries}
+  }
+    Parametr & Wartość & Uzasadnienie \\
+    Opóźnienie wejścia & 2 klatki & mniej błędnych przewidywań przy stałym, małym koszcie \\
+    Maksymalne cofnięcie & 8 klatek & około 133~ms tolerowanego opóźnienia w~jedną stronę \\
+    Przewidywanie & powtórzenie ostatniego wejścia & gracze częściej trzymają wejście, niż je zmieniają \\
+    Bufor zapisanych stanów & 12 & maksymalne cofnięcie z~zapasem \\
+    Redundancja & 8 ostatnich klatek w~pakiecie & zastępuje retransmisję \\
+    Wymiana sum kontrolnych & co 30 klatek & musi być krótsza niż 32-klatkowa historia wejść \\
+    Synchronizacja czasu & pominięcie klatki, gdy przewaga $>2$ & nie częściej niż co 6 klatek \\
+  \end{tblr}
+\end{table}
+
+\subsection{Protokół}
+
+Kanał danych WebRTC jest skonfigurowany jako zawodny (bez retransmisji) i~nieuporządkowany
+(\texttt{ordered: false}, \texttt{maxRetransmits: 0}). Każdy pakiet z~wejściami niesie
+ostatnie osiem klatek, więc zgubiony pakiet nic nie kosztuje: następny zawiera brakujące
+wejście. Retransmisja dodałaby opóźnienie, by naprawić problem, który redundancja już
+rozwiązała. Format pakietu:
+\begin{center}
+  \texttt{[uint8 typ][uint32 klatka początkowa][uint8 liczba][uint16 wejścia[liczba]]}
+\end{center}
+Typy pakietów to: 1 -- wejścia, 2 -- suma kontrolna, 3 -- ping, 4 -- sterowanie. Typowy
+pakiet ma około 20 bajtów, co przy 60 pakietach na sekundę daje około 10~kbit/s w~każdym
+kierunku.
+
+Synchronizacja czasu nie wymaga osobnego pola: najnowsze wejście w~pakiecie należy do klatki
+nadawcy powiększonej o~opóźnienie wejścia, więc numer klatki przeciwnika jest już w~formacie.
+Ponieważ to wejście jest zawsze o~jedno przejście sieci starsze, porównanie jest korygowane
+o~połowę zmierzonego czasu podróży pakietu w~obie strony (\textit{RTT}). Bez tej korekty przy
+100~ms obie strony widziałyby trzy klatki nieistniejącej przewagi i~pomijałyby klatki
+bez końca.
+
+\subsection{Zdarzenia potwierdzone}
+
+Dźwięki i~efekty trafień nie mogą być wyzwalane z~wnętrza symulacji. Symulacja zapisuje
+w~każdej klatce znaczniki zdarzeń (trafienie, blok, nokaut i~inne), a~sesja przechowuje je
+w~pierścieniu 64 klatek, w~którym każde miejsce pamięta numer swojej klatki. Widok odczytuje
+zdarzenia do ostatniej potwierdzonej klatki, a~nie porównuje kolejnych migawek, bo migawka,
+którą ma, przedstawia przewidywaną teraźniejszość, a~klatki nadrabiane w~jednym wywołaniu
+rysowania nigdy nie zostałyby przez niego zobaczone.
+
+\subsection{Transport}
+
+Kanał danych WebRTC~\cite{webrtc,rfc8831} jest transportem podstawowym. Połączenie nawiązywane
+jest przez ICE~\cite{rfc8445} z~publicznym serwerem STUN, który wystarcza w~większości
+konfiguracji sieci. Część sieci (symetryczny NAT, sieci firmowe i~uczelniane) nie pozwala na
+bezpośrednie połączenie i~wymagałaby serwera TURN, który kosztuje utrzymanie i~przepustowość.
+Zamiast niego serwer gry pełni rolę przekaźnika WebSocket~\cite{rfc6455}: jeżeli kanał WebRTC
+nie zostanie otwarty w~ciągu 5 sekund, mecz toczy się przez gniazdo, które już służyło do
+sygnalizacji. O~transporcie decyduje gospodarz pokoju i~ogłasza decyzję jednym komunikatem;
+dwa niezależne liczniki czasu mogłyby wybrać różne transporty po obu stronach, a~mecz, w~którym
+każdy słucha innego kanału, to rozbieżność. Tym samym komunikatem gospodarz rozsadza postacie
+wybrane przez obu graczy. Sekwencję nawiązywania połączenia przedstawia
+rysunek~\ref{fig:polaczenie}.
+
+\input{graphs/polaczenie}
+
+Rozłączenie jest wykrywane po 3 sekundach bez pakietów i~oznacza porażkę rozłączającego się
+gracza. Nie ma okna ponownego połączenia: wymagałoby przesłania pełnego stanu i~ponownej
+synchronizacji klatek, czyli wielu dni pracy dla rzadkiego przypadku i~nowej klasy błędów.
+
+\section{Projekt serwera}\label{sec:projekt-serwera}
+
+Serwer jest jednym plikiem wykonywalnym Go z~bazą PostgreSQL. Udostępnia:
+\begin{itemize}
+  \item \texttt{POST /api/auth/register}, \texttt{POST /api/auth/login} -- rejestrację
+        i~logowanie; hasła są przechowywane jako skróty bcrypt~\cite{provos1999} o~koszcie 12,
+        a~sesję reprezentuje token JWT~\cite{rfc7519},
+  \item \texttt{GET /api/profile} -- ranking, poziom i~20 ostatnich meczów,
+  \item \texttt{WS /ws/queue?mode=ranked|casual} -- kolejkę, sygnalizację i~przekaźnik
+        w~jednym gnieździe,
+  \item \texttt{WS /ws?room=KOD} -- pokój prywatny dla dwóch graczy znających kod,
+  \item \texttt{POST /api/match/\{id\}/result}, \texttt{GET /api/match/\{id\}/result} --
+        zgłoszenie wyniku z~zapisem wejść oraz odczyt rozstrzygnięcia,
+  \item \texttt{GET /api/replay/\{id\}} -- zapis wejść meczu, dostępny tylko jego graczom.
+\end{itemize}
+Ten sam proces serwuje zbudowanego klienta pod adresem \texttt{/}, więc strona i~gniazdo
+mają jedno źródło: nie ma problemu CORS, a~do udostępnienia gry przez tunel wystarcza jeden
+port.
+
+\subsection{Dobieranie przeciwników}
+
+Dobieranie uwzględnia ranking i~opóźnienie, a~zakresy rozszerzają się z~czasem oczekiwania,
+co przedstawia tabela~\ref{tab:dobieranie}. Kolejka jest sprawdzana co 5 sekund i~przy każdym
+dołączeniu. Tryb rekreacyjny rozszerza zakres szybko, bo jego celem jest szybki mecz,
+a~rankingowy powoli, bo jego celem jest mecz wyrównany.
+
+\begin{table}[H]
+  \centering
+  \caption{Zakresy dobierania przeciwników}
+  \label{tab:dobieranie}
+  \footnotesize
+  \begin{tblr}{
+    width=0.9\textwidth,
+    hlines, vlines,
+    colspec={X[l]X[c]X[c]X[c]},
+    row{1}={font=\bfseries}
+  }
+    Czas oczekiwania & Różnica LP (ranking) & Różnica LP (rekreacja) & Maks. opóźnienie \\
+    0--15~s & $\pm 100$ & $\pm 500$ & 60~ms \\
+    15--30~s & $\pm 250$ & $\pm 1500$ & 100~ms \\
+    30--60~s & $\pm 500$ & bez limitu & 150~ms \\
+    powyżej 60~s & bez limitu & bez limitu & bez limitu \\
+  \end{tblr}
+\end{table}
+
+\subsection{Ranking}
+
+Ranking wyrażony jest w~punktach LP (\textit{League Points}). Zwycięzca zyskuje, a~przegrany
+traci
+\begin{equation}
+  \Delta = \min\!\left(\max\!\left(30 + \left\lfloor \frac{L_p - L_w}{40} \right\rfloor,\ 10\right),\ 50\right),
+  \label{eq:lp}
+\end{equation}
+gdzie $L_w$ i~$L_p$ to punkty zwycięzcy i~przegranego. Wygrana z~silniejszym daje więcej,
+ze słabszym mniej. Punkty dzielą się na sześć poziomów nazwanych stopniami akademickimi:
+Freshman (od 0), Sophomore (od 1000), Junior (od 2500), Senior (od 5000), Graduate (od 8000)
+i~Master (od 12\,000). Przegrana nie może zepchnąć gracza poniżej progu jego poziomu.
+
+\subsection{Baza danych}
+
+Schemat bazy danych przedstawia rysunek~\ref{fig:baza}. Zapis wejść jest przechowywany jako
+\texttt{bytea}, a~nie JSON: mecz zajmuje około 14~KB i~są to dokładnie te bajty, które czyta
+symulacja, bez kroku przetwarzania między bazą a~ponowną symulacją. Kolumny
+\texttt{transport}, \texttt{avg\_rtt\_ms} i~\texttt{rollback\_avg} zapisują dane pomiarowe
+z~każdego meczu. Wartości zmiennoprzecinkowe występują wyłącznie w~kolumnach pomiarowych,
+nigdy w~danych, które czyta symulacja. Migracje są ponumerowanymi plikami SQL, wbudowanymi
+w~plik wykonywalny i~stosowanymi przy starcie serwera.
+
+\input{graphs/baza}
+
+\section{Weryfikacja wyników}\label{sec:weryfikacja}
+
+System nie zapobiega oszustwom, lecz je wykrywa po meczu. To zastrzeżenie jest celowe:
+w~modelu peer-to-peer nie ma strony mającej władzę w~trakcie meczu, a~twierdzenie o~zapobieganiu
+byłoby nieprawdziwe.
+
+Po meczu rankingowym oba klienty niezależnie wysyłają na serwer zapis wejść obu graczy, sumy
+kontrolne co 30 klatek i~zgłoszony wynik. Serwer wykonuje trzy sprawdzenia:
+\begin{enumerate}
+  \item \textbf{Zgodność zgłoszeń.} Czy oba zapisy wejść są identyczne? Niezgodność oznacza,
+        że co najmniej jeden klient kłamie albo nastąpiła niewykryta rozbieżność; mecz jest
+        unieważniany.
+  \item \textbf{Ponowna symulacja.} Serwer uruchamia natywną kompilację tej samej symulacji
+        na zapisie wejść i~sprawdza, czy każda suma kontrolna i~wynik końcowy zgadzają się ze
+        zgłoszonymi.
+  \item \textbf{Wiarygodność wejść.} Statystyczne sprawdzenie strumienia wejść: mediana
+        czasu reakcji poniżej 12 klatek (około 200~ms), odchylenie standardowe momentu
+        wciśnięcia względem pierwszej możliwej klatki poniżej 0,75 klatki oraz okno 20 klatek
+        powtórzone bajt w~bajt co najmniej trzy razy, czyli ślad makra.
+\end{enumerate}
+
+Dopiero trzecie sprawdzenie dotyczy oszustwa, które gra zgodnie z~regułami, na przykład
+automatu wspomagającego gracza. Jest probabilistyczne, więc jego wynikiem jest oznaczenie
+konta do przeglądu, a~nie automatyczna kara. Tabela~\ref{tab:weryfikacja} zestawia skutki
+sprawdzeń.
+
+\begin{table}[H]
+  \centering
+  \caption{Skutki weryfikacji wyniku meczu rankingowego}
+  \label{tab:weryfikacja}
+  \footnotesize
+  \begin{tblr}{
+    width=\textwidth,
+    hlines, vlines,
+    colspec={X[l]X[l]},
+    row{1}={font=\bfseries}
+  }
+    Wynik sprawdzeń & Działanie \\
+    Wszystkie zgodne & wynik przyjęty, punkty LP naliczone \\
+    Niezgodne zapisy lub ponowna symulacja & mecz unieważniony, punkty bez zmian, oba konta oznaczone \\
+    Nietypowy strumień wejść & wynik przyjęty, konto oznaczone do przeglądu \\
+    Zgłoszenie tylko jednej strony & wynik przyjęty po 30~s oczekiwania, jeśli ponowna symulacja się zgadza \\
+  \end{tblr}
+\end{table}
+
+Ostatni wiersz wymaga komentarza. Jednostronne zgłoszenie musi się liczyć, bo inaczej każdy
+mecz rankingowy dałoby się unieważnić wyjściem z~gry. Nie może jednak być przyjmowane od razu,
+bo wtedy wygrywałby ten, czyj pakiet dotrze pierwszy, a~gracz, który wyszedł z~gry, ścigałby
+się z~poszkodowanym. Trzydzieści sekund oczekiwania sprawia, że oba zgłoszenia są w~ręku
+serwera, zanim cokolwiek zostanie rozstrzygnięte. Sfałszowane jednostronne zgłoszenie nadal
+musi być poprawną symulacją, która daje zgłoszony wynik, co ogranicza fałszerstwo z~\enquote{dowolny
+wynik} do \enquote{wynik, który mogłem osiągnąć}. Konto, którego wygrane przychodzą
+nieproporcjonalnie często przez rozłączenie przeciwnika, jest oznaczane do przeglądu.
+
+Poza zakresem pozostają: modyfikacja klienta w~trakcie meczu, zmowa dwóch graczy,
+automatyzacja nieodróżnialna od człowieka oraz manipulacja łączem. Wymienienie ich wprost
+jest uczciwsze niż pozostawienie luk do odkrycia.
+
+\section{Przeciwnik komputerowy}\label{sec:ai}
+
+Przeciwnik komputerowy jest skryptowanym automatem, a~nie modelem uczonym. Najważniejsza reguła
+architektoniczna brzmi: \emph{przeciwnik wytwarza wyłącznie pola bitowe wejścia}. Gra przez
+ten sam potok wejścia co człowiek, bez uprzywilejowanych akcji. Dzięki temu determinizm jest
+zachowany, mecze z~komputerem można zapisywać i~odtwarzać, przeciwnik nie może oszukiwać
+z~samej konstrukcji, a~dwóch takich przeciwników może generować wejścia dla testów sieciowych.
+
+Co cztery klatki przeciwnik ocenia sytuację (odległość, stan przeciwnika, własne zasoby,
+zdrowie) i~wybiera plan z~uporządkowanej listy reguł: cios przeciwlotniczy, kara za odsłonięcie,
+blok (kucający przeciw ciosom niskim), kontratak, pocisk, podejście, rzut, ruch neutralny.
+Plan obowiązuje do następnej decyzji. Siła przeciwnika wynika wyłącznie z~opóźnienia reakcji
+(10 klatek) i~losowości decyzji (5\% decyzji losowych, 95\% poprawnych bloków), a~nie z~dodatkowych
+obrażeń. Liczby te są w~danych, a~nie w~kodzie. Stan przeciwnika i~generator liczb losowych są
+w~stanie gry, więc mecz z~komputerem jest równie deterministyczny jak mecz dwóch ludzi.

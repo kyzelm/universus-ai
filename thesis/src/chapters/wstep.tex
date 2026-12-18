@@ -1,0 +1,89 @@
+\chapter{WSTĘP}\label{ch:wstep}
+
+Gry z~gatunku bijatyk (ang. \textit{fighting games}) należą do najstarszych gatunków gier
+wideo i~do dziś mają silną scenę turniejową. Dwóch graczy steruje postaciami na dwuwymiarowej
+arenie i~stara się sprowadzić punkty życia przeciwnika do zera przed upływem czasu rundy.
+Opis ten brzmi prosto, ale od strony technicznej gatunek należy do najbardziej wymagających:
+rozgrywka toczy się z~dokładnością do pojedynczej klatki obrazu, czyli 1/60 sekundy, a~gracze
+świadomie planują swoje działania wokół różnic tej wielkości. Każde opóźnienie sterowania,
+każda niespójność stanu gry między dwoma komputerami i~każda zgubiona klatka zmieniają wynik
+meczu.
+
+Te same cechy sprawiają, że gatunek jest niemal nieobecny w~przeglądarkach internetowych.
+Przeglądarka nie daje dostępu do wątków natywnych ani do surowych gniazd sieciowych, wymusza
+własny model pętli zdarzeń i~nie gwarantuje, że ten sam kod liczbowy da ten sam wynik na
+różnych maszynach. Jednocześnie przeglądarka jest najłatwiej dostępną platformą do gier:
+nie wymaga instalacji, działa na każdym systemie operacyjnym, a~udostępnienie meczu sprowadza
+się do wysłania odnośnika.
+
+\section{Cel i~zakres pracy}\label{sec:cel}
+
+Celem pracy jest wykonanie projektu oraz oprogramowania gry przeglądarkowej z~gatunku
+\enquote{fighting game} z~wieloma trybami pracy. Wynikiem pracy jest system o~nazwie roboczej
+\textit{Universus}, w~którego skład wchodzą:
+\begin{itemize}
+  \item deterministyczna symulacja rozgrywki napisana w~języku Go, kompilowana do WebAssembly
+        dla przeglądarki oraz natywnie dla serwera,
+  \item klient przeglądarkowy w~języku TypeScript, rysujący mecz biblioteką PixiJS i~menu
+        biblioteką React,
+  \item warstwa sieciowa realizująca technikę \textit{rollback} na kanale danych WebRTC,
+        z~zapasowym przekaźnikiem WebSocket,
+  \item serwer w~języku Go z~bazą danych PostgreSQL, odpowiedzialny za konta, dobieranie
+        przeciwników, ranking i~weryfikację wyników meczów przez ponowną symulację,
+  \item narzędzia do testowania determinizmu, odtwarzania zapisów meczów i~pomiarów wydajności.
+\end{itemize}
+
+Gra udostępnia pięć trybów: treningowy, lokalny dla dwóch graczy na jednym komputerze, mecz
+z~przeciwnikiem sterowanym przez komputer oraz dwa tryby sieciowe, rekreacyjny i~rankingowy.
+Pierwsze trzy działają bez serwera i~bez konta użytkownika. Tryby sieciowe różnią się nie
+tylko sposobem dobierania przeciwników: wyniki meczów rankingowych są weryfikowane przez serwer,
+a~meczów rekreacyjnych nie.
+
+Gra zawiera dwie postacie o~odmiennych stylach walki i~dwie areny. Liczba postaci została
+świadomie ograniczona: postać jest przede wszystkim zbiorem danych (parametry ruchu, ciosy,
+prostokąty kolizji) i~kolejna nie wnosi nic nowego do części inżynierskiej, za to kosztuje
+dziesiątki godzin rysowania animacji.
+
+\section{Główna teza techniczna}\label{sec:teza}
+
+Praca broni następującego twierdzenia: \emph{deterministyczną symulację bijatyki z~sieciową
+techniką rollback można uruchomić w~przeglądarce internetowej z~częstotliwością 60~Hz
+i~opóźnieniem sterowania akceptowalnym dla gatunku, przy jednym kodzie źródłowym symulacji
+kompilowanym zarówno do WebAssembly, jak i~do kodu natywnego serwera}. Twierdzenie to jest
+falsyfikowalne pomiarem: wystarczy pokazać klatkę, w~której symulacja wraz z~cofnięciem stanu
+nie mieści się w~budżecie 16,6~ms, albo jedną klatkę, w~której kod natywny i~WebAssembly
+dają różne stany. Rozdział~\ref{ch:testy} przedstawia pomiary, które temu twierdzeniu
+nie przeczą.
+
+\section{Ograniczenia zakresu}\label{sec:ograniczenia}
+
+Poniższe elementy zostały świadomie wyłączone z~zakresu pracy:
+\begin{itemize}
+  \item tryb fabularny,
+  \item przeciwnik oparty na uczeniu maszynowym (przeciwnik komputerowy jest skryptowanym
+        automatem regułowym),
+  \item ponowne łączenie z~przerwanym meczem sieciowym; rozłączenie oznacza porażkę
+        rozłączającego się gracza,
+  \item serwer TURN; jego rolę pełni przekaźnik WebSocket wbudowany w~serwer gry,
+  \item zapobieganie oszustwom w~trakcie meczu; system wykrywa oszustwa dopiero po meczu
+        (podrozdział~\ref{sec:weryfikacja}).
+\end{itemize}
+
+\section{Struktura pracy}\label{sec:struktura}
+
+Struktura pracy odpowiada planowi zawartemu w~zadaniu na pracę dyplomową.
+Rozdział~\ref{ch:analiza} analizuje istniejące gry przeglądarkowe z~gatunku bijatyk
+i~biblioteki służące do ich tworzenia. Rozdział~\ref{ch:zagadnienia} charakteryzuje wybrane
+zagadnienia tworzenia bijatyk: model klatkowy, determinizm symulacji, arytmetykę
+stałoprzecinkową, techniki sieciowe i~interpretację wejścia. Rozdział~\ref{ch:projekt}
+przedstawia projekt systemu, rozdział~\ref{ch:narzedzia} uzasadnia wybór narzędzi
+programistycznych, a~rozdział~\ref{ch:implementacja} opisuje implementację wraz
+z~problemami napotkanymi w~jej trakcie. Rozdział~\ref{ch:testy} omawia testowanie oraz
+analizę działania aplikacji, w~tym wyniki pomiarów. Pracę zamyka podsumowanie
+z~kierunkami dalszego rozwoju.
+
+W~tekście zachowano angielskie nazwy pojęć, które nie mają ustalonych polskich odpowiedników
+(np. \textit{rollback}, \textit{hitbox}). Przy pierwszym użyciu są one wyróżnione kursywą
+i~objaśnione, a~ich zestawienie zawiera słownik w~dodatku~\ref{ch:slownik}. Identyfikatory
+w~kodzie źródłowym, komentarze i~opisy zmian w~repozytorium są w~języku angielskim, co jest
+standardową praktyką w~projektach programistycznych.

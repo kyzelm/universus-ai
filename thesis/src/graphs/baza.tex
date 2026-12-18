@@ -1,0 +1,52 @@
+\begin{figure}[H]
+  \centering
+  \small
+  \begin{plantuml}
+    @startuml
+    skinparam defaultFontName Times New Roman
+    hide circle
+    hide methods
+    entity users {
+      id : bigserial
+      email : text
+      password_hash : text
+      display_name : text
+      flagged : boolean
+    }
+    entity ratings {
+      user_id : bigint
+      lp : integer
+      tier : smallint
+      matches, wins : integer
+    }
+    entity matches {
+      id : bigserial
+      mode : text
+      p1_id, p2_id : bigint
+      p1_character, p2_character : smallint
+      winner, end_frame
+      transport, avg_rtt_ms, rollback_avg
+      verified : text
+    }
+    entity match_submissions {
+      match_id, user_id : bigint
+      input_log : bytea
+      checksums : bytea
+      result : jsonb
+    }
+    entity verification_jobs {
+      match_id : bigint
+      status : text
+      attempts : smallint
+      result : jsonb
+    }
+    users ||--|| ratings
+    users ||--o{ matches
+    matches ||--o{ match_submissions
+    users ||--o{ match_submissions
+    matches ||--o| verification_jobs
+    @enduml
+  \end{plantuml}
+  \caption{Schemat bazy danych (uproszczony)}
+  \label{fig:baza}
+\end{figure}

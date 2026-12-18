@@ -1,0 +1,257 @@
+\chapter{CHARAKTERYSTYKA WYBRANYCH ZAGADNIEŃ TWORZENIA BIJATYK}\label{ch:zagadnienia}
+
+Rozdział wyjaśnia pojęcia i~problemy techniczne, bez których nie da się uzasadnić decyzji
+projektowych z~kolejnych rozdziałów. Nie zakłada znajomości gatunku: każde pojęcie z~żargonu
+graczy zostało przełożone na właściwość techniczną, taką jak precyzja czasowa, koszt obliczeń
+czy opóźnienie.
+
+\section{Klatka jako jednostka rozgrywki}\label{sec:klatka}
+
+Symulacja bijatyki przesuwa się w~stałych krokach, zwanych klatkami, z~częstotliwością 60~Hz.
+Budżet czasu jednej klatki wynosi więc
+\begin{equation}
+  T_{k} = \frac{1000~\text{ms}}{60} \approx 16{,}67~\text{ms}.
+  \label{eq:budzet}
+\end{equation}
+W~tym czasie system musi odczytać wejście, wykonać krok symulacji, rozstrzygnąć kolizje
+i~narysować obraz. Gra jest więc systemem czasu rzeczywistego o~miękkich ograniczeniach:
+przekroczenie budżetu nie powoduje awarii, ale zmienia przebieg meczu.
+
+Klatka nie jest szczegółem implementacji, lecz jednostką, w~której opisana jest cała
+rozgrywka. Każdy cios jest opisany trzema liczbami całkowitymi (tzw. \textit{frame data}):
+\begin{itemize}
+  \item \textit{startup} -- liczba klatek od wciśnięcia przycisku do pojawienia się obszaru
+        trafienia,
+  \item \textit{active} -- liczba klatek, przez które obszar trafienia istnieje,
+  \item \textit{recovery} -- liczba klatek po fazie aktywnej, w~których postać nie może
+        działać.
+\end{itemize}
+Cios z~czterema klatkami fazy \textit{startup} wygrywa z~ciosem, który ma ich pięć. Gracze
+znają te liczby i~planują wokół różnic jednej klatki, dlatego symulacja \enquote{prawie
+dokładna} jest w~tym gatunku błędna.
+
+Z~tych liczb wynika przewaga klatkowa (ang. \textit{frame advantage}), czyli różnica między
+chwilą, w~której może działać atakujący, a~chwilą, w~której może działać przeciwnik. Dla
+trafienia wynosi ona
+\begin{equation}
+  A_{\text{hit}} = h - (a_{r} + r),
+  \label{eq:przewaga}
+\end{equation}
+gdzie:\\
+$h$ -- liczba klatek ogłuszenia przeciwnika po trafieniu (\textit{hitstun}),\\
+$a_{r}$ -- liczba pozostałych klatek fazy aktywnej,\\
+$r$ -- liczba klatek fazy \textit{recovery}.\\
+Dla bloku w~miejsce $h$ wchodzi liczba klatek ogłuszenia po bloku (\textit{blockstun}).
+Dodatnia przewaga oznacza, że atakujący może działać wcześniej. Wartości te muszą wynikać
+z~danych, a~nie być wpisywane ręcznie, bo ręcznie wpisana przewaga rozjeżdża się z~danymi przy
+pierwszej zmianie balansu.
+
+\section{Prostokąty kolizji}\label{sec:prostokaty}
+
+Bijatyki dwuwymiarowe nie używają silników fizycznych. Kolizje opisane są osiowo
+wyrównanymi prostokątami trzech rodzajów:
+\begin{itemize}
+  \item \textit{hurtbox} -- obszar, w~którym postać może zostać trafiona,
+  \item \textit{hitbox} -- obszar, w~którym trafia cios; istnieje tylko w~fazie aktywnej,
+  \item \textit{pushbox} -- obszar, który nie pozwala postaciom na siebie nachodzić.
+\end{itemize}
+Prostokąty są zdefiniowane dla każdej klatki animacji w~danych postaci. Test przecięcia dwóch
+prostokątów sprowadza się do czterech porównań liczb całkowitych, co daje wynik dokładny,
+tani i~powtarzalny. Właśnie dlatego gatunek od trzech dekad używa prostokątów, a~nie
+wielokątów czy brył.
+
+Po trafieniu obie postacie zamierają na kilka klatek (\textit{hitstop}), co nadaje trafieniu
+odczuwalną wagę. Zatrzymanie to wpływa na to, kiedy możliwe jest następne działanie, jest więc
+częścią modelu czasowego, a~nie efektem graficznym.
+
+\section{Pętla o~stałym kroku czasowym}\label{sec:petla}
+
+Częstotliwość odświeżania monitora nie musi być równa częstotliwości symulacji: monitory
+pracują z~częstotliwością 60, 75, 144 czy 240~Hz, a~przeglądarka wywołuje funkcję rysującą
+(\texttt{requestAnimationFrame}) w~rytmie monitora. Symulacja nie może przyspieszać razem
+z~monitorem, bo zmieniłaby się wtedy prędkość gry. Stosuje się więc akumulator czasu: przy
+każdym wywołaniu rysowania do akumulatora dodaje się czas, który upłynął, a~symulacja wykonuje
+tyle kroków, ile pełnych okresów $T_k$ się w~nim zmieściło. Rysowanie jest oddzielone od
+symulacji i~może interpolować obraz między krokami, ale nigdy nie wpływa na stan gry.
+
+\section{Determinizm symulacji}\label{sec:determinizm}
+
+Symulację nazywa się deterministyczną, jeżeli z~tego samego stanu początkowego i~tej samej
+sekwencji wejść daje na każdej maszynie bajt w~bajt ten sam stan. Nie chodzi o~stan
+\enquote{wizualnie podobny}, lecz identyczny. Jak pokazuje podrozdział~\ref{sec:rollback},
+technika rollback i~weryfikacja wyników przez ponowną symulację są bez tej właściwości
+niemożliwe, więc determinizm jest warunkiem wstępnym architektury, a~nie cechą jakościową.
+
+Tabela~\ref{tab:niedeterminizm} zestawia źródła niedeterminizmu, które musi wyeliminować
+projekt symulacji.
+
+\begin{table}[H]
+  \centering
+  \caption{Źródła niedeterminizmu i~sposoby ich eliminacji}
+  \label{tab:niedeterminizm}
+  \footnotesize
+  \begin{tblr}{
+    width=\textwidth,
+    hlines, vlines,
+    colspec={X[1,l]X[2,l]},
+    row{1}={font=\bfseries}
+  }
+    Źródło & Reguła \\
+    Arytmetyka zmiennoprzecinkowa & zakaz typów zmiennoprzecinkowych w~symulacji, arytmetyka stałoprzecinkowa \\
+    Kolejność iteracji po mapach & zakaz iteracji po mapach; tablice o~stałych indeksach \\
+    Czas zegarowy & symulacja nie ma dostępu do zegara; jedynym zegarem jest numer klatki \\
+    Liczby losowe & wyłącznie generator z~ziarnem, którego stan jest częścią stanu gry \\
+    Współbieżność & symulacja jednowątkowa, bez gorutyn i~kanałów \\
+    Adresy w~pamięci & wskaźniki nigdy nie są porównywane, haszowane ani zapisywane \\
+    Niezainicjowana pamięć & stan jawnie zerowany, brak niejawnego wyrównania w~strukturze \\
+    Ustawienia użytkownika & rozwiązywane po stronie klienta przed spakowaniem wejścia \\
+  \end{tblr}
+\end{table}
+
+Najpoważniejszym źródłem jest arytmetyka zmiennoprzecinkowa. Standard IEEE~754 dopuszcza
+różnice w~precyzji obliczeń pośrednich, kompilatory mogą zmieniać kolejność działań,
+a~implementacje funkcji bibliotecznych, takich jak sinus czy pierwiastek, różnią się między
+platformami~\cite{goldberg1991}. Różnica na ostatnim bicie wyniku po kilku tysiącach klatek
+rośnie do różnicy pozycji postaci, a~ta do innego wyniku meczu.
+
+\section{Arytmetyka stałoprzecinkowa}\label{sec:stalo}
+
+W~arytmetyce stałoprzecinkowej liczba rzeczywista $x$ jest przechowywana jako liczba
+całkowita $X = \lfloor x \cdot 2^{f} \rfloor$, gdzie $f$ jest liczbą bitów części ułamkowej.
+W~formacie 16.16, zastosowanym w~projekcie, liczba zajmuje 32 bity, z~czego 16 przypada na
+część całkowitą i~16 na ułamkową. Zakres wynosi $\pm 32\,768$ jednostek, a~rozdzielczość
+$2^{-16} \approx 0{,}000015$ jednostki. Dodawanie i~odejmowanie są zwykłymi działaniami na
+liczbach całkowitych. Mnożenie i~dzielenie wymagają przesunięcia:
+\begin{equation}
+  X \otimes Y = \left\lfloor \frac{X \cdot Y}{2^{16}} \right\rfloor, \qquad
+  X \oslash Y = \left\lfloor \frac{X \cdot 2^{16}}{Y} \right\rfloor,
+  \label{eq:stalo}
+\end{equation}
+przy czym iloczyn $X \cdot Y$ i~wartość $X \cdot 2^{16}$ są liczone na 64 bitach, by nie
+nastąpiło przepełnienie. Wszystkie te działania są całkowite, więc dają ten sam wynik na
+każdym procesorze i~w~każdym środowisku uruchomieniowym, w~tym w~WebAssembly.
+
+Arena gry ma szerokość kilkuset jednostek, a~najmniejsze stałe (np. przyspieszenie
+grawitacyjne) mają rząd dziesiątych części jednostki na klatkę, więc zarówno zakres, jak
+i~precyzja formatu 16.16 mają zapas o~kilka rzędów wielkości.
+
+\section{Techniki sieciowe}\label{sec:sieci}
+
+\subsection{Synchronizacja przez opóźnienie wejścia}
+
+Najprostszą techniką sieciowej synchronizacji symulacji jest \textit{lockstep}: każdy
+uczestnik wysyła swoje wejścia, a~symulacja wykonuje klatkę dopiero wtedy, gdy ma wejścia
+wszystkich graczy. Technika ta była stosowana w~grach strategicznych, w~których przesyła się
+polecenia zamiast stanu setek jednostek~\cite{bettner2001}. W~bijatykach jej odmianą jest
+synchronizacja przez opóźnienie wejścia (ang. \textit{delay-based}): wejście lokalne jest
+wykonywane dopiero po kilku klatkach, tak by w~tym czasie dotarło do przeciwnika. Wada jest
+zasadnicza: opóźnienie sterowania rośnie razem z~opóźnieniem sieciowym, a~jego wahania
+powodują zatrzymania gry.
+
+\subsection{Predykcja po stronie klienta}
+
+Gry akcji z~widokiem z~perspektywy pierwszej osoby stosują inny model: serwer jest
+autorytatywny, a~klient przewiduje skutki własnych działań i~interpoluje ruch innych graczy.
+Model ten toleruje opóźnienie rzędu 100~ms dzięki wygładzaniu ruchu, ale wymaga serwera
+uczestniczącego w~każdej klatce i~akceptuje, że różni gracze widzą świat w~nieco różnych
+chwilach. W~bijatyce, w~której kluczowa jest kolejność zdarzeń z~dokładnością do klatki,
+takie przybliżenie jest nie do przyjęcia.
+
+\subsection{Technika rollback}\label{sec:rollback}
+
+Technika rollback, spopularyzowana przez bibliotekę GGPO~\cite{ggpo,infil2020}, rozwiązuje
+problem odwrotnie. Gra nigdy nie czeka na przeciwnika. W~każdej klatce wykonuje krok
+symulacji z~prawdziwym wejściem lokalnym i~\emph{przewidywanym} wejściem przeciwnika,
+przyjmując, że przeciwnik trzyma to samo, co w~ostatniej znanej klatce. Gdy prawdziwe wejście
+przeciwnika nadejdzie, na przykład pięć klatek później, gra porównuje je z~przewidywaniem.
+Jeżeli się zgadzają, nic się nie dzieje. Jeżeli nie, symulacja wraca do zapisanego stanu
+ostatniej pewnej klatki, ponownie wykonuje wszystkie kolejne klatki z~poprawnymi wejściami
+i~dochodzi do poprawionej teraźniejszości, wszystko w~budżecie jednej klatki.
+
+Lokalny gracz widzi reakcję swojej postaci bez dodatkowego opóźnienia, a~kosztem jest
+okazjonalna, zwykle niezauważalna korekta pozycji przeciwnika. Technika wymaga trzech
+właściwości symulacji:
+\begin{itemize}
+  \item stan musi dać się tanio zapisać i~odtworzyć,
+  \item ponowne wykonanie klatek musi dawać identyczny wynik, czyli symulacja musi być
+        deterministyczna,
+  \item symulacja musi być szybka: cofnięcie o~$n$ klatek oznacza $n+1$ kroków symulacji
+        w~jednej klatce obrazu.
+\end{itemize}
+
+Technika ta nie jest nowa w~sensie naukowym. Jest odmianą optymistycznej synchronizacji
+z~rozproszonej symulacji zdarzeń dyskretnych, opisanej przez Jeffersona jako mechanizm
+\textit{Time Warp}~\cite{jefferson1985,fujimoto2000}: proces wykonuje obliczenia spekulatywnie,
+a~gdy otrzyma komunikat z~przeszłości, cofa się do zapisanego stanu i~liczy ponownie. Nowością
+w~zastosowaniu do bijatyk nie jest sam algorytm, lecz ograniczenie: cofnięcie i~ponowne
+wykonanie muszą zmieścić się w~budżecie przewidzianym na jeden krok symulacji.
+
+\subsection{Parametry techniki rollback}
+
+Typowe parametry przyjęte w~bibliotece GGPO i~w~komercyjnych bijatykach to: dwie klatki
+opóźnienia wejścia, które zmniejszają liczbę błędnych przewidywań małym, stałym kosztem,
+maksymalna głębokość cofnięcia siedmiu lub ośmiu klatek oraz przewidywanie przez powtórzenie
+ostatniego wejścia. Jeżeli przeciwnik pozostaje w~tyle o~więcej klatek, niż wynosi
+maksymalna głębokość cofnięcia, gra musi się zatrzymać i~poczekać.
+
+Ważnym elementem jest synchronizacja czasu. Dwa komputery mają dwa niezależne zegary i~mogą
+się rozjechać o~kilka klatek. Komputer, który wyprzedza przeciwnika, powinien co jakiś czas
+pominąć klatkę, by przeciwnik go dogonił. Przyspieszanie jest niewskazane, bo jest widoczne,
+a~pojedyncza pominięta klatka nie.
+
+\subsection{Zdarzenia poza stanem gry}
+
+Technika rollback wymaga, by cały stan wpływający na rozgrywkę był w~zapisywanej strukturze.
+Wszystko, co jest poza nią, nie zostanie cofnięte. Klasycznym błędem jest dźwięk trafienia
+odtwarzany osiem razy podczas cofnięcia o~osiem klatek albo trafienie, którego dźwięk zagrał,
+choć po korekcie trafienia nie było. Rozwiązaniem jest zapisywanie zdarzeń jako znaczników
+w~stanie i~odpalanie efektów wyłącznie dla klatek potwierdzonych, czyli takich, których
+wejścia obu graczy są już znane.
+
+\section{Interpretacja wejścia}\label{sec:wejscie}
+
+\subsection{Próbkowanie}
+
+Zdarzenia klawiatury w~przeglądarce przychodzą w~nieprzewidywalnych chwilach, zależnych od
+systemu operacyjnego i~obciążenia. Symulacja nie może być nimi sterowana bezpośrednio.
+Wejście jest próbkowane raz na klatkę i~pakowane do pola bitowego, a~symulacja otrzymuje
+wyłącznie to pole. Wszystko przed spakowaniem jest niedeterministyczne i~należy do klienta,
+wszystko po nim jest deterministyczne i~należy do symulacji.
+
+\subsection{Rozwiązywanie sprzecznych kierunków}
+
+Klawiatura pozwala wcisnąć jednocześnie lewo i~prawo albo górę i~dół. Sytuację tę nazywa się
+\textit{SOCD} (ang. \textit{simultaneous opposing cardinal directions}) i~musi ona być
+rozstrzygnięta jednoznacznie. Przyjęty standard turniejowy to kierunek neutralny dla
+lewo+prawo i~góra dla góra+dół. Rozstrzygnięcie musi nastąpić przed spakowaniem wejścia, by
+sieć i~zapis meczu widziały już tylko czysty stan.
+
+\subsection{Rozpoznawanie ruchów specjalnych}
+
+Ciosy specjalne wywołuje się sekwencją kierunków zakończoną przyciskiem. Kierunki zapisuje
+się w~notacji klawiatury numerycznej: 2 to dół, 6 to przód, 3 to dół-przód. Ćwierćkole
+w~przód (ang. \textit{quarter-circle forward}, QCF) to sekwencja 2, 3, 6, a~ruch
+\enquote{smoczego ciosu} (ang. \textit{dragon punch}, DP) to 6, 2, 3. Rozpoznawanie
+przeszukuje historię wejść wstecz od bieżącej klatki w~oknie kilkunastu klatek, pozwalając
+pominąć kierunki pośrednie.
+
+Ruch DP zawiera w~sobie podciąg podobny do QCF, więc bez jawnej kolejności sprawdzania każda
+próba DP daje cios ćwierćkola. Dlatego ruchy złożone sprawdza się przed prostszymi. Ten sam
+problem wraca dla ruchu podwójnego ćwierćkola (2, 3, 6, 2, 3, 6), który czytany wstecz
+zawiera sekwencję DP.
+
+\subsection{Buforowanie}
+
+Wciśnięcie przycisku, które nastąpiło kilka klatek przed chwilą, w~której postać może działać,
+nie powinno przepaść. Bufor wejścia przechowuje wciśnięcie przez kilka klatek i~wykonuje je
+w~pierwszej klatce, w~której jest to dozwolone. Bufor sprawia, że gra jest responsywna, ale
+jego stan musi być częścią stanu gry, bo inaczej po cofnięciu zostałby wykonany inny cios.
+
+\section{Zaufanie w~modelu peer-to-peer}\label{sec:zaufanie}
+
+W~rozgrywce peer-to-peer nie ma serwera, który w~trakcie meczu rozstrzyga, co się wydarzyło.
+Oba komputery mają pełny stan gry i~pełną kontrolę nad własnym oprogramowaniem, więc nic, co
+działa po stronie klienta, nie jest godne zaufania. Zapobieganie oszustwom w~trakcie meczu
+jest w~tym modelu niemożliwe. Możliwe jest natomiast wykrywanie ich po meczu: jeżeli symulacja
+jest deterministyczna, cały mecz da się odtworzyć z~zapisu wejść, a~serwer może sam przeliczyć
+mecz i~porównać wynik ze zgłoszonym. Ten mechanizm opisuje podrozdział~\ref{sec:weryfikacja}.

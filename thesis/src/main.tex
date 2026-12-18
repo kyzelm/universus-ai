@@ -1,0 +1,228 @@
+\documentclass[12pt,a4paper,twoside,openright]{report}
+
+% --- Language ---
+\usepackage[english,polish]{babel}
+\usepackage{indentfirst}
+\usepackage{csquotes}
+
+% --- Page Layout ---
+\usepackage{geometry}
+\geometry{a4paper, inner=3cm, outer=2.5cm, top=2cm, bottom=2cm}
+\usepackage[onehalfspacing]{setspace}
+
+% --- Fonts ---
+\usepackage{amsmath}
+\usepackage{unicode-math}
+\usepackage{microtype}
+\usepackage{luavlna}
+
+\setmainfont{Times New Roman}
+\setmathfont{TeX Gyre Termes Math}
+\newfontfamily\headingfont{Liberation Sans Narrow}
+
+% --- Headings ---
+\usepackage{titlesec}
+
+\titleformat{\chapter}[hang]
+{\headingfont\bfseries\fontsize{14pt}{17pt}\selectfont}
+{\thechapter.}{0.5em}{}
+\titlespacing*{\chapter}{0pt}{0pt}{12pt}
+
+\titleformat{\section}
+{\headingfont\bfseries\fontsize{13pt}{16pt}\selectfont}
+{\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{12pt}{6pt}
+
+\titleformat{\subsection}
+{\headingfont\bfseries\fontsize{12pt}{14pt}\selectfont}
+{\thesubsection.}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+
+% --- Figures ---
+\usepackage{graphicx}
+\graphicspath{{images/}}
+\usepackage{float}
+\usepackage{caption}
+\captionsetup{labelsep=period}
+
+% --- Tables ---
+\usepackage{tabularray}
+
+% --- Lists ---
+\usepackage{enumitem}
+
+% --- Graphs ---
+\usepackage[output=latex]{plantuml}
+
+% --- Listings ---
+\usepackage{listings}
+\renewcommand*{\lstlistlistingname}{Spis listingów}
+
+\usepackage{xcolor}
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codelightgray}{rgb}{0.4,0.4,0.4}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{mystyle}{
+  frame=single,
+  commentstyle=\color{codelightgray},
+  keywordstyle=\color{magenta},
+  numberstyle=\color{black},
+  stringstyle=\color{codepurple},
+  basicstyle=\ttfamily\footnotesize,
+  breakatwhitespace=false,
+  breaklines=true,
+  captionpos=t,
+  belowcaptionskip=12pt,
+  keepspaces=true,
+  numbers=left,
+  numbersep=8pt,
+  showspaces=false,
+  showstringspaces=false,
+  showtabs=false,
+  tabsize=2
+}
+\lstset{style=mystyle}
+
+\lstdefinelanguage{Go}{
+  morekeywords={break,case,chan,const,continue,default,defer,else,fallthrough,for,func,go,goto,if,
+    import,interface,map,package,range,return,select,struct,switch,type,var,int,int32,int64,uint8,
+    uint16,uint32,uint64,byte,bool,string,true,false,nil},
+  sensitive=true,
+  morecomment=[l]{//},
+  morecomment=[s]{/*}{*/},
+  morestring=[b]",
+  morestring=[b]`
+}
+\lstdefinelanguage{TypeScript}{
+  morekeywords={const,let,function,return,if,else,for,while,new,class,interface,type,export,import,
+    from,true,false,null,undefined,number,boolean,string},
+  sensitive=true,
+  morecomment=[l]{//},
+  morecomment=[s]{/*}{*/},
+  morestring=[b]',
+  morestring=[b]"
+}
+
+% --- Draft markers: measurements still to be run on the defended code ---
+\newcommand{\dopomiaru}[1][]{\colorbox{yellow!40}{\textbf{[DO POMIARU#1]}}}
+
+% --- Bibliography ---
+\usepackage[
+  backend=biber,
+  style=numeric
+]{biblatex}
+\addbibresource{main.bib}
+\setcounter{biburlnumpenalty}{9000}
+\setcounter{biburllcpenalty}{7000}
+\setcounter{biburlucpenalty}{8000}
+\appto{\bibsetup}{\sloppy}
+
+% --- Attachments ---
+\usepackage{pdfpages}
+
+% --- Links ---
+\usepackage[hidelinks]{hyperref}
+\usepackage{bookmark}
+\hypersetup{
+  pdftitle  = {System gry przeglądarkowej z gatunku „fighting game'' z wieloma trybami pracy},
+  pdfauthor = {Damian Osiński},
+  pdflang   = {pl}
+}
+
+\title{System gry przeglądarkowej z gatunku „fighting game'' z wieloma trybami pracy}
+\author{Damian Osiński}
+\date{\today}
+
+\begin{document}
+
+  \pagestyle{empty}
+
+  \begin{titlepage}
+    \headingfont\bfseries\singlespacing\centering
+
+    {\fontsize{16pt}{19pt}\selectfont\addfontfeature{LetterSpace=19} POLITECHNIKA ŚWIĘTOKRZYSKA\par}
+    {\fontsize{16pt}{19pt}\selectfont Wydział Elektrotechniki, Automatyki i Informatyki\par}
+    \vspace{2pt}
+    \hrule height 1.5pt
+    \vspace{3cm}
+
+    {\fontsize{18pt}{22pt}\selectfont Damian Osiński\par}
+    {\fontsize{12pt}{14pt}\selectfont Numer albumu: 95930\par}
+    \vspace{2.5cm}
+
+    {\fontsize{20pt}{24pt}\selectfont
+    System gry przeglądarkowej z~gatunku „fighting game'' z~wieloma trybami pracy\par}
+    \vspace{12pt}
+    {\fontsize{14pt}{17pt}\selectfont
+    Praca dyplomowa\\
+    na studiach I-go stopnia\\
+    na kierunku Informatyka\par}
+
+    \vfill
+    \begin{flushright}
+      \mdseries\fontsize{12pt}{14pt}\selectfont
+      \setlength{\parskip}{6pt}
+      Promotor pracy dyplomowej:\par
+      Prof. dr hab. inż. Volodymyr Ovsyak\par
+      Katedra Informatyki Stosowanej\par
+    \end{flushright}
+    \vspace{2cm}
+
+    {\fontsize{12pt}{14pt}\selectfont Kielce \the\year\par}
+  \end{titlepage}
+  \cleardoublepage
+
+  \includepdf{attachments/zadanie.pdf}
+  \cleardoublepage
+
+  \includepdf{attachments/oswiadczenie.pdf}
+  \cleardoublepage
+
+  \includepdf{attachments/oswiadczenie-autora-pracy.pdf}
+  \cleardoublepage
+
+  \input{chapters/streszczenie}
+  \cleardoublepage
+
+  \pagestyle{plain}
+  {\headingfont
+  {\centering\bfseries\fontsize{16pt}{19pt}\selectfont SPIS\ \ TREŚCI\par}
+  \vspace{28pt}
+  \makeatletter\@starttoc{toc}\makeatother
+  }
+
+  \input{chapters/wstep}
+  \input{chapters/analiza}
+  \input{chapters/zagadnienia}
+  \input{chapters/projekt}
+  \input{chapters/narzedzia}
+  \input{chapters/implementacja}
+  \input{chapters/testy}
+  \input{chapters/podsumowanie}
+
+  {\headingfont
+  \printbibliography[heading=bibintoc, title={LITERATURA}]}
+
+  \appendix
+  \input{chapters/zalaczniki}
+
+  \headingfont
+
+  \cleardoublepage
+  \phantomsection
+  \addcontentsline{toc}{chapter}{\listtablename}
+  \listoftables
+
+  \cleardoublepage
+  \phantomsection
+  \addcontentsline{toc}{chapter}{\listfigurename}
+  \listoffigures
+
+  \cleardoublepage
+  \phantomsection
+  \addcontentsline{toc}{chapter}{\lstlistlistingname}
+  \lstlistoflistings
+
+\end{document}

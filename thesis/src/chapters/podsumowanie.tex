@@ -1,0 +1,81 @@
+\chapter{PODSUMOWANIE}\label{ch:podsumowanie}
+
+Celem pracy było wykonanie projektu oraz oprogramowania gry przeglądarkowej z~gatunku
+\enquote{fighting game} z~wieloma trybami pracy. Cel został osiągnięty: powstał system
+złożony z~deterministycznej symulacji w~Go, kompilowanej do WebAssembly i~natywnie, klienta
+przeglądarkowego w~TypeScript, warstwy sieciowej z~techniką rollback na kanale WebRTC
+z~zapasowym przekaźnikiem WebSocket oraz serwera z~bazą PostgreSQL. Gra udostępnia pięć trybów:
+trening, grę lokalną, grę z~komputerem oraz grę sieciową rekreacyjną i~rankingową, przy czym
+trzy pierwsze działają bez serwera.
+
+\section{Realizacja wymagań}
+
+Tabela~\ref{tab:realizacja} zestawia wymagania niefunkcjonalne z~rozdziału~\ref{ch:projekt}
+z~wynikami z~rozdziału~\ref{ch:testy}.
+
+\begin{table}[H]
+  \centering
+  \caption{Realizacja wymagań niefunkcjonalnych}
+  \label{tab:realizacja}
+  \footnotesize
+  \begin{tblr}{
+    width=\textwidth,
+    hlines, vlines,
+    colspec={X[2,l]X[1,l]X[1.4,l]},
+    row{1}={font=\bfseries}
+  }
+    Wymaganie & Cel & Wynik \\
+    Krok symulacji, 99. percentyl & $<$ 0,5~ms & 0,026~ms \\
+    Cofnięcie o~8 klatek, 99. percentyl & $<$ 4~ms & 0,525~ms \\
+    Obraz przy ciągłych cofnięciach & 60 klatek/s & 16,7/16,8~ms (p50/p99) \\
+    Zgodność natywny--WebAssembly & identyczne sumy & 24\,073 klatek, 0 różnic \\
+    Rozbieżności między graczami & zero & 0 w~około 800 porównaniach \\
+    Rozmiar stanu gry & $<$ 2~KB & 720~B \\
+    Przejście na przekaźnik & do 5~s & 5~s, zero rozbieżności \\
+    Opóźnienie online względem offline & $\leq$ 2 klatki & \dopomiaru \\
+  \end{tblr}
+\end{table}
+
+Teza techniczna postawiona we wstępie, że deterministyczną symulację bijatyki z~techniką
+rollback można uruchomić w~przeglądarce z~częstotliwością 60~Hz przy jednym kodzie symulacji
+dla klienta i~serwera, nie została przez pomiary podważona. Brakuje pomiaru opóźnienia od
+wciśnięcia przycisku do zmiany obrazu oraz sesji między dwoma komputerami, które zostaną
+wykonane na ostatecznej wersji kodu.
+
+\section{Wnioski}
+
+Z~pracy wynikają następujące wnioski ogólniejsze niż sam projekt:
+\begin{enumerate}
+  \item \textbf{Determinizm musi być sprawdzany, a~nie zakładany.} Zakaz liczb
+        zmiennoprzecinkowych, test układu struktury stanu i~bramka determinizmu w~CI kosztowały
+        niewiele, a~każdy z~nich zatrzymał błąd, którego inaczej nie dałoby się znaleźć.
+  \item \textbf{Jeden kod symulacji upraszcza zaufanie.} Weryfikacja wyników przez ponowną
+        symulację jest możliwa tylko dlatego, że serwer uruchamia dokładnie ten sam kod co
+        klienty. Jest to najmocniejsze uzasadnienie wyboru Go i~WebAssembly.
+  \item \textbf{Stan poza strukturą stanu gry to błąd bez widocznej przyczyny.} Bufor wejścia,
+        pociski, kamera, przeciwnik komputerowy, tryb treningowy -- każdy z~tych elementów musiał
+        trafić do jednej płaskiej struktury, by technika rollback działała.
+  \item \textbf{Narzędzie, którego nikt nie uruchomił, jest twierdzeniem.} Kilka mechanizmów
+        testowych i~pomiarowych zawiodło przy pierwszym prawdziwym uruchomieniu, a~jeden znalazł
+        rozbieżność podłożoną przez własne stanowisko testowe.
+  \item \textbf{Architektura dopasowana do wymagań.} Jeden plik wykonywalny serwera, cztery
+        zależności, kolejka w~bazie danych zamiast brokera komunikatów -- przy jednocyfrowej
+        liczbie użytkowników każdy dodatkowy element byłby kosztem bez zysku.
+\end{enumerate}
+
+\section{Kierunki dalszego rozwoju}
+
+Projekt można rozwijać w~kilku kierunkach:
+\begin{itemize}
+  \item \textbf{Przeciwnik oparty na uczeniu maszynowym.} Ponieważ przeciwnik komputerowy gra
+        przez to samo pole bitowe co człowiek, a~symulacja działa natywnie znacznie szybciej
+        niż w~czasie rzeczywistym, system nadaje się jako środowisko uczenia ze wzmocnieniem.
+        Jest to naturalny temat pracy magisterskiej.
+  \item \textbf{Porównanie z~synchronizacją przez opóźnienie wejścia.} Na tej samej symulacji
+        można zbudować wariant sieciowy bez cofnięć i~porównać obie techniki bezpośrednio.
+  \item \textbf{Tryb widza i~ponowne łączenie.} Wymagają przesyłania pełnego stanu w~trakcie
+        meczu, czego obecna architektura celowo unika.
+  \item \textbf{Więcej postaci i~aren.} Postać jest zbiorem danych, więc kolejne nie wymagają
+        zmian w~kodzie symulacji, a~jedynie danych i~grafiki.
+  \item \textbf{Obsługa urządzeń mobilnych.} Sterowanie dotykowe i~układ ekranu dla telefonów.
+\end{itemize}

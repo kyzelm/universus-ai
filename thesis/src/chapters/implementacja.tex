@@ -1,0 +1,443 @@
+\chapter{IMPLEMENTACJA PROJEKTU}\label{ch:implementacja}
+
+Rozdział opisuje implementację systemu: organizację kodu, symulację, granicę WebAssembly,
+pętlę klienta, warstwę sieciową, widok i~serwer. Ostatni podrozdział przedstawia wybrane
+problemy napotkane w~trakcie implementacji. Problemy te były zapisywane na bieżąco w~dzienniku
+implementacji, z~datą, przyczyną i~rozwiązaniem.
+
+\section{Organizacja kodu}\label{sec:organizacja}
+
+Projekt jest jednym repozytorium z~jednym modułem Go i~jedną wersją. Strukturę katalogów
+i~rozmiar kodu przedstawia tabela~\ref{tab:repo}.
+
+\begin{table}[H]
+  \centering
+  \caption{Struktura repozytorium i~rozmiar kodu}
+  \label{tab:repo}
+  \footnotesize
+  \begin{tblr}{
+    width=\textwidth,
+    hlines, vlines,
+    colspec={X[0.8,l]X[2.4,l]X[0.8,r]X[0.8,r]},
+    row{1}={font=\bfseries}
+  }
+    Katalog & Zawartość & Linie kodu & w~tym testy \\
+    \texttt{sim/} & deterministyczna symulacja, punkt wejścia WebAssembly & 8825 & 5232 \\
+    \texttt{server/} & serwer: konta, kolejka, przekaźnik, weryfikacja, migracje & 3833 & 1684 \\
+    \texttt{data/} & dane postaci i~balansu (JSON) oraz ich ładowanie & 1692 & 1375 \\
+    \texttt{tools/} & narzędzie odtwarzania, bramka determinizmu, test wydajności & 972 & 134 \\
+    \texttt{client/src/} & klient TypeScript: pętla, widok, sieć, menu (55 plików) & 7602 & -- \\
+    \texttt{testdata/} & korpus zapisów meczów do testów determinizmu & -- & -- \\
+    \texttt{art/} & źródłowe eksporty grafiki z~Aseprite & -- & -- \\
+  \end{tblr}
+\end{table}
+
+Liczby linii kodu Go obejmują testy. Symulacja nie importuje niczego spoza kilku podstawowych
+pakietów biblioteki standardowej; serwer importuje symulację natywnie, a~klient ładuje ją jako
+plik \texttt{main.wasm}.
+
+\section{Symulacja}\label{sec:impl-sim}
+
+\subsection{Typ stałoprzecinkowy}
+
+Liczby stałoprzecinkowe mają własny typ \texttt{Fix}, odrębny od \texttt{int32}, więc
+kompilator nie pozwala przypadkowo pomieszać jednostek. Implementację podstawowych działań
+przedstawia listing~\ref{lst:fix}. Dodawanie i~odejmowanie to zwykłe operatory.
+
+\begin{lstlisting}[language=Go, caption={Typ stałoprzecinkowy 16.16}, label={lst:fix}]
+// Fix is a 16.16 fixed-point number.
+type Fix int32
+
+const (
+	FracBits = 16
+	One      = Fix(1 << FracBits)
+)
+
+func FromInt(i int) Fix { return Fix(i) << FracBits }
+
+// ToInt floors, including for negatives.
+func (a Fix) ToInt() int { return int(a >> FracBits) }
+
+// Mul is exact via an int64 intermediate.
+func (a Fix) Mul(b Fix) Fix { return Fix((int64(a) * int64(b)) >> FracBits) }
+
+// Div truncates toward zero when inexact.
+func (a Fix) Div(b Fix) Fix { return Fix((int64(a) << FracBits) / int64(b)) }
+\end{lstlisting}
+
+Wartości dziesiętne z~plików JSON (np. prędkość chodu 1,5) są zamieniane na \texttt{Fix}
+własnym parserem, który używa wyłącznie arytmetyki całkowitej. Standardowy parser JSON
+odczytałby je jako \texttt{float64}, co jest w~pakiecie symulacji zabronione.
+
+\subsection{Krok symulacji}
+
+Funkcja \texttt{Advance} wykonuje jedną klatkę. Najpierw czyści znaczniki zdarzeń, zapisuje
+wejścia do historii i~obsługuje stany, w~których mecz stoi (zatrzymanie po trafieniu,
+zatrzymanie ciosu super, przerwa między rundami). W~pozostałych klatkach wywołuje funkcję
+\texttt{fight}, w~której dziewięć kroków z~rysunku~\ref{fig:kolejnosc} to kolejne wywołania
+funkcji, jak pokazuje listing~\ref{lst:fight}.
+
+\begin{lstlisting}[language=Go, caption={Kroki symulacji w~funkcji \texttt{fight} (fragment)}, label={lst:fight}]
+func (s *GameState) fight(in [2]uint16) {
+	// 1. Resolve inputs.
+	for i := range s.Players {
+		s.resolveInputs(i, in[i])
+	}
+	// 2. Advance state machines.
+	for i := range s.Players {
+		s.advanceState(i)
+	}
+	// 3. Movement and gravity.
+	for i := range s.Players {
+		s.integrate(i)
+	}
+	// 4. Pushboxes and stage bounds, then turn to face the opponent.
+	s.separate()
+	s.clampToStage()
+	s.updateFacing()
+	// 5. Projectiles ... 6. Hit detection ... 7. Hit resolution ...
+	// 8. Timers, resources, round state.
+}
+\end{lstlisting}
+
+Pętle po graczach zawsze iterują od gracza 0 do gracza 1, więc kolejność jest stała. Kierunek,
+w~którym zwrócona jest postać, aktualizowany jest po ustaleniu ostatecznych pozycji, a~przed
+wykrywaniem trafień, i~tylko w~stanach naziemnych, w~których postać może działać. Utrzymanie
+kierunku przez cały skok jest tym, co pozwala przeskoczyć przeciwnika i~zaatakować go od tyłu.
+
+\subsection{Zapis, odczyt i~suma kontrolna}
+
+Ponieważ \texttt{GameState} jest płaską strukturą bez wskaźników, zapis stanu to przypisanie
+\texttt{saved := s}, a~odczyt to \texttt{s = saved}; kompilator zamienia oba na kopiowanie
+bloku pamięci. Suma kontrolna FNV-1a jest liczona bezpośrednio nad bajtami struktury
+(listing~\ref{lst:checksum}).
+
+\begin{lstlisting}[language=Go, caption={Suma kontrolna stanu gry}, label={lst:checksum}]
+const (
+	fnvOffset = 2166136261
+	fnvPrime  = 16777619
+)
+
+func fnv1a(b []byte) uint32 {
+	h := uint32(fnvOffset)
+	for _, c := range b {
+		h ^= uint32(c)
+		h *= fnvPrime
+	}
+	return h
+}
+
+// Checksum is FNV-1a over the raw bytes of the state.
+func (s *GameState) Checksum() uint32 {
+	return fnv1a(unsafe.Slice((*byte)(unsafe.Pointer(s)), unsafe.Sizeof(*s)))
+}
+\end{lstlisting}
+
+Bezpieczeństwo tego rozwiązania zależy od braku niejawnych bajtów wyrównania w~strukturze.
+Pilnuje tego test \texttt{TestGameStateHasNoImplicitPadding}, który przez refleksję przechodzi
+przez układ struktury i~sprawdza, że każde pole zaczyna się dokładnie tam, gdzie skończyło się
+poprzednie. Test sprawdza też, że do struktury nie trafił typ zmiennoprzecinkowy ukryty pod
+aliasem, którego nie wykryłoby wyszukiwanie tekstowe w~CI.
+
+\subsection{Sesja i~bufor stanów}
+
+Symulację do techniki rollback opakowuje typ \texttt{Session}. Przechowuje on pierścień
+dwunastu zapisanych stanów, wejścia, które doprowadziły do każdego z~nich, oraz pierścień
+64 klatek zdarzeń. Każdy krok najpierw zapisuje stan na początku klatki, potem go przesuwa,
+a~na koniec zapisuje zdarzenia pod numerem klatki, do której należą. Ponowne wykonanie
+klatki zapisuje więc to samo miejsce, a~nie nowe. Operacja \texttt{Rewind(f)} odtwarza stan
+z~początku klatki $f$ i~zwraca fałsz, jeżeli klatka jest starsza niż okno.
+
+\subsection{Dane i~wersja}
+
+Pliki JSON postaci i~balansu są wbudowywane w~plik wykonywalny dyrektywą \texttt{go:embed}
+i~dekodowane wprost do struktur symulacji. Funkcja \texttt{Version()} liczy skrót surowych
+bajtów tych plików. Z~tego powodu dane postaci nie mogą zawierać niczego kosmetycznego: nazwa
+animacji w~pliku postaci sprawiłaby, że zmiana nazwy rysunku zmienia wersję i~blokuje mecz
+między klientami o~identycznych danych rozgrywki. Animację wybiera się więc po identyfikatorze
+ciosu albo nazwie stanu, które symulacja i~tak ma.
+
+\section{Granica WebAssembly}\label{sec:impl-wasm}
+
+Punkt wejścia WebAssembly publikuje w~obiekcie globalnym jeden obiekt \texttt{sim} z~funkcjami
+\texttt{advance}, \texttt{reset}, \texttt{rewind}, \texttt{checksum}, \texttt{eventsAt},
+\texttt{snapshotPtr}, \texttt{snapshotLen} i~kilkoma funkcjami pomocniczymi, a~potem czeka
+w~nieskończoność. Funkcja \texttt{main} w~Go nie może się zakończyć, bo zakończenie wyłącza
+środowisko uruchomieniowe i~każde kolejne wywołanie rzuca wyjątek.
+
+Migawka dla widoku jest tablicą bajtów na poziomie pakietu, więc jej adres się nie zmienia.
+Każdy krok zapisuje do niej pola w~stałych przesunięciach, w~kolejności little-endian.
+TypeScript czyta je przez jeden obiekt \texttt{DataView}. Gdy środowisko Go powiększy pamięć
+liniową, stary bufor \texttt{ArrayBuffer} zostaje odłączony i~każdy widok na niego przestaje
+działać, dlatego klient porównuje w~każdej klatce rozmiar bufora i~w~razie zmiany tworzy widok
+od nowa. Zapis little-endian jest ręczny, bo pakiet \texttt{encoding/binary} pośrednio importuje
+pakiet \texttt{math}, zakazany w~symulacji.
+
+\section{Pętla klienta}\label{sec:impl-petla}
+
+Pętla klienta działa w~wywołaniach \texttt{requestAnimationFrame} i~używa akumulatora czasu
+(listing~\ref{lst:clock}). Akumulator ma jedną nieoczywistą poprawkę: przyciąganie do
+częstotliwości monitora.
+
+\begin{lstlisting}[language=TypeScript, caption={Akumulator czasu z~przyciąganiem do częstotliwości monitora}, label={lst:clock}]
+export const STEP_MS = 1000 / 60
+
+export function createClock(stepMs = STEP_MS, maxCatchup = 5, snapMs = 1.5): Clock {
+  let acc = 0
+  return {
+    tick(dtMs) {
+      // Frame-rate snapping.
+      const whole = Math.round(dtMs / stepMs)
+      if (whole >= 1 && Math.abs(dtMs - whole * stepMs) <= snapMs) {
+        dtMs = whole * stepMs
+      }
+      acc += dtMs
+      let steps = 0
+      while (acc >= stepMs && steps < maxCatchup) {
+        acc -= stepMs
+        steps++
+      }
+      if (steps === maxCatchup) acc = 0
+      return steps
+    },
+  }
+}
+\end{lstlisting}
+
+Monitor 60~Hz przy symulacji 60~Hz to najgorszy przypadek dla zwykłego akumulatora: czas
+między wywołaniami wypada raz minimalnie powyżej, raz minimalnie poniżej okresu, reszta
+dryfuje i~klatki obrazu dają 0 albo 2 kroki zamiast jednego. Klatka z~zerem kroków nie odczytuje
+wejścia, więc wciśnięcie czeka do następnej. W~pomiarze z~realistycznymi wahaniami czasu 134 na
+1000 klatek nie było pojedynczym krokiem. Średnia prędkość gry była cały czas poprawna, więc
+problem objawiał się jako opóźnienie sterowania, a~nie zła prędkość. Po wprowadzeniu
+przyciągania czas różniący się od wielokrotności okresu o~mniej niż 1,5~ms jest do niej
+zaokrąglany, a~monitory 144~Hz i~50~Hz oraz rzeczywiste zacięcia trafiają do zwykłego
+akumulatora.
+
+Wejście z~klawiatury jest próbkowane raz na krok. Klawisz wciśnięty i~puszczony między dwoma
+próbkami liczy się jako wciśnięty przez jedną klatkę; bez tej reguły krótkie stuknięcie
+mogło nie trafić do żadnej klatki.
+
+\section{Warstwa sieciowa}\label{sec:impl-siec}
+
+\subsection{Sterownik techniki rollback}
+
+Sterownik w~pliku \texttt{netplay.ts} prowadzi tablice wejść lokalnych, wejść zdalnych
+i~wejść faktycznie użytych do symulacji każdej klatki. Po odebraniu pakietu z~wejściami
+pomija klatki, które już zna (redundancja), zapisuje nowe i~dla każdej klatki już
+zasymulowanej porównuje prawdziwe wejście z~użytym. Najwcześniejsza błędnie przewidziana
+klatka wyznacza miejsce cofnięcia (listing~\ref{lst:rollback}).
+
+\begin{lstlisting}[language=TypeScript, caption={Cofnięcie i~ponowne wykonanie klatek}, label={lst:rollback}]
+function rollback(to: number): void {
+  const depth = frame - to
+  const bucket = Math.min(depth, MAX_ROLLBACK)
+  if (!sim.rewind(to)) {
+    // Older than the rollback window.
+    stats.dropped++
+    return
+  }
+  const t0 = performance.now()
+  const end = frame
+  for (let f = to; f < end; f++) simulate(f, remoteAt(f))
+  stats.replayByDepth[bucket].push(performance.now() - t0)
+  stats.rollbacks++
+  stats.depths[bucket]++
+  mark(to, FRAME_CORRECTED)
+}
+\end{lstlisting}
+
+Każde cofnięcie jest mierzone: czas ponownego wykonania trafia do histogramu według
+głębokości, liczone są cofnięcia, błędne przewidywania, zatrzymania i~pominięte klatki.
+Pomiary te są wbudowane w~sterownik od pierwszej wersji, bo dodawanie ich później wymagałoby
+przebudowy.
+
+Przed wykonaniem klatki sterownik sprawdza dwa warunki: twarde zatrzymanie, gdy przeciwnik jest
+w~tyle o~więcej niż osiem klatek, oraz pominięcie klatki przez synchronizację czasu. Wejście
+lokalne jest zapisywane i~wysyłane dopiero po tych sprawdzeniach. Kolejność ta jest wynikiem
+błędu opisanego w~podrozdziale~\ref{sec:problemy}.
+
+\subsection{Wizualizacja techniki rollback}
+
+Technika rollback, gdy działa poprawnie, jest niewidoczna. Dlatego w~trybie diagnostycznym
+(\texttt{?debug}) widok pokazuje pasek ostatnich trzech sekund, w~którym każda klatka ma kolor
+zależny od tego, z~czego ją zasymulowano: z~prawdziwego wejścia, z~przewidywania, które się
+sprawdziło, albo z~przewidywania poprawionego później. Miejsce każdego cofnięcia oznaczone
+jest kreską o~wysokości proporcjonalnej do głębokości. Nad paskiem wyświetlane są RTT,
+częstość cofnięć, 99. percentyl głębokości, liczba zatrzymań i~pominiętych klatek.
+
+\subsection{Warstwa zakłóceń sieci}
+
+Testowanie wyłącznie na jednym komputerze, gdzie opóźnienie wynosi ułamek milisekundy, nie
+ćwiczy techniki rollback wcale. Moduł \texttt{impair.ts} wprowadza po stronie odbiorczej
+konfigurowalne opóźnienie, wahania opóźnienia i~utratę pakietów. Działa na wejściu, bo tę
+połowę jeden koniec może zakłócić bez współpracy drugiego, a~odrzucenie pakietu przy odbiorze
+jest nieodróżnialne od zgubienia go przez sieć. Generator losowy warstwy ma ziarno, więc
+\enquote{5\% utraty} oznacza za każdym razem te same 5\%. Warunki ustawia się adresem strony
+(\texttt{?rtt=100\&loss=5\&jitter=15}), więc oba końce są w~tym samym warunku z~samej
+konstrukcji, a~pomiar można powtórzyć.
+
+\subsection{Pokój i~transport}
+
+Moduł \texttt{room.ts} łączy się z~serwerem przez \texttt{/ws?room=KOD}, wymienia opisy sesji
+SDP i~uruchamia ICE. Zbieranie kandydatów ICE w~praktyce nigdy nie osiąga stanu
+\enquote{zakończone}, tylko cichnie; czekanie na ten stan kosztowało każde połączenie stałe
+3~s. Zbieranie kończy się teraz, gdy przez sekundę nie przyszedł nowy kandydat, co skróciło
+nawiązywanie połączenia z~3576~ms do 1046~ms.
+
+\section{Widok}\label{sec:impl-widok}
+
+Widok meczu składa się z~czterech modułów: \texttt{game.ts} (pętla), \texttt{draw.ts} (scena
+PixiJS), \texttt{hud.ts} (napisy diagnostyczne) i~\texttt{sound.ts} (dźwięki zdarzeń). Mecz ma
+rozdzielczość 398$\times$224 pikseli, najbliższą proporcji 16:9 przy wysokości ekranu automatu
+CPS3. Jeden piksel sprite'a odpowiada jednemu pikselowi ekranu, a~obraz jest rysowany
+w~najbliższej całkowitej skali i~płynnie zmniejszany do rozmiaru okna. Kamera oddala się do
+skali 0,8, gdy postać jest wysoko w~skoku albo postacie są daleko od siebie, i~robi to płynnie,
+na podstawie samej migawki. Kamera, która decyduje o~tym, gdzie jest róg areny, jest częścią
+stanu symulacji; powiększenie jest wyłącznie efektem widoku.
+
+Rysunek~\ref{fig:mecz} przedstawia mecz z~przeciwnikiem komputerowym: paski zdrowia i~wskaźniki
+super obu graczy, czas rundy i~dwie postacie na arenie.
+
+\input{figures/mecz}
+
+Menu i~nakładki są ekranami React w~tej samej rozdzielczości, powiększanymi do okna, stylizowanymi
+na jeden ekran automatu z~czcionką Press Start 2P. Klawisze przypisane każdemu graczowi służą
+też do poruszania się po menu: kierunki przesuwają wybór, cios zatwierdza, kopnięcie cofa.
+
+\input{figures/menu}
+
+Grafika postaci powstaje w~Aseprite i~trafia do katalogu \texttt{art/}. Skrypt
+\texttt{tools/sprites.py} składa z~eksportów arkusze sprite'ów: tam, gdzie animacja jest
+narysowana, używa rysunku, a~w~pozostałych miejscach rysunku zastępczego, więc arkusz
+narysowany w~połowie działa. Skrypt generuje też tablicę przypisującą numer ciosu do nazwy
+animacji, a~CI uruchamia go ponownie i~odrzuca zmianę, jeżeli tablica rozjechała się z~danymi.
+
+\section{Serwer}\label{sec:impl-serwer}
+
+Serwer startuje bez bazy danych jako sam przekaźnik i~sygnalizator pokojów, co wystarcza do
+trybów offline i~do gry przez kod pokoju. Z~bazą danych stosuje migracje, uruchamia kolejkę,
+weryfikację i~rozliczanie jednostronnych zgłoszeń.
+
+\textbf{Kolejka} trzyma graczy oczekujących w~każdym trybie, co 5 sekund i~przy każdym
+dołączeniu szuka najlepszej pary w~zakresie, na który zasłużył dłużej czekający gracz, a~RTT
+do serwera mierzy pingiem WebSocket. Po sparowaniu tworzy wiersz meczu i~przedstawia sobie
+graczy; od tej chwili gniazdo kolejki służy jak pokój.
+
+\textbf{Weryfikacja} działa w~kilku gorutynach serwera (nie symulacji), które pobierają zadania
+z~tabeli \texttt{verification\_jobs}. Dla każdego meczu porównują zgłoszenia, odtwarzają zapis
+wejść natywną symulacją z~tą samą wersją danych i~sprawdzają sumy kontrolne co 30 klatek oraz
+wynik. Przy niezgodności wycofują naliczone punkty w~tej samej transakcji, w~której zapisują
+werdykt.
+
+\textbf{Sprawdzenie wiarygodności} pierwotnie zakładało wykrywanie \enquote{połączeń
+jednoklatkowych trafianych w~100\% przypadków}. W~tej grze nie jest to sygnał: bufor wejścia
+sprawia, że wciśnięcie wychodzi w~pierwszej możliwej klatce, więc u~człowieka jest to przypadek
+normalny i~sprawdzenie oznaczałoby każdego sprawnego gracza. Zastąpiło je badanie
+\emph{rozrzutu} momentu wciśnięcia. Uruchomione na meczu własnego przeciwnika komputerowego,
+sprawdzenie wykryło go, ale zadziałał detektor makr: 31 powtórzeń tego samego 20-klatkowego
+okna. Przeciwnik komputerowy nie jest nadludzki, lecz powtarzalny.
+
+\section{Wybrane problemy implementacyjne}\label{sec:problemy}
+
+Dziennik implementacji zawiera kilkadziesiąt problemów. Poniżej opisano te, które najlepiej
+pokazują charakter pracy, pogrupowane według powtarzających się wzorców.
+
+\subsection{Stan poza strukturą stanu gry}
+
+Najgroźniejszą klasą błędów w~systemie z~techniką rollback jest stan, który wpływa na
+rozgrywkę, a~nie jest częścią \texttt{GameState}. Przykłady z~projektu:
+\begin{itemize}
+  \item \textbf{Bufor wejścia.} Wciśnięcie przycisku liczyło się tylko w~klatce, w~której
+        nastąpiło, więc cios wciśnięty chwilę za wcześnie przepadał. Wzięcie najnowszego
+        wciśnięcia z~okna bufora naprawiło to, ale stworzyło błąd odwrotny: jedno wciśnięcie
+        wyzwalało cios w~każdej klatce. Numer klatki, w~której wciśnięcie zostało zużyte, musiał
+        trafić do stanu, bo bufor, który się nie cofa, po cofnięciu wykonuje inny cios.
+  \item \textbf{Pociski.} Pocisk żyje dłużej niż cios, który go wystrzelił, więc nie może być
+        prostokątem przypiętym do postaci. Stała pula czterech pocisków jest w~stanie gry,
+        bo pocisk, który się nie cofa, trafia na jednym komputerze, a~na drugim nie.
+  \item \textbf{Generator losowy.} Projekt zakładał 64-bitowy stan generatora. Pole 64-bitowe
+        nadaje strukturze wyrównanie do 8 bajtów, a~wtedy każde węższe pole wymaga ręcznie
+        policzonego wypełnienia; jeden pominięty bajt to niezainicjowana pamięć w~sumie
+        kontrolnej. Zastosowano 32-bitowy generator xorshift, przy którym ten błąd jest
+        niemożliwy do zapisania.
+\end{itemize}
+
+Odwrotny przypadek to dane, które \emph{nie mogą} się cofać: dziennik zdarzeń i~pierścień
+zapisanych stanów są zapisem tego, co się wydarzyło, a~nie stanem gry.
+
+\subsection{Pierwsza sesja dwóch przeglądarek}
+
+Pierwszy mecz między dwiema przeglądarkami przez prawdziwy kanał WebRTC wykazał rozbieżność,
+mimo że mecz wyglądał normalnie. Sterownik zapisywał wejście lokalne i~wysyłał je \emph{przed}
+dwoma sprawdzeniami, które decydują, czy klatka w~ogóle zostanie wykonana. Przytrzymana klatka
+zapisywała wtedy drugą wartość do miejsca już wysłanego, a~przeciwnik zachowywał pierwszą
+kopię, bo redundancja ignoruje znane klatki. Obie strony liczyły tę samą klatkę z~różnych
+wejść.
+
+Błąd objawiał się jako sporadyczna niezgodność sum kontrolnych, a~nie zepsuty mecz: różnica
+wejścia w~środku animacji nie zmieniała niczego, co widać w~stanie, więc symulacje się
+zbiegały. Przy 100~ms opóźnienia i~5\% utraty pakietów zmierzono 73 niezgodności i~35 zgodności
+w~ciągu 60 sekund. Istniejący test dwóch sterowników nie mógł tego wykryć, bo prowadził oba
+końce krok w~krok, więc żaden się nie zatrzymywał. Test regresyjny jest niezmiennikiem na
+danych w~sieci: jeden koniec doprowadza się do trwałego zatrzymania, dekoduje każdy wysłany
+pakiet i~sprawdza, że żadna klatka nie wyszła z~dwiema różnymi wartościami.
+
+\subsection{Częstość wymiany sum kontrolnych}
+
+Historia wejść potrzebna do rozpoznawania ruchów jest w~stanie gry, więc obejmuje ją suma
+kontrolna. Różnica jednego bitu wejścia, która nie zmienia rozgrywki, zmienia sumę przez
+dokładnie 32 klatki, a~potem znika z~historii i~stany znów się zgadzają. Porównanie stanów
+tylko na końcu meczu nie wykryłoby jej nigdy. Odstęp wymiany sum kontrolnych musi więc być
+krótszy niż długość historii; 30 klatek przy historii 32 klatek to margines dwóch klatek,
+a~test pilnuje, by nikt go nie poszerzył.
+
+\subsection{Ten sam kod skompilowany dwa razy}
+
+Twierdzenie, że ten sam kod działa w~dwóch środowiskach, ma swoją cenę utrzymania. W~WebAssembly
+funkcja \texttt{main} nie może się zakończyć, natywnie musi. Nieskończone czekanie
+\texttt{select\{\}} jest w~WebAssembly poprawne, a~natywnie kończy program błędem zakleszczenia.
+Pakiet \texttt{encoding/binary} pośrednio importuje \texttt{math}. Plik \texttt{wasm\_exec.js}
+musi pochodzić z~tej samej wersji kompilatora co \texttt{main.wasm}, więc jest kopiowany przy
+każdej kompilacji, a~nie przechowywany w~repozytorium.
+
+\subsection{Nowy mechanizm ujawnia stary błąd}
+
+Kilkukrotnie nowa funkcja wywołała błąd, który istniał od dawna, ale nie miał okazji się
+ujawnić. Dodanie nietykalności do ciosu DP pokazało, że jego prostokąt trafienia był na
+wysokości głowy, a~postać jest już 30 jednostek nad ziemią w~pierwszej aktywnej klatce, więc
+cios nigdy nie mógł trafić stojącego przeciwnika. Dodanie ciosu wyrzucającego w~powietrze
+pokazało, że ogłuszenie kończyło się w~powietrzu i~zostawiało przeciwnika bezczynnie wiszącego.
+Ograniczenie postaci do areny zjadało odrzut dokładnie w~rogu, czyli tam, gdzie mechanika
+odrzutu ma największe znaczenie; teraz nadwyżka odrzutu przesuwa atakującego.
+
+\subsection{Test, który przechodzi z~najgorszego powodu}
+
+Test manekina treningowego sprawdzał, że kontratak wychodzi. Pętla ruchu DP na manekinie
+układała jednak sekwencję 6, 2, 3, 6, 2, 3, 6, w~której mieści się ruch ciosu super, a~tryb
+treningowy odnawia wskaźnik, więc każdy kontratak był ciosem super, a~test przechodził.
+Teraz sprawdza, że manekin oderwał się od ziemi, co robi tylko cios DP. Podobnie test
+odtwarzania zapisów w~narzędziu \texttt{replay} przez długi czas grał meczami dwóch pustych
+postaci, bo plik testowy nie ładował danych, a~żaden test nie sprawdzał niczego, co by to
+wykazało. Wspólna lekcja: test musi sprawdzać, że zdarzyła się \emph{konkretna} rzecz.
+
+\subsection{Narzędzie, którego nikt nie uruchomił}
+
+Długi test dwóch przeciwników komputerowych przez sieć (\texttt{BOT\_SEEDS=50}) był opisany
+w~dokumentacji, ale nigdy nie mógł przejść, bo jego limit czasu był stały, a~czas działania
+rósł z~liczbą par. Po poprawce pierwsze pełne uruchomienie znalazło rozbieżność w~parze 21:
+jedną niezgodność w~klatce 30, która potem znikała. Przyczyna leżała w~samym teście, który
+przesunął obie symulacje o~klatkę względem sterowników przy sprawdzaniu, że są osobnymi
+instancjami. Detektor zadziałał dokładnie tak, jak zaprojektowano, tyle że przeciw własnemu
+stanowisku testowemu. Wniosek: możliwość, której nikt nie uruchomił w~deklarowanej
+konfiguracji, jest twierdzeniem, a~nie możliwością.
+
+\subsection{Pomiar spowalniający to, co mierzy}
+
+Wyświetlacz diagnostyczny pokazywał medianę i~99. percentyl czasu klatki, odświeżane co 30
+klatek przez posortowanie wszystkich próbek sesji, do 36\,000 na serię. Jedno sortowanie
+zajmowało w~Chrome 8,4~ms, odświeżenie robiło dwa, więc po dziesięciu minutach co
+trzydziesta klatka płaciła około 17~ms za to, że ktoś na nią patrzy, czyli więcej niż cały
+budżet. Jedna na trzydzieści to ponad 1\%, więc trafiłoby to do 99. percentyla czasu klatki.
+Błąd znaleziono przez czytanie kodu przed pomiarami. Wyświetlacz czyta teraz okno dziesięciu
+sekund, a~funkcja pomiarowa nadal raportuje całą sesję.

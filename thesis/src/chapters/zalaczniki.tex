@@ -1,0 +1,120 @@
+\chapter{SŁOWNIK POJĘĆ}\label{ch:slownik}
+
+\begin{description}[style=nextline, leftmargin=1.5em]
+  \item[\textit{active}] faza ciosu, w~której istnieje obszar trafienia.
+  \item[\textit{blockstun}] liczba klatek, przez które zablokowana postać nie może działać.
+  \item[\textit{chip damage}] obrażenia zadawane mimo bloku, w~projekcie 12\% obrażeń ciosu
+        specjalnego lub super.
+  \item[\textit{combo}] seria trafień, w~której przeciwnik nie odzyskał kontroli między
+        trafieniami.
+  \item[\textit{counter hit}] trafienie przeciwnika w~fazie startowej lub aktywnej jego ciosu;
+        zadaje 125\% obrażeń.
+  \item[DP (\textit{dragon punch})] ruch 6, 2, 3 (przód, dół, dół-przód) z~przyciskiem;
+        zwykle cios przeciwlotniczy z~nietykalnością.
+  \item[EX] wzmocniona wersja ciosu specjalnego, kosztująca jeden pasek wskaźnika.
+  \item[\textit{fighting game}] bijatyka; gatunek gier, w~którym dwie postacie walczą na
+        dwuwymiarowej arenie.
+  \item[\textit{frame data}] liczby klatek opisujące cios: \textit{startup}, \textit{active},
+        \textit{recovery}, ogłuszenie po trafieniu i~po bloku.
+  \item[\textit{hitbox}] prostokąt, w~którym cios trafia.
+  \item[\textit{hitstop}] zatrzymanie obu postaci na kilka klatek po trafieniu.
+  \item[\textit{hitstun}] liczba klatek, przez które trafiona postać nie może działać.
+  \item[\textit{hurtbox}] prostokąt, w~którym postać może zostać trafiona.
+  \item[ICE] protokół ustalania ścieżki połączenia między dwoma komputerami za translacją
+        adresów~\cite{rfc8445}.
+  \item[\textit{input delay}] opóźnienie wejścia; liczba klatek między wciśnięciem przycisku
+        a~klatką, w~której zostaje ono użyte.
+  \item[\textit{lockstep}] synchronizacja, w~której klatka jest wykonywana dopiero po otrzymaniu
+        wejść wszystkich graczy.
+  \item[LP (\textit{League Points})] punkty rankingowe.
+  \item[\textit{netcode}] całość kodu sieciowej synchronizacji gry.
+  \item[\textit{pushbox}] prostokąt, który nie pozwala postaciom na siebie nachodzić.
+  \item[QCF (\textit{quarter-circle forward})] ruch 2, 3, 6 (dół, dół-przód, przód)
+        z~przyciskiem.
+  \item[\textit{recovery}] faza ciosu po fazie aktywnej, w~której postać nie może działać.
+  \item[\textit{rollback}] technika sieciowa polegająca na przewidywaniu wejść przeciwnika
+        i~cofaniu symulacji po wykryciu błędnego przewidywania.
+  \item[RTT (\textit{round-trip time})] czas podróży pakietu do przeciwnika i~z~powrotem.
+  \item[SOCD] jednoczesne wciśnięcie przeciwnych kierunków (lewo i~prawo, góra i~dół).
+  \item[\textit{startup}] faza ciosu od wciśnięcia do pojawienia się obszaru trafienia.
+  \item[STUN, TURN] usługi pomagające nawiązać połączenie przez translację adresów: STUN
+        ustala adres publiczny, TURN przekazuje cały ruch.
+  \item[super] najsilniejszy cios postaci, zużywający cały wskaźnik.
+  \item[WebAssembly] binarny format instrukcji wykonywany przez przeglądarki~\cite{haas2017}.
+  \item[WebRTC] zbiór interfejsów przeglądarki do bezpośredniej komunikacji między
+        przeglądarkami~\cite{webrtc}.
+\end{description}
+
+\chapter{FORMAT ZAPISU MECZU}\label{ch:format}
+
+Zapis meczu to 16-bajtowy nagłówek, po którym następują pary wejść obu graczy, po 4 bajty na
+klatkę, w~kolejności little-endian. Nagłówek przechowuje ustawienia meczu, których same
+wejścia nie zawierają: tryb treningowy i~przeciwnik komputerowy zmieniają działanie klatki od
+wewnątrz symulacji, więc zapis bez nich odtwarzałby inny mecz. Układ nagłówka przedstawia
+tabela~\ref{tab:naglowek}.
+
+\begin{table}[H]
+  \centering
+  \caption{Nagłówek zapisu meczu}
+  \label{tab:naglowek}
+  \footnotesize
+  \begin{tblr}{
+    width=0.85\textwidth,
+    hlines, vlines,
+    colspec={X[0.6,c]X[0.6,c]X[2.5,l]},
+    row{1}={font=\bfseries}
+  }
+    Bajty & Typ & Znaczenie \\
+    0--3 & znaki & sygnatura \texttt{UNIV} \\
+    4 & uint8 & wersja formatu (1) \\
+    5 & uint8 & tryb treningowy (0 lub 1) \\
+    6 & uint8 & przeciwnik komputerowy (0 lub 1) \\
+    7 & uint8 & postać gracza 1 \\
+    8 & uint8 & postać gracza 2 \\
+    9--11 & -- & zarezerwowane, zera \\
+    12--15 & uint32 & wersja danych postaci i~balansu \\
+    16-- & 2 $\times$ uint16 & wejścia graczy 1 i~2 w~kolejnych klatkach \\
+  \end{tblr}
+\end{table}
+
+Mecz trwający 60 sekund to 3600 klatek, czyli około 14~KB. Ten sam format jest zapisywany przez
+klienta, przechowywany przez serwer w~kolumnie \texttt{input\_log} i~czytany przez narzędzie
+\texttt{replay} oraz bramkę determinizmu. Układ jest opisany w~jednym miejscu i~sprawdzany
+testem w~Go (odczyt) i~w~TypeScript (zapis) z~tymi samymi przesunięciami.
+
+\chapter{INSTRUKCJA URUCHOMIENIA}\label{ch:instrukcja}
+
+Wymagania: Go 1.26, Node.js 24 lub nowszy, pnpm, opcjonalnie PostgreSQL 16 dla trybów
+sieciowych z~kontami.
+
+\textbf{Tryby offline} (trening, gra lokalna, gra z~komputerem):
+\begin{lstlisting}[language=bash, caption={Uruchomienie klienta w~trybie deweloperskim}, label={lst:dev}]
+cd client
+pnpm install
+pnpm dev          # compiles main.wasm and starts Vite
+\end{lstlisting}
+
+\textbf{Wersja do wdrożenia}, z~serwerem udostępniającym klienta pod jednym adresem:
+\begin{lstlisting}[language=bash, caption={Zbudowanie klienta i~uruchomienie serwera}, label={lst:deploy}]
+cd client && pnpm install && pnpm build && cd ..
+DATABASE_URL=postgres://user:pass@localhost/universus \
+UNIVERSUS_JWT_SECRET=... \
+go run ./server -static client/dist -addr :8080
+\end{lstlisting}
+Bez zmiennej \texttt{DATABASE\_URL} serwer działa jako sam przekaźnik i~sygnalizator pokojów;
+tryby z~kontami są wtedy niedostępne. Migracje bazy danych są stosowane automatycznie przy
+starcie.
+
+\textbf{Parametry adresu strony} przydatne przy demonstracji i~pomiarach:
+\texttt{?training} (trening), \texttt{?ai} (gra z~komputerem), \texttt{?room=KOD} (pokój
+prywatny), \texttt{?debug} (wyświetlacz diagnostyczny i~pasek cofnięć), \texttt{?boxes}
+(prostokąty kolizji), \texttt{?rtt=100\&loss=5\&jitter=15} (zakłócenia sieci),
+\texttt{?ice=off} (wymuszenie przekaźnika), \texttt{?sweep} (pomiar M-A).
+
+\textbf{Testy}:
+\begin{lstlisting}[language=bash, caption={Uruchomienie testów}, label={lst:tests}]
+go test ./...                 # simulation, server, data, tools
+tools/determinism.sh          # native vs WebAssembly over testdata/
+node tools/bench.mjs          # performance regression
+cd client && pnpm exec vitest run
+\end{lstlisting}

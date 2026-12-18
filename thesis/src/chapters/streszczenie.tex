@@ -1,0 +1,48 @@
+\begingroup
+\headingfont
+
+{\centering\bfseries\fontsize{14pt}{17pt}\selectfont
+System gry przeglądarkowej z~gatunku \enquote{fighting game} z~wieloma trybami pracy\par}
+\vspace{12pt}
+
+{\bfseries\fontsize{14pt}{17pt}\selectfont Streszczenie\par}
+\vspace{12pt}
+
+Praca przedstawia projekt i~implementację dwuwymiarowej gry przeglądarkowej z~gatunku bijatyk
+(\textit{fighting game}) z~pięcioma trybami: treningowym, lokalnym dla dwóch graczy, przeciwko
+przeciwnikowi sterowanemu przez komputer oraz sieciowymi trybami rekreacyjnym i~rankingowym.
+Symulacja rozgrywki jest deterministyczna, oparta na arytmetyce stałoprzecinkowej i~napisana
+w~języku Go, kompilowanym zarówno do WebAssembly dla przeglądarki, jak i~natywnie dla serwera.
+Rozgrywka sieciowa wykorzystuje technikę \textit{rollback} i~połączenie WebRTC typu peer-to-peer
+z~zapasowym przekaźnikiem WebSocket, a~serwer weryfikuje wyniki meczów rankingowych przez ponowną
+symulację. Determinizm sprawdzono testem różnicowym na ponad 24 tysiącach klatek, a~pomiary
+wykazały, że ośmioklatkowe cofnięcie stanu zajmuje w~99. percentylu około 0,5~ms z~16,6~ms
+budżetu klatki.
+
+\vspace{12pt}
+Słowa kluczowe: gra przeglądarkowa, bijatyka, rollback, determinizm, WebAssembly, WebRTC
+
+\vspace{2cm}
+
+\begin{otherlanguage}{english}
+{\centering\bfseries\fontsize{14pt}{17pt}\selectfont
+System of a~browser-based fighting game featuring multiple game modes\par}
+  \vspace{12pt}
+
+  {\bfseries\fontsize{14pt}{17pt}\selectfont Summary\par}
+  \vspace{12pt}
+
+  The thesis presents the design and implementation of a~two-dimensional browser fighting game
+  with five modes: training, local two-player, versus a~computer opponent, and online casual and
+  ranked play. The game simulation is deterministic, uses fixed-point arithmetic and is written
+  in Go, compiled both to WebAssembly for the browser and natively for the server. Online play
+  uses rollback netcode over a~peer-to-peer WebRTC connection with a~WebSocket relay fallback,
+  and the server verifies ranked results by re-simulating the match. Determinism was checked by
+  a~differential test over more than 24 thousand frames, and measurements showed that an
+  eight-frame rollback takes about 0.5~ms at the 99th percentile of a~16.6~ms frame budget.
+
+  \vspace{12pt}
+  Keywords: browser game, fighting game, rollback netcode, determinism, WebAssembly, WebRTC
+
+\end{otherlanguage}
+\endgroup

@@ -1,0 +1,177 @@
+\chapter{UZASADNIENIE WYBORU NARZĘDZI PROGRAMISTYCZNYCH}\label{ch:narzedzia}
+
+Rozdział uzasadnia wybór języków, bibliotek i~narzędzi. Każdy wybór jest opisany razem
+z~rozważaną alternatywą i~powodem jej odrzucenia, bo wartość decyzji leży w~tym, że
+alternatywę oceniono, a~nie w~samym wyborze. Przyjęto zasadę ogólną: biblioteki są dozwolone
+w~warstwach pomocniczych (rysowanie, infrastruktura), natomiast symulacja, technika rollback
+i~interpretacja wejścia są kodem własnym, bo to one są przedmiotem pracy. Silniki gier zostały
+odrzucone z~tego samego powodu.
+
+\section{Język symulacji: Go}\label{sec:go}
+
+Symulacja jest napisana w~języku Go~\cite{golang} i~kompilowana do WebAssembly dla
+przeglądarki~\cite{gowasm} oraz natywnie dla serwera. Powodem wyboru nie jest wydajność: krok
+symulacji trwa mikrosekundy w~każdym języku. Powodem jest weryfikacja wyników przez ponowną
+symulację na serwerze (podrozdział~\ref{sec:weryfikacja}). Jeden kod źródłowy daje oba pliki
+wykonywalne, więc serwer liczy mecz tym samym kodem, którym liczyli go gracze. Bez wspólnego
+kodu ponowna symulacja byłaby drugą implementacją, a~dwie implementacje, które muszą się
+zgadzać co do bitu, to problem znacznie trudniejszy niż ten, który miały rozwiązać.
+
+Go ma przy tym cechy dobrze pasujące do symulacji deterministycznej:
+\begin{itemize}
+  \item typy całkowite o~jawnej szerokości (\texttt{int32}, \texttt{int64}), w~których mnożenie
+        32$\times$32$\rightarrow$64 bity jest jedną konwersją,
+  \item struktury o~przewidywalnym układzie w~pamięci, które można kopiować przypisaniem,
+  \item oficjalnie wspierany cel kompilacji WebAssembly, bez dodatkowych narzędzi,
+  \item ten sam język dla serwera, więc symulacja jest dla serwera zwykłym pakietem.
+\end{itemize}
+
+\textbf{Odrzucona alternatywa: symulacja w~TypeScript.} TypeScript również działa w~przeglądarce
+i~na serwerze (Node.js). Wszystkie liczby JavaScriptu są jednak liczbami zmiennoprzecinkowymi
+podwójnej precyzji, a~dokładne 64-bitowe wyniki pośrednie mnożenia stałoprzecinkowego wymagają
+typu \texttt{BigInt}, który jest wolny, albo ręcznego dzielenia liczby na połowy, które jest
+podatne na błędy. Nic też nie broni kodu przed przypadkowym użyciem liczby ułamkowej.
+
+\textbf{Odrzucona alternatywa: Rust.} Rust ma podobne zalety co do typów i~celu WebAssembly
+oraz gotowe biblioteki rollback (podrozdział~\ref{sec:biblioteki}). Odrzucono go ze względu
+na dłuższy czas nauki przy jednoosobowym projekcie z~ustalonym terminem oraz dlatego, że
+gotowa biblioteka sieciowa zabrałaby z~pracy jej główną część.
+
+\textbf{Odrzucona alternatywa: TinyGo.} Alternatywny kompilator Go daje znacznie mniejsze
+pliki WebAssembly, ale obsługuje podzbiór języka i~ma inny mechanizm odśmiecania pamięci.
+Pomiary z~etapu wstępnego pokazały, że standardowy kompilator ma wystarczający zapas
+wydajności, więc TinyGo nie był potrzebny.
+
+\section{WebAssembly i~granica z~JavaScriptem}\label{sec:wasm}
+
+WebAssembly to binarny format instrukcji dla maszyny wirtualnej przeglądarki, zaprojektowany
+jako cel kompilacji języków niskiego poziomu~\cite{haas2017}. Jego arytmetyka całkowita jest
+w~pełni określona przez specyfikację, co czyni go dobrym środowiskiem dla symulacji
+deterministycznej.
+
+Najważniejszą decyzją było to, jak stan przechodzi przez granicę między WebAssembly a~JavaScriptem
+60 razy na sekundę. Wybrano spakowany bufor binarny w~pamięci liniowej WebAssembly, czytany
+z~TypeScriptu przez jeden obiekt \texttt{DataView} utworzony raz i~używany ponownie.
+
+\textbf{Odrzucona alternatywa: JSON w~każdej klatce.} Serializacja do tekstu, jego
+parsowanie i~tworzenie obiektów w~każdej klatce kosztują czas i~obciążają odśmiecacz pamięci
+przeglądarki, który w~najmniej odpowiednim momencie zatrzymuje wykonanie. Bufor binarny nie
+alokuje niczego w~trakcie meczu.
+
+\section{Arytmetyka: stałoprzecinkowa 16.16}\label{sec:format}
+
+Zgodnie z~podrozdziałem~\ref{sec:stalo} symulacja używa liczb 16.16 w~typie \texttt{int32}.
+
+\textbf{Odrzucona alternatywa: liczby zmiennoprzecinkowe.} Wykluczone przez wymaganie
+determinizmu (podrozdział~\ref{sec:determinizm}).
+
+\textbf{Odrzucona alternatywa: format 32.32 w~typie \texttt{int64}.} Mnożenie dwóch takich
+liczb wymaga 128-bitowego wyniku pośredniego, czyli funkcji \texttt{bits.Mul64} oraz ręcznego
+przesuwania i~obsługi znaku. Oznacza to więcej kodu, więcej miejsc na błąd rozszerzenia znaku
+i~gorszy kod WebAssembly, w~zamian za zakres i~precyzję, których gra nie wykorzystuje.
+
+\section{Klient: TypeScript, PixiJS, React, Vite}\label{sec:klient}
+
+Klient jest napisany w~języku TypeScript, który dodaje do JavaScriptu statyczne typy. Typy
+mają szczególne znaczenie przy odczycie bufora binarnego: przesunięcia pól i~ich znaczenie są
+opisane raz, a~kompilator pilnuje ich użycia.
+
+Mecz rysuje biblioteka PixiJS~\cite{pixijs} w~wersji 8, która rysuje obraz przez WebGL
+i~obsługuje arkusze sprite'ów, skalowanie i~teksty. Jest biblioteką renderującą, a~nie silnikiem
+gry: nie ma własnej pętli rozgrywki ani fizyki, więc nie konkuruje z~symulacją o~stan.
+Rozważano rysowanie bezpośrednio przez Canvas 2D; odrzucono je, bo przy skalowaniu sceny
+i~wielu warstwach PixiJS daje to samo mniejszym nakładem.
+
+Menu, ekran wyboru postaci, opcje i~ekrany wyniku są napisane w~bibliotece React~\cite{react}.
+Interfejs użytkownika gry jest drzewem stanów ekranów, a~React opisuje takie drzewo
+deklaratywnie. Granica jest ścisła: React obsługuje wyłącznie menu, a~mecz rysuje PixiJS.
+Nie użyto biblioteki do zarządzania stanem aplikacji, bo stan menu jest mały.
+
+Kod klienta jest budowany narzędziem Vite~\cite{vite}, które w~trakcie pracy serwuje pliki
+z~natychmiastowym przeładowaniem, a~do wdrożenia tworzy zoptymalizowany pakiet. Zależnościami
+zarządza pnpm, a~jakość kodu sprawdza oxlint. Testy klienta pisane są w~Vitest.
+
+\section{Transport: WebRTC i~WebSocket}\label{sec:transport-uzasadnienie}
+
+WebRTC jest jedynym standardowym sposobem bezpośredniej komunikacji dwóch przeglądarek.
+Jego kanał danych działa na protokole SCTP~\cite{rfc8831} i~może pracować w~trybie bez
+retransmisji i~bez porządkowania, czyli najbliższym UDP, jaki daje przeglądarka. Właśnie taki
+tryb jest potrzebny: każdy pakiet niesie redundantnie osiem klatek wejść, więc retransmisja
+nie jest potrzebna, a~porządkowanie wstrzymywałoby nowsze pakiety w~oczekiwaniu na starszy.
+
+\textbf{Odrzucona alternatywa: serwer TURN.} Dla sieci, w~których połączenie bezpośrednie jest
+niemożliwe, standardowym rozwiązaniem jest serwer TURN. Kosztuje on jednak utrzymanie
+i~przepustowość, a~projekt zakłada darmowy hosting. Zamiast niego serwer gry przekazuje pakiety
+przez WebSocket~\cite{rfc6455}. Przekaźnik mówi protokołem gry, więc zachowuje ten sam format
+pakietów, a~porównanie opóźnień obu ścieżek staje się dodatkowym wynikiem pomiarowym.
+
+\section{Serwer: Go bez szkieletu aplikacji}\label{sec:serwer-uzasadnienie}
+
+Serwer jest napisany w~Go, bo importuje symulację. Warstwa HTTP to biblioteka standardowa
+\texttt{net/http}. Od wersji 1.22 jej router obsługuje wzorce z~metodą i~parametrami
+(\texttt{POST /api/match/\{id\}/result}), a~tylko to było powodem sięgania po szkielety takie
+jak gin czy echo. Funkcje pośredniczące (sprawdzenie tokenu, dziennik żądań) to po kilkanaście
+linii.
+
+Cały serwer ma cztery zależności zewnętrzne i~każda z~nich realizuje protokół, który łatwo
+zaimplementować źle: \texttt{coder/websocket} (WebSocket), \texttt{golang-jwt/jwt/v5} (JWT),
+\texttt{x/crypto/bcrypt} (skróty haseł) i~\texttt{pgx} (sterownik PostgreSQL). Symulacja nie
+ma żadnych zależności, nawet z~biblioteki standardowej poza podstawowymi pakietami: test
+w~CI odrzuca każdy import pakietu \texttt{math}, a~okazało się, że pakiet
+\texttt{encoding/binary} importuje go pośrednio (podrozdział~\ref{sec:problemy}).
+
+\section{Baza danych: PostgreSQL}\label{sec:postgres}
+
+Dane przechowuje PostgreSQL~\cite{postgres}. Relacyjna baza z~transakcjami jest naturalnym
+wyborem dla kont, rankingu i~meczów, które muszą pozostać spójne: zmiana punktów obu graczy
+i~oznaczenie meczu jako zweryfikowanego to jedna transakcja. PostgreSQL pełni także rolę
+kolejki zadań weryfikacji: pracownicy pobierają zadania zapytaniem
+\texttt{SELECT \ldots{} FOR UPDATE SKIP LOCKED}, które zapewnia, że dwa procesy nie wezmą tego
+samego zadania.
+
+\textbf{Celowo nieobecne:} Redis, broker komunikatów, mikroserwisy, Kubernetes, ORM
+i~szkielet migracji. Spodziewana liczba jednoczesnych użytkowników jest jednocyfrowa, a~każdy
+z~tych elementów byłby złożonością, która kosztuje czas i~nic nie wnosi. Architektura jest
+świadomie dopasowana do wymagań.
+
+\section{Narzędzia pomocnicze}\label{sec:pomocnicze}
+
+\begin{itemize}
+  \item \textbf{GitHub Actions} -- ciągła integracja: każda zmiana uruchamia testy, bramkę
+        determinizmu i~test wydajności (rozdział~\ref{ch:testy}).
+  \item \textbf{Aseprite} -- edytor grafiki pikselowej; animacje są eksportowane z~tagami,
+        a~skrypt w~Pythonie składa z~nich arkusze sprite'ów gry.
+  \item \textbf{PixelLab} -- narzędzie do generowania grafiki pikselowej przez model
+        sztucznej inteligencji. Część animacji postaci powstała z~jego pomocą i~przeszła przez
+        ten sam potok co grafika rysowana ręcznie. Fakt ten jest deklarowany zgodnie
+        z~zasadami przygotowania pracy.
+  \item \textbf{Python} -- skrypty generujące arkusze sprite'ów, tło areny i~dźwięki
+        zastępcze; nie są częścią działającej gry.
+\end{itemize}
+
+\section{Zestawienie decyzji}\label{sec:zestawienie}
+
+Tabela~\ref{tab:decyzje} podsumowuje decyzje narzędziowe.
+
+\begin{table}[H]
+  \centering
+  \caption{Zestawienie decyzji narzędziowych}
+  \label{tab:decyzje}
+  \footnotesize
+  \begin{tblr}{
+    width=\textwidth,
+    hlines, vlines,
+    colspec={X[1,l]X[1,l]X[1.3,l]X[2,l]},
+    row{1}={font=\bfseries}
+  }
+    Obszar & Wybór & Odrzucone & Powód \\
+    Symulacja & Go & TypeScript, Rust & jeden kod dla klienta i~serwera, typy całkowite \\
+    Arytmetyka & stałoprzecinkowa 16.16 & zmiennoprzecinkowa, 32.32 & determinizm; 128-bitowe wyniki pośrednie \\
+    Granica WASM & bufor binarny & JSON & brak alokacji w~meczu \\
+    Rysowanie & PixiJS & Canvas 2D, silnik gry & renderer bez własnego stanu gry \\
+    Menu & React & ręczne DOM & deklaratywne drzewo ekranów \\
+    Transport & WebRTC + przekaźnik WS & TURN, sam WebSocket & najniższe opóźnienie, bez kosztów \\
+    Serwer & Go, \texttt{net/http} & gin, echo & router biblioteki standardowej wystarcza \\
+    Dane & PostgreSQL & Redis, broker & transakcje, kolejka w~bazie \\
+  \end{tblr}
+\end{table}

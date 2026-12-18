@@ -1,0 +1,34 @@
+\begin{figure}[H]
+  \centering
+  \small
+  \begin{plantuml}
+    @startuml
+    skinparam defaultFontName Times New Roman
+    skinparam componentStyle rectangle
+    package "Przeglądarka (klient)" {
+      [Widok\nPixiJS, React] as view
+      [Symulacja\nGo -> WebAssembly] as sim
+      [Warstwa sieciowa\nrollback, WebRTC, WebSocket] as net
+      [Wejście\nklawiatura, gamepad] as input
+    }
+    node "Przeglądarka przeciwnika" as peer
+    package "Serwer (Go)" {
+      [Konta i ranking] as auth
+      [Dobieranie przeciwników\nsygnalizacja, przekaźnik] as queue
+      [Weryfikacja\nnatywna symulacja] as verify
+    }
+    database "PostgreSQL" as db
+    input --> net : pole bitowe uint16
+    net --> sim : wejścia obu graczy
+    sim --> view : RenderSnapshot
+    net <--> peer : kanał danych WebRTC
+    net <--> queue : WebSocket
+    view --> auth : HTTPS / JSON
+    auth --> db
+    queue --> db
+    verify --> db
+    @enduml
+  \end{plantuml}
+  \caption{Architektura systemu}
+  \label{fig:architektura}
+\end{figure}
